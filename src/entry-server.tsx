@@ -127,6 +127,7 @@ export function renderLocalizedRoute(baseRoute: RoutePath, locale: Locale) {
     ogImageUrl,
     hreflangs,
     defaultHref,
-    jsonLd: JSON.stringify(jsonLd),
+    // Escape '<' to prevent premature </script> closure inside JSON-LD script tags
+    jsonLd: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
   };
 }

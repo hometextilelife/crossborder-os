@@ -260,7 +260,7 @@ ${meta.jsonKeys.map((k) => `- \`${k}\``).join('\n')}
         <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 space-y-5">
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
-              1. Ecommerce Platform
+              {t.skillGen.stepPlatform}
             </label>
             <div className="grid grid-cols-3 gap-2">
               {[
@@ -285,7 +285,7 @@ ${meta.jsonKeys.map((k) => `- \`${k}\``).join('\n')}
 
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
-              2. Agent Mission / Skill Type
+              {t.skillGen.stepMission}
             </label>
             <div className="space-y-2">
               {[
@@ -311,7 +311,7 @@ ${meta.jsonKeys.map((k) => `- \`${k}\``).join('\n')}
 
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
-              3. Destination Workspace
+              {t.skillGen.stepHub}
             </label>
             <div className="grid grid-cols-2 gap-2">
               {[
@@ -337,7 +337,7 @@ ${meta.jsonKeys.map((k) => `- \`${k}\``).join('\n')}
 
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
-              4. Target Market Languages
+              {t.skillGen.stepLang}
             </label>
             <select
               value={langs}
@@ -353,7 +353,7 @@ ${meta.jsonKeys.map((k) => `- \`${k}\``).join('\n')}
 
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
-              5. Store Niche (Optional)
+              {t.skillGen.stepNiche}
             </label>
             <input
               type="text"

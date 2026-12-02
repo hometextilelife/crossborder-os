@@ -29,6 +29,7 @@ import {
   type SampleNotionRow,
 } from '../data/blueprints';
 import { useI18n } from '../i18n/I18nContext';
+import { NewsletterForm } from '../components/NewsletterForm';
 import type { RoutePath } from '../components/Navbar';
 
 interface RadarBlueprintPageProps {
@@ -41,8 +42,6 @@ export const RadarBlueprintPage: React.FC<RadarBlueprintPageProps> = ({ navigate
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [rows, setRows] = useState<SampleNotionRow[]>(SAMPLE_NOTION_ROWS);
   const [activeStep, setActiveStep] = useState<number>(0);
-  const [email, setEmail] = useState('');
-  const [emailSent, setEmailSent] = useState(false);
 
   const pipelineSteps = [
     {
@@ -634,37 +633,13 @@ export const RadarBlueprintPage: React.FC<RadarBlueprintPageProps> = ({ navigate
               Get our API key setup cheat sheet & 1 new cross-border AI Skill every Tuesday.
             </p>
           </div>
-          {emailSent ? (
-            <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold shrink-0">
-              <CheckCircle2 className="w-4 h-4" /> Checklist Sent!
-            </div>
-          ) : (
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                if (email.trim()) {
-                  setEmailSent(true);
-                  setEmail('');
-                }
-              }}
-              className="flex w-full md:w-auto gap-2 shrink-0"
-            >
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@store.com"
-                className="flex-1 md:w-56 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-              />
-              <button
-                type="submit"
-                className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-emerald-600 text-white font-semibold text-sm transition-colors cursor-pointer"
-              >
-                Send Checklist
-              </button>
-            </form>
-          )}
+          <NewsletterForm
+            source="blueprint-notion-radar"
+            placeholder="you@store.com"
+            buttonText="Send Checklist"
+            successText="Checklist Sent!"
+            compact
+          />
         </div>
       </section>
 

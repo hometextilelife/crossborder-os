@@ -163,6 +163,22 @@
 .dark .bg-slate-900,
 .dark .bg-slate-950 {
   background-color: #141414 !important;
+  border-color: #262626 !important;
+}
+
+/* Interactive slate-900 buttons/links stay visually crisp on #141414 cards */
+.dark button.bg-slate-900,
+.dark a.bg-slate-900 {
+  background-color: #202020 !important;
+  color: #e5e5e5 !important;
+  border: 1px solid #363636 !important;
+}
+
+.dark button.bg-slate-900:hover,
+.dark a.bg-slate-900:hover {
+  background-color: #2a2a2a !important;
+  border-color: #ffbe87 !important;
+  color: #ffffff !important;
 }
 
 .dark .border-slate-100,
@@ -239,14 +255,25 @@
 .dark .bg-emerald-600,
 .dark .bg-emerald-500,
 .dark .bg-indigo-600,
+.dark .bg-indigo-500,
 .dark .bg-amber-600 {
   background-color: #ffbe87 !important;
+  color: #12141a !important;
+  border-color: transparent !important;
+}
+
+.dark .bg-emerald-600 *,
+.dark .bg-emerald-500 *,
+.dark .bg-indigo-600 *,
+.dark .bg-indigo-500 *,
+.dark .bg-amber-600 * {
   color: #12141a !important;
 }
 
 .dark .bg-emerald-600:hover,
 .dark .bg-emerald-500:hover,
 .dark .bg-indigo-600:hover,
+.dark .bg-indigo-500:hover,
 .dark .bg-amber-600:hover {
   opacity: 0.9;
 }

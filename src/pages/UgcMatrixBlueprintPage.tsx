@@ -30,6 +30,7 @@ import {
   UGC_MATRIX_FAQS,
 } from '../data/blueprints';
 import { useI18n } from '../i18n/I18nContext';
+import { NewsletterForm } from '../components/NewsletterForm';
 import type { RoutePath } from '../components/Navbar';
 
 interface UgcMatrixBlueprintPageProps {
@@ -42,8 +43,6 @@ export const UgcMatrixBlueprintPage: React.FC<UgcMatrixBlueprintPageProps> = ({ 
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [activeStep, setActiveStep] = useState<number>(0);
   const [selectedLang, setSelectedLang] = useState<'US' | 'ES' | 'DE'>('US');
-  const [email, setEmail] = useState('');
-  const [emailSent, setEmailSent] = useState(false);
 
   const activeMarket =
     SAMPLE_UGC_MARKETS.find((m) => m.code === selectedLang) ?? SAMPLE_UGC_MARKETS[0];
@@ -604,37 +603,14 @@ export const UgcMatrixBlueprintPage: React.FC<UgcMatrixBlueprintPageProps> = ({ 
               Avoid day-1 shadowbans on TikTok Shop & Meta Ads + get 1 new AI Skill every Tuesday.
             </p>
           </div>
-          {emailSent ? (
-            <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold shrink-0">
-              <CheckCircle2 className="w-4 h-4" /> SOP Sent!
-            </div>
-          ) : (
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                if (email.trim()) {
-                  setEmailSent(true);
-                  setEmail('');
-                }
-              }}
-              className="flex w-full md:w-auto gap-2 shrink-0"
-            >
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="founder@brand.com"
-                className="flex-1 md:w-56 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-              />
-              <button
-                type="submit"
-                className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white font-semibold text-sm transition-colors cursor-pointer"
-              >
-                Get Free SOP
-              </button>
-            </form>
-          )}
+          <NewsletterForm
+            source="blueprint-ugc-matrix"
+            placeholder="founder@brand.com"
+            buttonText="Get Free SOP"
+            successText="SOP Sent!"
+            compact
+            accent="indigo"
+          />
         </div>
       </section>
 

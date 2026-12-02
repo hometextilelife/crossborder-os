@@ -16,7 +16,8 @@ export function parseLocaleFromPath(pathname: string): {
   locale: Locale;
   basePath: string;
 } {
-  const clean = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+  const lowered = (pathname || '/').toLowerCase();
+  const clean = lowered.length > 1 && lowered.endsWith('/') ? lowered.slice(0, -1) : lowered;
   for (const loc of NON_DEFAULT_LOCALES) {
     if (clean === `/${loc}`) {
       return { locale: loc, basePath: '/' };

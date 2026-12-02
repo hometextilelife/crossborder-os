@@ -16,7 +16,7 @@ export const DisclosurePage: React.FC = () => {
 
       <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6 text-slate-700 text-sm sm:text-base leading-relaxed">
         <section>
-          <h2 className="text-lg font-bold text-slate-900 mb-2">1. Affiliate Disclosure</h2>
+          <h2 className="text-lg font-bold text-slate-900 mb-2">{t.disclosure.s1Title}</h2>
           <p>
             In accordance with the Federal Trade Commission (FTC) 16 CFR Part 255 guidelines,
             CrossBorderOS discloses that certain outbound links on this website—including links to
@@ -31,14 +31,14 @@ export const DisclosurePage: React.FC = () => {
         </section>
 
         <section>
-          <h2 className="text-lg font-bold text-slate-900 mb-2">2. Editorial Independence</h2>
+          <h2 className="text-lg font-bold text-slate-900 mb-2">{t.disclosure.s2Title}</h2>
           <p>
             Our blueprints, <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">SKILL.md</code> files, and calculators are free for anyone to use. We only recommend software tools that we actively integrate into our automation workflows or verify for cross-border ecommerce operations.
           </p>
         </section>
 
         <section>
-          <h2 className="text-lg font-bold text-slate-900 mb-2">3. Privacy & Data Handling</h2>
+          <h2 className="text-lg font-bold text-slate-900 mb-2">{t.disclosure.s3Title}</h2>
           <p>
             All interactive calculators on CrossBorderOS run 100% locally inside your web browser.
             We do not store your product prices, ad costs, or revenue inputs on any server. If you
@@ -48,7 +48,7 @@ export const DisclosurePage: React.FC = () => {
         </section>
 
         <section>
-          <h2 className="text-lg font-bold text-slate-900 mb-2">4. Earnings Disclaimer</h2>
+          <h2 className="text-lg font-bold text-slate-900 mb-2">{t.disclosure.s4Title}</h2>
           <p>
             Any profit, ROAS, or cost-saving examples displayed in our calculators or sample Notion
             databases are for illustrative and educational purposes only. Actual ecommerce results

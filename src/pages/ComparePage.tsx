@@ -126,10 +126,10 @@ export const ComparePage: React.FC<ComparePageProps> = ({ slug, navigate }) => {
       </div>
 
       {/* Quick Verdict Box (GEO / AI Search Citation Magnet) */}
-      <section className="mb-12 rounded-2xl bg-slate-900 text-white p-6 sm:p-8 shadow-lg">
+      <section className="mb-12 rounded-2xl bg-slate-900 border border-slate-800 text-white p-6 sm:p-8 shadow-lg">
         <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-400 mb-3">
           <Trophy className="w-4 h-4" />
-          Quick Verdict (TL;DR)
+          {t.compare.quickVerdict}
         </div>
         <p className="text-base sm:text-lg font-semibold leading-relaxed text-white mb-6">
           {article.quickVerdict.bottomLine}
@@ -202,14 +202,14 @@ export const ComparePage: React.FC<ComparePageProps> = ({ slug, navigate }) => {
       {/* Feature-by-Feature Matrix */}
       <section className="mb-12">
         <h2 className="text-2xl font-extrabold text-slate-900 mb-4">
-          Head-to-Head Specification Table
+          {t.compare.specTableTitle}
         </h2>
         <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-sm">
               <thead>
                 <tr className="bg-slate-50 border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
-                  <th className="py-3.5 px-4 font-semibold">Criteria</th>
+                  <th className="py-3.5 px-4 font-semibold">{t.compare.criteria}</th>
                   <th className="py-3.5 px-4 font-semibold text-emerald-800">{toolA?.name}</th>
                   <th className="py-3.5 px-4 font-semibold text-indigo-800">{toolB?.name}</th>
                 </tr>

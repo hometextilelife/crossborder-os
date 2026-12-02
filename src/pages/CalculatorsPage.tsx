@@ -100,11 +100,11 @@ export const CalculatorsPage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Inputs */}
           <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 space-y-5">
-            <h2 className="font-bold text-slate-900 text-lg">Store Unit Economics</h2>
+            <h2 className="font-bold text-slate-900 text-lg">{t.calculators.unitEconomics}</h2>
 
             <div>
               <div className="flex justify-between text-xs font-semibold text-slate-700 mb-1.5">
-                <label>Retail Selling Price ($)</label>
+                <label>{t.calculators.retailPrice}</label>
                 <span className="font-mono text-emerald-700">${retailPrice}</span>
               </div>
               <input
@@ -119,7 +119,7 @@ export const CalculatorsPage: React.FC = () => {
 
             <div>
               <div className="flex justify-between text-xs font-semibold text-slate-700 mb-1.5">
-                <label>Landed Product + Shipping Cost ($)</label>
+                <label>{t.calculators.landedCost}</label>
                 <span className="font-mono text-slate-900">${landedCost}</span>
               </div>
               <input
@@ -134,7 +134,7 @@ export const CalculatorsPage: React.FC = () => {
 
             <div>
               <div className="flex justify-between text-xs font-semibold text-slate-700 mb-1.5">
-                <label>Target Ad Cost Per Purchase / CPA ($)</label>
+                <label>{t.calculators.adCpa}</label>
                 <span className="font-mono text-slate-900">${adCpa}</span>
               </div>
               <input
@@ -150,7 +150,7 @@ export const CalculatorsPage: React.FC = () => {
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">
-                  Monthly Orders
+                  {t.calculators.monthlyOrders}
                 </label>
                 <input
                   type="number"
@@ -163,7 +163,7 @@ export const CalculatorsPage: React.FC = () => {
               </div>
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">
-                  Stripe/Shopify Fee (%)
+                  {t.calculators.paymentFee}
                 </label>
                 <input
                   type="number"
@@ -179,7 +179,7 @@ export const CalculatorsPage: React.FC = () => {
 
             <div>
               <div className="flex justify-between text-xs font-semibold text-slate-700 mb-1.5">
-                <label>Traditional Bank FX Conversion Markup (%)</label>
+                <label>{t.calculators.bankFxMarkup}</label>
                 <span className="font-mono text-rose-600">{bankFxMarkupPct}%</span>
               </div>
               <input
@@ -198,35 +198,40 @@ export const CalculatorsPage: React.FC = () => {
           <div className="lg:col-span-7 space-y-5">
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
               <div className="bg-white rounded-2xl border border-slate-200 p-4">
-                <div className="text-xs font-medium text-slate-500 mb-1">Break-Even ROAS</div>
+                <div className="text-xs font-medium text-slate-500 mb-1">
+                  {t.calculators.breakEvenRoas}
+                </div>
                 <div className="text-2xl font-extrabold text-slate-900 font-mono">
                   {breakEvenRoas > 0 ? `${breakEvenRoas.toFixed(2)}x` : 'N/A'}
                 </div>
                 <div className="text-[11px] text-slate-500 mt-1">
-                  Your current: {currentRoas.toFixed(2)}x
+                  Current: {currentRoas.toFixed(2)}x
                 </div>
               </div>
 
               <div className="bg-white rounded-2xl border border-slate-200 p-4">
-                <div className="text-xs font-medium text-slate-500 mb-1">Net Profit / Order</div>
+                <div className="text-xs font-medium text-slate-500 mb-1">
+                  {t.calculators.netProfitOrder}
+                </div>
                 <div
                   className={`text-2xl font-extrabold font-mono ${
-                    netProfitPerOrder >= 0 ? 'text-emerald-600' : 'text-rose-600'
+                    netProfitPerOrder >= 0 ? 'text-trend-green text-emerald-600' : 'text-rose-500'
                   }`}
                 >
                   ${netProfitPerOrder.toFixed(2)}
                 </div>
                 <div className="text-[11px] text-slate-500 mt-1">
                   {retailPrice > 0 ? ((netProfitPerOrder / retailPrice) * 100).toFixed(1) : 0}% net
-                  margin
                 </div>
               </div>
 
-              <div className="col-span-2 sm:col-span-1 bg-slate-900 text-white rounded-2xl p-4">
-                <div className="text-xs font-medium text-slate-400 mb-1">Est. Monthly Profit</div>
+              <div className="col-span-2 sm:col-span-1 bg-slate-900 border border-slate-800 text-white rounded-2xl p-4">
+                <div className="text-xs font-medium text-slate-400 mb-1">
+                  {t.calculators.estMonthlyProfit}
+                </div>
                 <div
                   className={`text-2xl font-extrabold font-mono ${
-                    monthlyNetProfit >= 0 ? 'text-emerald-400' : 'text-rose-400'
+                    monthlyNetProfit >= 0 ? 'text-trend-green text-emerald-400' : 'text-rose-400'
                   }`}
                 >
                   ${monthlyNetProfit.toLocaleString(undefined, { maximumFractionDigits: 0 })}

@@ -14,7 +14,7 @@ function devGoRedirectPlugin(): Plugin {
           try {
             const mapPath = path.resolve(__dirname, 'src/data/go-redirects.json');
             const map = JSON.parse(fs.readFileSync(mapPath, 'utf8')) as Record<string, string>;
-            const cleanUrl = req.url.split('?')[0];
+            const cleanUrl = req.url.split('?')[0].toLowerCase();
             if (map[cleanUrl]) {
               res.statusCode = 302;
               res.setHeader('Location', map[cleanUrl]);
@@ -31,6 +31,25 @@ function devGoRedirectPlugin(): Plugin {
   };
 }
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react(), tailwindcss(), devGoRedirectPlugin()],
-});
+  build: isSsrBuild
+    ? undefined
+    : {
+        rollupOptions: {
+          output: {
+            manualChunks(id) {
+              if (id.includes('node_modules/react') || id.includes('node_modules/react-dom')) {
+                return 'react-vendor';
+              }
+              if (id.includes('node_modules/lucide-react')) {
+                return 'icons';
+              }
+              if (id.includes('/src/i18n/')) {
+                return 'i18n';
+              }
+            },
+          },
+        },
+      },
+}));
