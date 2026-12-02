@@ -51,6 +51,7 @@ export const CalculatorsPage: React.FC = () => {
       params.set('price', String(retailPrice));
       params.set('cost', String(landedCost));
       params.set('cpa', String(adCpa));
+      params.set('fee', String(paymentFeePct));
       params.set('orders', String(monthlyOrders));
       params.set('fx', String(bankFxMarkupPct));
     } else {
@@ -65,6 +66,7 @@ export const CalculatorsPage: React.FC = () => {
     retailPrice,
     landedCost,
     adCpa,
+    paymentFeePct,
     monthlyOrders,
     bankFxMarkupPct,
     productsPerMonth,
@@ -84,6 +86,7 @@ export const CalculatorsPage: React.FC = () => {
       document.execCommand('copy');
       document.body.removeChild(ta);
     }
+    trackEvent('calculator_share', { tab: activeTab });
     setCopiedLink(true);
     setTimeout(() => setCopiedLink(false), 2200);
   };

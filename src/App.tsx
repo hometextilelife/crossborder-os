@@ -342,12 +342,14 @@ export function App({ initialPath }: AppProps = {}) {
       if (href.startsWith('/go/')) {
         trackEvent('affiliate_click', {
           tool_id: href.replace('/go/', ''),
+          placement: target.dataset.placement || 'page-inline',
           page_path: window.location.pathname,
           locale,
         });
       } else if (href.startsWith('/downloads/')) {
         trackEvent('blueprint_download', {
           file: href.replace('/downloads/', ''),
+          placement: target.dataset.placement || 'blueprint-download',
           page_path: window.location.pathname,
           locale,
         });

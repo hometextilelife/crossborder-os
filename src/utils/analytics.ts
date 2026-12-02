@@ -37,16 +37,47 @@ export function trackPageView(path: string, title: string) {
   }
 }
 
+export type AnalyticsEventName =
+  | 'affiliate_click'
+  | 'blueprint_download'
+  | 'skill_copy'
+  | 'skill_generate'
+  | 'newsletter_subscribe'
+  | 'calculator_share'
+  | 'quiz_complete'
+  | 'tool_submit';
+
+let lastEventKey = '';
+let lastEventTime = 0;
+
 export function trackEvent(
-  eventName:
-    | 'affiliate_click'
-    | 'blueprint_download'
-    | 'skill_copy'
-    | 'skill_generate'
-    | 'newsletter_subscribe',
+  eventName: AnalyticsEventName,
   params: Record<string, string | number | boolean>
 ) {
-  if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
-    window.gtag('event', eventName, params);
+  if (typeof window === 'undefined') return;
+
+  // Deduplicate identical click events (e.g. component onClick + global document delegation in same click)
+  const dedupId =
+    eventName === 'affiliate_click'
+      ? `aff:${String(params.tool_id ?? '')}`
+      : eventName === 'blueprint_download'
+      ? `dl:${String(params.file ?? '')}`
+      : '';
+  const now = Date.now();
+  if (dedupId && dedupId === lastEventKey && now - lastEventTime < 250) {
+    return;
+  }
+  if (dedupId) {
+    lastEventKey = dedupId;
+    lastEventTime = now;
+  }
+
+  const enriched = {
+    page_path: window.location.pathname,
+    ...params,
+  };
+
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', eventName, enriched);
   }
 }

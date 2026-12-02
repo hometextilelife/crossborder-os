@@ -191,7 +191,10 @@ export const StackQuizPage: React.FC<StackQuizPageProps> = ({ navigate }) => {
 
           <div className="pt-2">
             <button
-              onClick={() => setShowResult(true)}
+              onClick={() => {
+                trackEvent('quiz_complete', { store, budget, goal });
+                setShowResult(true);
+              }}
               className="w-full sm:w-auto px-6 h-11 rounded-md bg-primary hover:opacity-90 text-primary-foreground font-semibold text-sm inline-flex items-center justify-center gap-2 cursor-pointer btn-primary-peach"
             >
               Generate My Custom 3-Layer Stack

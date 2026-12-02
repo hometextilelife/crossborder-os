@@ -67,9 +67,15 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
         // graceful fallback
       }
     }
-    trackEvent('newsletter_subscribe', { source: `submit-${submitType}` });
+    trackEvent('tool_submit', { submit_type: submitType, tool_name: toolName.trim() });
     setSubmitted(true);
   };
+
+  const mailtoHref = `mailto:${SITE_CONFIG.contactEmail}?subject=${encodeURIComponent(
+    `[CrossBorderOS ${submitType === 'sponsor' ? 'Sponsor Inquiry' : 'Tool Submission'}] ${toolName}`
+  )}&body=${encodeURIComponent(
+    `Type: ${submitType}\nTool/Brand: ${toolName}\nURL: ${toolUrl}\nContact: ${contactEmail}\nNotes: ${notes}`
+  )}`;
 
   return (
     <div className="max-w-[1088px] mx-auto px-4 sm:px-6 py-12 space-y-14">
@@ -180,15 +186,36 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
           </div>
 
           {submitted ? (
-            <div className="rounded-lg bg-background border border-border p-6 text-center space-y-2">
+            <div className="rounded-lg bg-background border border-border p-6 text-center space-y-3">
               <CheckCircle2 className="w-8 h-8 text-trend-green mx-auto" />
               <div className="text-base font-semibold text-foreground">
                 Submission Received — Thank You!
               </div>
-              <p className="text-xs text-secondary-foreground">
+              <p className="text-xs text-secondary-foreground max-w-md mx-auto">
                 Our editorial team reviews every submitted tool &amp; sponsorship request within 48
                 hours.
               </p>
+              <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                <a
+                  href={mailtoHref}
+                  className="h-8 px-3.5 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs font-medium inline-flex items-center gap-1.5 btn-primary-peach"
+                >
+                  <Mail className="w-3.5 h-3.5" />
+                  Send Direct Copy via Email
+                </a>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSubmitted(false);
+                    setToolName('');
+                    setToolUrl('');
+                    setNotes('');
+                  }}
+                  className="h-8 px-3 rounded-md border border-border bg-card hover:border-ring text-xs text-foreground cursor-pointer"
+                >
+                  Submit Another
+                </button>
+              </div>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">

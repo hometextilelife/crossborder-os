@@ -257,6 +257,37 @@ export const CommandSearch: React.FC<CommandSearchProps> = ({ open, onClose, nav
               </div>
             </div>
           )}
+
+          {/* Empty state with conversion fallback */}
+          {query.trim() &&
+            results.matchedTools.length === 0 &&
+            results.matchedBlueprints.length === 0 &&
+            results.matchedGuides.length === 0 &&
+            results.matchedComparisons.length === 0 && (
+              <div className="py-8 px-4 text-center space-y-3">
+                <div className="text-sm font-medium text-foreground">
+                  No direct matches for &ldquo;{query.trim()}&rdquo;
+                </div>
+                <p className="text-xs text-muted-foreground max-w-sm mx-auto">
+                  Try searching for Wise, n8n, Make, AdsPower, Notion, or Shopify — or let our
+                  30-second quiz match your stack automatically.
+                </p>
+                <div className="flex items-center justify-center gap-2 pt-1">
+                  <button
+                    onClick={() => goInternal('/tools/stack-quiz')}
+                    className="h-8 px-3 rounded-md bg-primary text-primary-foreground text-xs font-medium cursor-pointer btn-primary-peach"
+                  >
+                    Take 30s Stack Quiz
+                  </button>
+                  <button
+                    onClick={() => goInternal('/about')}
+                    className="h-8 px-3 rounded-md border border-border bg-card hover:border-ring text-foreground text-xs font-medium cursor-pointer"
+                  >
+                    Submit a Tool
+                  </button>
+                </div>
+              </div>
+            )}
         </div>
 
         {/* Footer Hints */}
