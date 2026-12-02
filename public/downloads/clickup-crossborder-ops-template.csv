@@ -1,0 +1,5 @@
+Task Name,Priority,Root Cause,Channel,Assigned Team,Language,AI Draft Reply,FX Alert,Status
+[P0 Defect] Check Batch #B09-DE Charging Cap — 4 Reviews,Urgent,PRODUCT_DEFECT,Amazon DE 1-Star Spike,Supplier Ops,de,"Hallo Lukas, es tut uns sehr leid wegen der Ladeabdeckung. Wir senden dir heute kostenlos ein ueberarbeitetes Ersatzgeraet zu.",FALSE,Open
+[P0 FX Leak] Reroute EUR Payout from Bank Wire to Wise Business,Urgent,FX_FEE_ALERT,Shopify EUR Payout Audit,Finance,en,"Switch Shopify EUR/GBP payout IBAN to Wise Business to reduce FX spread from 3.4% to ~0.45% (saving ~$1,120 on this batch).",TRUE,Open
+[P1 Delay] Order #88412 Stuck in LA Customs 6 Days,High,SHIPPING_DELAY,Shopify US Support Email,CS Lead,en,"Hi Sarah, Order #88412 cleared customs this morning and is handing off to USPS. We credited $8 back to your card for the wait.",FALSE,In Progress
+[P2 Q&A] Clamp Width Check for 4.2cm IKEA Karlby Desk,Normal,PRE_SALE_QA,TikTok Shop Buyer DM,CS Lead,en,"Yes! Our upgraded silicone clamp opens up to 5.2 cm (2.05 in) so it fits the IKEA Karlby desk with zero scratches.",FALSE,Resolved
