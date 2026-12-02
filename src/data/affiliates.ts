@@ -1,6 +1,10 @@
 // ============================================================================
-// 联盟链接集中配置文件（Affiliate Links Config）
-// 上线前只需将下方 url 字段替换为你自己申请到的专属追踪链接即可全站生效！
+// 联盟链接集中配置文件（Affiliate Links Config — Single Source of Truth）
+//
+// 使用方法：
+// 1. 只需替换下方每个工具的 `destinationUrl` 为你的真实追踪链接；
+// 2. 运行 `npm run sync:links`（或在 `npm run build` 时自动执行），
+//    全站按钮、vercel.json、public/_redirects 与本地 /go/<id> 短链将全部自动同步！
 // ============================================================================
 
 export type ToolCategory = 'productivity' | 'ai-automation' | 'cross-border';
@@ -11,8 +15,10 @@ export interface AffiliateTool {
   tagline: string;
   category: ToolCategory;
   categoryLabel: string;
-  /** 替换为你的真实联盟追踪链接 */
+  /** 站内统一使用的短链跳转路径，如 /go/make（零丢单，适合全网分发） */
   url: string;
+  /** 真实联盟目标链接（修改此处即可自动同步到 Vercel & Cloudflare Pages 302 跳转） */
+  destinationUrl: string;
   ctaLabel: string;
   perkBadge: string;
   startingPrice: string;
@@ -29,7 +35,8 @@ export const AFFILIATE_TOOLS: Record<string, AffiliateTool> = {
     tagline: 'Central command center for scored winning products, review gaps, and launch pipelines.',
     category: 'productivity',
     categoryLabel: 'Productivity Hub',
-    url: 'https://www.notion.so/?utm_source=crossborderos&ref=YOUR_NOTION_ID',
+    url: '/go/notion',
+    destinationUrl: 'https://www.notion.so/?utm_source=crossborderos&ref=YOUR_NOTION_ID',
     ctaLabel: 'Get Notion Free',
     perkBadge: 'Free Personal & Plus Trial',
     startingPrice: '$0 – $10/mo',
@@ -43,7 +50,8 @@ export const AFFILIATE_TOOLS: Record<string, AffiliateTool> = {
     tagline: 'All-in-one operations workspace for multi-store ecommerce teams, fulfillment, and support tickets.',
     category: 'productivity',
     categoryLabel: 'Productivity Hub',
-    url: 'https://clickup.com/?utm_source=crossborderos&ref=YOUR_CLICKUP_ID',
+    url: '/go/clickup',
+    destinationUrl: 'https://clickup.com/?utm_source=crossborderos&ref=YOUR_CLICKUP_ID',
     ctaLabel: 'Try ClickUp Free',
     perkBadge: 'Free Forever Plan',
     startingPrice: '$0 – $7/mo',
@@ -56,7 +64,8 @@ export const AFFILIATE_TOOLS: Record<string, AffiliateTool> = {
     tagline: 'Visual work OS for scaling cross-border supply chain, inventory alerts, and CS escalations.',
     category: 'productivity',
     categoryLabel: 'Productivity Hub',
-    url: 'https://try.monday.com/YOUR_MONDAY_ID',
+    url: '/go/monday',
+    destinationUrl: 'https://try.monday.com/YOUR_MONDAY_ID',
     ctaLabel: 'Try monday.com Free',
     perkBadge: '14-Day Free Trial',
     startingPrice: '$9/seat/mo',
@@ -69,7 +78,8 @@ export const AFFILIATE_TOOLS: Record<string, AffiliateTool> = {
     tagline: 'High-deliverability newsletter & email growth platform built for DTC retention and creator monetization.',
     category: 'productivity',
     categoryLabel: 'Growth & Email',
-    url: 'https://www.beehiiv.com/?utm_source=crossborderos&via=YOUR_BEEHIIV_ID',
+    url: '/go/beehiiv',
+    destinationUrl: 'https://www.beehiiv.com/?utm_source=crossborderos&via=YOUR_BEEHIIV_ID',
     ctaLabel: 'Start Free Newsletter',
     perkBadge: 'Free up to 2,500 Subs',
     startingPrice: '$0 – $39/mo',
@@ -82,7 +92,8 @@ export const AFFILIATE_TOOLS: Record<string, AffiliateTool> = {
     tagline: 'Visual no-code workflow builder connecting Apify, LLMs, Notion, and Shopify in minutes.',
     category: 'ai-automation',
     categoryLabel: 'AI & Automation',
-    url: 'https://www.make.com/en/register?pc=YOUR_MAKE_ID',
+    url: '/go/make',
+    destinationUrl: 'https://www.make.com/en/register?pc=YOUR_MAKE_ID',
     ctaLabel: 'Start Free on Make',
     perkBadge: '1,000 Free Ops/mo',
     startingPrice: '$0 – $9/mo',
@@ -96,7 +107,8 @@ export const AFFILIATE_TOOLS: Record<string, AffiliateTool> = {
     tagline: 'Developer-grade AI Agent orchestrator with native LLM chains, memory, and webhooks.',
     category: 'ai-automation',
     categoryLabel: 'AI & Automation',
-    url: 'https://n8n.io/?utm_source=crossborderos&ref=YOUR_N8N_ID',
+    url: '/go/n8n',
+    destinationUrl: 'https://n8n.io/?utm_source=crossborderos&ref=YOUR_N8N_ID',
     ctaLabel: 'Try n8n Cloud Free',
     perkBadge: '14-Day Free Trial',
     startingPrice: '€20/mo (or Self-Host)',
@@ -110,7 +122,8 @@ export const AFFILIATE_TOOLS: Record<string, AffiliateTool> = {
     tagline: 'AI-first visual agent builder designed for scraping, review summarization, and marketing ops.',
     category: 'ai-automation',
     categoryLabel: 'AI & Automation',
-    url: 'https://www.gumloop.com/?via=YOUR_GUMLOOP_ID',
+    url: '/go/gumloop',
+    destinationUrl: 'https://www.gumloop.com/?via=YOUR_GUMLOOP_ID',
     ctaLabel: 'Try Gumloop Free',
     perkBadge: 'Free Starter Credits',
     startingPrice: '$0 – $37/mo',
@@ -123,7 +136,8 @@ export const AFFILIATE_TOOLS: Record<string, AffiliateTool> = {
     tagline: 'Autonomous AI teammates that monitor support inboxes, draft replies, and trigger team workflows.',
     category: 'ai-automation',
     categoryLabel: 'AI Teammates',
-    url: 'https://www.lindy.ai/?via=YOUR_LINDY_ID',
+    url: '/go/lindy',
+    destinationUrl: 'https://www.lindy.ai/?via=YOUR_LINDY_ID',
     ctaLabel: 'Build Free AI Teammate',
     perkBadge: 'Free Trial Credits',
     startingPrice: '$0 – $49/mo',
@@ -136,7 +150,8 @@ export const AFFILIATE_TOOLS: Record<string, AffiliateTool> = {
     tagline: 'Reliable web scrapers & Actors to extract TikTok trends, Amazon 1–3 star reviews, and Shopify catalogs.',
     category: 'ai-automation',
     categoryLabel: 'AI Data Scraping',
-    url: 'https://apify.com/?fpr=YOUR_APIFY_ID',
+    url: '/go/apify',
+    destinationUrl: 'https://apify.com/?fpr=YOUR_APIFY_ID',
     ctaLabel: 'Claim $5 Free Credits',
     perkBadge: '$5/mo Free Tier Forever',
     startingPrice: '$0 – $39/mo',
@@ -150,7 +165,8 @@ export const AFFILIATE_TOOLS: Record<string, AffiliateTool> = {
     tagline: 'Turn any competitor product page or landing page into clean LLM-ready Markdown via API or MCP.',
     category: 'ai-automation',
     categoryLabel: 'AI Data Scraping',
-    url: 'https://www.firecrawl.dev/?ref=YOUR_FIRECRAWL_ID',
+    url: '/go/firecrawl',
+    destinationUrl: 'https://www.firecrawl.dev/?ref=YOUR_FIRECRAWL_ID',
     ctaLabel: 'Get 500 Free Pages',
     perkBadge: '500 Free Credits',
     startingPrice: '$0 – $16/mo',
@@ -163,7 +179,8 @@ export const AFFILIATE_TOOLS: Record<string, AffiliateTool> = {
     tagline: 'Ultra-affordable KVM VPS with 1-click n8n deployment so you can run unlimited AI agents for ~$5/mo.',
     category: 'ai-automation',
     categoryLabel: 'Self-Hosted Infra',
-    url: 'https://www.hostinger.com/vps/n8n-hosting?REFERRALCODE=YOUR_HOSTINGER_ID',
+    url: '/go/hostinger',
+    destinationUrl: 'https://www.hostinger.com/vps/n8n-hosting?REFERRALCODE=YOUR_HOSTINGER_ID',
     ctaLabel: 'Deploy n8n on VPS',
     perkBadge: 'Up to 67% Off + 1-Click n8n',
     startingPrice: '$4.99/mo',
@@ -176,7 +193,8 @@ export const AFFILIATE_TOOLS: Record<string, AffiliateTool> = {
     tagline: 'Studio-grade native voiceovers & dubbing to localize winning UGC ads into US, ES, DE, and FR.',
     category: 'ai-automation',
     categoryLabel: 'AI Voice & Video',
-    url: 'https://try.elevenlabs.io/YOUR_ELEVENLABS_ID',
+    url: '/go/elevenlabs',
+    destinationUrl: 'https://try.elevenlabs.io/YOUR_ELEVENLABS_ID',
     ctaLabel: 'Try Voice AI Free',
     perkBadge: '10,000 Free Chars/mo',
     startingPrice: '$0 – $5/mo',
@@ -189,7 +207,8 @@ export const AFFILIATE_TOOLS: Record<string, AffiliateTool> = {
     tagline: 'AI video translation with natural lip-sync and presenters to localize 1 winning ad across 5+ countries.',
     category: 'ai-automation',
     categoryLabel: 'AI Voice & Video',
-    url: 'https://heygen.com/?sid=rewardful&via=YOUR_HEYGEN_ID',
+    url: '/go/heygen',
+    destinationUrl: 'https://heygen.com/?sid=rewardful&via=YOUR_HEYGEN_ID',
     ctaLabel: 'Translate Video Free',
     perkBadge: 'Free Trial Credits',
     startingPrice: '$0 – $29/mo',
@@ -202,7 +221,8 @@ export const AFFILIATE_TOOLS: Record<string, AffiliateTool> = {
     tagline: 'Largest TikTok & Facebook ad spy database to uncover high-velocity winning products early.',
     category: 'cross-border',
     categoryLabel: 'Cross-Border Tool',
-    url: 'https://www.pipiads.com/?invite=YOUR_PIPIADS_ID',
+    url: '/go/pipiads',
+    destinationUrl: 'https://www.pipiads.com/?invite=YOUR_PIPIADS_ID',
     ctaLabel: 'Spy Winning Ads',
     perkBadge: 'Free Trial Available',
     startingPrice: '$49/mo',
@@ -216,7 +236,8 @@ export const AFFILIATE_TOOLS: Record<string, AffiliateTool> = {
     tagline: 'Global ecommerce engine that receives approved product drafts straight from your Notion Radar.',
     category: 'cross-border',
     categoryLabel: 'Cross-Border Store',
-    url: 'https://shopify.pxf.io/YOUR_SHOPIFY_ID',
+    url: '/go/shopify',
+    destinationUrl: 'https://shopify.pxf.io/YOUR_SHOPIFY_ID',
     ctaLabel: 'Launch for $1/mo',
     perkBadge: '3-Day Free + $1/mo Promo',
     startingPrice: '$29/mo after trial',
@@ -230,7 +251,8 @@ export const AFFILIATE_TOOLS: Record<string, AffiliateTool> = {
     tagline: 'Antidetect browser built to isolate multi-region TikTok Shop, Meta Ads, and storefront profiles safely.',
     category: 'cross-border',
     categoryLabel: 'Cross-Border Multi-Account',
-    url: 'https://share.adspower.net/YOUR_ADSPOWER_ID',
+    url: '/go/adspower',
+    destinationUrl: 'https://share.adspower.net/YOUR_ADSPOWER_ID',
     ctaLabel: 'Try AdsPower Free',
     perkBadge: '5 Free Profiles',
     startingPrice: '$0 – $9/mo',
@@ -243,7 +265,8 @@ export const AFFILIATE_TOOLS: Record<string, AffiliateTool> = {
     tagline: 'Enterprise-grade antidetect browser + built-in residential proxies for high-trust global ad accounts.',
     category: 'cross-border',
     categoryLabel: 'Cross-Border Multi-Account',
-    url: 'https://multilogin.com/?ref=YOUR_MULTILOGIN_ID',
+    url: '/go/multilogin',
+    destinationUrl: 'https://multilogin.com/?ref=YOUR_MULTILOGIN_ID',
     ctaLabel: 'Explore Multilogin',
     perkBadge: 'Built-in Proxies Included',
     startingPrice: '€9 – €29/mo',
@@ -256,7 +279,8 @@ export const AFFILIATE_TOOLS: Record<string, AffiliateTool> = {
     tagline: 'Multi-currency business account with mid-market FX rates to protect cross-border ecommerce margins.',
     category: 'cross-border',
     categoryLabel: 'Cross-Border Finance',
-    url: 'https://wise.com/invite/u/YOUR_WISE_ID',
+    url: '/go/wise',
+    destinationUrl: 'https://wise.com/invite/u/YOUR_WISE_ID',
     ctaLabel: 'Open Wise Business',
     perkBadge: 'No Hidden FX Markup',
     startingPrice: 'Pay-as-you-go',
@@ -269,7 +293,8 @@ export const AFFILIATE_TOOLS: Record<string, AffiliateTool> = {
     tagline: 'Global marketplace payout platform integrated directly with Amazon, Walmart, eBay, and TikTok Shop.',
     category: 'cross-border',
     categoryLabel: 'Cross-Border Finance',
-    url: 'https://share.payoneer.com/nav/YOUR_PAYONEER_ID',
+    url: '/go/payoneer',
+    destinationUrl: 'https://share.payoneer.com/nav/YOUR_PAYONEER_ID',
     ctaLabel: 'Open Payoneer Account',
     perkBadge: 'Marketplace Native Payouts',
     startingPrice: 'Free Account Opening',
@@ -282,7 +307,8 @@ export const AFFILIATE_TOOLS: Record<string, AffiliateTool> = {
     tagline: 'Amazon FBA keyword intelligence, ASIN demand validation, and listing optimization suite.',
     category: 'cross-border',
     categoryLabel: 'Cross-Border Amazon',
-    url: 'https://crushtrk.com/?a=YOUR_HELIUM10_ID',
+    url: '/go/helium10',
+    destinationUrl: 'https://crushtrk.com/?a=YOUR_HELIUM10_ID',
     ctaLabel: 'Start Helium 10 Free',
     perkBadge: 'Free Account + Discount',
     startingPrice: '$29 – $79/mo',

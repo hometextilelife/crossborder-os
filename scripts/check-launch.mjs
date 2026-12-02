@@ -4,7 +4,7 @@ import path from 'node:path';
 const root = process.cwd();
 let hasErrors = false;
 
-console.log('\n🔍 CrossBorderOS 上线前自动化自检...\n');
+console.log('\n🔍 CrossBorderOS V2.0 上线前自动化自检...\n');
 
 // 1. 校验 9 个可下载模板文件与 JSON 合法性
 const downloadsDir = path.join(root, 'public', 'downloads');
@@ -42,19 +42,40 @@ for (const file of expectedDownloads) {
 }
 console.log(`✅ 下载模板完整性校验: ${validFiles}/${expectedDownloads.length} 通过`);
 
-// 2. 扫描联盟链接占位符（提醒上线前替换）
+// 2. 校验 OG 封面图与 /go/* 短链配置
+if (fs.existsSync(path.join(root, 'public', 'og-cover.png'))) {
+  console.log('✅ 1200×630 社交分享封面图 public/og-cover.png 就绪');
+} else {
+  console.error('❌ 缺失 public/og-cover.png');
+  hasErrors = true;
+}
+
+const vercelCfg = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
+const redirectCount = Array.isArray(vercelCfg.redirects) ? vercelCfg.redirects.length : 0;
+if (redirectCount >= 21) {
+  console.log(`✅ /go/* 联盟短链跳转规则校验: ${redirectCount} 条已同步到 vercel.json & _redirects`);
+} else {
+  console.error('❌ /go/* 重定向规则不完整，请先运行 `npm run sync:links`');
+  hasErrors = true;
+}
+
+// 3. 扫描联盟链接与 Pro Bundle 占位符
 const affiliatesFile = fs.readFileSync(path.join(root, 'src', 'data', 'affiliates.ts'), 'utf8');
-const placeholderMatches = affiliatesFile.match(/YOUR_[A-Z0-9_]+_ID/g) || [];
+const siteFile = fs.readFileSync(path.join(root, 'src', 'config', 'site.ts'), 'utf8');
+const placeholderMatches = [
+  ...(affiliatesFile.match(/YOUR_[A-Z0-9_]+_ID/g) || []),
+  ...(siteFile.match(/YOUR_[A-Z0-9_]+_ID/g) || []),
+];
 if (placeholderMatches.length > 0) {
   console.log(
-    `⚠️  尚有 ${placeholderMatches.length} 个联盟链接处于占位状态（上线后请到 src/data/affiliates.ts 替换）:`
+    `⚠️  尚有 ${placeholderMatches.length} 个变现链接处于占位状态（正式推流前请替换并运行 npm run sync:links）:`
   );
   console.log(`   ${placeholderMatches.join(', ')}`);
 } else {
-  console.log('✅ 所有联盟链接均已替换为正式追踪链接！');
+  console.log('✅ 所有联盟链接与 Pro Bundle 结账链接均已配置为正式地址！');
 }
 
-// 3. 扫描域名占位符
+// 4. 扫描域名占位符
 const seoFiles = ['public/sitemap.xml', 'public/robots.txt', 'src/config/site.ts'];
 const pendingDomainFiles = [];
 for (const rel of seoFiles) {
@@ -77,4 +98,4 @@ if (hasErrors) {
   console.error('❌ 存在必须修复的错误，请检查上方日志。');
   process.exit(1);
 }
-console.log('🚀 基础完整性校验通过！可以执行 `npm run build` 构建上线。\n');
+console.log('🚀 V2.0 全量校验通过！可执行 `npm run build` 生成全站 SSG 静态预渲染产物。\n');

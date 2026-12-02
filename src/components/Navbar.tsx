@@ -11,6 +11,7 @@ import {
   ShieldAlert,
   Scale,
   Wand2,
+  Crown,
 } from 'lucide-react';
 
 export type RoutePath =
@@ -26,6 +27,7 @@ export type RoutePath =
   | '/compare/wise-vs-payoneer'
   | '/tools/calculators'
   | '/tools/skill-generator'
+  | '/pro-bundle'
   | '/stack'
   | '/disclosure';
 
@@ -200,10 +202,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate }) => {
 
         <div className="hidden lg:flex items-center gap-2 shrink-0">
           <button
-            onClick={() => handleNav('/blueprints/notion-ecom-radar-agent')}
-            className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold whitespace-nowrap shadow-sm transition-colors cursor-pointer"
+            onClick={() => handleNav('/pro-bundle')}
+            className="px-4 py-2 rounded-lg bg-slate-900 hover:bg-emerald-600 text-white text-sm font-semibold whitespace-nowrap shadow-sm inline-flex items-center gap-1.5 transition-colors cursor-pointer"
           >
-            Get Free Skill Pack
+            <Crown className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+            Pro Bundle ($39)
           </button>
         </div>
 
@@ -282,6 +285,13 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPath, navigate }) => {
           >
             <Layers className="w-4 h-4 text-slate-500" />
             Tech Stack
+          </button>
+          <button
+            onClick={() => handleNav('/pro-bundle')}
+            className="w-full mt-1 px-3 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-bold flex items-center justify-center gap-1.5"
+          >
+            <Crown className="w-4 h-4 text-amber-400" />
+            Pro Bundle ($39 One-Time)
           </button>
         </div>
       )}

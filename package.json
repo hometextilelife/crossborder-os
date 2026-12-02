@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "sync:links": "node scripts/sync-redirects.mjs",
+    "build": "npm run sync:links && tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
     "check:launch": "node scripts/check-launch.mjs"
   },

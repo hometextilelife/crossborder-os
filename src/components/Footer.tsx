@@ -53,6 +53,14 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
                   #03 Cross-Border Ops & FX OS
                 </button>
               </li>
+              <li>
+                <button
+                  onClick={() => navigate('/pro-bundle')}
+                  className="text-amber-400 hover:text-amber-300 font-semibold transition-colors cursor-pointer"
+                >
+                  ★ Pro Bundle (15+ Workflows)
+                </button>
+              </li>
             </ul>
           </div>
 

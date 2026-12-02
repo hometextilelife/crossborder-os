@@ -1,3 +1,115 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "redirects": [
+    {
+      "source": "/go/notion",
+      "destination": "https://www.notion.so/?utm_source=crossborderos&ref=YOUR_NOTION_ID",
+      "permanent": false
+    },
+    {
+      "source": "/go/clickup",
+      "destination": "https://clickup.com/?utm_source=crossborderos&ref=YOUR_CLICKUP_ID",
+      "permanent": false
+    },
+    {
+      "source": "/go/monday",
+      "destination": "https://try.monday.com/YOUR_MONDAY_ID",
+      "permanent": false
+    },
+    {
+      "source": "/go/beehiiv",
+      "destination": "https://www.beehiiv.com/?utm_source=crossborderos&via=YOUR_BEEHIIV_ID",
+      "permanent": false
+    },
+    {
+      "source": "/go/make",
+      "destination": "https://www.make.com/en/register?pc=YOUR_MAKE_ID",
+      "permanent": false
+    },
+    {
+      "source": "/go/n8n",
+      "destination": "https://n8n.io/?utm_source=crossborderos&ref=YOUR_N8N_ID",
+      "permanent": false
+    },
+    {
+      "source": "/go/gumloop",
+      "destination": "https://www.gumloop.com/?via=YOUR_GUMLOOP_ID",
+      "permanent": false
+    },
+    {
+      "source": "/go/lindy",
+      "destination": "https://www.lindy.ai/?via=YOUR_LINDY_ID",
+      "permanent": false
+    },
+    {
+      "source": "/go/apify",
+      "destination": "https://apify.com/?fpr=YOUR_APIFY_ID",
+      "permanent": false
+    },
+    {
+      "source": "/go/firecrawl",
+      "destination": "https://www.firecrawl.dev/?ref=YOUR_FIRECRAWL_ID",
+      "permanent": false
+    },
+    {
+      "source": "/go/hostinger",
+      "destination": "https://www.hostinger.com/vps/n8n-hosting?REFERRALCODE=YOUR_HOSTINGER_ID",
+      "permanent": false
+    },
+    {
+      "source": "/go/elevenlabs",
+      "destination": "https://try.elevenlabs.io/YOUR_ELEVENLABS_ID",
+      "permanent": false
+    },
+    {
+      "source": "/go/heygen",
+      "destination": "https://heygen.com/?sid=rewardful&via=YOUR_HEYGEN_ID",
+      "permanent": false
+    },
+    {
+      "source": "/go/pipiads",
+      "destination": "https://www.pipiads.com/?invite=YOUR_PIPIADS_ID",
+      "permanent": false
+    },
+    {
+      "source": "/go/shopify",
+      "destination": "https://shopify.pxf.io/YOUR_SHOPIFY_ID",
+      "permanent": false
+    },
+    {
+      "source": "/go/adspower",
+      "destination": "https://share.adspower.net/YOUR_ADSPOWER_ID",
+      "permanent": false
+    },
+    {
+      "source": "/go/multilogin",
+      "destination": "https://multilogin.com/?ref=YOUR_MULTILOGIN_ID",
+      "permanent": false
+    },
+    {
+      "source": "/go/wise",
+      "destination": "https://wise.com/invite/u/YOUR_WISE_ID",
+      "permanent": false
+    },
+    {
+      "source": "/go/payoneer",
+      "destination": "https://share.payoneer.com/nav/YOUR_PAYONEER_ID",
+      "permanent": false
+    },
+    {
+      "source": "/go/helium10",
+      "destination": "https://crushtrk.com/?a=YOUR_HELIUM10_ID",
+      "permanent": false
+    },
+    {
+      "source": "/go/pro-bundle",
+      "destination": "https://crossborderos.lemonsqueezy.com/checkout/buy/YOUR_PRO_BUNDLE_ID",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
 }

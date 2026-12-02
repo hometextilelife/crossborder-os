@@ -1,6 +1,6 @@
 // ============================================================================
 // 站点全局配置文件（Site Config）
-// 正式上线前建议通过 .env 或直接在此处填入正式域名、GA4 ID 与 beehiiv 端点
+// 正式上线前建议通过 .env 或直接在此处填入正式域名、GA4 ID、beehiiv 与 Pro Bundle 结账链接
 // ============================================================================
 
 export const SITE_CONFIG = {
@@ -16,6 +16,14 @@ export const SITE_CONFIG = {
    * 留空时前端优雅演示提交成功状态；填入后自动 POST { email, source }
    */
   newsletterEndpoint: import.meta.env.VITE_NEWSLETTER_ENDPOINT || '',
+  /**
+   * 自有数字产品（CrossBorderOS Pro Bundle $39）结账链接（Lemon Squeezy / Gumroad）
+   * 修改后运行 `npm run sync:links` 会自动同步到 /go/pro-bundle
+   */
+  proBundleCheckoutUrl:
+    import.meta.env.VITE_PRO_BUNDLE_URL ||
+    'https://crossborderos.lemonsqueezy.com/checkout/buy/YOUR_PRO_BUNDLE_ID',
+  ogImagePath: '/og-cover.png',
   socials: {
     youtube: 'https://youtube.com/@YOUR_CHANNEL',
     x: 'https://x.com/YOUR_HANDLE',
