@@ -43,6 +43,7 @@ fs.writeFileSync(path.join(root, 'public', '_redirects'), cfLines.join('\n'), 'u
 
 // 2. 生成 Vercel vercel.json
 const vercelConfig = {
+  cleanUrls: true,
   redirects: entries.map((e) => ({
     source: `/go/${e.id}`,
     destination: e.destination,
