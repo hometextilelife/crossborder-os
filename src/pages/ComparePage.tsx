@@ -92,7 +92,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ slug, navigate }) => {
   const toolA = AFFILIATE_TOOLS[article.toolAId];
   const toolB = AFFILIATE_TOOLS[article.toolBId];
   const bonusTool = article.bonusToolId ? AFFILIATE_TOOLS[article.bonusToolId] : undefined;
-  const otherComparisons = COMPARISONS.filter((c) => c.slug !== article.slug);
+  const otherComparisons = COMPARISONS.filter((c) => c.slug !== article.slug).slice(0, 3);
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">

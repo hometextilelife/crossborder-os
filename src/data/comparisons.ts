@@ -364,4 +364,330 @@ export const COMPARISONS: ComparisonArticle[] = [
       },
     ],
   },
+  {
+    slug: 'beehiiv-vs-klaviyo',
+    route: '/compare/beehiiv-vs-klaviyo',
+    seoTitle: 'beehiiv vs Klaviyo (2026): Best Email Retention Platform for Lean DTC & Creator Brands',
+    badge: 'DTC Email & Retention',
+    headline: 'beehiiv vs. Klaviyo (2026): Stop Overpaying for Email Lists as a Lean DTC Brand',
+    subheadline:
+      'Comparing list pricing at 10,000+ subscribers, AI newsletter automation, Shopify cart triggers, and real ROI for content-led ecommerce founders.',
+    toolAId: 'beehiiv',
+    toolBId: 'klaviyo',
+    quickVerdict: {
+      chooseA:
+        'Choose beehiiv if you run a content-led DTC brand, creator store, or weekly product drop list and want a free tier up to 2,500 subscribers + predictable flat pricing that saves $1,500+/year.',
+      chooseB:
+        'Choose Klaviyo if you run a 50+ SKU Shopify store doing $100k+/mo that needs deep browse-abandonment, predictive churn scoring, and multi-step SMS flows.',
+      bottomLine:
+        'Most solo and 6-figure DTC founders overpay for Klaviyo before they ever use 20% of its enterprise triggers. Start on beehiiv for lean high-deliverability broadcasts and automated AI weekly drops.',
+    },
+    tableRows: [
+      {
+        feature: 'Free Plan Limit',
+        toolAValue: 'Up to 2,500 subscribers free',
+        toolBValue: 'Only 250 active profiles free',
+        winner: 'A',
+      },
+      {
+        feature: 'Cost at 10,000 Subscribers',
+        toolAValue: '~$39–$69/mo flat (unlimited sends)',
+        toolBValue: '~$150+/mo (plus SMS surcharges)',
+        winner: 'A',
+      },
+      {
+        feature: 'Shopify Abandoned Cart & Browse Flows',
+        toolAValue: 'Basic webhook / Make / n8n automations',
+        toolBValue: 'Deepest native Shopify event triggers',
+        winner: 'B',
+      },
+      {
+        feature: 'Editorial & Story-Led Broadcasts',
+        toolAValue: 'Fastest editor, web archive + SEO built in',
+        toolBValue: 'Template-heavy, designed for promo blasts',
+        winner: 'A',
+      },
+      {
+        feature: 'Built-in Monetization (Ad Network / Boosts)',
+        toolAValue: 'Yes — monetize non-buyers with sponsor clicks',
+        toolBValue: 'None',
+        winner: 'A',
+      },
+    ],
+    realWorldScenario:
+      'In our Playbook #02 Global UGC Matrix, your AI Agent automatically converts every winning TikTok/Reels hook into a 180-word beehiiv newsletter draft. Even subscribers who do not buy on week 1 stay warmed up—and beehiiv’s predictable flat billing protects your net margin as your list grows past 10,000 buyers.',
+    relatedBlueprintRoute: '/blueprints/global-ugc-matrix-agent',
+    relatedBlueprintLabel: 'See beehiiv Automated in Playbook #02 (Free JSONs)',
+    faqs: [
+      {
+        q: 'Can beehiiv connect to Shopify and n8n/Make.com?',
+        a: 'Yes. Using beehiiv’s REST API or native Make/n8n nodes, you can sync new Shopify buyers directly into regional beehiiv segments and auto-create weekly product broadcast drafts.',
+      },
+      {
+        q: 'When is it actually worth upgrading to Klaviyo?',
+        a: 'Once your Shopify store passes ~$50k–$100k/month with dozens of SKUs and repeat-purchase cycles where granular browse-abandonment flows clearly pay back Klaviyo’s $150+/mo bill.',
+      },
+    ],
+  },
+  {
+    slug: 'elevenlabs-vs-heygen',
+    route: '/compare/elevenlabs-vs-heygen',
+    seoTitle: 'ElevenLabs vs HeyGen (2026): Best AI Tool to Localize Winning UGC Ads Globally',
+    badge: 'AI Video & Voice Localization',
+    headline: 'ElevenLabs vs. HeyGen (2026): Voiceover AI vs. Lip-Sync Video Dubbing for Global Ads',
+    subheadline:
+      'Should cross-border sellers localize winning TikTok/Reels creatives with ElevenLabs native voiceovers or HeyGen AI video translation? Here is how top teams combine both.',
+    toolAId: 'elevenlabs',
+    toolBId: 'heygen',
+    quickVerdict: {
+      chooseA:
+        'Choose ElevenLabs if your winning ads are hands-only product demos, B-roll showcases, or faceless UGC videos where ultra-natural native voiceovers ($5/mo) drive 90% of conversion.',
+      chooseB:
+        'Choose HeyGen if your winning ads feature a talking-head founder or creator on camera and you need realistic lip-synced translation into Spanish, German, or French.',
+      bottomLine:
+        'They are complementary, not mutually exclusive: start with ElevenLabs for fast $5/mo B-roll voiceovers, and layer in HeyGen Video Translate whenever a talking-head ad hits >3x ROAS.',
+    },
+    tableRows: [
+      {
+        feature: 'Core Superpower',
+        toolAValue: 'Studio-grade native TTS, voice cloning & dubbing',
+        toolBValue: 'Lip-synced video translation & AI presenters',
+        winner: 'tie',
+      },
+      {
+        feature: 'Starting Price',
+        toolAValue: 'Free (10k chars) -> $5/mo Starter',
+        toolBValue: 'Free trial -> ~$29/mo Creator',
+        winner: 'A',
+      },
+      {
+        feature: 'Best Ad Format',
+        toolAValue: 'Product demos, B-roll, unboxing, faceless Reels',
+        toolBValue: 'Talking-head UGC, founder stories, testimonials',
+        winner: 'tie',
+      },
+      {
+        feature: 'n8n & Make.com API Automation',
+        toolAValue: 'Instant synchronous MP3 return in 2 seconds',
+        toolBValue: 'Async video render webhook (2–5 min per clip)',
+        winner: 'A',
+      },
+      {
+        feature: 'Multilingual Naturalness (US/ES/DE/FR)',
+        toolAValue: 'Industry-leading inflection & emotion',
+        toolBValue: 'Best-in-class lip-sync accuracy on human faces',
+        winner: 'tie',
+      },
+    ],
+    realWorldScenario:
+      'Inside Playbook #02, our n8n and Make templates fire both branches in parallel: ElevenLabs generates instant audio tracks for rapid B-roll hook testing (costing pennies per variation), while HeyGen translates your proven talking-head winners into Spanish and German.',
+    relatedBlueprintRoute: '/blueprints/global-ugc-matrix-agent',
+    relatedBlueprintLabel: 'Download the ElevenLabs + HeyGen Automation Blueprint',
+    faqs: [
+      {
+        q: 'Do TikTok and Meta penalize ElevenLabs or HeyGen localized ads?',
+        a: 'No—provided the ad shows genuine product value and discloses synthetic media where required by platform rules. Avoid stiff, unnatural stock avatars; real product B-roll paired with ElevenLabs native audio performs best.',
+      },
+      {
+        q: 'Which tool gives faster ROI on a tight budget?',
+        a: 'ElevenLabs ($5/mo) gives the fastest ROI because you can re-voice 30+ product demo clips across multiple countries in under an hour.',
+      },
+    ],
+  },
+  {
+    slug: 'helium-10-vs-jungle-scout',
+    route: '/compare/helium-10-vs-jungle-scout',
+    seoTitle: 'Helium 10 vs Jungle Scout (2026): Best Amazon FBA Research Suite Paired with AI Agents',
+    badge: 'Amazon FBA Showdown',
+    headline: 'Helium 10 vs. Jungle Scout (2026): Which Amazon FBA Tool Wins When Paired with AI?',
+    subheadline:
+      'Comparing keyword depth, review scraping exports, supplier discovery, and monthly value for Amazon sellers building AI-automated product research pipelines.',
+    toolAId: 'helium10',
+    toolBId: 'junglescout',
+    quickVerdict: {
+      chooseA:
+        'Choose Helium 10 if you want the deepest keyword reverse-ASIN database (Cerebro), granular review insights, listing optimization, and a free starter tier to test before paying.',
+      chooseB:
+        'Choose Jungle Scout if you are launching your first Amazon FBA product and want the cleanest UI, verified global supplier database, and straightforward sales estimates.',
+      bottomLine:
+        'Helium 10 is the power-user standard for scaling FBA brands and feeding keyword/review data into AI Agents; Jungle Scout is the easiest onboarding suite for first-time sellers.',
+    },
+    tableRows: [
+      {
+        feature: 'Free Plan Availability',
+        toolAValue: 'Yes — free limited account forever',
+        toolBValue: 'No free tier (7-day money-back guarantee)',
+        winner: 'A',
+      },
+      {
+        feature: 'Keyword & Reverse-ASIN Depth',
+        toolAValue: 'Industry-leading (Cerebro + Magnet)',
+        toolBValue: 'Very solid (Keyword Scout)',
+        winner: 'A',
+      },
+      {
+        feature: 'Verified Supplier Database',
+        toolAValue: 'Alibaba integration via extension',
+        toolBValue: 'Dedicated US customs Supplier Database',
+        winner: 'B',
+      },
+      {
+        feature: 'Review Export for AI Mining',
+        toolAValue: 'Strong Review Insights & CSV exports',
+        toolBValue: 'Built-in AI Review Analysis summary',
+        winner: 'tie',
+      },
+      {
+        feature: 'Starting Paid Price',
+        toolAValue: '$29/mo Starter -> $79/mo Platinum',
+        toolBValue: '$29–$49/mo Starter / Growth Accelerator',
+        winner: 'tie',
+      },
+    ],
+    realWorldScenario:
+      'Use Helium 10 or Jungle Scout to validate monthly search volume and revenue stability first, then pass the top 3 competitor ASINs into our Playbook #03 AI Ops & Review Triage Skill to uncover fixable 1-star defects before placing your factory deposit.',
+    relatedBlueprintRoute: '/blueprints/crossborder-ops-finance-os',
+    relatedBlueprintLabel: 'Pair Amazon Data with Playbook #03 (Review & FX OS)',
+    faqs: [
+      {
+        q: 'Do I need both Helium 10 and Jungle Scout?',
+        a: 'No. Pick one primary suite to avoid overlapping subscriptions—most scaling FBA sellers run Helium 10 Platinum paired with automated AI review mining (Apify / Firecrawl).',
+      },
+      {
+        q: 'Which tool has more accurate Amazon revenue estimates?',
+        a: 'Both are within ~10–15% of real Seller Central numbers in major US/EU categories; always cross-check BSR history over 90 days rather than relying on a single day snapshot.',
+      },
+    ],
+  },
+  {
+    slug: 'pipiads-vs-kalodata',
+    route: '/compare/pipiads-vs-kalodata',
+    seoTitle: 'Pipiads vs Kalodata (2026): TikTok Ad Spy vs TikTok Shop GMV Analytics',
+    badge: 'TikTok Shop & Ad Spy',
+    headline: 'Pipiads vs. Kalodata (2026): Should You Spy on Winning Ads or Live TikTok Shop GMV?',
+    subheadline:
+      'Breaking down the real difference between TikTok paid ad creative libraries and organic TikTok Shop creator revenue tracking for dropshippers and DTC brands.',
+    toolAId: 'pipiads',
+    toolBId: 'kalodata',
+    quickVerdict: {
+      chooseA:
+        'Choose Pipiads if you run Shopify Dropshipping or paid TikTok/Meta Ads and need the largest library of high-scaling ad creatives, landing pages, and winning hooks.',
+      chooseB:
+        'Choose Kalodata if you sell directly inside TikTok Shop and want exact shop GMV estimates, top-performing affiliate creators to recruit, and organic viral video velocity.',
+      bottomLine:
+        'Pipiads is built for paid-media Shopify & ad creative spying; Kalodata is built for TikTok Shop GMV & creator affiliate intelligence.',
+    },
+    tableRows: [
+      {
+        feature: 'Primary Data Source',
+        toolAValue: 'Paid TikTok & Facebook Ad Creatives + Landing Pages',
+        toolBValue: 'TikTok Shop Product GMV, Creators & Livestreams',
+        winner: 'tie',
+      },
+      {
+        feature: 'Best Business Model',
+        toolAValue: 'Shopify Dropshipping & Paid Social DTC',
+        toolBValue: 'TikTok Shop Sellers & Affiliate Seeding',
+        winner: 'tie',
+      },
+      {
+        feature: 'Winning Hook & Creative Discovery',
+        toolAValue: 'Massive searchable ad archive with CTR/spend signals',
+        toolBValue: 'Strong organic shop video transcripts & revenue links',
+        winner: 'A',
+      },
+      {
+        feature: 'Creator Affiliate Recruiting',
+        toolAValue: 'Basic',
+        toolBValue: 'Detailed creator GMV, conversion rate & contact data',
+        winner: 'B',
+      },
+      {
+        feature: 'Starting Price',
+        toolAValue: 'From ~$49/mo (Free trial available)',
+        toolBValue: 'From ~$45.90/mo (Free trial available)',
+        winner: 'tie',
+      },
+    ],
+    realWorldScenario:
+      'In Playbook #01, feeding a proven high-velocity ad URL from Pipiads straight into your Notion AI Product Research Radar lets your agent dissect competitor complaints and draft a stronger Shopify page + 3 fresh TikTok hooks in under 60 seconds.',
+    relatedBlueprintRoute: '/blueprints/notion-ecom-radar-agent',
+    relatedBlueprintLabel: 'Automate Pipiads Winning Products in Playbook #01',
+    faqs: [
+      {
+        q: 'Can I use Kalodata if I only sell on Shopify and not TikTok Shop?',
+        a: 'You can still spot trending consumer categories on Kalodata, but Pipiads gives you direct access to active Shopify competitor landing pages and paid ad funnels.',
+      },
+      {
+        q: 'How do I avoid copying saturated products from ad spy tools?',
+        a: 'Never clone an ad 1-to-1. Run the winning product through our ecom-product-radar SKILL.md to mine 1–3 star competitor complaints and launch with a clearer bundle or pain-point hook.',
+      },
+    ],
+  },
+  {
+    slug: 'gumloop-vs-lindy',
+    route: '/compare/gumloop-vs-lindy',
+    seoTitle: 'Gumloop vs Lindy (2026): Best No-Code AI Agent Builder for Ecommerce Operations',
+    badge: 'Next-Gen AI Agents',
+    headline: 'Gumloop vs. Lindy (2026): Visual AI Pipelines vs. Autonomous AI Teammates',
+    subheadline:
+      'Comparing two of the fastest-growing AI-native automation platforms for scraping, support inbox triage, and zero-code ecommerce workflows.',
+    toolAId: 'gumloop',
+    toolBId: 'lindy',
+    bonusToolId: 'make',
+    quickVerdict: {
+      chooseA:
+        'Choose Gumloop if you want a visual drag-and-drop canvas purpose-built for batch web scraping, SEO/GEO content pipelines, and structured multi-step LLM transformations.',
+      chooseB:
+        'Choose Lindy if you want autonomous AI teammates that live inside your Gmail/Slack/Calendar, monitor customer support threads 24/7, and draft human-like replies with minimal wiring.',
+      bottomLine:
+        'Gumloop excels at structured data & scraping workflows (like review mining and SEO); Lindy excels at inbox, meeting, and customer support agent duties.',
+    },
+    tableRows: [
+      {
+        feature: 'Mental Model',
+        toolAValue: 'Visual AI workflow canvas (Nodes & Subflows)',
+        toolBValue: 'Autonomous AI Employees triggered by inbox/events',
+        winner: 'tie',
+      },
+      {
+        feature: 'Built-in Web Scraping & Data Extraction',
+        toolAValue: 'Excellent native scrapers & batch sheet loops',
+        toolBValue: 'Basic web search & lookup skills',
+        winner: 'A',
+      },
+      {
+        feature: '24/7 Customer Support & Inbox Triage',
+        toolAValue: 'Possible via triggers, less inbox-native',
+        toolBValue: 'Best-in-class Gmail/Slack/Helpdesk approval queues',
+        winner: 'B',
+      },
+      {
+        feature: 'Setup Speed for Non-Engineers',
+        toolAValue: 'Very fast visual templates',
+        toolBValue: 'Fastest natural-language agent setup',
+        winner: 'tie',
+      },
+      {
+        feature: 'Starting Price',
+        toolAValue: 'Free Starter Credits -> $37/mo',
+        toolBValue: 'Free Trial Credits -> $49/mo',
+        winner: 'A',
+      },
+    ],
+    realWorldScenario:
+      'For lean ecommerce operators in Playbook #03, Gumloop shines at running scheduled competitor review audits and pushing structured ClickUp tickets, while Lindy shines as an always-on CS teammate drafting multilingual email replies for 5-second approval.',
+    relatedBlueprintRoute: '/blueprints/crossborder-ops-finance-os',
+    relatedBlueprintLabel: 'See Gumloop & Lindy Integrated in Playbook #03',
+    faqs: [
+      {
+        q: 'How do Gumloop and Lindy compare to Make.com or n8n?',
+        a: 'Make.com and self-hosted n8n are dramatically cheaper at high operation volume ($5–$19/mo) and offer full JSON portability. Gumloop and Lindy cost a bit more monthly but include bundled LLM credits and faster AI-native UX for non-technical teams.',
+      },
+      {
+        q: 'Can I start for free on both platforms?',
+        a: 'Yes—both Gumloop and Lindy provide free starter credits so you can test an ecommerce workflow before subscribing.',
+      },
+    ],
+  },
 ];

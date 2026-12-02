@@ -86,6 +86,36 @@ export const ROUTE_META: Record<RoutePath, RouteMeta> = {
     schemaType: 'FAQPage',
     faqs: COMPARISONS[4].faqs,
   },
+  '/compare/beehiiv-vs-klaviyo': {
+    title: COMPARISONS[5].seoTitle,
+    description: COMPARISONS[5].subheadline,
+    schemaType: 'FAQPage',
+    faqs: COMPARISONS[5].faqs,
+  },
+  '/compare/elevenlabs-vs-heygen': {
+    title: COMPARISONS[6].seoTitle,
+    description: COMPARISONS[6].subheadline,
+    schemaType: 'FAQPage',
+    faqs: COMPARISONS[6].faqs,
+  },
+  '/compare/helium-10-vs-jungle-scout': {
+    title: COMPARISONS[7].seoTitle,
+    description: COMPARISONS[7].subheadline,
+    schemaType: 'FAQPage',
+    faqs: COMPARISONS[7].faqs,
+  },
+  '/compare/pipiads-vs-kalodata': {
+    title: COMPARISONS[8].seoTitle,
+    description: COMPARISONS[8].subheadline,
+    schemaType: 'FAQPage',
+    faqs: COMPARISONS[8].faqs,
+  },
+  '/compare/gumloop-vs-lindy': {
+    title: COMPARISONS[9].seoTitle,
+    description: COMPARISONS[9].subheadline,
+    schemaType: 'FAQPage',
+    faqs: COMPARISONS[9].faqs,
+  },
   '/tools/calculators': {
     title: 'Free Cross-Border Profit, Break-Even ROAS & AI Stack Cost Calculator | CrossBorderOS',
     description:

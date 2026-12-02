@@ -101,6 +101,21 @@
       "permanent": false
     },
     {
+      "source": "/go/junglescout",
+      "destination": "https://get.junglescout.com/YOUR_JUNGLESCOUT_ID",
+      "permanent": false
+    },
+    {
+      "source": "/go/kalodata",
+      "destination": "https://www.kalodata.com/signup?tc=YOUR_KALODATA_ID",
+      "permanent": false
+    },
+    {
+      "source": "/go/klaviyo",
+      "destination": "https://www.klaviyo.com/?utm_source=crossborderos&ref=YOUR_KLAVIYO_ID",
+      "permanent": false
+    },
+    {
       "source": "/go/pro-bundle",
       "destination": "https://crossborderos.lemonsqueezy.com/checkout/buy/YOUR_PRO_BUNDLE_ID",
       "permanent": false

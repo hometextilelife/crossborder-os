@@ -88,7 +88,7 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
                   onClick={() => navigate('/compare')}
                   className="hover:text-emerald-400 transition-colors cursor-pointer"
                 >
-                  Tool Comparisons (5 Guides)
+                  Tool Comparisons (10 Guides)
                 </button>
               </li>
               <li>
@@ -96,7 +96,7 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
                   onClick={() => navigate('/stack')}
                   className="hover:text-emerald-400 transition-colors cursor-pointer"
                 >
-                  Curated Tech Stack (20 Tools)
+                  Curated Tech Stack (23 Tools)
                 </button>
               </li>
               <li>

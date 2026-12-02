@@ -21,6 +21,9 @@
 /go/wise  https://wise.com/invite/u/YOUR_WISE_ID  302
 /go/payoneer  https://share.payoneer.com/nav/YOUR_PAYONEER_ID  302
 /go/helium10  https://crushtrk.com/?a=YOUR_HELIUM10_ID  302
+/go/junglescout  https://get.junglescout.com/YOUR_JUNGLESCOUT_ID  302
+/go/kalodata  https://www.kalodata.com/signup?tc=YOUR_KALODATA_ID  302
+/go/klaviyo  https://www.klaviyo.com/?utm_source=crossborderos&ref=YOUR_KLAVIYO_ID  302
 /go/pro-bundle  https://crossborderos.lemonsqueezy.com/checkout/buy/YOUR_PRO_BUNDLE_ID  302
 
 # SPA fallback for unmatched routes
