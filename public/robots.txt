@@ -11,4 +11,4 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
-Sitemap: https://YOUR_DOMAIN.com/sitemap.xml
+Sitemap: https://crossborder-os.vercel.app/sitemap.xml

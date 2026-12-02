@@ -1,102 +1,102 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://YOUR_DOMAIN.com/</loc>
+    <loc>https://crossborder-os.vercel.app/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://YOUR_DOMAIN.com/blueprints/notion-ecom-radar-agent</loc>
+    <loc>https://crossborder-os.vercel.app/blueprints/notion-ecom-radar-agent</loc>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://YOUR_DOMAIN.com/blueprints/global-ugc-matrix-agent</loc>
+    <loc>https://crossborder-os.vercel.app/blueprints/global-ugc-matrix-agent</loc>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://YOUR_DOMAIN.com/blueprints/crossborder-ops-finance-os</loc>
+    <loc>https://crossborder-os.vercel.app/blueprints/crossborder-ops-finance-os</loc>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://YOUR_DOMAIN.com/tools/calculators</loc>
+    <loc>https://crossborder-os.vercel.app/tools/calculators</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://YOUR_DOMAIN.com/tools/skill-generator</loc>
+    <loc>https://crossborder-os.vercel.app/tools/skill-generator</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://YOUR_DOMAIN.com/compare</loc>
+    <loc>https://crossborder-os.vercel.app/compare</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://YOUR_DOMAIN.com/compare/make-vs-n8n</loc>
+    <loc>https://crossborder-os.vercel.app/compare/make-vs-n8n</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://YOUR_DOMAIN.com/compare/adspower-vs-multilogin</loc>
+    <loc>https://crossborder-os.vercel.app/compare/adspower-vs-multilogin</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://YOUR_DOMAIN.com/compare/notion-vs-clickup</loc>
+    <loc>https://crossborder-os.vercel.app/compare/notion-vs-clickup</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://YOUR_DOMAIN.com/compare/apify-vs-firecrawl</loc>
+    <loc>https://crossborder-os.vercel.app/compare/apify-vs-firecrawl</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://YOUR_DOMAIN.com/compare/wise-vs-payoneer</loc>
+    <loc>https://crossborder-os.vercel.app/compare/wise-vs-payoneer</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://YOUR_DOMAIN.com/compare/beehiiv-vs-klaviyo</loc>
+    <loc>https://crossborder-os.vercel.app/compare/beehiiv-vs-klaviyo</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://YOUR_DOMAIN.com/compare/elevenlabs-vs-heygen</loc>
+    <loc>https://crossborder-os.vercel.app/compare/elevenlabs-vs-heygen</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://YOUR_DOMAIN.com/compare/helium-10-vs-jungle-scout</loc>
+    <loc>https://crossborder-os.vercel.app/compare/helium-10-vs-jungle-scout</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://YOUR_DOMAIN.com/compare/pipiads-vs-kalodata</loc>
+    <loc>https://crossborder-os.vercel.app/compare/pipiads-vs-kalodata</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://YOUR_DOMAIN.com/compare/gumloop-vs-lindy</loc>
+    <loc>https://crossborder-os.vercel.app/compare/gumloop-vs-lindy</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://YOUR_DOMAIN.com/pro-bundle</loc>
+    <loc>https://crossborder-os.vercel.app/pro-bundle</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://YOUR_DOMAIN.com/stack</loc>
+    <loc>https://crossborder-os.vercel.app/stack</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://YOUR_DOMAIN.com/disclosure</loc>
+    <loc>https://crossborder-os.vercel.app/disclosure</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

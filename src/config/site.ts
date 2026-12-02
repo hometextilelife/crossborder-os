@@ -7,8 +7,8 @@ export const SITE_CONFIG = {
   name: 'CrossBorderOS',
   tagline: 'AI Agent Skills, Notion Systems & Cross-Border Ecom Playbooks',
   /** 上线后替换为你的正式域名（不带末尾斜杠） */
-  siteUrl: import.meta.env.VITE_SITE_URL || 'https://YOUR_DOMAIN.com',
-  contactEmail: import.meta.env.VITE_CONTACT_EMAIL || 'hello@YOUR_DOMAIN.com',
+  siteUrl: import.meta.env.VITE_SITE_URL || 'https://crossborder-os.vercel.app',
+  contactEmail: import.meta.env.VITE_CONTACT_EMAIL || 'hello@crossborder-os.vercel.app',
   /** Google Analytics 4 衡量 ID（例如 G-XXXXXXXXXX） */
   gaMeasurementId: import.meta.env.VITE_GA_ID || '',
   /**
