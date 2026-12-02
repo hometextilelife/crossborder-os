@@ -9,8 +9,10 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { AFFILIATE_TOOLS } from '../data/affiliates';
+import { useI18n } from '../i18n/I18nContext';
 
 export const CalculatorsPage: React.FC = () => {
+  const { t } = useI18n();
   const [activeTab, setActiveTab] = useState<'profit' | 'stack'>('profit');
 
   // --- Tab 1: Cross-Border Profit, Break-Even ROAS & FX Leakage ---
@@ -57,14 +59,13 @@ export const CalculatorsPage: React.FC = () => {
       <div className="mb-8">
         <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-full mb-3">
           <Calculator className="w-3.5 h-3.5" />
-          100% Free Interactive Tools · Runs Locally in Browser
+          {t.calculators.badge}
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">
-          Cross-Border Profit & AI Agent Cost Calculators
+          {t.calculators.title}
         </h1>
         <p className="text-slate-600 text-sm sm:text-base max-w-2xl">
-          Stress-test your real ecommerce unit economics before launching ads, or compare Zapier vs.
-          Make vs. self-hosted n8n to keep your AI automation bill under $20/mo.
+          {t.calculators.subtitle}
         </p>
       </div>
 
@@ -79,7 +80,7 @@ export const CalculatorsPage: React.FC = () => {
           }`}
         >
           <DollarSign className="w-4 h-4 text-emerald-600" />
-          Profit, Break-Even ROAS & FX Leakage
+          {t.calculators.tabProfit}
         </button>
         <button
           onClick={() => setActiveTab('stack')}
@@ -90,7 +91,7 @@ export const CalculatorsPage: React.FC = () => {
           }`}
         >
           <Cpu className="w-4 h-4 text-indigo-600" />
-          AI Agent Stack Cost Comparator
+          {t.calculators.tabStack}
         </button>
       </div>
 

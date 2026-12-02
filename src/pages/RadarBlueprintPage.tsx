@@ -28,6 +28,7 @@ import {
   SAMPLE_NOTION_ROWS,
   type SampleNotionRow,
 } from '../data/blueprints';
+import { useI18n } from '../i18n/I18nContext';
 import type { RoutePath } from '../components/Navbar';
 
 interface RadarBlueprintPageProps {
@@ -35,6 +36,7 @@ interface RadarBlueprintPageProps {
 }
 
 export const RadarBlueprintPage: React.FC<RadarBlueprintPageProps> = ({ navigate }) => {
+  const { t } = useI18n();
   const [copiedSkill, setCopiedSkill] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [rows, setRows] = useState<SampleNotionRow[]>(SAMPLE_NOTION_ROWS);
@@ -132,14 +134,12 @@ export const RadarBlueprintPage: React.FC<RadarBlueprintPageProps> = ({ navigate
       <div className="mb-8 rounded-xl bg-slate-100 border border-slate-200 px-4 py-3 flex items-start gap-2.5 text-xs text-slate-600">
         <Info className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
         <p>
-          <strong>Affiliate Disclosure:</strong> This playbook contains affiliate links to tools we
-          actively use in this workflow (Notion, Make, n8n, Apify, Pipiads, Shopify). If you sign up
-          through our links, we may earn a commission at zero extra cost to you.{' '}
+          <strong>{t.blueprintCommon.disclosurePrefix}</strong> {t.blueprintCommon.disclosureBody}{' '}
           <button
             onClick={() => navigate('/disclosure')}
             className="underline font-medium text-slate-800 hover:text-emerald-700 cursor-pointer"
           >
-            Read full disclosure
+            {t.blueprintCommon.readFullDisclosure}
           </button>
           .
         </p>

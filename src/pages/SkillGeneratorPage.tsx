@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { AFFILIATE_TOOLS } from '../data/affiliates';
 import { trackEvent } from '../utils/analytics';
+import { useI18n } from '../i18n/I18nContext';
 import type { RoutePath } from '../components/Navbar';
 
 interface SkillGeneratorPageProps {
@@ -23,6 +24,7 @@ type HubOption = 'notion' | 'clickup' | 'beehiiv' | 'n8n-make';
 type LangOption = 'en-US' | 'en-es' | 'en-de' | 'en-es-de';
 
 export const SkillGeneratorPage: React.FC<SkillGeneratorPageProps> = ({ navigate }) => {
+  const { t } = useI18n();
   const [platform, setPlatform] = useState<PlatformOption>('shopify');
   const [goal, setGoal] = useState<GoalOption>('product-research');
   const [hub, setHub] = useState<HubOption>('notion');
@@ -243,14 +245,13 @@ ${meta.jsonKeys.map((k) => `- \`${k}\``).join('\n')}
       <div className="mb-8">
         <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full mb-3">
           <Wand2 className="w-3.5 h-3.5" />
-          Free Interactive Builder · Works in Claude Code, Cursor, Antigravity & n8n
+          {t.skillGen.badge}
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">
-          Cross-Border AI `SKILL.md` Generator
+          {t.skillGen.title}
         </h1>
         <p className="text-slate-600 text-sm sm:text-base max-w-2xl">
-          Configure your ecommerce platform, workflow goal, and workspace below to generate a
-          production-ready <code className="font-mono text-xs bg-slate-200/70 px-1.5 py-0.5 rounded">SKILL.md</code> file with strict JSON contracts in seconds.
+          {t.skillGen.subtitle}
         </p>
       </div>
 

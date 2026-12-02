@@ -29,6 +29,7 @@ import {
   SAMPLE_UGC_MARKETS,
   UGC_MATRIX_FAQS,
 } from '../data/blueprints';
+import { useI18n } from '../i18n/I18nContext';
 import type { RoutePath } from '../components/Navbar';
 
 interface UgcMatrixBlueprintPageProps {
@@ -36,6 +37,7 @@ interface UgcMatrixBlueprintPageProps {
 }
 
 export const UgcMatrixBlueprintPage: React.FC<UgcMatrixBlueprintPageProps> = ({ navigate }) => {
+  const { t } = useI18n();
   const [copiedSkill, setCopiedSkill] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [activeStep, setActiveStep] = useState<number>(0);
@@ -121,14 +123,12 @@ export const UgcMatrixBlueprintPage: React.FC<UgcMatrixBlueprintPageProps> = ({ 
       <div className="mb-8 rounded-xl bg-slate-100 border border-slate-200 px-4 py-3 flex items-start gap-2.5 text-xs text-slate-600">
         <Info className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
         <p>
-          <strong>Affiliate Disclosure:</strong> This playbook contains affiliate links to tools we
-          integrate (beehiiv, ElevenLabs, HeyGen, Hostinger, AdsPower, Multilogin). Signing up
-          through our links supports our free templates at no extra cost to you.{' '}
+          <strong>{t.blueprintCommon.disclosurePrefix}</strong> {t.blueprintCommon.disclosureBody}{' '}
           <button
             onClick={() => navigate('/disclosure')}
             className="underline font-medium text-slate-800 hover:text-emerald-700 cursor-pointer"
           >
-            Read full disclosure
+            {t.blueprintCommon.readFullDisclosure}
           </button>
           .
         </p>

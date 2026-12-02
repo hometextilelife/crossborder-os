@@ -14,6 +14,7 @@ import {
   Video,
 } from 'lucide-react';
 import { trackEvent } from '../utils/analytics';
+import { useI18n } from '../i18n/I18nContext';
 import type { RoutePath } from '../components/Navbar';
 
 interface ProBundlePageProps {
@@ -40,6 +41,7 @@ const PRO_FAQS = [
 ];
 
 export const ProBundlePage: React.FC<ProBundlePageProps> = ({ navigate }) => {
+  const { t } = useI18n();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const includedModules = [
@@ -71,22 +73,19 @@ export const ProBundlePage: React.FC<ProBundlePageProps> = ({ navigate }) => {
       <div className="text-center max-w-3xl mx-auto mb-14">
         <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold mb-5">
           <Crown className="w-3.5 h-3.5 text-amber-600" />
-          One-Time Purchase · Lifetime Updates · 14-Day Guarantee
+          {t.pro.badge}
         </div>
 
         <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-950 tracking-tight leading-[1.1]">
-          The Complete Cross-Border{' '}
+          {t.pro.h1Start}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-500">
-            AI Agent & Ecom OS
-          </span>{' '}
-          Bundle
+            {t.pro.h1Highlight}
+          </span>
+          {t.pro.h1End}
         </h1>
 
         <p className="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed">
-          Skip 40+ hours of wiring webhooks, debugging JSON parsers, and building Notion/ClickUp
-          databases from scratch. Get all <strong>15+ n8n & Make workflows</strong>,{' '}
-          <strong>10 ecommerce `SKILL.md` files</strong>, and over-the-shoulder setup videos in one
-          instant download.
+          {t.pro.subtitle}
         </p>
 
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -102,14 +101,14 @@ export const ProBundlePage: React.FC<ProBundlePageProps> = ({ navigate }) => {
             }
             className="w-full sm:w-auto px-7 py-4 rounded-xl bg-slate-900 hover:bg-emerald-600 text-white font-bold text-base shadow-lg inline-flex items-center justify-center gap-2 transition-colors"
           >
-            Get Instant Access — $39 One-Time
+            {t.pro.buyCta}
             <ExternalLink className="w-4 h-4" />
           </a>
           <button
             onClick={() => navigate('/blueprints/notion-ecom-radar-agent')}
             className="w-full sm:w-auto px-6 py-4 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
           >
-            Try Free Playbook #01 First
+            {t.pro.tryFreeCta}
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>

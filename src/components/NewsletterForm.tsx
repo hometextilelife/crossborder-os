@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { CheckCircle2, Loader2 } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
 import { trackEvent } from '../utils/analytics';
+import { useI18n } from '../i18n/I18nContext';
 
 interface NewsletterFormProps {
   source: string;
@@ -20,6 +21,7 @@ export const NewsletterForm: React.FC<NewsletterFormProps> = ({
   compact = false,
   accent = 'emerald',
 }) => {
+  const { t } = useI18n();
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -36,7 +38,7 @@ export const NewsletterForm: React.FC<NewsletterFormProps> = ({
     e.preventDefault();
     const cleaned = email.trim();
     if (!cleaned || !cleaned.includes('@')) {
-      setError('Please enter a valid email address.');
+      setError(t.newsletter.invalidEmail);
       return;
     }
 
@@ -55,7 +57,7 @@ export const NewsletterForm: React.FC<NewsletterFormProps> = ({
       setSubmitted(true);
       setEmail('');
     } catch {
-      setError('Could not connect right now. Please try again in a moment.');
+      setError(t.newsletter.networkError);
     } finally {
       setLoading(false);
     }

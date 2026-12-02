@@ -1,15 +1,17 @@
 import React, { useState } from 'react';
 import { ExternalLink, Filter, ShieldCheck } from 'lucide-react';
 import { AFFILIATE_LIST, type ToolCategory } from '../data/affiliates';
+import { useI18n } from '../i18n/I18nContext';
 
 export const StackPage: React.FC = () => {
+  const { t } = useI18n();
   const [filter, setFilter] = useState<'all' | ToolCategory>('all');
 
   const tabs: { id: 'all' | ToolCategory; label: string }[] = [
-    { id: 'all', label: `All Tools (${AFFILIATE_LIST.length})` },
-    { id: 'productivity', label: 'Productivity & Email' },
-    { id: 'ai-automation', label: 'AI & Automation' },
-    { id: 'cross-border', label: 'Cross-Border Ecom' },
+    { id: 'all', label: `${t.stack.allTools} (${AFFILIATE_LIST.length})` },
+    { id: 'productivity', label: t.stack.catProd },
+    { id: 'ai-automation', label: t.stack.catAi },
+    { id: 'cross-border', label: t.stack.catCross },
   ];
 
   const filtered =
@@ -22,20 +24,18 @@ export const StackPage: React.FC = () => {
       <div className="mb-8">
         <div className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full mb-4">
           <ShieldCheck className="w-3.5 h-3.5" />
-          Curated 2026 Stack · Affiliate Disclosure Applies
+          {t.stack.badge}
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
-          The Lean Cross-Border × AI Tech Stack
+          {t.stack.title}
         </h1>
-        <p className="text-slate-600 max-w-2xl text-base">
-          Every tool listed here is used inside our Notion templates, Make/n8n workflows, or cross-border store operations. Click any card to claim available free tiers or trials.
-        </p>
+        <p className="text-slate-600 max-w-2xl text-base">{t.stack.subtitle}</p>
       </div>
 
       {/* Category Filter */}
       <div className="flex flex-wrap items-center gap-2 mb-8">
         <span className="text-xs font-semibold text-slate-500 flex items-center gap-1 mr-1">
-          <Filter className="w-3.5 h-3.5" /> Filter:
+          <Filter className="w-3.5 h-3.5" /> {t.stack.filter}
         </span>
         {tabs.map((tab) => (
           <button

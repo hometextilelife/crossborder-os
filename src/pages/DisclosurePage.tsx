@@ -1,15 +1,17 @@
 import React from 'react';
 import { ShieldCheck } from 'lucide-react';
+import { useI18n } from '../i18n/I18nContext';
 
 export const DisclosurePage: React.FC = () => {
+  const { t } = useI18n();
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-14">
       <div className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full mb-4">
         <ShieldCheck className="w-4 h-4" />
-        Transparency & Compliance
+        {t.disclosure.badge}
       </div>
       <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-6">
-        FTC Affiliate Disclosure & Privacy Policy
+        {t.disclosure.title}
       </h1>
 
       <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6 text-slate-700 text-sm sm:text-base leading-relaxed">

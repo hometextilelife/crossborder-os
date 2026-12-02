@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { COMPARISONS, type ComparisonArticle } from '../data/comparisons';
 import { AFFILIATE_TOOLS } from '../data/affiliates';
+import { useI18n } from '../i18n/I18nContext';
 import type { RoutePath } from '../components/Navbar';
 
 interface ComparePageProps {
@@ -20,6 +21,7 @@ interface ComparePageProps {
 }
 
 export const ComparePage: React.FC<ComparePageProps> = ({ slug, navigate }) => {
+  const { t } = useI18n();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const article: ComparisonArticle | undefined = slug
@@ -33,15 +35,12 @@ export const ComparePage: React.FC<ComparePageProps> = ({ slug, navigate }) => {
         <div className="mb-10">
           <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full mb-3">
             <Scale className="w-3.5 h-3.5" />
-            Honest 2026 Head-to-Head Comparisons
+            {t.compare.badge}
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
-            Cross-Border & AI Tool Comparisons
+            {t.compare.title}
           </h1>
-          <p className="text-slate-600 max-w-2xl text-base">
-            Side-by-side unit economics, free tier limits, and real workflow benchmarks so you
-            never overpay for automation or ecommerce SaaS.
-          </p>
+          <p className="text-slate-600 max-w-2xl text-base">{t.compare.subtitle}</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -77,7 +76,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ slug, navigate }) => {
                   onClick={() => navigate(item.route)}
                   className="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-emerald-600 text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
-                  Read Full Comparison & Verdict
+                  {t.compare.readFull}
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
@@ -100,7 +99,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ slug, navigate }) => {
         onClick={() => navigate('/compare')}
         className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-900 mb-5 cursor-pointer"
       >
-        <ArrowLeft className="w-3.5 h-3.5" /> All Comparisons
+        <ArrowLeft className="w-3.5 h-3.5" /> {t.compare.allComparisons}
       </button>
 
       {/* FTC Disclosure */}

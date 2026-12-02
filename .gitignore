@@ -8,6 +8,8 @@ dist
 dist-ssr
 .vercel
 tsconfig.tsbuildinfo
+.playwright-cli
+output/
 
 # Local env files
 .env

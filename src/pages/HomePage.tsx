@@ -15,6 +15,7 @@ import { BLUEPRINTS } from '../data/blueprints';
 import { COMPARISONS } from '../data/comparisons';
 import { AFFILIATE_LIST, AFFILIATE_TOOLS } from '../data/affiliates';
 import { NewsletterForm } from '../components/NewsletterForm';
+import { useI18n } from '../i18n/I18nContext';
 import type { RoutePath } from '../components/Navbar';
 
 interface HomePageProps {
@@ -22,6 +23,7 @@ interface HomePageProps {
 }
 
 export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
+  const { t } = useI18n();
 
   const featuredTools = [
     AFFILIATE_TOOLS.notion,
@@ -41,19 +43,19 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold mb-6">
               <Sparkles className="w-3.5 h-3.5" />
-              Free AI Skills · Notion Systems · Cross-Border Automation
+              {t.home.pill}
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-950 tracking-tight leading-[1.08]">
-              Run Your Global Store on{' '}
+              {t.home.h1Start}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-500">
-                AI Agents & Notion
+                {t.home.h1Highlight}
               </span>
-              , Not 40-Hour Spreadsheets.
+              {t.home.h1End}
             </h1>
 
             <p className="mt-6 text-lg sm:text-xl text-slate-600 leading-relaxed max-w-2xl">
-              Download battle-tested <code className="text-sm font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">SKILL.md</code> playbooks, plug-and-play Make/n8n blueprints, and profit calculators built specifically for Shopify, TikTok Shop, and Amazon sellers.
+              {t.home.heroSub}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -61,7 +63,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
                 onClick={() => navigate('/blueprints/notion-ecom-radar-agent')}
                 className="px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-emerald-600 text-white font-semibold text-sm sm:text-base shadow-sm flex items-center gap-2 transition-colors cursor-pointer"
               >
-                Explore Notion Radar Blueprint
+                {t.home.ctaPrimary}
                 <ArrowRight className="w-4 h-4" />
               </button>
               <button
@@ -69,22 +71,22 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
                 className="px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold text-sm sm:text-base flex items-center gap-2 transition-colors cursor-pointer"
               >
                 <Calculator className="w-4 h-4 text-indigo-600" />
-                Open Free Profit & Stack Calculator
+                {t.home.ctaSecondary}
               </button>
             </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-500 font-medium">
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                100% Free JSON & SKILL.md Downloads
+                {t.home.trust1}
               </span>
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                Works with Make.com, n8n & Claude/Cursor
+                {t.home.trust2}
               </span>
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                No Coding Required
+                {t.home.trust3}
               </span>
             </div>
           </div>
@@ -96,15 +98,13 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-emerald-600 mb-2">
-              Plug-and-Play Systems
+              {t.home.bpSectionEyebrow}
             </p>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-              AI Agent × Cross-Border Blueprints
+              {t.home.bpSectionTitle}
             </h2>
           </div>
-          <p className="text-sm text-slate-600 max-w-md">
-            Every playbook combines a productivity hub, an AI automation engine, and proven cross-border tools.
-          </p>
+          <p className="text-sm text-slate-600 max-w-md">{t.home.bpSectionDesc}</p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -137,15 +137,13 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
                     <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${accentStyles.badge}`}>
                       {bp.badge}
                     </span>
-                    <span className="text-[11px] font-bold text-emerald-700">● Live</span>
+                    <span className="text-[11px] font-bold text-emerald-700">{t.home.liveTag}</span>
                   </div>
 
                   <h3 className="text-xl font-bold text-slate-900 leading-snug mb-3">
                     {bp.title}
                   </h3>
-                  <p className="text-sm text-slate-600 leading-relaxed mb-5">
-                    {bp.subtitle}
-                  </p>
+                  <p className="text-sm text-slate-600 leading-relaxed mb-5">{bp.subtitle}</p>
 
                   <div className="flex flex-wrap gap-2 mb-5">
                     {bp.stackIds.map((id) => {
@@ -179,7 +177,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
                     onClick={() => navigate(bp.route)}
                     className={`w-full py-2.5 px-4 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer ${accentStyles.btn}`}
                   >
-                    Open Blueprint & Downloads
+                    {t.home.openBlueprint}
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
@@ -195,13 +193,13 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-400 uppercase tracking-wider mb-3">
               <Zap className="w-4 h-4" />
-              Free Interactive Tool
+              {t.home.toolBannerEyebrow}
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-3">
-              Cross-Border Profit, ROAS & AI Stack Cost Calculator
+              {t.home.toolBannerTitle}
             </h2>
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-              Calculate your real break-even ROAS, uncover hidden bank FX fee leakage on USD/EUR payouts, and compare Make.com vs. Zapier vs. self-hosted n8n monthly costs in 30 seconds.
+              {t.home.toolBannerDesc}
             </p>
           </div>
           <div className="shrink-0 flex flex-col sm:flex-row gap-3">
@@ -209,7 +207,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
               onClick={() => navigate('/tools/calculators')}
               className="px-5 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
-              Launch Calculators
+              {t.home.launchCalc}
               <ArrowRight className="w-4 h-4" />
             </button>
             <button
@@ -217,7 +215,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
               className="px-5 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-bold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
               <Wand2 className="w-4 h-4 text-emerald-400" />
-              Build SKILL.md
+              {t.home.buildSkill}
             </button>
           </div>
         </div>
@@ -228,17 +226,17 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-2">
-              Verified 3-Layer Stack
+              {t.home.stackEyebrow}
             </p>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-              Tools Powering Our Workflows
+              {t.home.stackTitle}
             </h2>
           </div>
           <button
             onClick={() => navigate('/stack')}
             className="text-sm font-semibold text-emerald-700 hover:text-emerald-800 flex items-center gap-1 cursor-pointer"
           >
-            View All {AFFILIATE_LIST.length} Tools
+            {t.home.viewAllTools} ({AFFILIATE_LIST.length})
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
@@ -284,17 +282,17 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-emerald-600 mb-1.5">
-              Before You Subscribe
+              {t.home.compareEyebrow}
             </p>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-              Head-to-Head Tool Comparisons
+              {t.home.compareTitle}
             </h2>
           </div>
           <button
             onClick={() => navigate('/compare')}
             className="text-sm font-semibold text-emerald-700 hover:text-emerald-800 flex items-center gap-1 cursor-pointer"
           >
-            All Comparisons <ArrowRight className="w-4 h-4" />
+            {t.home.allComparisons} <ArrowRight className="w-4 h-4" />
           </button>
         </div>
 
@@ -310,7 +308,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
                 <h3 className="font-bold text-slate-900 text-sm leading-snug mb-3">{c.headline}</h3>
               </div>
               <span className="text-xs font-semibold text-emerald-700 inline-flex items-center gap-1">
-                Read Verdict <ArrowRight className="w-3.5 h-3.5" />
+                {t.home.readVerdict} <ArrowRight className="w-3.5 h-3.5" />
               </span>
             </button>
           ))}
@@ -322,25 +320,22 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
         <div className="rounded-3xl bg-gradient-to-br from-emerald-50 via-white to-indigo-50 border border-emerald-200/80 p-8 sm:p-10 text-center">
           <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700 mb-3">
             <Layers className="w-4 h-4" />
-            Weekly Cross-Border AI Drop
+            {t.home.nlEyebrow}
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">
-            Get 1 Battle-Tested AI Skill & Workflow Every Tuesday
+            {t.home.nlTitle}
           </h2>
           <p className="text-sm sm:text-base text-slate-600 max-w-xl mx-auto mb-6">
-            Zero fluff. Every email includes a copy-paste <code className="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-slate-200">SKILL.md</code>, a Make/n8n JSON template, and our exact cost breakdown.
+            {t.home.nlDesc}
           </p>
 
           <NewsletterForm
             source="homepage"
-            placeholder="founder@yourstore.com"
-            buttonText="Send Me Skills"
-            successText="You're in! Check your inbox for the Notion Radar Setup Checklist."
+            placeholder={t.home.nlPlaceholder}
+            buttonText={t.home.nlButton}
+            successText={t.home.nlSuccess}
           />
-          <p className="mt-3 text-[11px] text-slate-500">
-            Configure <code className="font-mono">VITE_NEWSLETTER_ENDPOINT</code> to sync directly
-            with beehiiv / ConvertKit. Unsubscribe anytime.
-          </p>
+          <p className="mt-3 text-[11px] text-slate-500">{t.home.nlNote}</p>
         </div>
       </section>
     </div>

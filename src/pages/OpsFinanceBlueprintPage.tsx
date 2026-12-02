@@ -31,6 +31,7 @@ import {
   SAMPLE_OPS_TICKETS,
   type SampleOpsTicket,
 } from '../data/blueprints';
+import { useI18n } from '../i18n/I18nContext';
 import type { RoutePath } from '../components/Navbar';
 
 interface OpsFinanceBlueprintPageProps {
@@ -38,6 +39,7 @@ interface OpsFinanceBlueprintPageProps {
 }
 
 export const OpsFinanceBlueprintPage: React.FC<OpsFinanceBlueprintPageProps> = ({ navigate }) => {
+  const { t } = useI18n();
   const [copiedSkill, setCopiedSkill] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [activeStep, setActiveStep] = useState<number>(0);
@@ -126,14 +128,12 @@ export const OpsFinanceBlueprintPage: React.FC<OpsFinanceBlueprintPageProps> = (
       <div className="mb-8 rounded-xl bg-slate-100 border border-slate-200 px-4 py-3 flex items-start gap-2.5 text-xs text-slate-600">
         <Info className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
         <p>
-          <strong>Affiliate Disclosure:</strong> This playbook contains affiliate links to tools
-          used in this ops pipeline (ClickUp, monday.com, Firecrawl, Gumloop, Lindy, Wise Business,
-          Helium 10). We may earn a commission at zero extra cost to you.{' '}
+          <strong>{t.blueprintCommon.disclosurePrefix}</strong> {t.blueprintCommon.disclosureBody}{' '}
           <button
             onClick={() => navigate('/disclosure')}
             className="underline font-medium text-slate-800 hover:text-emerald-700 cursor-pointer"
           >
-            Read full disclosure
+            {t.blueprintCommon.readFullDisclosure}
           </button>
           .
         </p>

@@ -17,16 +17,37 @@ function escapeAttr(str) {
 
 async function run() {
   const entryModule = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href);
-  const { ALL_ROUTES, renderRoute } = entryModule;
+  const { getAllPrerenderTargets, renderLocalizedRoute } = entryModule;
   const template = fs.readFileSync(templatePath, 'utf8');
 
-  let renderedCount = 0;
-  for (const route of ALL_ROUTES) {
-    const { html, title, description, fullUrl, ogImageUrl, jsonLd } = renderRoute(route);
+  const targets = getAllPrerenderTargets();
+  const sitemapEntries = [];
+
+  for (const target of targets) {
+    const {
+      html,
+      locale,
+      urlPath,
+      title,
+      description,
+      fullUrl,
+      ogImageUrl,
+      hreflangs,
+      defaultHref,
+      jsonLd,
+    } = renderLocalizedRoute(target.baseRoute, target.locale);
+
+    const hreflangTags = [
+      ...hreflangs.map(
+        (h) => `<link rel="alternate" hreflang="${h.lang}" href="${escapeAttr(h.href)}" />`
+      ),
+      `<link rel="alternate" hreflang="x-default" href="${escapeAttr(defaultHref)}" />`,
+    ];
 
     const headBlock = [
       `<meta name="description" content="${escapeAttr(description)}" />`,
       `<link rel="canonical" href="${escapeAttr(fullUrl)}" />`,
+      ...hreflangTags,
       `<meta property="og:title" content="${escapeAttr(title)}" />`,
       `<meta property="og:description" content="${escapeAttr(description)}" />`,
       `<meta property="og:type" content="website" />`,
@@ -41,24 +62,46 @@ async function run() {
       `<script type="application/ld+json">${jsonLd}</script>`,
     ].join('\n    ');
 
-    let pageHtml = template
+    const pageHtml = template
+      .replace(/<html lang="[^"]*">/, `<html lang="${locale}">`)
       .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeAttr(title)}</title>`)
       .replace(/<!--ssr-head-->[\s\S]*?<!--\/ssr-head-->/, headBlock)
       .replace('<!--ssr-outlet-->', html);
 
     const outPath =
-      route === '/'
+      urlPath === '/'
         ? path.join(distDir, 'index.html')
-        : path.join(distDir, route.slice(1), 'index.html');
+        : path.join(distDir, urlPath.slice(1), 'index.html');
 
     fs.mkdirSync(path.dirname(outPath), { recursive: true });
     fs.writeFileSync(outPath, pageHtml, 'utf8');
-    renderedCount++;
+
+    sitemapEntries.push({
+      loc: fullUrl,
+      priority: target.baseRoute === '/' ? (locale === 'en' ? '1.0' : '0.9') : '0.85',
+    });
   }
 
-  // 清理临时 SSR 构建目录
+  // 自动生成包含全部 5 语种 56 条 URL 的 sitemap.xml（同步写入 dist/ 与 public/）
+  const sitemapXml = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...sitemapEntries.map(
+      (e) =>
+        `  <url>\n    <loc>${escapeAttr(e.loc)}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>${e.priority}</priority>\n  </url>`
+    ),
+    '</urlset>',
+    '',
+  ].join('\n');
+
+  fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf8');
+  fs.writeFileSync(path.join(root, 'public', 'sitemap.xml'), sitemapXml, 'utf8');
+
+  // 清理临时 SSR 目录
   fs.rmSync(ssrDir, { recursive: true, force: true });
-  console.log(`✅ SSG 静态预渲染完成：已生成 ${renderedCount} 个独立 SEO/GEO HTML 页面（含 OG 图与 JSON-LD）`);
+  console.log(
+    `✅ 多语言 SSG 静态预渲染完成：已生成 ${targets.length} 个独立页面（EN/ES/DE/FR/JA，含 hreflang、OG 图与 JSON-LD）并更新 sitemap.xml`
+  );
 }
 
 run().catch((err) => {
