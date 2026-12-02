@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Radar,
   Menu,
@@ -58,6 +58,18 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
+  const navRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onDocClick = (e: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setDropdownOpen(false);
+        setLangOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onDocClick);
+    return () => document.removeEventListener('mousedown', onDocClick);
+  }, []);
 
   const currentLangMeta =
     SUPPORTED_LOCALES.find((l) => l.code === locale) ?? SUPPORTED_LOCALES[0];
@@ -103,7 +115,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border/60">
+    <header ref={navRef} className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border/60">
       <div className="max-w-[1088px] mx-auto px-4 sm:px-6 h-[50px] flex items-center justify-between gap-4">
         {/* Left: Brand + Minimal Nav Links */}
         <div className="flex items-center gap-6 min-w-0">
@@ -120,13 +132,12 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Desktop Minimal Links */}
           <nav className="hidden lg:flex items-center gap-5 shrink-0">
             {/* Blueprints Dropdown */}
-            <div
-              className="relative"
-              onMouseEnter={() => setDropdownOpen(true)}
-              onMouseLeave={() => setDropdownOpen(false)}
-            >
+            <div className="relative">
               <button
-                onClick={() => setDropdownOpen(!dropdownOpen)}
+                onClick={() => {
+                  setDropdownOpen((prev) => !prev);
+                  setLangOpen(false);
+                }}
                 className={`py-1.5 text-[13.5px] font-normal whitespace-nowrap flex items-center gap-1 transition-colors cursor-pointer ${
                   isBlueprintActive
                     ? 'text-foreground font-medium'
@@ -218,13 +229,12 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
 
           {/* Language Switcher */}
-          <div
-            className="relative"
-            onMouseEnter={() => setLangOpen(true)}
-            onMouseLeave={() => setLangOpen(false)}
-          >
+          <div className="relative">
             <button
-              onClick={() => setLangOpen(!langOpen)}
+              onClick={() => {
+                setLangOpen((prev) => !prev);
+                setDropdownOpen(false);
+              }}
               className="h-7 px-2 rounded-md border border-border bg-background hover:bg-card hover:border-ring text-secondary-foreground hover:text-foreground text-xs font-medium flex items-center gap-1 transition-colors cursor-pointer"
               aria-label="Select Language"
             >
