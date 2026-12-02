@@ -27,6 +27,7 @@ import { COMPARISONS } from '../data/comparisons';
 import { AFFILIATE_LIST, type ToolCategory } from '../data/affiliates';
 import { NewsletterForm } from '../components/NewsletterForm';
 import { useI18n } from '../i18n/I18nContext';
+import { BLUEPRINT_I18N, COMPARISON_I18N } from '../i18n/content-i18n';
 import { trackEvent } from '../utils/analytics';
 import type { RoutePath } from '../components/Navbar';
 
@@ -61,7 +62,7 @@ const TOOL_ICON_STYLES: Record<string, { bg: string; fg: string; abbr: string }>
 };
 
 export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<'all' | ToolCategory>('all');
   const [showFloatingToast, setShowFloatingToast] = useState(true);
@@ -164,6 +165,13 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
               <Wand2 className="w-3.5 h-3.5 text-success-text" />
               {t.home.buildSkill}
             </button>
+            <button
+              onClick={() => navigate('/tools/stack-quiz')}
+              className="h-8 px-3 rounded-md border border-border bg-card hover:bg-accent hover:border-ring text-secondary-foreground hover:text-foreground text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-primary" />
+              30s Stack Quiz
+            </button>
           </div>
 
           {/* Bordered Ecosystem Logo Strip (Reference 5-Col Grid Motif) */}
@@ -206,7 +214,10 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {BLUEPRINTS.map((bp, idx) => (
+            {BLUEPRINTS.map((bp, idx) => {
+              const locBp =
+                BLUEPRINT_I18N[bp.slug as keyof typeof BLUEPRINT_I18N]?.[locale];
+              return (
               <div
                 key={bp.slug}
                 onClick={() => navigate(bp.route)}
@@ -221,11 +232,12 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
                       </div>
                       <div className="flex items-center gap-1.5 min-w-0">
                         <h3 className="text-[15px] font-semibold text-foreground truncate group-hover:text-primary transition-colors">
-                          {idx === 0
-                            ? 'Notion Product Radar'
-                            : idx === 1
-                            ? 'Global UGC Matrix'
-                            : 'Ops & FX Margin OS'}
+                          {locBp?.shortTitle ||
+                            (idx === 0
+                              ? 'Notion Product Radar'
+                              : idx === 1
+                              ? 'Global UGC Matrix'
+                              : 'Ops & FX Margin OS')}
                         </h3>
                         <BadgeCheck className="w-4 h-4 text-verified-gold shrink-0" />
                       </div>
@@ -238,7 +250,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
 
                   {/* Description */}
                   <p className="text-[13px] text-secondary-foreground leading-relaxed line-clamp-2 mb-5">
-                    {bp.subtitle}
+                    {locBp?.cardSummary || bp.subtitle}
                   </p>
                 </div>
 
@@ -273,7 +285,8 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
                   </div>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         </section>
 
@@ -480,7 +493,9 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {COMPARISONS.slice(0, 6).map((c) => (
+            {COMPARISONS.slice(0, 6).map((c) => {
+              const locCmp = COMPARISON_I18N[c.slug]?.[locale];
+              return (
               <button
                 key={c.slug}
                 onClick={() => navigate(c.route)}
@@ -494,14 +509,15 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
                     <Scale className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary transition-colors" />
                   </div>
                   <h3 className="text-sm font-medium text-foreground leading-snug group-hover:text-primary transition-colors mb-3">
-                    {c.headline}
+                    {locCmp?.headline || c.headline}
                   </h3>
                 </div>
                 <span className="text-xs text-muted-foreground group-hover:text-foreground inline-flex items-center gap-1">
                   {t.home.readVerdict} <ArrowUpRight className="w-3 h-3" />
                 </span>
               </button>
-            ))}
+              );
+            })}
           </div>
         </section>
 

@@ -32,6 +32,7 @@ import {
   type SampleOpsTicket,
 } from '../data/blueprints';
 import { useI18n } from '../i18n/I18nContext';
+import { BLUEPRINT_I18N } from '../i18n/content-i18n';
 import { NewsletterForm } from '../components/NewsletterForm';
 import type { RoutePath } from '../components/Navbar';
 
@@ -40,7 +41,8 @@ interface OpsFinanceBlueprintPageProps {
 }
 
 export const OpsFinanceBlueprintPage: React.FC<OpsFinanceBlueprintPageProps> = ({ navigate }) => {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
+  const locCopy = BLUEPRINT_I18N['crossborder-ops-finance-os']?.[locale];
   const [copiedSkill, setCopiedSkill] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [activeStep, setActiveStep] = useState<number>(0);
@@ -146,13 +148,13 @@ export const OpsFinanceBlueprintPage: React.FC<OpsFinanceBlueprintPageProps> = (
         </div>
 
         <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-950 tracking-tight leading-[1.12]">
-          Automate Cross-Border Negative Review Triage, Native Support Drafts & FX Margin Alerts
+          {locCopy?.heroTitle ||
+            'Automate Cross-Border Negative Review Triage, Native Support Drafts & FX Margin Alerts'}
         </h1>
 
         <p className="mt-4 text-lg text-slate-600 leading-relaxed max-w-3xl">
-          Protect your Amazon FBA & Shopify store ratings and stop losing 3% on international bank
-          payouts. Wire <strong>Firecrawl + ClickUp/monday.com + Wise + Helium 10</strong> into an
-          autonomous COO Agent that routes P0 defects and drafts multilingual replies 24/7.
+          {locCopy?.heroSubtitle ||
+            'Protect your Amazon FBA & Shopify store ratings and stop losing 3% on international bank payouts. Wire Firecrawl + ClickUp/monday.com + Wise + Helium 10 into an autonomous COO Agent that routes P0 defects and drafts multilingual replies 24/7.'}
         </p>
 
         {/* Key Metrics Strip */}

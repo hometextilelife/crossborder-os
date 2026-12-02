@@ -13,6 +13,8 @@ import {
 import { COMPARISONS, type ComparisonArticle } from '../data/comparisons';
 import { AFFILIATE_TOOLS } from '../data/affiliates';
 import { useI18n } from '../i18n/I18nContext';
+import { COMPARISON_I18N } from '../i18n/content-i18n';
+import { trackEvent } from '../utils/analytics';
 import type { RoutePath } from '../components/Navbar';
 
 interface ComparePageProps {
@@ -21,7 +23,7 @@ interface ComparePageProps {
 }
 
 export const ComparePage: React.FC<ComparePageProps> = ({ slug, navigate }) => {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const article: ComparisonArticle | undefined = slug
@@ -120,7 +122,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ slug, navigate }) => {
           {article.badge} · 2026 Breakdown
         </span>
         <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-950 tracking-tight leading-[1.12] mb-4">
-          {article.headline}
+          {COMPARISON_I18N[article.slug]?.[locale]?.headline || article.headline}
         </h1>
         <p className="text-lg text-slate-600 leading-relaxed max-w-3xl">{article.subheadline}</p>
       </div>
@@ -132,7 +134,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ slug, navigate }) => {
           {t.compare.quickVerdict}
         </div>
         <p className="text-base sm:text-lg font-semibold leading-relaxed text-white mb-6">
-          {article.quickVerdict.bottomLine}
+          {COMPARISON_I18N[article.slug]?.[locale]?.bottomLine || article.quickVerdict.bottomLine}
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

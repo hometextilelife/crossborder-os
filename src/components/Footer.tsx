@@ -97,6 +97,22 @@ export const Footer: React.FC<FooterProps> = ({ currentPath, navigate }) => {
             <ul className="space-y-2 text-sm">
               <li>
                 <button
+                  onClick={() => navigate('/guides')}
+                  className="hover:text-foreground transition-colors cursor-pointer text-left"
+                >
+                  How-To Guides &amp; Best-Of (6)
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => navigate('/tools/stack-quiz')}
+                  className="hover:text-foreground transition-colors cursor-pointer text-left"
+                >
+                  30s Stack Matcher Quiz
+                </button>
+              </li>
+              <li>
+                <button
                   onClick={() => navigate('/tools/calculators')}
                   className="hover:text-foreground transition-colors cursor-pointer text-left"
                 >
@@ -121,10 +137,10 @@ export const Footer: React.FC<FooterProps> = ({ currentPath, navigate }) => {
               </li>
               <li>
                 <button
-                  onClick={() => navigate('/stack')}
+                  onClick={() => navigate('/about')}
                   className="hover:text-foreground transition-colors cursor-pointer text-left"
                 >
-                  {t.footer.stackLink}
+                  About · Submit / Sponsor
                 </button>
               </li>
               <li>

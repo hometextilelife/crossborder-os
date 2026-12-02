@@ -1,27 +1,92 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   AlertTriangle,
   Calculator,
+  Check,
   CheckCircle2,
   Cpu,
   DollarSign,
   ExternalLink,
+  Share2,
   TrendingUp,
 } from 'lucide-react';
 import { AFFILIATE_TOOLS } from '../data/affiliates';
 import { useI18n } from '../i18n/I18nContext';
+import { trackEvent } from '../utils/analytics';
+
+function readNumParam(key: string, fallback: number, min: number, max: number): number {
+  if (typeof window === 'undefined') return fallback;
+  const val = Number(new URLSearchParams(window.location.search).get(key));
+  if (!Number.isFinite(val) || val < min || val > max) return fallback;
+  return val;
+}
 
 export const CalculatorsPage: React.FC = () => {
   const { t } = useI18n();
-  const [activeTab, setActiveTab] = useState<'profit' | 'stack'>('profit');
+  const [activeTab, setActiveTab] = useState<'profit' | 'stack'>(() => {
+    if (typeof window === 'undefined') return 'profit';
+    return new URLSearchParams(window.location.search).get('tab') === 'stack' ? 'stack' : 'profit';
+  });
+  const [copiedLink, setCopiedLink] = useState(false);
 
   // --- Tab 1: Cross-Border Profit, Break-Even ROAS & FX Leakage ---
-  const [retailPrice, setRetailPrice] = useState(49);
-  const [landedCost, setLandedCost] = useState(13);
-  const [adCpa, setAdCpa] = useState(16);
-  const [paymentFeePct, setPaymentFeePct] = useState(2.9);
-  const [monthlyOrders, setMonthlyOrders] = useState(300);
-  const [bankFxMarkupPct, setBankFxMarkupPct] = useState(3.2);
+  const [retailPrice, setRetailPrice] = useState(() => readNumParam('price', 49, 15, 200));
+  const [landedCost, setLandedCost] = useState(() => readNumParam('cost', 13, 2, 100));
+  const [adCpa, setAdCpa] = useState(() => readNumParam('cpa', 16, 2, 80));
+  const [paymentFeePct, setPaymentFeePct] = useState(() => readNumParam('fee', 2.9, 0, 10));
+  const [monthlyOrders, setMonthlyOrders] = useState(() => readNumParam('orders', 300, 1, 50000));
+  const [bankFxMarkupPct, setBankFxMarkupPct] = useState(() => readNumParam('fx', 3.2, 1, 5));
+
+  // --- Tab 2: AI Agent & Ecom Automation Stack Monthly Cost ---
+  const [productsPerMonth, setProductsPerMonth] = useState(() => readNumParam('products', 120, 20, 1000));
+  const [opsPerProduct, setOpsPerProduct] = useState(() => readNumParam('ops', 18, 5, 40));
+  const [vaHourlyRate, setVaHourlyRate] = useState(() => readNumParam('va', 8, 4, 35));
+
+  // Sync current calculator parameters cleanly into URL query for instant team sharing
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams();
+    params.set('tab', activeTab);
+    if (activeTab === 'profit') {
+      params.set('price', String(retailPrice));
+      params.set('cost', String(landedCost));
+      params.set('cpa', String(adCpa));
+      params.set('orders', String(monthlyOrders));
+      params.set('fx', String(bankFxMarkupPct));
+    } else {
+      params.set('products', String(productsPerMonth));
+      params.set('ops', String(opsPerProduct));
+      params.set('va', String(vaHourlyRate));
+    }
+    const nextUrl = `${window.location.pathname}?${params.toString()}`;
+    window.history.replaceState({}, '', nextUrl);
+  }, [
+    activeTab,
+    retailPrice,
+    landedCost,
+    adCpa,
+    monthlyOrders,
+    bankFxMarkupPct,
+    productsPerMonth,
+    opsPerProduct,
+    vaHourlyRate,
+  ]);
+
+  const handleShareReport = async () => {
+    if (typeof window === 'undefined') return;
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = window.location.href;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    setCopiedLink(true);
+    setTimeout(() => setCopiedLink(false), 2200);
+  };
 
   const paymentFeePerOrder = (retailPrice * paymentFeePct) / 100 + 0.3;
   const grossMarginBeforeAds = retailPrice - landedCost - paymentFeePerOrder;
@@ -33,11 +98,6 @@ export const CalculatorsPage: React.FC = () => {
   const annualBankFxLeakage = monthlyRevenue * 12 * (bankFxMarkupPct / 100);
   const wiseEstimatedFee = monthlyRevenue * 12 * 0.0045;
   const annualFxSavingsWithWise = Math.max(0, annualBankFxLeakage - wiseEstimatedFee);
-
-  // --- Tab 2: AI Agent & Ecom Automation Stack Monthly Cost ---
-  const [productsPerMonth, setProductsPerMonth] = useState(120);
-  const [opsPerProduct, setOpsPerProduct] = useState(18);
-  const [vaHourlyRate, setVaHourlyRate] = useState(8);
 
   const totalMonthlyOps = productsPerMonth * opsPerProduct;
   // Cost Models
@@ -69,29 +129,43 @@ export const CalculatorsPage: React.FC = () => {
         </p>
       </div>
 
-      {/* Mode Switcher */}
-      <div className="inline-flex p-1.5 rounded-2xl bg-slate-200/70 mb-8 gap-1">
+      {/* Mode Switcher + Shareable Report URL Button */}
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
+        <div className="inline-flex p-1.5 rounded-2xl bg-slate-200/70 gap-1">
+          <button
+            onClick={() => setActiveTab('profit')}
+            className={`px-4 sm:px-6 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-all cursor-pointer ${
+              activeTab === 'profit'
+                ? 'bg-white text-slate-900 shadow-sm'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            <DollarSign className="w-4 h-4 text-emerald-600" />
+            {t.calculators.tabProfit}
+          </button>
+          <button
+            onClick={() => setActiveTab('stack')}
+            className={`px-4 sm:px-6 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-all cursor-pointer ${
+              activeTab === 'stack'
+                ? 'bg-white text-slate-900 shadow-sm'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            <Cpu className="w-4 h-4 text-indigo-600" />
+            {t.calculators.tabStack}
+          </button>
+        </div>
+
         <button
-          onClick={() => setActiveTab('profit')}
-          className={`px-4 sm:px-6 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-all cursor-pointer ${
-            activeTab === 'profit'
-              ? 'bg-white text-slate-900 shadow-sm'
-              : 'text-slate-600 hover:text-slate-900'
-          }`}
+          onClick={handleShareReport}
+          className="h-9 px-3.5 rounded-lg border border-border bg-card hover:border-ring text-xs font-semibold text-foreground inline-flex items-center gap-1.5 transition-colors cursor-pointer"
         >
-          <DollarSign className="w-4 h-4 text-emerald-600" />
-          {t.calculators.tabProfit}
-        </button>
-        <button
-          onClick={() => setActiveTab('stack')}
-          className={`px-4 sm:px-6 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-all cursor-pointer ${
-            activeTab === 'stack'
-              ? 'bg-white text-slate-900 shadow-sm'
-              : 'text-slate-600 hover:text-slate-900'
-          }`}
-        >
-          <Cpu className="w-4 h-4 text-indigo-600" />
-          {t.calculators.tabStack}
+          {copiedLink ? (
+            <Check className="w-3.5 h-3.5 text-trend-green" />
+          ) : (
+            <Share2 className="w-3.5 h-3.5 text-primary" />
+          )}
+          {copiedLink ? 'Share Link Copied!' : 'Copy Shareable Report Link'}
         </button>
       </div>
 

@@ -29,6 +29,7 @@ import {
   type SampleNotionRow,
 } from '../data/blueprints';
 import { useI18n } from '../i18n/I18nContext';
+import { BLUEPRINT_I18N } from '../i18n/content-i18n';
 import { NewsletterForm } from '../components/NewsletterForm';
 import type { RoutePath } from '../components/Navbar';
 
@@ -37,7 +38,8 @@ interface RadarBlueprintPageProps {
 }
 
 export const RadarBlueprintPage: React.FC<RadarBlueprintPageProps> = ({ navigate }) => {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
+  const locCopy = BLUEPRINT_I18N['notion-ecom-radar-agent']?.[locale];
   const [copiedSkill, setCopiedSkill] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [rows, setRows] = useState<SampleNotionRow[]>(SAMPLE_NOTION_ROWS);
@@ -152,14 +154,13 @@ export const RadarBlueprintPage: React.FC<RadarBlueprintPageProps> = ({ navigate
         </div>
 
         <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-950 tracking-tight leading-[1.12]">
-          I Turned Notion into an Automated AI Product Research Radar for Shopify & TikTok Shop
+          {locCopy?.heroTitle ||
+            'I Turned Notion into an Automated AI Product Research Radar for Shopify & TikTok Shop'}
         </h1>
 
         <p className="mt-4 text-lg text-slate-600 leading-relaxed max-w-3xl">
-          Stop wasting 12 hours a week scrolling ad spy tools and reading Amazon 1-star reviews.
-          Wire <strong>Notion + Make/n8n + Apify + Pipiads</strong> together so an AI Agent scores
-          winning products 0–100, writes your Shopify copy & TikTok hooks, and pushes approved items
-          straight into Shopify drafts.
+          {locCopy?.heroSubtitle ||
+            'Stop wasting 12 hours a week scrolling ad spy tools and reading Amazon 1-star reviews. Wire Notion + Make/n8n + Apify + Pipiads together so an AI Agent scores winning products 0–100, writes your Shopify copy & TikTok hooks, and pushes approved items straight into Shopify drafts.'}
         </p>
 
         {/* Key Metrics Strip */}

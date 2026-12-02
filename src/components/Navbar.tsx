@@ -15,6 +15,8 @@ import {
   Scale,
   Layers,
   Crown,
+  Search,
+  BookOpen,
 } from 'lucide-react';
 import { useI18n } from '../i18n/I18nContext';
 import { SUPPORTED_LOCALES, type Locale } from '../i18n/translations';
@@ -24,6 +26,13 @@ export type RoutePath =
   | '/blueprints/notion-ecom-radar-agent'
   | '/blueprints/global-ugc-matrix-agent'
   | '/blueprints/crossborder-ops-finance-os'
+  | '/guides'
+  | '/guides/self-host-n8n-hostinger-vps'
+  | '/guides/notion-to-shopify-make-automation'
+  | '/guides/save-shopify-amazon-fx-fees-wise'
+  | '/guides/best-ai-agents-for-shopify'
+  | '/guides/best-antidetect-browsers-tiktok-shop'
+  | '/guides/best-notion-clickup-templates-ecommerce'
   | '/compare'
   | '/compare/make-vs-n8n'
   | '/compare/adspower-vs-multilogin'
@@ -37,8 +46,10 @@ export type RoutePath =
   | '/compare/gumloop-vs-lindy'
   | '/tools/calculators'
   | '/tools/skill-generator'
+  | '/tools/stack-quiz'
   | '/pro-bundle'
   | '/stack'
+  | '/about'
   | '/disclosure';
 
 interface NavbarProps {
@@ -46,6 +57,7 @@ interface NavbarProps {
   navigate: (path: RoutePath) => void;
   theme: 'dark' | 'light';
   toggleTheme: () => void;
+  onOpenSearch: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -53,6 +65,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   navigate,
   theme,
   toggleTheme,
+  onOpenSearch,
 }) => {
   const { locale, t, setLocale } = useI18n();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -172,6 +185,17 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
 
             <button
+              onClick={() => handleNav('/guides')}
+              className={`py-1.5 text-[13.5px] font-normal whitespace-nowrap transition-colors cursor-pointer ${
+                currentPath.startsWith('/guides')
+                  ? 'text-foreground font-medium'
+                  : 'text-muted-foreground hover:text-foreground'
+              }`}
+            >
+              Guides
+            </button>
+
+            <button
               onClick={() => handleNav('/compare')}
               className={`py-1.5 text-[13.5px] font-normal whitespace-nowrap transition-colors cursor-pointer ${
                 currentPath.startsWith('/compare')
@@ -194,14 +218,14 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
 
             <button
-              onClick={() => handleNav('/tools/skill-generator')}
+              onClick={() => handleNav('/tools/stack-quiz')}
               className={`py-1.5 text-[13.5px] font-normal whitespace-nowrap transition-colors cursor-pointer ${
-                currentPath === '/tools/skill-generator'
+                currentPath === '/tools/stack-quiz'
                   ? 'text-foreground font-medium'
                   : 'text-muted-foreground hover:text-foreground'
               }`}
             >
-              {t.nav.skillBuilder}
+              Stack Quiz
             </button>
 
             <button
@@ -217,8 +241,18 @@ export const Navbar: React.FC<NavbarProps> = ({
           </nav>
         </div>
 
-        {/* Right: Theme Toggle, Language Switcher & Compact Bordered Buttons (Reference Style) */}
+        {/* Right: Search, Theme Toggle, Language Switcher & Compact Bordered Buttons */}
         <div className="flex items-center gap-2 shrink-0">
+          <button
+            onClick={onOpenSearch}
+            className="h-7 px-2 rounded-md border border-border bg-background hover:bg-card hover:border-ring text-muted-foreground hover:text-foreground text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
+            aria-label="Global Search"
+            title="Search (⌘K)"
+          >
+            <Search className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline font-mono text-[10px] opacity-75">⌘K</span>
+          </button>
+
           <button
             onClick={toggleTheme}
             className="p-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent transition-colors cursor-pointer"
@@ -268,10 +302,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           <button
-            onClick={() => handleNav('/blueprints/notion-ecom-radar-agent')}
+            onClick={() => handleNav('/about')}
             className="hidden sm:inline-flex h-7 px-2.5 rounded-md border border-border bg-background hover:bg-card hover:border-ring text-secondary-foreground hover:text-foreground text-[13px] font-medium items-center transition-colors cursor-pointer whitespace-nowrap"
           >
-            Free Skills
+            Submit
           </button>
 
           <button
@@ -314,10 +348,22 @@ export const Navbar: React.FC<NavbarProps> = ({
             ))}
           </div>
           <button
+            onClick={() => handleNav('/guides')}
+            className="w-full text-left px-3 py-2 rounded-md text-sm text-secondary-foreground hover:text-foreground hover:bg-accent flex items-center gap-2"
+          >
+            <BookOpen className="w-4 h-4 text-muted-foreground" /> Guides &amp; Roundups
+          </button>
+          <button
             onClick={() => handleNav('/compare')}
             className="w-full text-left px-3 py-2 rounded-md text-sm text-secondary-foreground hover:text-foreground hover:bg-accent flex items-center gap-2"
           >
             <Scale className="w-4 h-4 text-muted-foreground" /> {t.nav.comparisons}
+          </button>
+          <button
+            onClick={() => handleNav('/tools/stack-quiz')}
+            className="w-full text-left px-3 py-2 rounded-md text-sm text-secondary-foreground hover:text-foreground hover:bg-accent flex items-center gap-2"
+          >
+            <Sparkles className="w-4 h-4 text-primary" /> 30s Stack Quiz
           </button>
           <button
             onClick={() => handleNav('/tools/calculators')}
@@ -336,6 +382,12 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="w-full text-left px-3 py-2 rounded-md text-sm text-secondary-foreground hover:text-foreground hover:bg-accent flex items-center gap-2"
           >
             <Layers className="w-4 h-4 text-muted-foreground" /> {t.nav.techStack}
+          </button>
+          <button
+            onClick={() => handleNav('/about')}
+            className="w-full text-left px-3 py-2 rounded-md text-sm text-secondary-foreground hover:text-foreground hover:bg-accent flex items-center gap-2"
+          >
+            <Layers className="w-4 h-4 text-muted-foreground" /> About &amp; Submit Tool
           </button>
           <button
             onClick={() => handleNav('/pro-bundle')}

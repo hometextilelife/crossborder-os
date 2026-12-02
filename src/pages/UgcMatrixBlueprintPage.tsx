@@ -30,6 +30,7 @@ import {
   UGC_MATRIX_FAQS,
 } from '../data/blueprints';
 import { useI18n } from '../i18n/I18nContext';
+import { BLUEPRINT_I18N } from '../i18n/content-i18n';
 import { NewsletterForm } from '../components/NewsletterForm';
 import type { RoutePath } from '../components/Navbar';
 
@@ -38,7 +39,8 @@ interface UgcMatrixBlueprintPageProps {
 }
 
 export const UgcMatrixBlueprintPage: React.FC<UgcMatrixBlueprintPageProps> = ({ navigate }) => {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
+  const locCopy = BLUEPRINT_I18N['global-ugc-matrix-agent']?.[locale];
   const [copiedSkill, setCopiedSkill] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [activeStep, setActiveStep] = useState<number>(0);
@@ -141,13 +143,13 @@ export const UgcMatrixBlueprintPage: React.FC<UgcMatrixBlueprintPageProps> = ({ 
         </div>
 
         <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-950 tracking-tight leading-[1.12]">
-          Turn 1 Winning Product Video into a 3-Country UGC Matrix & Automated beehiiv Funnel
+          {locCopy?.heroTitle ||
+            'Turn 1 Winning Product Video into a 3-Country UGC Matrix & Automated beehiiv Funnel'}
         </h1>
 
         <p className="mt-4 text-lg text-slate-600 leading-relaxed max-w-3xl">
-          Scale one winning product across the US, Spanish, and German markets without hiring a
-          multilingual agency. Combine <strong>ElevenLabs + HeyGen + AdsPower + beehiiv</strong>{' '}
-          orchestrated on a $4.99 self-hosted n8n VPS or Make.com.
+          {locCopy?.heroSubtitle ||
+            'Scale one winning product across the US, Spanish, and German markets without hiring a multilingual agency. Combine ElevenLabs + HeyGen + AdsPower + beehiiv orchestrated on a $4.99 self-hosted n8n VPS or Make.com.'}
         </p>
 
         {/* Key Metrics Strip */}

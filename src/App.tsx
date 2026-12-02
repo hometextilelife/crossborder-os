@@ -1,22 +1,28 @@
 import React, { useEffect, useState } from 'react';
 import { Navbar, type RoutePath } from './components/Navbar';
 import { Footer } from './components/Footer';
+import { CommandSearch } from './components/CommandSearch';
 import { HomePage } from './pages/HomePage';
 import { RadarBlueprintPage } from './pages/RadarBlueprintPage';
 import { UgcMatrixBlueprintPage } from './pages/UgcMatrixBlueprintPage';
 import { OpsFinanceBlueprintPage } from './pages/OpsFinanceBlueprintPage';
+import { GuidesPage } from './pages/GuidesPage';
 import { ComparePage } from './pages/ComparePage';
 import { CalculatorsPage } from './pages/CalculatorsPage';
 import { SkillGeneratorPage } from './pages/SkillGeneratorPage';
+import { StackQuizPage } from './pages/StackQuizPage';
 import { ProBundlePage } from './pages/ProBundlePage';
 import { StackPage } from './pages/StackPage';
+import { AboutPage } from './pages/AboutPage';
 import { DisclosurePage } from './pages/DisclosurePage';
 import { COMPARISONS } from './data/comparisons';
+import { GUIDES } from './data/guides';
 import { OPS_FINANCE_FAQS, RADAR_FAQS, UGC_MATRIX_FAQS } from './data/blueprints';
 import { SITE_CONFIG } from './config/site';
-import { initAnalytics, trackPageView } from './utils/analytics';
+import { initAnalytics, trackEvent, trackPageView } from './utils/analytics';
 import { I18nProvider, localizePath, parseLocaleFromPath } from './i18n/I18nContext';
 import { TRANSLATIONS, type Locale } from './i18n/translations';
+import { BLUEPRINT_I18N, COMPARISON_I18N } from './i18n/content-i18n';
 
 export interface RouteMeta {
   title: string;
@@ -52,6 +58,47 @@ export const ROUTE_META: Record<RoutePath, RouteMeta> = {
       'Monitor Amazon & Shopify 1-star reviews with Firecrawl, route P0 tasks into ClickUp, and stop bank FX fee leakage with Wise Business.',
     schemaType: 'FAQPage',
     faqs: OPS_FINANCE_FAQS,
+  },
+  '/guides': {
+    title: 'Cross-Border AI Guides, Tutorials & 2026 Best-Of Stacks | CrossBorderOS',
+    description:
+      'Step-by-step tutorials on self-hosting n8n on $4.99 VPS, connecting Notion to Shopify, saving 3% FX fees with Wise, and choosing 2026 ecommerce AI stacks.',
+  },
+  '/guides/self-host-n8n-hostinger-vps': {
+    title: GUIDES[0].seoTitle,
+    description: GUIDES[0].subheadline,
+    schemaType: 'FAQPage',
+    faqs: GUIDES[0].faqs,
+  },
+  '/guides/notion-to-shopify-make-automation': {
+    title: GUIDES[1].seoTitle,
+    description: GUIDES[1].subheadline,
+    schemaType: 'FAQPage',
+    faqs: GUIDES[1].faqs,
+  },
+  '/guides/save-shopify-amazon-fx-fees-wise': {
+    title: GUIDES[2].seoTitle,
+    description: GUIDES[2].subheadline,
+    schemaType: 'FAQPage',
+    faqs: GUIDES[2].faqs,
+  },
+  '/guides/best-ai-agents-for-shopify': {
+    title: GUIDES[3].seoTitle,
+    description: GUIDES[3].subheadline,
+    schemaType: 'FAQPage',
+    faqs: GUIDES[3].faqs,
+  },
+  '/guides/best-antidetect-browsers-tiktok-shop': {
+    title: GUIDES[4].seoTitle,
+    description: GUIDES[4].subheadline,
+    schemaType: 'FAQPage',
+    faqs: GUIDES[4].faqs,
+  },
+  '/guides/best-notion-clickup-templates-ecommerce': {
+    title: GUIDES[5].seoTitle,
+    description: GUIDES[5].subheadline,
+    schemaType: 'FAQPage',
+    faqs: GUIDES[5].faqs,
   },
   '/compare': {
     title: 'Cross-Border & AI Tool Head-to-Head Comparisons (2026) | CrossBorderOS',
@@ -130,6 +177,12 @@ export const ROUTE_META: Record<RoutePath, RouteMeta> = {
       'Generate custom production-ready ecommerce SKILL.md files with strict JSON output schemas for Shopify, TikTok Shop, Amazon, Notion, and ClickUp.',
     schemaType: 'SoftwareApplication',
   },
+  '/tools/stack-quiz': {
+    title: '30-Second Cross-Border AI Tech Stack Matcher Quiz | CrossBorderOS',
+    description:
+      'Answer 3 quick questions to get a custom lean 3-layer ecommerce AI tool stack, monthly cost breakdown, and free matching n8n/Make blueprints.',
+    schemaType: 'SoftwareApplication',
+  },
   '/pro-bundle': {
     title: 'CrossBorderOS Pro Bundle — 15+ Ecommerce AI Workflows & SKILL.md Pack ($39)',
     description:
@@ -139,6 +192,11 @@ export const ROUTE_META: Record<RoutePath, RouteMeta> = {
     title: 'Curated Cross-Border × AI Tech Stack (23 Tools) | CrossBorderOS',
     description:
       '23 verified productivity, AI automation, scraping, multi-account, and cross-border finance tools powering lean global ecommerce stores.',
+  },
+  '/about': {
+    title: 'About CrossBorderOS, Testing Methodology & Tool Submission',
+    description:
+      'Learn how CrossBorderOS benchmarks AI agents and cross-border SaaS tools, submit your tool to our directory, or inquire about Featured sponsorships.',
   },
   '/disclosure': {
     title: 'FTC Affiliate Disclosure & Privacy Policy | CrossBorderOS',
@@ -150,7 +208,8 @@ export const ROUTE_META: Record<RoutePath, RouteMeta> = {
 export const ALL_ROUTES = Object.keys(ROUTE_META) as RoutePath[];
 
 export function resolveBaseRoute(basePath: string): RoutePath | null {
-  const normalized = basePath.length > 1 && basePath.endsWith('/') ? basePath.slice(0, -1) : basePath;
+  const lowered = (basePath || '/').toLowerCase();
+  const normalized = lowered.length > 1 && lowered.endsWith('/') ? lowered.slice(0, -1) : lowered;
   return ALL_ROUTES.includes(normalized as RoutePath) ? (normalized as RoutePath) : null;
 }
 
@@ -160,11 +219,19 @@ export function getLocalizedMeta(route: RoutePath, locale: Locale): { title: str
 
   const ui = TRANSLATIONS[locale];
   const suffix = ` | CrossBorderOS (${locale.toUpperCase()})`;
+
   if (route === '/') {
-    return {
-      title: `CrossBorderOS — ${ui.home.pill}`,
-      description: ui.home.heroSub,
-    };
+    return { title: `CrossBorderOS — ${ui.home.pill}`, description: ui.home.heroSub };
+  }
+  if (route.startsWith('/blueprints/')) {
+    const slug = route.replace('/blueprints/', '') as keyof typeof BLUEPRINT_I18N;
+    const loc = BLUEPRINT_I18N[slug]?.[locale];
+    if (loc) return { title: `${loc.heroTitle}${suffix}`, description: loc.heroSubtitle };
+  }
+  if (route.startsWith('/compare/')) {
+    const slug = route.replace('/compare/', '');
+    const loc = COMPARISON_I18N[slug]?.[locale];
+    if (loc) return { title: `${loc.headline}${suffix}`, description: loc.bottomLine };
   }
   if (route === '/tools/calculators') {
     return { title: `${ui.calculators.title}${suffix}`, description: ui.calculators.subtitle };
@@ -216,6 +283,7 @@ export function App({ initialPath }: AppProps = {}) {
 
   const [locale, setLocaleState] = useState<Locale>(parsedInitial.locale);
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const [searchOpen, setSearchOpen] = useState(false);
   const [currentRoute, setCurrentRoute] = useState<RoutePath | null>(() =>
     resolveBaseRoute(parsedInitial.basePath)
   );
@@ -253,6 +321,42 @@ export function App({ initialPath }: AppProps = {}) {
     }
   }, []);
 
+  // Global Cmd+K / Ctrl+K shortcut for instant search
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  // Global 100% coverage click tracker for all /go/* affiliate links & /downloads/* assets
+  useEffect(() => {
+    const onGlobalClick = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement | null)?.closest('a');
+      if (!target) return;
+      const href = target.getAttribute('href') || '';
+      if (href.startsWith('/go/')) {
+        trackEvent('affiliate_click', {
+          tool_id: href.replace('/go/', ''),
+          page_path: window.location.pathname,
+          locale,
+        });
+      } else if (href.startsWith('/downloads/')) {
+        trackEvent('blueprint_download', {
+          file: href.replace('/downloads/', ''),
+          page_path: window.location.pathname,
+          locale,
+        });
+      }
+    };
+    document.addEventListener('click', onGlobalClick);
+    return () => document.removeEventListener('click', onGlobalClick);
+  }, [locale]);
+
   const navigate = (path: RoutePath) => {
     const nextUrl = localizePath(path, locale);
     if (typeof window !== 'undefined') {
@@ -273,7 +377,7 @@ export function App({ initialPath }: AppProps = {}) {
       try {
         window.localStorage.setItem('crossborderos_lang', nextLocale);
       } catch {
-        // ignore storage errors
+        // ignore
       }
     }
   };
@@ -327,6 +431,11 @@ export function App({ initialPath }: AppProps = {}) {
       ? currentRoute.replace('/compare/', '')
       : undefined;
 
+  const guideSlug =
+    currentRoute && currentRoute.startsWith('/guides/')
+      ? currentRoute.replace('/guides/', '')
+      : undefined;
+
   const ui = TRANSLATIONS[locale];
 
   return (
@@ -337,6 +446,7 @@ export function App({ initialPath }: AppProps = {}) {
           navigate={navigate}
           theme={theme}
           toggleTheme={toggleTheme}
+          onOpenSearch={() => setSearchOpen(true)}
         />
 
         <main className="flex-1">
@@ -350,6 +460,9 @@ export function App({ initialPath }: AppProps = {}) {
           {currentRoute === '/blueprints/crossborder-ops-finance-os' && (
             <OpsFinanceBlueprintPage navigate={navigate} />
           )}
+          {currentRoute && currentRoute.startsWith('/guides') && (
+            <GuidesPage slug={guideSlug} navigate={navigate} />
+          )}
           {currentRoute && currentRoute.startsWith('/compare') && (
             <ComparePage slug={compareSlug} navigate={navigate} />
           )}
@@ -357,20 +470,24 @@ export function App({ initialPath }: AppProps = {}) {
           {currentRoute === '/tools/skill-generator' && (
             <SkillGeneratorPage navigate={navigate} />
           )}
+          {currentRoute === '/tools/stack-quiz' && <StackQuizPage navigate={navigate} />}
           {currentRoute === '/pro-bundle' && <ProBundlePage navigate={navigate} />}
           {currentRoute === '/stack' && <StackPage />}
+          {currentRoute === '/about' && <AboutPage navigate={navigate} />}
           {currentRoute === '/disclosure' && <DisclosurePage />}
 
           {currentRoute === null && (
             <div className="max-w-xl mx-auto px-4 py-24 text-center">
-              <div className="text-5xl font-extrabold text-slate-300 font-mono mb-3">404</div>
-              <h1 className="text-2xl font-extrabold text-slate-900 mb-2">
+              <div className="text-5xl font-extrabold text-muted-foreground font-mono mb-3">404</div>
+              <h1 className="text-2xl font-bold text-foreground mb-2">
                 {ui.blueprintCommon.notFoundTitle}
               </h1>
-              <p className="text-sm text-slate-600 mb-6">{ui.blueprintCommon.notFoundDesc}</p>
+              <p className="text-sm text-secondary-foreground mb-6">
+                {ui.blueprintCommon.notFoundDesc}
+              </p>
               <button
                 onClick={() => navigate('/')}
-                className="px-6 py-3 rounded-xl bg-slate-900 hover:bg-emerald-600 text-white font-semibold text-sm transition-colors cursor-pointer"
+                className="px-6 py-3 rounded-md bg-primary hover:opacity-90 text-primary-foreground font-semibold text-sm transition-opacity cursor-pointer btn-primary-peach"
               >
                 {ui.blueprintCommon.backHome}
               </button>
@@ -379,6 +496,12 @@ export function App({ initialPath }: AppProps = {}) {
         </main>
 
         <Footer currentPath={currentRoute ?? '/'} navigate={navigate} />
+
+        <CommandSearch
+          open={searchOpen}
+          onClose={() => setSearchOpen(false)}
+          navigate={navigate}
+        />
       </div>
     </I18nProvider>
   );

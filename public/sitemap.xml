@@ -21,6 +21,41 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://crossborder-os.vercel.app/guides</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/guides/self-host-n8n-hostinger-vps</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/guides/notion-to-shopify-make-automation</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/guides/save-shopify-amazon-fx-fees-wise</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/guides/best-ai-agents-for-shopify</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/guides/best-antidetect-browsers-tiktok-shop</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/guides/best-notion-clickup-templates-ecommerce</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://crossborder-os.vercel.app/compare</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -86,12 +121,22 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://crossborder-os.vercel.app/tools/stack-quiz</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://crossborder-os.vercel.app/pro-bundle</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://crossborder-os.vercel.app/stack</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/about</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -121,12 +166,22 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://crossborder-os.vercel.app/es/guides</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://crossborder-os.vercel.app/es/tools/calculators</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://crossborder-os.vercel.app/es/tools/skill-generator</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/es/tools/stack-quiz</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -142,6 +197,11 @@
   </url>
   <url>
     <loc>https://crossborder-os.vercel.app/es/stack</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/es/about</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -166,12 +226,22 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://crossborder-os.vercel.app/de/guides</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://crossborder-os.vercel.app/de/tools/calculators</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://crossborder-os.vercel.app/de/tools/skill-generator</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/de/tools/stack-quiz</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -187,6 +257,11 @@
   </url>
   <url>
     <loc>https://crossborder-os.vercel.app/de/stack</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/de/about</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -211,12 +286,22 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://crossborder-os.vercel.app/fr/guides</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://crossborder-os.vercel.app/fr/tools/calculators</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://crossborder-os.vercel.app/fr/tools/skill-generator</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/fr/tools/stack-quiz</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -232,6 +317,11 @@
   </url>
   <url>
     <loc>https://crossborder-os.vercel.app/fr/stack</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/fr/about</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -256,12 +346,22 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://crossborder-os.vercel.app/ja/guides</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://crossborder-os.vercel.app/ja/tools/calculators</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://crossborder-os.vercel.app/ja/tools/skill-generator</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/ja/tools/stack-quiz</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -277,6 +377,11 @@
   </url>
   <url>
     <loc>https://crossborder-os.vercel.app/ja/stack</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/ja/about</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>

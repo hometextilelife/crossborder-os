@@ -1,0 +1,310 @@
+import React, { useState } from 'react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  CheckCircle2,
+  ChevronDown,
+  Clock,
+  ExternalLink,
+  Info,
+  Sparkles,
+} from 'lucide-react';
+import { GUIDES, type GuideArticle } from '../data/guides';
+import { AFFILIATE_TOOLS } from '../data/affiliates';
+import { trackEvent } from '../utils/analytics';
+import { useI18n } from '../i18n/I18nContext';
+import type { RoutePath } from '../components/Navbar';
+
+interface GuidesPageProps {
+  slug?: string;
+  navigate: (path: RoutePath) => void;
+}
+
+export const GuidesPage: React.FC<GuidesPageProps> = ({ slug, navigate }) => {
+  const { t } = useI18n();
+  const [filter, setFilter] = useState<'all' | 'how-to' | 'best-of'>('all');
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  const article: GuideArticle | undefined = slug
+    ? GUIDES.find((g) => g.slug === slug)
+    : undefined;
+
+  // --- Directory Index (/guides) ---
+  if (!article) {
+    const list = filter === 'all' ? GUIDES : GUIDES.filter((g) => g.kind === filter);
+    return (
+      <div className="max-w-[1088px] mx-auto px-4 sm:px-6 py-12">
+        <div className="mb-8">
+          <div className="inline-flex items-center gap-2 text-xs font-medium text-secondary-foreground bg-card border border-border px-2.5 py-1 rounded-sm mb-3">
+            <BookOpen className="w-3.5 h-3.5 text-primary" />
+            Step-by-Step How-To Tutorials &amp; 2026 Tested Roundups
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-semibold text-foreground tracking-tight mb-2">
+            Cross-Border AI Guides &amp; Best-Of Stacks
+          </h1>
+          <p className="text-secondary-foreground max-w-2xl text-sm sm:text-base">
+            Practical, zero-fluff tutorials on self-hosting n8n, connecting Notion to Shopify,
+            eliminating bank FX spreads, and choosing the leanest tools for 2026.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 mb-6">
+          {[
+            { id: 'all', label: `All Guides (${GUIDES.length})` },
+            { id: 'how-to', label: 'How-To Tutorials (3)' },
+            { id: 'best-of', label: '2026 Best-Of Lists (3)' },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => setFilter(tab.id as 'all' | 'how-to' | 'best-of')}
+              className={`h-8 px-3 rounded-md text-xs font-medium border transition-colors cursor-pointer ${
+                filter === tab.id
+                  ? 'bg-accent border-ring text-foreground'
+                  : 'bg-background border-border text-muted-foreground hover:text-foreground hover:bg-card'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {list.map((g) => (
+            <button
+              key={g.slug}
+              onClick={() => navigate(g.route)}
+              className="dir-card p-5 text-left flex flex-col justify-between cursor-pointer group"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span className="px-2 py-0.5 rounded-sm bg-border/60 text-secondary-foreground text-[11px] font-medium">
+                    {g.badge}
+                  </span>
+                  <span className="text-[11px] text-muted-foreground inline-flex items-center gap-1">
+                    <Clock className="w-3 h-3" /> {g.readTime}
+                  </span>
+                </div>
+                <h2 className="text-base font-semibold text-foreground leading-snug group-hover:text-primary transition-colors mb-2">
+                  {g.headline}
+                </h2>
+                <p className="text-[13px] text-secondary-foreground leading-relaxed line-clamp-3 mb-4">
+                  {g.subheadline}
+                </p>
+              </div>
+              <span className="text-xs font-medium text-primary inline-flex items-center gap-1">
+                Read Full Guide <ArrowUpRight className="w-3.5 h-3.5" />
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  // --- Guide Detail View (/guides/[slug]) ---
+  const featuredTools = article.featuredToolIds
+    .map((id) => AFFILIATE_TOOLS[id])
+    .filter(Boolean);
+  const moreGuides = GUIDES.filter((g) => g.slug !== article.slug).slice(0, 3);
+
+  return (
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <button
+        onClick={() => navigate('/guides')}
+        className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground mb-5 cursor-pointer"
+      >
+        <ArrowLeft className="w-3.5 h-3.5" /> All Guides &amp; Roundups
+      </button>
+
+      {/* Affiliate Disclosure */}
+      <div className="mb-8 rounded-lg bg-card border border-border px-4 py-3 flex items-start gap-2.5 text-xs text-secondary-foreground">
+        <Info className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
+        <p>
+          <strong className="text-foreground">{t.blueprintCommon.disclosurePrefix}</strong>{' '}
+          {t.blueprintCommon.disclosureBody}{' '}
+          <button
+            onClick={() => navigate('/disclosure')}
+            className="underline text-foreground hover:text-primary cursor-pointer"
+          >
+            {t.blueprintCommon.readFullDisclosure}
+          </button>
+          .
+        </p>
+      </div>
+
+      {/* Header */}
+      <div className="mb-8">
+        <div className="flex flex-wrap items-center gap-2 mb-3 text-xs">
+          <span className="px-2 py-0.5 rounded-sm bg-card border border-border text-primary font-medium">
+            {article.badge}
+          </span>
+          <span className="text-muted-foreground">· {article.readTime}</span>
+          <span className="text-muted-foreground">· {article.updatedAt}</span>
+        </div>
+        <h1 className="text-3xl sm:text-4xl font-semibold text-foreground tracking-tight leading-tight mb-3">
+          {article.headline}
+        </h1>
+        <p className="text-base text-secondary-foreground leading-relaxed">{article.subheadline}</p>
+      </div>
+
+      {/* TL;DR Summary Box (GEO Citation Block) */}
+      <div className="dir-card p-5 mb-10">
+        <div className="text-xs font-semibold uppercase tracking-wider text-primary mb-2 flex items-center gap-1.5">
+          <Sparkles className="w-3.5 h-3.5" /> Quick Summary (TL;DR)
+        </div>
+        <p className="text-sm text-foreground leading-relaxed mb-4">{article.tldr}</p>
+        <div className="flex flex-wrap gap-2">
+          {featuredTools.map((tool) => (
+            <a
+              key={tool.id}
+              href={tool.url}
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+              onClick={() =>
+                trackEvent('affiliate_click', {
+                  tool_id: tool.id,
+                  placement: `guide-tldr-${article.slug}`,
+                })
+              }
+              className="h-8 px-3 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs font-medium inline-flex items-center gap-1.5 btn-primary-peach"
+            >
+              {tool.name}: {tool.ctaLabel}
+              <ExternalLink className="w-3 h-3" />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      {/* Article Sections */}
+      <div className="space-y-8 mb-12">
+        {article.sections.map((sec) => (
+          <section key={sec.heading} className="bg-card border border-border rounded-lg p-6">
+            <h2 className="text-xl font-semibold text-foreground mb-3">{sec.heading}</h2>
+            <p className="text-sm text-secondary-foreground leading-relaxed mb-4">{sec.body}</p>
+
+            {sec.bullets && sec.bullets.length > 0 && (
+              <ul className="space-y-2 mb-4">
+                {sec.bullets.map((b) => (
+                  <li key={b} className="flex items-start gap-2 text-sm text-foreground">
+                    <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {sec.codeSnippet && (
+              <pre className="p-4 rounded-md border border-border text-xs font-mono text-foreground overflow-x-auto mb-4">
+                <code>{sec.codeSnippet}</code>
+              </pre>
+            )}
+
+            {sec.recommendedToolIds && sec.recommendedToolIds.length > 0 && (
+              <div className="pt-3 border-t border-border flex flex-wrap gap-2">
+                {sec.recommendedToolIds.map((id) => {
+                  const tool = AFFILIATE_TOOLS[id];
+                  if (!tool) return null;
+                  return (
+                    <a
+                      key={id}
+                      href={tool.url}
+                      target="_blank"
+                      rel="noopener noreferrer sponsored"
+                      onClick={() =>
+                        trackEvent('affiliate_click', {
+                          tool_id: tool.id,
+                          placement: `guide-body-${article.slug}`,
+                        })
+                      }
+                      className="h-8 px-3 rounded-md border border-border bg-background hover:border-ring text-xs font-medium text-foreground inline-flex items-center gap-1.5 transition-colors"
+                    >
+                      <span>
+                        {tool.name} ({tool.perkBadge})
+                      </span>
+                      <ExternalLink className="w-3 h-3 text-primary" />
+                    </a>
+                  );
+                })}
+              </div>
+            )}
+          </section>
+        ))}
+      </div>
+
+      {/* Internal Link CTA to Related Free Blueprint / Calculator */}
+      <div className="dir-card p-6 mb-12 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div className="text-xs font-medium text-primary mb-1">Next Step · Free Asset</div>
+          <div className="text-base font-semibold text-foreground">
+            Ready to deploy this in your store?
+          </div>
+        </div>
+        <button
+          onClick={() => navigate(article.relatedBlueprintRoute)}
+          className="h-9 px-4 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer shrink-0 btn-primary-peach"
+        >
+          {article.relatedBlueprintLabel}
+          <ArrowRight className="w-3.5 h-3.5" />
+        </button>
+      </div>
+
+      {/* FAQs */}
+      {article.faqs.length > 0 && (
+        <section className="mb-12">
+          <h2 className="text-xl font-semibold text-foreground mb-4">
+            {t.blueprintCommon.faqTitle}
+          </h2>
+          <div className="space-y-2.5">
+            {article.faqs.map((faq, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div key={faq.q} className="bg-card border border-border rounded-lg overflow-hidden">
+                  <button
+                    onClick={() => setOpenFaq(isOpen ? null : idx)}
+                    className="w-full px-5 py-3.5 text-left flex items-center justify-between gap-4 text-sm font-medium text-foreground cursor-pointer"
+                  >
+                    <span>{faq.q}</span>
+                    <ChevronDown
+                      className={`w-4 h-4 text-muted-foreground shrink-0 transition-transform ${
+                        isOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="px-5 pb-4 pt-2 border-t border-border text-sm text-secondary-foreground leading-relaxed">
+                      {faq.a}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* More Guides */}
+      <section>
+        <h3 className="text-base font-semibold text-foreground mb-4">More Guides &amp; Roundups</h3>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {moreGuides.map((g) => (
+            <button
+              key={g.slug}
+              onClick={() => navigate(g.route)}
+              className="dir-card p-4 text-left cursor-pointer group"
+            >
+              <div className="text-[11px] font-medium text-primary mb-1">{g.badge}</div>
+              <div className="text-sm font-medium text-foreground group-hover:text-primary transition-colors mb-2">
+                {g.headline}
+              </div>
+              <span className="text-xs text-muted-foreground inline-flex items-center gap-1">
+                Read <ArrowUpRight className="w-3 h-3" />
+              </span>
+            </button>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+};

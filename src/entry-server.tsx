@@ -8,17 +8,20 @@ import type { RoutePath } from './components/Navbar';
 
 export { ALL_ROUTES };
 
-/** 小语种重点预渲染的核心高转化路由（每语种 9 页，+ 英文 20 页 = 全站 56 个独立静态 HTML） */
+/** 小语种重点预渲染的核心高转化路由（每语种 12 页，+ 英文 29 页 = 全站 77 个独立静态 HTML） */
 export const LOCALIZED_CORE_ROUTES: RoutePath[] = [
   '/',
   '/blueprints/notion-ecom-radar-agent',
   '/blueprints/global-ugc-matrix-agent',
   '/blueprints/crossborder-ops-finance-os',
+  '/guides',
   '/tools/calculators',
   '/tools/skill-generator',
+  '/tools/stack-quiz',
   '/compare',
   '/pro-bundle',
   '/stack',
+  '/about',
 ];
 
 export interface PrerenderTarget {
