@@ -63,7 +63,7 @@ async function run() {
     ].join('\n    ');
 
     const pageHtml = template
-      .replace(/<html lang="[^"]*">/, `<html lang="${locale}">`)
+      .replace(/<html lang="[^"]*"/, `<html lang="${locale}"`)
       .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeAttr(title)}</title>`)
       .replace(/<!--ssr-head-->[\s\S]*?<!--\/ssr-head-->/, headBlock)
       .replace('<!--ssr-outlet-->', html);

@@ -13,24 +13,26 @@ export const Footer: React.FC<FooterProps> = ({ currentPath, navigate }) => {
   const { locale, t, setLocale } = useI18n();
 
   return (
-    <footer className="bg-slate-950 text-slate-400 border-t border-slate-800 mt-20">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-slate-800/80">
+    <footer className="bg-background text-muted-foreground border-t border-border mt-20">
+      <div className="max-w-[1088px] mx-auto px-4 sm:px-6 py-12">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-border">
           <div className="md:col-span-2">
-            <div className="flex items-center gap-2 text-white font-bold text-lg mb-3">
-              <Radar className="w-5 h-5 text-emerald-400" />
+            <div className="flex items-center gap-2 text-foreground font-medium text-base mb-3">
+              <Radar className="w-4 h-4 text-primary" />
               CrossBorderOS
             </div>
-            <p className="text-sm leading-relaxed max-w-md text-slate-400">{t.footer.desc}</p>
-            <div className="mt-4 inline-flex items-center gap-2 text-xs text-slate-400 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-lg">
-              <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+            <p className="text-sm leading-relaxed max-w-md text-muted-foreground">
+              {t.footer.desc}
+            </p>
+            <div className="mt-4 inline-flex items-center gap-2 text-xs text-secondary-foreground bg-card border border-border px-2.5 py-1 rounded-md">
+              <ShieldCheck className="w-3.5 h-3.5 text-success-text shrink-0" />
               <span>{t.footer.ftcBadge}</span>
             </div>
 
             {/* Crawl-friendly language switcher bar for global SEO */}
-            <div className="mt-5 flex flex-wrap items-center gap-2">
-              <span className="text-xs text-slate-500 inline-flex items-center gap-1 mr-1">
-                <Globe className="w-3.5 h-3.5" /> Languages:
+            <div className="mt-5 flex flex-wrap items-center gap-1.5">
+              <span className="text-xs text-muted-foreground inline-flex items-center gap-1 mr-1">
+                <Globe className="w-3.5 h-3.5" />
               </span>
               {SUPPORTED_LOCALES.map((item) => (
                 <a
@@ -40,10 +42,10 @@ export const Footer: React.FC<FooterProps> = ({ currentPath, navigate }) => {
                     e.preventDefault();
                     setLocale(item.code);
                   }}
-                  className={`text-xs px-2.5 py-1 rounded-md border transition-colors ${
+                  className={`text-xs px-2 py-0.5 rounded-sm border transition-colors ${
                     locale === item.code
-                      ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-300 font-bold'
-                      : 'border-slate-800 text-slate-400 hover:text-white hover:border-slate-700'
+                      ? 'bg-accent border-ring text-primary font-medium'
+                      : 'border-border bg-card text-muted-foreground hover:text-foreground hover:border-ring'
                   }`}
                 >
                   {item.flag} {item.nativeName}
@@ -53,12 +55,12 @@ export const Footer: React.FC<FooterProps> = ({ currentPath, navigate }) => {
           </div>
 
           <div>
-            <h4 className="text-white font-semibold text-sm mb-3">{t.footer.colPlaybooks}</h4>
+            <h4 className="text-foreground font-medium text-sm mb-3">{t.footer.colPlaybooks}</h4>
             <ul className="space-y-2 text-sm">
               <li>
                 <button
                   onClick={() => navigate('/blueprints/notion-ecom-radar-agent')}
-                  className="hover:text-emerald-400 transition-colors cursor-pointer text-left"
+                  className="hover:text-foreground transition-colors cursor-pointer text-left"
                 >
                   {t.nav.bp1Title}
                 </button>
@@ -66,7 +68,7 @@ export const Footer: React.FC<FooterProps> = ({ currentPath, navigate }) => {
               <li>
                 <button
                   onClick={() => navigate('/blueprints/global-ugc-matrix-agent')}
-                  className="hover:text-emerald-400 transition-colors cursor-pointer text-left"
+                  className="hover:text-foreground transition-colors cursor-pointer text-left"
                 >
                   {t.nav.bp2Title}
                 </button>
@@ -74,7 +76,7 @@ export const Footer: React.FC<FooterProps> = ({ currentPath, navigate }) => {
               <li>
                 <button
                   onClick={() => navigate('/blueprints/crossborder-ops-finance-os')}
-                  className="hover:text-emerald-400 transition-colors cursor-pointer text-left"
+                  className="hover:text-foreground transition-colors cursor-pointer text-left"
                 >
                   {t.nav.bp3Title}
                 </button>
@@ -82,7 +84,7 @@ export const Footer: React.FC<FooterProps> = ({ currentPath, navigate }) => {
               <li>
                 <button
                   onClick={() => navigate('/pro-bundle')}
-                  className="text-amber-400 hover:text-amber-300 font-semibold transition-colors cursor-pointer text-left"
+                  className="text-primary hover:underline font-medium transition-colors cursor-pointer text-left"
                 >
                   {t.footer.proLink}
                 </button>
@@ -91,12 +93,12 @@ export const Footer: React.FC<FooterProps> = ({ currentPath, navigate }) => {
           </div>
 
           <div>
-            <h4 className="text-white font-semibold text-sm mb-3">{t.footer.colTools}</h4>
+            <h4 className="text-foreground font-medium text-sm mb-3">{t.footer.colTools}</h4>
             <ul className="space-y-2 text-sm">
               <li>
                 <button
                   onClick={() => navigate('/tools/calculators')}
-                  className="hover:text-emerald-400 transition-colors cursor-pointer text-left"
+                  className="hover:text-foreground transition-colors cursor-pointer text-left"
                 >
                   {t.footer.calcLink}
                 </button>
@@ -104,7 +106,7 @@ export const Footer: React.FC<FooterProps> = ({ currentPath, navigate }) => {
               <li>
                 <button
                   onClick={() => navigate('/tools/skill-generator')}
-                  className="hover:text-emerald-400 transition-colors cursor-pointer text-left"
+                  className="hover:text-foreground transition-colors cursor-pointer text-left"
                 >
                   {t.footer.skillGenLink}
                 </button>
@@ -112,7 +114,7 @@ export const Footer: React.FC<FooterProps> = ({ currentPath, navigate }) => {
               <li>
                 <button
                   onClick={() => navigate('/compare')}
-                  className="hover:text-emerald-400 transition-colors cursor-pointer text-left"
+                  className="hover:text-foreground transition-colors cursor-pointer text-left"
                 >
                   {t.footer.compareLink}
                 </button>
@@ -120,7 +122,7 @@ export const Footer: React.FC<FooterProps> = ({ currentPath, navigate }) => {
               <li>
                 <button
                   onClick={() => navigate('/stack')}
-                  className="hover:text-emerald-400 transition-colors cursor-pointer text-left"
+                  className="hover:text-foreground transition-colors cursor-pointer text-left"
                 >
                   {t.footer.stackLink}
                 </button>
@@ -128,7 +130,7 @@ export const Footer: React.FC<FooterProps> = ({ currentPath, navigate }) => {
               <li>
                 <button
                   onClick={() => navigate('/disclosure')}
-                  className="hover:text-emerald-400 transition-colors cursor-pointer text-left"
+                  className="hover:text-foreground transition-colors cursor-pointer text-left"
                 >
                   {t.footer.disclosureLink}
                 </button>
@@ -137,7 +139,7 @@ export const Footer: React.FC<FooterProps> = ({ currentPath, navigate }) => {
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-muted-foreground">
           <p>
             © {new Date().getFullYear()} {t.footer.copyright}
           </p>

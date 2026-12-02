@@ -1,85 +1,82 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#020617"/>
-      <stop offset="55%" stop-color="#0F172A"/>
-      <stop offset="100%" stop-color="#064E3B"/>
-    </linearGradient>
-    <radialGradient id="glow1" cx="980" cy="120" r="380" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#10B981" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glow2" cx="220" cy="540" r="340" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#6366F1" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
+  <!-- Matte Dark Background (#0d0d0d) -->
+  <rect width="1200" height="630" fill="#0D0D0D"/>
 
-  <!-- Background -->
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <rect width="1200" height="630" fill="url(#glow1)"/>
-  <rect width="1200" height="630" fill="url(#glow2)"/>
-
-  <!-- Subtle Grid Lines -->
-  <g stroke="#334155" stroke-opacity="0.22" stroke-width="1">
-    <line x1="0" y1="126" x2="1200" y2="126"/>
-    <line x1="0" y1="252" x2="1200" y2="252"/>
-    <line x1="0" y1="378" x2="1200" y2="378"/>
-    <line x1="0" y1="504" x2="1200" y2="504"/>
-    <line x1="240" y1="0" x2="240" y2="630"/>
-    <line x1="480" y1="0" x2="480" y2="630"/>
-    <line x1="720" y1="0" x2="720" y2="630"/>
-    <line x1="960" y1="0" x2="960" y2="630"/>
+  <!-- Subtle Square Grid Backdrop -->
+  <g stroke="#262626" stroke-opacity="0.55" stroke-width="1">
+    <line x1="0" y1="90" x2="1200" y2="90"/>
+    <line x1="0" y1="180" x2="1200" y2="180"/>
+    <line x1="0" y1="270" x2="1200" y2="270"/>
+    <line x1="0" y1="360" x2="1200" y2="360"/>
+    <line x1="0" y1="450" x2="1200" y2="450"/>
+    <line x1="0" y1="540" x2="1200" y2="540"/>
+    <line x1="150" y1="0" x2="150" y2="630"/>
+    <line x1="300" y1="0" x2="300" y2="630"/>
+    <line x1="450" y1="0" x2="450" y2="630"/>
+    <line x1="600" y1="0" x2="600" y2="630"/>
+    <line x1="750" y1="0" x2="750" y2="630"/>
+    <line x1="900" y1="0" x2="900" y2="630"/>
+    <line x1="1050" y1="0" x2="1050" y2="630"/>
   </g>
 
-  <!-- Outer Frame -->
-  <rect x="36" y="36" width="1128" height="558" rx="28" fill="#0F172A" fill-opacity="0.55" stroke="#1E293B" stroke-width="2"/>
+  <!-- Outer Matte Card Frame -->
+  <rect x="40" y="40" width="1120" height="550" rx="16" fill="#141414" fill-opacity="0.92" stroke="#262626" stroke-width="2"/>
 
-  <!-- Brand Header -->
-  <g transform="translate(80, 78)">
-    <rect width="48" height="48" rx="13" fill="#059669"/>
-    <circle cx="24" cy="24" r="14" stroke="#ECFDF5" stroke-width="2.4" stroke-opacity="0.4"/>
-    <circle cx="24" cy="24" r="8" stroke="#ECFDF5" stroke-width="2.4" stroke-opacity="0.75"/>
-    <path d="M24 24L34 14" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
-    <circle cx="24" cy="24" r="3" fill="#FFFFFF"/>
-
-    <text x="64" y="25" fill="#FFFFFF" font-family="Helvetica Neue, Arial, sans-serif" font-size="26" font-weight="800" letter-spacing="-0.5">CrossBorder</text>
-    <text x="220" y="25" fill="#34D399" font-family="Helvetica Neue, Arial, sans-serif" font-size="26" font-weight="800" letter-spacing="-0.5">OS</text>
-    <text x="64" y="45" fill="#94A3B8" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="1.2">AI AGENT SKILLS × CROSS-BORDER ECOM STACK</text>
+  <!-- Top Brand Header -->
+  <g transform="translate(84, 82)">
+    <rect width="42" height="42" rx="10" fill="#1A1A1A" stroke="#262626" stroke-width="1.5"/>
+    <circle cx="21" cy="21" r="12" stroke="#FFBE87" stroke-width="2" stroke-opacity="0.45"/>
+    <path d="M21 21L30 12" stroke="#FFBE87" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="21" cy="21" r="2.8" fill="#FFBE87"/>
+    <text x="58" y="27" fill="#E5E5E5" font-family="Helvetica Neue, Arial, sans-serif" font-size="24" font-weight="600" letter-spacing="-0.4">CrossBorderOS</text>
   </g>
 
-  <!-- Top Right Pill -->
-  <g transform="translate(815, 84)">
-    <rect width="305" height="38" rx="19" fill="#065F46" fill-opacity="0.55" stroke="#10B981" stroke-opacity="0.6" stroke-width="1.5"/>
-    <circle cx="22" cy="19" r="5" fill="#34D399"/>
-    <text x="38" y="24" fill="#A7F3D0" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="700">FREE JSONs + SKILL.md + TOOLS</text>
+  <!-- Top Right Badge -->
+  <g transform="translate(824, 86)">
+    <rect width="292" height="34" rx="6" fill="#0D0D0D" stroke="#262626" stroke-width="1.5"/>
+    <circle cx="18" cy="17" r="4" fill="#7BF1A8"/>
+    <text x="32" y="22" fill="#B2B2B2" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="600">EN · ES · DE · FR · JA · FREE JSONs</text>
   </g>
 
   <!-- Main Headline -->
-  <text x="80" y="220" fill="#FFFFFF" font-family="Helvetica Neue, Arial, sans-serif" font-size="54" font-weight="800" letter-spacing="-1.2">Run Your Global Store on</text>
-  <text x="80" y="286" fill="#34D399" font-family="Helvetica Neue, Arial, sans-serif" font-size="54" font-weight="800" letter-spacing="-1.2">AI Agents &amp; Notion,</text>
-  <text x="80" y="346" fill="#CBD5E1" font-family="Helvetica Neue, Arial, sans-serif" font-size="38" font-weight="700" letter-spacing="-0.6">Not 40-Hour Spreadsheets.</text>
+  <text x="84" y="224" fill="#E5E5E5" font-family="Helvetica Neue, Arial, sans-serif" font-size="52" font-weight="600" letter-spacing="-1.2">Run Your Global Store on</text>
+  <text x="84" y="288" fill="#FFBE87" font-family="Helvetica Neue, Arial, sans-serif" font-size="52" font-weight="600" letter-spacing="-1.2">AI Agents &amp; Notion,</text>
+  <text x="84" y="346" fill="#999999" font-family="Helvetica Neue, Arial, sans-serif" font-size="36" font-weight="500" letter-spacing="-0.6">Not 40-Hour Spreadsheets.</text>
 
   <!-- Subtitle -->
-  <text x="80" y="400" fill="#94A3B8" font-family="Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="500">Plug-and-play n8n / Make workflows, SKILL.md playbooks &amp; ROAS/FX calculators</text>
-  <text x="80" y="428" fill="#94A3B8" font-family="Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="500">for Shopify, TikTok Shop, and Amazon FBA sellers.</text>
+  <text x="84" y="398" fill="#B2B2B2" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="400">Free n8n / Make workflows, SKILL.md playbooks &amp; ROAS/FX calculators for global sellers.</text>
 
-  <!-- Bottom 3 Feature Cards -->
-  <g transform="translate(80, 466)">
-    <rect width="328" height="86" rx="16" fill="#1E293B" fill-opacity="0.85" stroke="#334155" stroke-width="1.5"/>
-    <text x="20" y="34" fill="#34D399" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="800" letter-spacing="0.8">PLAYBOOK #01</text>
-    <text x="20" y="62" fill="#F8FAFC" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700">Notion AI Product Radar</text>
+  <!-- Bottom 3 Directory Style Cards -->
+  <g transform="translate(84, 446)">
+    <rect width="328" height="104" rx="10" fill="#0D0D0D" stroke="#262626" stroke-width="1.5"/>
+    <text x="20" y="34" fill="#E5E5E5" font-family="Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="600">Notion Product Radar</text>
+    <rect x="278" y="18" width="32" height="22" rx="4" fill="#262626"/>
+    <text x="287" y="33" fill="#B2B2B2" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="600">AI</text>
+    <text x="20" y="64" fill="#999999" font-family="Helvetica Neue, Arial, sans-serif" font-size="13">Time Saved</text>
+    <text x="218" y="64" fill="#7BF1A8" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="600">▲ 12 hrs/wk</text>
+    <text x="20" y="88" fill="#999999" font-family="Helvetica Neue, Arial, sans-serif" font-size="13">Stack</text>
+    <text x="166" y="88" fill="#E5E5E5" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="500">Notion · Make · Apify</text>
   </g>
 
-  <g transform="translate(436, 466)">
-    <rect width="328" height="86" rx="16" fill="#1E293B" fill-opacity="0.85" stroke="#334155" stroke-width="1.5"/>
-    <text x="20" y="34" fill="#818CF8" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="800" letter-spacing="0.8">PLAYBOOK #02</text>
-    <text x="20" y="62" fill="#F8FAFC" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700">3-Country UGC Matrix</text>
+  <g transform="translate(436, 446)">
+    <rect width="328" height="104" rx="10" fill="#0D0D0D" stroke="#262626" stroke-width="1.5"/>
+    <text x="20" y="34" fill="#E5E5E5" font-family="Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="600">Global UGC Matrix</text>
+    <rect x="278" y="18" width="32" height="22" rx="4" fill="#262626"/>
+    <text x="287" y="33" fill="#B2B2B2" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="600">AI</text>
+    <text x="20" y="64" fill="#999999" font-family="Helvetica Neue, Arial, sans-serif" font-size="13">Time Saved</text>
+    <text x="218" y="64" fill="#7BF1A8" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="600">▲ 18 hrs/wk</text>
+    <text x="20" y="88" fill="#999999" font-family="Helvetica Neue, Arial, sans-serif" font-size="13">Stack</text>
+    <text x="148" y="88" fill="#E5E5E5" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="500">beehiiv · AdsPower</text>
   </g>
 
-  <g transform="translate(792, 466)">
-    <rect width="328" height="86" rx="16" fill="#1E293B" fill-opacity="0.85" stroke="#334155" stroke-width="1.5"/>
-    <text x="20" y="34" fill="#FBBF24" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="800" letter-spacing="0.8">PLAYBOOK #03</text>
-    <text x="20" y="62" fill="#F8FAFC" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700">Ops, Review &amp; FX Defense</text>
+  <g transform="translate(788, 446)">
+    <rect width="328" height="104" rx="10" fill="#0D0D0D" stroke="#262626" stroke-width="1.5"/>
+    <text x="20" y="34" fill="#E5E5E5" font-family="Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="600">Ops &amp; FX Margin OS</text>
+    <rect x="278" y="18" width="32" height="22" rx="4" fill="#262626"/>
+    <text x="287" y="33" fill="#B2B2B2" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="600">AI</text>
+    <text x="20" y="64" fill="#999999" font-family="Helvetica Neue, Arial, sans-serif" font-size="13">Time Saved</text>
+    <text x="218" y="64" fill="#7BF1A8" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="600">▲ 15 hrs/wk</text>
+    <text x="20" y="88" fill="#999999" font-family="Helvetica Neue, Arial, sans-serif" font-size="13">Stack</text>
+    <text x="150" y="88" fill="#E5E5E5" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="500">ClickUp · Wise · H10</text>
   </g>
 </svg>

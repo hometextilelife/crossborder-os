@@ -15,24 +15,16 @@ interface NewsletterFormProps {
 
 export const NewsletterForm: React.FC<NewsletterFormProps> = ({
   source,
-  placeholder = 'founder@yourstore.com',
-  buttonText = 'Send Me Skills',
-  successText = "You're in! Check your inbox shortly.",
+  placeholder = 'Enter your email',
+  buttonText = 'Subscribe',
+  successText = "You're subscribed! Check your inbox.",
   compact = false,
-  accent = 'emerald',
 }) => {
   const { t } = useI18n();
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
-
-  const accentBtn =
-    accent === 'indigo'
-      ? 'hover:bg-indigo-600 focus:ring-indigo-500'
-      : accent === 'amber'
-      ? 'hover:bg-amber-600 focus:ring-amber-500'
-      : 'hover:bg-emerald-600 focus:ring-emerald-500';
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -65,7 +57,7 @@ export const NewsletterForm: React.FC<NewsletterFormProps> = ({
 
   if (submitted) {
     return (
-      <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 text-white font-semibold text-sm shrink-0">
+      <div className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-card border border-border text-success-text font-medium text-sm shrink-0">
         <CheckCircle2 className="w-4 h-4 shrink-0" />
         <span>{successText}</span>
       </div>
@@ -76,7 +68,7 @@ export const NewsletterForm: React.FC<NewsletterFormProps> = ({
     <div className={compact ? 'w-full md:w-auto shrink-0' : 'w-full max-w-md mx-auto'}>
       <form
         onSubmit={handleSubmit}
-        className={`flex ${compact ? 'w-full md:w-auto gap-2' : 'flex-col sm:flex-row gap-3'}`}
+        className={`flex ${compact ? 'w-full md:w-auto gap-2' : 'flex-col sm:flex-row gap-2'}`}
       >
         <input
           type="email"
@@ -86,21 +78,21 @@ export const NewsletterForm: React.FC<NewsletterFormProps> = ({
           placeholder={placeholder}
           disabled={loading}
           className={`${
-            compact ? 'flex-1 md:w-56 px-3.5 py-2.5' : 'flex-1 px-4 py-3'
-          } rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 disabled:opacity-60`}
+            compact ? 'flex-1 md:w-56 h-9 px-3' : 'flex-1 h-10 px-3.5'
+          } rounded-md border border-border bg-card text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-ring disabled:opacity-60`}
         />
         <button
           type="submit"
           disabled={loading}
           className={`${
-            compact ? 'px-4 py-2.5' : 'px-6 py-3'
-          } rounded-xl bg-slate-900 ${accentBtn} text-white font-semibold text-sm inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-60 shrink-0`}
+            compact ? 'h-9 px-4' : 'h-10 px-5'
+          } rounded-md bg-primary hover:opacity-90 text-primary-foreground font-medium text-sm inline-flex items-center justify-center gap-1.5 transition-opacity cursor-pointer disabled:opacity-60 shrink-0 btn-primary-peach`}
         >
           {loading && <Loader2 className="w-4 h-4 animate-spin" />}
           {buttonText}
         </button>
       </form>
-      {error && <p className="text-xs text-rose-600 mt-1.5 text-left">{error}</p>}
+      {error && <p className="text-xs text-rose-400 mt-1.5 text-left">{error}</p>}
     </div>
   );
 };

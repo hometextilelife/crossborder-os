@@ -215,9 +215,43 @@ export function App({ initialPath }: AppProps = {}) {
   const parsedInitial = parseLocaleFromPath(initialRaw);
 
   const [locale, setLocaleState] = useState<Locale>(parsedInitial.locale);
+  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   const [currentRoute, setCurrentRoute] = useState<RoutePath | null>(() =>
     resolveBaseRoute(parsedInitial.basePath)
   );
+
+  const toggleTheme = () => {
+    setTheme((prev) => {
+      const next = prev === 'dark' ? 'light' : 'dark';
+      if (typeof document !== 'undefined') {
+        document.documentElement.classList.toggle('dark', next === 'dark');
+        document.documentElement.style.colorScheme = next;
+      }
+      try {
+        window.localStorage.setItem('crossborderos_theme', next);
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  };
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    try {
+      const saved = window.localStorage.getItem('crossborderos_theme');
+      if (saved === 'light' || saved === 'dark') {
+        setTheme(saved);
+        document.documentElement.classList.toggle('dark', saved === 'dark');
+        document.documentElement.style.colorScheme = saved;
+      } else {
+        document.documentElement.classList.add('dark');
+        document.documentElement.style.colorScheme = 'dark';
+      }
+    } catch {
+      document.documentElement.classList.add('dark');
+    }
+  }, []);
 
   const navigate = (path: RoutePath) => {
     const nextUrl = localizePath(path, locale);
@@ -297,8 +331,13 @@ export function App({ initialPath }: AppProps = {}) {
 
   return (
     <I18nProvider locale={locale} setLocale={setLocale}>
-      <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
-        <Navbar currentPath={currentRoute ?? '/'} navigate={navigate} />
+      <div className="min-h-screen flex flex-col bg-background text-foreground">
+        <Navbar
+          currentPath={currentRoute ?? '/'}
+          navigate={navigate}
+          theme={theme}
+          toggleTheme={toggleTheme}
+        />
 
         <main className="flex-1">
           {currentRoute === '/' && <HomePage navigate={navigate} />}
