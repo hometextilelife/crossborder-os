@@ -24,6 +24,7 @@ export const LOCALIZED_CORE_ROUTES: RoutePath[] = [
   '/tools/skill-generator',
   '/tools/stack-quiz',
   '/tools/supplier-risk-check',
+  '/tools/uscc-decoder',
   '/supplier-verification',
   '/suppliers',
   '/compare',

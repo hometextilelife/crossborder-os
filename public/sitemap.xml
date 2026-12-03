@@ -146,6 +146,11 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://www.sinodossier.com/tools/uscc-decoder</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.sinodossier.com/supplier-verification</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -3026,6 +3031,11 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://www.sinodossier.com/es/tools/uscc-decoder</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.sinodossier.com/es/supplier-verification</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -3097,6 +3107,11 @@
   </url>
   <url>
     <loc>https://www.sinodossier.com/de/tools/supplier-risk-check</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/de/tools/uscc-decoder</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -3176,6 +3191,11 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://www.sinodossier.com/fr/tools/uscc-decoder</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.sinodossier.com/fr/supplier-verification</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -3247,6 +3267,11 @@
   </url>
   <url>
     <loc>https://www.sinodossier.com/ja/tools/supplier-risk-check</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/ja/tools/uscc-decoder</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>

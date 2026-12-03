@@ -64,18 +64,27 @@ export const DisclosurePage: React.FC = () => {
         <section className="pt-5 border-t border-border">
           <h2 className="text-base font-semibold text-foreground mb-2 flex items-center gap-2">
             <Lock className="w-4 h-4 text-info" />
-            3. Buyer Confidentiality &amp; Local-First Tool Privacy
+            3. Buyer Confidentiality, Optional NDA &amp; 30-Day Auto-Deletion
           </h2>
           <p>
             When you submit a supplier verification request, your identity, brand name, order
             volume, and uploaded quotes are kept strictly confidential and are{' '}
             <strong className="text-foreground">never disclosed</strong> to the subject supplier or
-            any third party.
+            any third party. Standard Mutual NDAs are executed on request before you transmit
+            sensitive Proforma Invoices or product specifications.
           </p>
           <p className="mt-2">
-            Interactive tools on SinoDossier—including the 60-Second Pre-Wire Risk Self-Check and
-            ROAS/FX calculators—run 100% locally in your web browser. We do not store your pricing,
-            margin, or supplier checklist inputs on our servers.
+            <strong className="text-foreground">30-Day Document Auto-Deletion:</strong> All
+            client-uploaded invoices, licenses, and commercial quotes are permanently deleted 30
+            days after dossier delivery—or immediately upon written request to{' '}
+            <a
+              href={`mailto:${SITE_CONFIG.contactEmail}`}
+              className="text-foreground hover:text-primary underline"
+            >
+              {SITE_CONFIG.contactEmail}
+            </a>
+            . Interactive tools (60-Second Risk Check &amp; 18-Digit USCC Decoder) run 100% locally
+            in your browser with zero server storage.
           </p>
         </section>
 

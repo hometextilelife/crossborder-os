@@ -20,6 +20,7 @@ const expectedDownloads = [
   'clickup-crossborder-ops-template.csv',
   'sample-supplier-verification-report-redacted.md',
   'SinoDossier-Sample-Verification-Dossier-Redacted.pdf',
+  'SinoDossier-Sample-Medical-Device-OEM-Redacted.pdf',
 ];
 
 let validFiles = 0;

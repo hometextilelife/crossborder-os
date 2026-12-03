@@ -113,9 +113,11 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
           </h1>
 
           <p className="mt-4 text-base md:text-lg text-secondary-foreground leading-relaxed max-w-2xl mx-auto font-normal">
-            SinoDossier helps overseas DTC brands, Amazon FBA sellers, and SMB importers
-            independently verify Chinese corporate registries, linked parent plants, PI bank
-            beneficiaries, and 3-year judicial records—then monitor ongoing risk after you order.
+            <strong className="text-foreground font-semibold">
+              We don’t just flag trading companies—we trace parent factories.
+            </strong>{' '}
+            SinoDossier verifies Chinese corporate registries, linked manufacturing plants, PI bank
+            beneficiaries, and 3-year judicial records before you wire $10k–$200k+.
           </p>
 
           {/* INSTANT SUPPLIER LOOKUP HOOK (550+ Public Exporters + Unmatched Verify-First Fallback) */}
@@ -587,11 +589,11 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
           </div>
         </section>
 
-        {/* SECTION 5: TWO-STAGE SERVICE PRICING + CORPORATE BILLING / INVOICE STRIP */}
+        {/* SECTION 5: THREE-TIER SERVICE PRICING + CORPORATE BILLING / INVOICE STRIP */}
         <section>
           <div className="mb-6">
             <h2 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight">
-              Start With One Supplier Verification. Add Monitoring Only After You Order.
+              Start With One Supplier Dossier. Add Lightweight Annual Watch Only After You Order.
             </h2>
             <p className="text-sm text-muted-foreground mt-1">
               No long-term lock-in, no hidden sourcing markups. Verify first, pay only when entity
@@ -599,37 +601,36 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            {/* Tier 1: Single Verification */}
             <div className="dir-card p-6 border-ring flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <span className="px-2 py-0.5 rounded-sm bg-accent border border-ring text-primary text-[11px] font-semibold">
-                    Step 1 · Pilot Cohort (Cap 5/wk)
+                    Step 1 · Pilot (Cap 5/wk)
                   </span>
-                  <span className="text-xs font-mono text-muted-foreground">48–72h delivery</span>
+                  <span className="text-xs font-mono text-muted-foreground">48–72h</span>
                 </div>
                 <h3 className="text-lg font-semibold text-foreground mb-1">
-                  Single Supplier Verification Dossier
+                  Single Verification Dossier
                 </h3>
                 <div className="flex items-baseline gap-2 mb-4">
                   <span className="text-3xl font-bold font-mono text-foreground">$299</span>
                   <span className="text-sm text-muted-foreground line-through font-mono">$499</span>
-                  <span className="text-xs text-muted-foreground">/ one-time per supplier</span>
+                  <span className="text-xs text-muted-foreground">/ one-time</span>
                 </div>
-                <ul className="space-y-2 text-xs sm:text-sm text-secondary-foreground mb-6">
+                <ul className="space-y-2 text-xs sm:text-[13px] text-secondary-foreground mb-6">
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
-                    <span>Official Chinese corporate, capital, scope &amp; parent-plant linkage</span>
+                    <span>Chinese corporate, capital, scope &amp; parent-plant penetration</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
-                    <span>
-                      Pre-wire PI beneficiary alignment + 3-year court &amp; enforcement screening
-                    </span>
+                    <span>Pre-wire PI beneficiary check + 3-year court &amp; enforcement screen</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
-                    <span>3-file Evidence Pack + 2–3 publicly verifiable backup factories</span>
+                    <span>3-file Evidence Pack + 2–3 verified cluster backup factories</span>
                   </li>
                 </ul>
               </div>
@@ -646,31 +647,71 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
               </button>
             </div>
 
+            {/* Tier 2: Low-Friction Annual Core-Supplier Watch */}
+            <div className="dir-card p-6 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span className="px-2 py-0.5 rounded-sm bg-emerald-500/15 border border-emerald-500/35 text-trend-green text-[11px] font-semibold">
+                    Best for SMB Importers
+                  </span>
+                  <span className="text-xs font-mono text-muted-foreground">1–3 Factories</span>
+                </div>
+                <h3 className="text-lg font-semibold text-foreground mb-1">
+                  Annual Core-Supplier Watch
+                </h3>
+                <div className="flex items-baseline gap-2 mb-4">
+                  <span className="text-3xl font-bold font-mono text-foreground">$249</span>
+                  <span className="text-xs text-muted-foreground">/ year (up to 3 suppliers)</span>
+                </div>
+                <ul className="space-y-2 text-xs sm:text-[13px] text-secondary-foreground mb-6">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+                    <span>Ideal for brands onboarding 1–3 core Chinese factories per year</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+                    <span>Alerts on legal-rep changes, equity pledges &amp; new enforcements</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+                    <span>Quarterly health summary before you wire repeat seasonal POs</span>
+                  </li>
+                </ul>
+              </div>
+
+              <button
+                onClick={() => navigate('/supplier-verification')}
+                className="w-full h-10 rounded-md border border-border bg-background hover:bg-accent hover:border-ring text-foreground text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+              >
+                Add Annual Watch ($249/yr)
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Tier 3: Enterprise Portfolio Monitoring */}
             <div className="dir-card p-6 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <span className="px-2 py-0.5 rounded-sm bg-secondary border border-border text-secondary-foreground text-[11px] font-medium">
-                    Step 2 · Post-Order Retention
+                    Enterprise · Active Supply Base
                   </span>
-                  <span className="text-xs font-mono text-muted-foreground">Cancel anytime</span>
+                  <span className="text-xs font-mono text-muted-foreground">5–15 Factories</span>
                 </div>
                 <h3 className="text-lg font-semibold text-foreground mb-1">
-                  Ongoing Supply Chain Risk Monitoring
+                  Enterprise Portfolio Monitor
                 </h3>
                 <div className="flex items-baseline gap-2 mb-4">
                   <span className="text-3xl font-bold font-mono text-foreground">$199</span>
-                  <span className="text-xs text-muted-foreground">
-                    – $499 / month (3 to 10 core suppliers)
-                  </span>
+                  <span className="text-xs text-muted-foreground">– $499 / month</span>
                 </div>
-                <ul className="space-y-2 text-xs sm:text-sm text-secondary-foreground mb-6">
+                <ul className="space-y-2 text-xs sm:text-[13px] text-secondary-foreground mb-6">
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                    <span>Monthly digest + prompt alerts on major legal-rep &amp; equity shifts</span>
+                    <span>Monthly portfolio digest + prompt alerts across 5–15 suppliers</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                    <span>Continuous watch for new contract lawsuits, enforcements &amp; flags</span>
+                    <span>Continuous watch for contract lawsuits, tax &amp; abnormal flags</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
@@ -683,7 +724,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                 onClick={() => navigate('/supplier-verification')}
                 className="w-full h-10 rounded-md border border-border bg-background hover:bg-accent hover:border-ring text-foreground text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
-                Learn How Monitoring Works
+                Request Enterprise Scope
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>

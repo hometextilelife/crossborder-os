@@ -63,13 +63,16 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   // Pilot intake form state
-  const [plan, setPlan] = useState<'pilot-single' | 'pilot-plus-monitoring'>('pilot-single');
+  const [plan, setPlan] = useState<'pilot-single' | 'annual-watch' | 'pilot-plus-monitoring'>(
+    'pilot-single'
+  );
   const [workEmail, setWorkEmail] = useState('');
   const [supplierName, setSupplierName] = useState(prefillSupplier || '');
   const [supplierUrl, setSupplierUrl] = useState('');
   const [orderRange, setOrderRange] = useState('$10k – $30k USD');
   const [primaryConcern, setPrimaryConcern] = useState('Factory vs. trading company');
   const [notes, setNotes] = useState('');
+  const [requestNda, setRequestNda] = useState(false);
   const [agreedTerms, setAgreedTerms] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -111,7 +114,7 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
           supplierUrl: supplierUrl.trim(),
           orderRange,
           primaryConcern,
-          notes: notes.trim(),
+          notes: `${requestNda ? '[MUTUAL NDA REQUESTED BEFORE SHARING PI]\n' : ''}${notes.trim()}`,
           source: 'supplier-verification-page',
         }),
       });
@@ -362,15 +365,26 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                 shareholder cross-checking uncovered its real Yongkang parent plant.
               </p>
             </div>
-            <a
-              href="/downloads/SinoDossier-Sample-Verification-Dossier-Redacted.pdf"
-              download
-              data-placement="verification-sample-download"
-              className="h-9 px-3.5 rounded-md border border-border bg-card hover:border-ring text-xs font-medium text-foreground inline-flex items-center gap-1.5 transition-colors self-start sm:self-auto shrink-0"
-            >
-              <Download className="w-3.5 h-3.5 text-primary" />
-              Download 4-Page Redacted Sample (PDF)
-            </a>
+            <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto shrink-0">
+              <a
+                href="/downloads/SinoDossier-Sample-Verification-Dossier-Redacted.pdf"
+                download
+                data-placement="verification-sample-download"
+                className="h-9 px-3.5 rounded-md border border-border bg-card hover:border-ring text-xs font-medium text-foreground inline-flex items-center gap-1.5 transition-colors"
+              >
+                <Download className="w-3.5 h-3.5 text-primary" />
+                Drinkware Sample (4p PDF)
+              </a>
+              <a
+                href="/downloads/SinoDossier-Sample-Medical-Device-OEM-Redacted.pdf"
+                download
+                data-placement="verification-medical-sample-download"
+                className="h-9 px-3.5 rounded-md border border-border bg-card hover:border-ring text-xs font-medium text-foreground inline-flex items-center gap-1.5 transition-colors"
+              >
+                <Download className="w-3.5 h-3.5 text-trend-green" />
+                Medical/FDA OEM Sample (2p PDF)
+              </a>
+            </div>
           </div>
 
           <div className="dir-card overflow-hidden">
@@ -767,63 +781,52 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
           </div>
         </section>
 
-        {/* SECTION 3: SIMPLE 2-TIER PRICING */}
+        {/* SECTION 3: SIMPLE 3-TIER PRICING */}
         <section>
           <div className="mb-6">
             <h2 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight">
               Simple, Transparent Pricing (Pilot Cohort)
             </h2>
             <p className="text-sm text-muted-foreground mt-1">
-              Start with a single supplier verification. Upgrade to ongoing risk monitoring only if
-              you place bulk production orders.
+              Start with one verification dossier. Add our low-friction Annual Core-Supplier Watch
+              ($249/yr) or Enterprise Monitoring only when you place bulk orders.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
             {/* Tier 1: Single Verification */}
             <div className="dir-card p-6 border-ring flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <span className="px-2 py-0.5 rounded-sm bg-accent border border-ring text-primary text-[11px] font-semibold">
-                    V1 Pilot · Cap 5 Dossiers/Week
+                    V1 Pilot · Cap 5/Week
                   </span>
-                  <span className="text-xs text-muted-foreground font-mono">48–72h turnaround</span>
+                  <span className="text-xs text-muted-foreground font-mono">48–72h</span>
                 </div>
                 <h3 className="text-lg font-semibold text-foreground mb-1">
-                  Single Supplier Verification Report
+                  Single Verification Dossier
                 </h3>
                 <div className="flex items-baseline gap-2 mb-4">
                   <span className="text-3xl font-bold font-mono text-foreground">$299</span>
                   <span className="text-sm text-muted-foreground line-through font-mono">$499</span>
-                  <span className="text-xs text-muted-foreground">/ one-time per supplier</span>
+                  <span className="text-xs text-muted-foreground">/ one-time</span>
                 </div>
-                <ul className="space-y-2.5 text-xs sm:text-sm text-secondary-foreground mb-6">
+                <ul className="space-y-2.5 text-xs sm:text-[13px] text-secondary-foreground mb-6">
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
-                    <span>Full Chinese registry, scope, capital &amp; address verification</span>
+                    <span>Full Chinese registry, scope, capital &amp; parent-plant linkage</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
-                    <span>Shareholder &amp; linked manufacturing plant investigation</span>
+                    <span>PI bank beneficiary alignment + 3-year judicial screening</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
-                    <span>3-year court, enforcement &amp; abnormal-operations check</span>
+                    <span>3-file Evidence Pack (PDF + screenshots + EN/CN scripts)</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
-                    <span>Certificate &amp; Proforma Invoice bank-name consistency check</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
-                    <span>
-                      3-file Evidence Pack: PDF report, timestamped screenshots &amp; EN/CN outreach
-                      scripts
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
-                    <span>Custom pre-wire checklist + 2–3 publicly verifiable backup factories</span>
+                    <span>Custom pre-wire checklist + 2–3 verified backup factories</span>
                   </li>
                 </ul>
               </div>
@@ -836,57 +839,93 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                 }}
                 className="w-full h-10 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-opacity btn-primary-peach"
               >
-                Request $299 Pilot Verification
+                Request $299 Pilot Dossier
                 <ArrowRight className="w-4 h-4" />
               </a>
             </div>
 
-            {/* Tier 2: Ongoing Monitoring */}
+            {/* Tier 2: Low-Friction Annual Core-Supplier Watch */}
+            <div className="dir-card p-6 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span className="px-2 py-0.5 rounded-sm bg-emerald-500/15 border border-emerald-500/35 text-trend-green text-[11px] font-semibold">
+                    Low-Friction Retention
+                  </span>
+                  <span className="text-xs text-muted-foreground font-mono">1–3 Suppliers</span>
+                </div>
+                <h3 className="text-lg font-semibold text-foreground mb-1">
+                  Annual Core-Supplier Watch
+                </h3>
+                <div className="flex items-baseline gap-2 mb-4">
+                  <span className="text-3xl font-bold font-mono text-foreground">$249</span>
+                  <span className="text-xs text-muted-foreground">/ year (up to 3 factories)</span>
+                </div>
+                <ul className="space-y-2.5 text-xs sm:text-[13px] text-secondary-foreground mb-6">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+                    <span>Built for SMB brands managing 1–3 core Chinese factories</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+                    <span>Email alerts on legal-rep shifts, equity transfers &amp; pledges</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+                    <span>Tracks new contract lawsuits &amp; court enforcement orders</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+                    <span>Quarterly pre-reorder health snapshot before seasonal POs</span>
+                  </li>
+                </ul>
+              </div>
+
+              <a
+                href="#request-pilot"
+                onClick={() => {
+                  setPlan('annual-watch');
+                  trackEvent('verification_tier_select', { tier: 'annual-watch' });
+                }}
+                className="w-full h-10 rounded-md border border-border bg-background hover:bg-accent hover:border-ring text-foreground text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
+              >
+                Add $249/yr Annual Watch
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            </div>
+
+            {/* Tier 3: Enterprise Ongoing Monitoring */}
             <div className="dir-card p-6 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <span className="px-2 py-0.5 rounded-sm bg-secondary border border-border text-secondary-foreground text-[11px] font-medium">
-                    Post-Verification Add-On
+                    Enterprise Portfolio
                   </span>
-                  <span className="text-xs text-muted-foreground font-mono">Cancel anytime</span>
+                  <span className="text-xs text-muted-foreground font-mono">5–15 Suppliers</span>
                 </div>
                 <h3 className="text-lg font-semibold text-foreground mb-1">
-                  Ongoing Supply Chain Risk Monitoring
+                  Enterprise Risk Monitoring
                 </h3>
                 <div className="flex items-baseline gap-2 mb-4">
                   <span className="text-3xl font-bold font-mono text-foreground">$199</span>
-                  <span className="text-xs text-muted-foreground">
-                    – $499 / month (3 to 10 suppliers)
-                  </span>
+                  <span className="text-xs text-muted-foreground">– $499 / month</span>
                 </div>
-                <ul className="space-y-2.5 text-xs sm:text-sm text-secondary-foreground mb-6">
+                <ul className="space-y-2.5 text-xs sm:text-[13px] text-secondary-foreground mb-6">
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                    <span>
-                      Monthly digest + prompt email alerts on material public-record changes
-                    </span>
+                    <span>Monthly digest + prompt alerts across 5–15 active factories</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                    <span>
-                      Tracks legal representative changes, major equity transfers &amp; pledges
-                    </span>
+                    <span>Tracks lawsuits, enforcements, tax &amp; abnormal flags</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                    <span>Monitors new contract lawsuits, active enforcements &amp; tax flags</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                    <span>
-                      Refreshes 1–2 alternative backup plants whenever a core supplier shows risk
-                    </span>
+                    <span>Refreshes 1–2 backup plants if a core factory shows distress</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <AlertCircle className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
                     <span className="text-muted-foreground">
-                      Best-effort timely monitoring based on public registry updates (no guaranteed
-                      fixed-hour SLA)
+                      Best-effort monitoring from public registries (no fixed-hour SLA)
                     </span>
                   </li>
                 </ul>
@@ -972,14 +1011,26 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
               </li>
             </ol>
 
-            <div className="p-4 rounded-md bg-card border border-border text-xs text-muted-foreground space-y-1.5">
+            <div className="p-4 rounded-md bg-card border border-border text-xs text-muted-foreground space-y-2">
               <div className="font-medium text-foreground flex items-center gap-1.5">
-                <Lock className="w-3.5 h-3.5 text-trend-green" /> Confidentiality Guarantee
+                <Lock className="w-3.5 h-3.5 text-trend-green" /> Confidentiality, Mutual NDA &amp;
+                30-Day Auto-Deletion
               </div>
               <p className="leading-relaxed">
-                Your supplier names, quotes, and product files are strictly confidential, never
-                shared with other buyers or suppliers, and never used to train external AI models.
+                Your supplier names, Proforma Invoices, bank details, and product specs are never
+                shared with any supplier or third party and never used to train external AI models.
               </p>
+              <ul className="space-y-1 text-[11px] text-secondary-foreground pt-1 border-t border-border/70">
+                <li>
+                  • <strong className="text-foreground">Optional Mutual NDA:</strong> Standard
+                  mutual NDA signed before you share quotes or POs upon request.
+                </li>
+                <li>
+                  • <strong className="text-foreground">30-Day Auto-Deletion:</strong> All
+                  client-submitted documents are permanently purged 30 days after dossier delivery
+                  (or immediately on request).
+                </li>
+              </ul>
             </div>
           </div>
 
@@ -1041,13 +1092,21 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                     <select
                       value={plan}
                       onChange={(e) =>
-                        setPlan(e.target.value as 'pilot-single' | 'pilot-plus-monitoring')
+                        setPlan(
+                          e.target.value as
+                            | 'pilot-single'
+                            | 'annual-watch'
+                            | 'pilot-plus-monitoring'
+                        )
                       }
                       className="w-full h-9 px-3 rounded-md border border-border bg-background text-xs sm:text-sm text-foreground"
                     >
                       <option value="pilot-single">Single Pilot Verification ($299)</option>
+                      <option value="annual-watch">
+                        Pilot ($299) + Annual Core-Supplier Watch ($249/yr · 1–3 factories)
+                      </option>
                       <option value="pilot-plus-monitoring">
-                        Pilot ($299) + Monitoring Waitlist ($199/mo)
+                        Pilot ($299) + Enterprise Monitoring ($199–$499/mo)
                       </option>
                     </select>
                   </div>
@@ -1154,20 +1213,35 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                   />
                 </div>
 
-                <label className="flex items-start gap-2 text-xs text-muted-foreground cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={agreedTerms}
-                    onChange={(e) => setAgreedTerms(e.target.checked)}
-                    required
-                    className="mt-0.5"
-                  />
-                  <span>
-                    I understand this report provides public-record commercial due-diligence
-                    reference (not legal advice or physical QC), and that no payment is charged
-                    until traceability is confirmed.
-                  </span>
-                </label>
+                <div className="space-y-2.5">
+                  <label className="flex items-start gap-2 text-xs text-secondary-foreground cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={requestNda}
+                      onChange={(e) => setRequestNda(e.target.checked)}
+                      className="mt-0.5"
+                    />
+                    <span>
+                      <strong className="text-foreground">Optional Mutual NDA:</strong> Please send
+                      your signed standard Mutual NDA before I share our Proforma Invoice or quotes.
+                    </span>
+                  </label>
+
+                  <label className="flex items-start gap-2 text-xs text-muted-foreground cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={agreedTerms}
+                      onChange={(e) => setAgreedTerms(e.target.checked)}
+                      required
+                      className="mt-0.5"
+                    />
+                    <span>
+                      I understand this report provides public-record commercial due-diligence
+                      reference (not legal advice or physical QC), and that no payment is charged
+                      until traceability is confirmed.
+                    </span>
+                  </label>
+                </div>
 
                 <div className="flex flex-wrap items-center gap-2.5 pt-1">
                   <button

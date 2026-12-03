@@ -4,6 +4,7 @@ import {
   Building2,
   Cpu,
   Database,
+  Download,
   Globe2,
   Lock,
   MapPin,
@@ -123,6 +124,26 @@ export const SuppliersDirectoryPage: React.FC<SuppliersDirectoryPageProps> = ({
                 ? 'Explora fabricantes chinos en registros oficiales de EE. UU. (openFDA), Unión Europea (EUDAMED) y Brasil (ANVISA + ANATEL electrónica y solar). Verifica el registro empresarial chino real antes de transferir tu depósito.'
                 : 'Search Chinese medical, beauty-tech, smart electronics, IoT, and solar inverter manufacturers registered across US openFDA, European Commission EUDAMED, and Brazil ANVISA/ANATEL public databases—then order a $299 human-verified domestic Chinese registry dossier before wiring a deposit.'}
             </p>
+
+            <div className="mt-5 flex flex-wrap items-center gap-2.5">
+              <a
+                href="/downloads/SinoDossier-Sample-Medical-Device-OEM-Redacted.pdf"
+                download
+                className="h-9 px-3.5 rounded-md border border-ring/80 bg-card hover:bg-accent text-xs font-medium text-foreground inline-flex items-center gap-1.5 transition-colors"
+              >
+                <Download className="w-3.5 h-3.5 text-primary" />
+                Download Regulated Medical / Beauty OEM Sample (PDF)
+              </a>
+              <button
+                type="button"
+                onClick={() => navigate('/supplier-verification')}
+                className="h-9 px-3.5 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs font-medium inline-flex items-center gap-1.5 transition-opacity cursor-pointer btn-primary-peach"
+              >
+                <ShieldCheck className="w-3.5 h-3.5" />
+                Verify Any Listed Factory ($299)
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
 
           {/* KPI STRIP */}

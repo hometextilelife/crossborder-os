@@ -12,6 +12,7 @@ import { CalculatorsPage } from './pages/CalculatorsPage';
 import { SkillGeneratorPage } from './pages/SkillGeneratorPage';
 import { StackQuizPage } from './pages/StackQuizPage';
 import { SupplierRiskCheckPage } from './pages/SupplierRiskCheckPage';
+import { UsccDecoderPage } from './pages/UsccDecoderPage';
 import {
   SupplierVerificationPage,
   SUPPLIER_VERIFICATION_FAQS,
@@ -215,6 +216,12 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     title: 'Free China Supplier Pre-Wire Risk Self-Check (8 Checks) | SinoDossier',
     description:
       'Score your Chinese supplier across 8 practical pre-wire checks before sending a deposit: license verification, factory vs. trading entity, SWIFT match & QC terms.',
+    schemaType: 'SoftwareApplication',
+  },
+  '/tools/uscc-decoder': {
+    title: 'Free China 18-Digit USCC Business License Decoder & PI Bank Check | SinoDossier',
+    description:
+      'Decode any 18-digit Chinese Unified Social Credit Code (GB 32100-2015 checksum, corporate vs. sole proprietorship, registered city cluster) and screen PI wire beneficiaries locally.',
     schemaType: 'SoftwareApplication',
   },
   '/supplier-verification': {
@@ -593,6 +600,9 @@ export function App({ initialPath }: AppProps = {}) {
           {currentRoute === '/tools/stack-quiz' && <StackQuizPage navigate={navigate} />}
           {currentRoute === '/tools/supplier-risk-check' && (
             <SupplierRiskCheckPage navigate={navigate} />
+          )}
+          {currentRoute === '/tools/uscc-decoder' && (
+            <UsccDecoderPage navigate={navigate} onVerifySupplier={handleVerifySupplier} />
           )}
           {currentRoute === '/supplier-verification' && (
             <SupplierVerificationPage navigate={navigate} prefillSupplier={prefillSupplier} />

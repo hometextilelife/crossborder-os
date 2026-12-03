@@ -43,6 +43,7 @@ export type RoutePath =
   | '/tools/skill-generator'
   | '/tools/stack-quiz'
   | '/tools/supplier-risk-check'
+  | '/tools/uscc-decoder'
   | '/supplier-verification'
   | '/suppliers'
   | `/suppliers/${string}`
@@ -130,6 +131,17 @@ export const Navbar: React.FC<NavbarProps> = ({
               }`}
             >
               Risk Check
+            </button>
+
+            <button
+              onClick={() => handleNav('/tools/uscc-decoder')}
+              className={`py-1.5 text-[13.5px] whitespace-nowrap transition-colors cursor-pointer ${
+                currentPath === '/tools/uscc-decoder'
+                  ? 'text-foreground font-medium'
+                  : 'text-muted-foreground hover:text-foreground'
+              }`}
+            >
+              USCC Decoder
             </button>
 
             <button
@@ -232,6 +244,12 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="w-full text-left px-2.5 py-2 rounded-md text-xs font-medium text-foreground hover:bg-accent flex items-center gap-2 cursor-pointer"
             >
               <Globe2 className="w-3.5 h-3.5 text-trend-green" /> Public Exporter Directory (550+)
+            </button>
+            <button
+              onClick={() => handleNav('/tools/uscc-decoder')}
+              className="w-full text-left px-2.5 py-2 rounded-md text-xs font-medium text-foreground hover:bg-accent flex items-center gap-2 cursor-pointer"
+            >
+              <ClipboardCheck className="w-3.5 h-3.5 text-primary" /> 18-Digit USCC License Decoder
             </button>
             <button
               onClick={() => handleNav('/guides')}

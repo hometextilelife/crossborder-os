@@ -24,9 +24,14 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
               supply chain risk monitoring for overseas DTC brands, Amazon FBA sellers, and SMB
               importers.
             </p>
-            <div className="mt-4 inline-flex items-center gap-2 text-xs text-secondary-foreground bg-card border border-border px-2.5 py-1 rounded-md">
-              <ShieldCheck className="w-3.5 h-3.5 text-success-text shrink-0" />
-              <span>100% Buyer-Funded · Zero Factory Commissions</span>
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <div className="inline-flex items-center gap-2 text-xs text-secondary-foreground bg-card border border-border px-2.5 py-1 rounded-md">
+                <ShieldCheck className="w-3.5 h-3.5 text-success-text shrink-0" />
+                <span>100% Buyer-Funded · Zero Factory Commissions</span>
+              </div>
+              <div className="inline-flex items-center gap-1.5 text-[11px] text-muted-foreground bg-card border border-border px-2.5 py-1 rounded-md">
+                <span>Optional Mutual NDA · 30-Day Document Auto-Deletion</span>
+              </div>
             </div>
           </div>
 
@@ -56,6 +61,14 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
                   className="hover:text-foreground transition-colors cursor-pointer text-left"
                 >
                   Free 60s Risk Self-Check
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => navigate('/tools/uscc-decoder')}
+                  className="hover:text-foreground transition-colors cursor-pointer text-left"
+                >
+                  18-Digit USCC License Decoder
                 </button>
               </li>
               <li>
