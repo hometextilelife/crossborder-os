@@ -22,10 +22,17 @@ interface GuidesPageProps {
   navigate: (path: RoutePath) => void;
 }
 
+const DUE_DILIGENCE_GUIDE_SLUGS = new Set([
+  'verify-chinese-supplier-before-wiring-deposit',
+  'alibaba-verified-supplier-limits-due-diligence',
+  'five-china-supplier-red-flags-before-deposit',
+]);
+
 export const GuidesPage: React.FC<GuidesPageProps> = ({ slug, navigate }) => {
   const { t } = useI18n();
-  const [filter, setFilter] = useState<'all' | 'how-to' | 'best-of'>('all');
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  const dueDiligenceGuides = GUIDES.filter((g) => DUE_DILIGENCE_GUIDE_SLUGS.has(g.slug));
 
   const article: GuideArticle | undefined = slug
     ? GUIDES.find((g) => g.slug === slug)
@@ -33,51 +40,25 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({ slug, navigate }) => {
 
   // --- Directory Index (/guides) ---
   if (!article) {
-    const list = filter === 'all' ? GUIDES : GUIDES.filter((g) => g.kind === filter);
     return (
       <div className="max-w-[1088px] mx-auto px-4 sm:px-6 py-12">
-        <div className="mb-8">
+        <div className="mb-8 max-w-2xl">
           <div className="inline-flex items-center gap-2 text-xs font-medium text-secondary-foreground bg-card border border-border px-2.5 py-1 rounded-sm mb-3">
             <BookOpen className="w-3.5 h-3.5 text-primary" />
-            Step-by-Step How-To Tutorials &amp; 2026 Tested Roundups
+            Pre-Wire Due-Diligence Playbooks
           </div>
           <h1 className="text-3xl sm:text-4xl font-semibold text-foreground tracking-tight mb-2">
-            Cross-Border AI Guides &amp; Best-Of Stacks
+            China Supplier Due-Diligence Guides
           </h1>
-          <p className="text-secondary-foreground max-w-2xl text-sm sm:text-base">
-            Practical, zero-fluff tutorials on self-hosting n8n, connecting Notion to Shopify,
-            eliminating bank FX spreads, and choosing the leanest tools for 2026.
+          <p className="text-secondary-foreground text-sm sm:text-base leading-relaxed">
+            Practical, primary-source playbooks written for DTC founders, Amazon FBA sellers, and
+            SMB importers vetting Chinese factories, shareholder linkages, and Proforma Invoice
+            beneficiaries before wiring deposits.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 mb-6">
-          {[
-            { id: 'all', label: `All Guides (${GUIDES.length})` },
-            {
-              id: 'how-to',
-              label: `How-To Tutorials (${GUIDES.filter((g) => g.kind === 'how-to').length})`,
-            },
-            {
-              id: 'best-of',
-              label: `2026 Best-Of Lists (${GUIDES.filter((g) => g.kind === 'best-of').length})`,
-            },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setFilter(tab.id as 'all' | 'how-to' | 'best-of')}
-              className={`h-8 px-3 rounded-md text-xs font-medium border transition-colors cursor-pointer ${
-                filter === tab.id
-                  ? 'bg-accent border-ring text-foreground'
-                  : 'bg-background border-border text-muted-foreground hover:text-foreground hover:bg-card'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {list.map((g) => (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {dueDiligenceGuides.map((g) => (
             <button
               key={g.slug}
               onClick={() => navigate(g.route)}
@@ -105,6 +86,25 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({ slug, navigate }) => {
             </button>
           ))}
         </div>
+
+        <div className="mt-10 dir-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div className="text-sm font-semibold text-foreground">
+              Need an independent dossier on a specific Chinese supplier?
+            </div>
+            <p className="text-xs text-secondary-foreground mt-1">
+              Submit your supplier name for a free 2–4 hour Chinese registry traceability check
+              before paying $299.
+            </p>
+          </div>
+          <button
+            onClick={() => navigate('/supplier-verification')}
+            className="h-9 px-4 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs font-medium inline-flex items-center gap-1.5 transition-opacity cursor-pointer shrink-0 btn-primary-peach"
+          >
+            Request Pilot Verification ($299)
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
       </div>
     );
   }
@@ -113,7 +113,7 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({ slug, navigate }) => {
   const featuredTools = article.featuredToolIds
     .map((id) => AFFILIATE_TOOLS[id])
     .filter(Boolean);
-  const moreGuides = GUIDES.filter((g) => g.slug !== article.slug).slice(0, 3);
+  const moreGuides = dueDiligenceGuides.filter((g) => g.slug !== article.slug).slice(0, 3);
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">

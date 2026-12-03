@@ -70,9 +70,9 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     faqs: OPS_FINANCE_FAQS,
   },
   '/guides': {
-    title: 'Cross-Border AI Guides, Tutorials & 2026 Best-Of Stacks | SinoDossier',
+    title: 'China Supplier Due-Diligence Guides & Pre-Wire Playbooks | SinoDossier',
     description:
-      'Step-by-step tutorials on self-hosting n8n on $4.99 VPS, connecting Notion to Shopify, saving 3% FX fees with Wise, and choosing 2026 ecommerce AI stacks.',
+      'Step-by-step playbooks on verifying Chinese suppliers before wiring a deposit, spotting Alibaba badge limits, and checking Proforma Invoice beneficiaries.',
   },
   '/guides/self-host-n8n-hostinger-vps': {
     title: GUIDES[0].seoTitle,
@@ -568,7 +568,9 @@ export function App({ initialPath }: AppProps = {}) {
         />
 
         <main className="flex-1">
-          {currentRoute === '/' && <HomePage navigate={navigate} />}
+          {currentRoute === '/' && (
+            <HomePage navigate={navigate} onVerifySupplier={handleVerifySupplier} />
+          )}
           {currentRoute === '/blueprints/notion-ecom-radar-agent' && (
             <RadarBlueprintPage navigate={navigate} />
           )}
@@ -645,6 +647,7 @@ export function App({ initialPath }: AppProps = {}) {
           open={searchOpen}
           onClose={() => setSearchOpen(false)}
           navigate={navigate}
+          onVerifySupplier={handleVerifySupplier}
         />
       </div>
     </I18nProvider>

@@ -7,13 +7,16 @@ import {
   ChevronDown,
   ClipboardCheck,
   Clock,
+  CreditCard,
   Download,
   FileSearch,
   FileText,
   FolderArchive,
+  Landmark,
   Languages,
   Lock,
   Mail,
+  Receipt,
   Scale,
   Send,
   ShieldAlert,
@@ -277,11 +280,15 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+                  <Landmark className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                   <span>
-                    <strong className="text-foreground">Certificates &amp; PI Cross-Check:</strong>{' '}
-                    Matching certificate holder names and beneficiary bank account names against the
-                    verified contracting entity.
+                    <strong className="text-foreground">
+                      Pre-Wire PI &amp; Beneficiary Alignment Check:
+                    </strong>{' '}
+                    Cross-checking whether your Proforma Invoice beneficiary (mainland corporate or
+                    Hong Kong offshore entity) shares verifiable ownership/director linkage with the
+                    contracting Chinese factory—flagging unrelated shell accounts and BEC
+                    bank-switch scams.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
@@ -898,6 +905,26 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
               </a>
             </div>
           </div>
+
+          {/* Corporate Billing & Expense-Ready Invoice Guarantee */}
+          <div className="mt-4 dir-card p-4 sm:px-5 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs text-secondary-foreground">
+            <div className="flex items-start sm:items-center gap-2">
+              <CreditCard className="w-4 h-4 text-primary shrink-0 mt-0.5 sm:mt-0" />
+              <span>
+                <strong className="text-foreground">Corporate Payment Methods:</strong> Corporate
+                Credit Card, Apple Pay, Stripe Invoice &amp; PayPal supported—billed only after free
+                traceability confirmation.
+              </span>
+            </div>
+            <div className="flex items-start sm:items-center gap-2 shrink-0">
+              <Receipt className="w-4 h-4 text-trend-green shrink-0 mt-0.5 sm:mt-0" />
+              <span>
+                <strong className="text-foreground">Expense-Ready Commercial Invoice:</strong>{' '}
+                Issued with your company name, PO/Ref ID &amp;{' '}
+                <em>Commercial Due-Diligence Research</em> line item for company bookkeeping.
+              </span>
+            </div>
+          </div>
         </section>
 
         {/* SECTION 4: VERIFY-FIRST PILOT INTAKE FORM */}
@@ -1097,6 +1124,9 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                     >
                       <option value="Factory vs. trading company">
                         Factory vs. trading company
+                      </option>
+                      <option value="PI bank beneficiary / HK offshore mismatch">
+                        PI bank beneficiary / HK offshore mismatch
                       </option>
                       <option value="Verify before wiring deposit">
                         Verify before wiring deposit
