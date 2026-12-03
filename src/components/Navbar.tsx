@@ -55,6 +55,9 @@ export type RoutePath =
   | '/tools/stack-quiz'
   | '/tools/supplier-risk-check'
   | '/supplier-verification'
+  | '/suppliers'
+  | `/suppliers/${string}`
+  | `/clusters/${string}`
   | '/pro-bundle'
   | '/stack'
   | '/about'
@@ -222,6 +225,17 @@ export const Navbar: React.FC<NavbarProps> = ({
               }`}
             >
               Verification
+            </button>
+
+            <button
+              onClick={() => handleNav('/suppliers')}
+              className={`py-1.5 text-[13.5px] whitespace-nowrap transition-colors cursor-pointer ${
+                currentPath.startsWith('/suppliers') || currentPath.startsWith('/clusters')
+                  ? 'text-foreground font-medium'
+                  : 'text-muted-foreground hover:text-foreground'
+              }`}
+            >
+              Directory
             </button>
 
             <button
@@ -428,6 +442,12 @@ export const Navbar: React.FC<NavbarProps> = ({
               >
                 <ShieldCheck className="w-3.5 h-3.5 text-primary" /> Supplier Verification &amp;
                 Monitoring
+              </button>
+              <button
+                onClick={() => handleNav('/suppliers')}
+                className="w-full text-left px-2.5 py-2 rounded-md text-xs font-medium text-foreground hover:bg-accent flex items-center gap-2 cursor-pointer"
+              >
+                <Globe2 className="w-3.5 h-3.5 text-trend-green" /> Public Supplier Directory (300)
               </button>
               <button
                 onClick={() => handleNav('/guides')}

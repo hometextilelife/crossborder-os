@@ -101,6 +101,13 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
               <ClipboardCheck className="w-4 h-4 text-trend-green" />
               Run Free 60s Risk Check
             </button>
+            <button
+              onClick={() => navigate('/suppliers')}
+              className="h-10 px-4 rounded-md border border-border bg-card hover:bg-accent hover:border-ring text-foreground text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer"
+            >
+              <Building2 className="w-4 h-4 text-primary" />
+              Search 300+ Public Suppliers
+            </button>
           </div>
 
           <div className="mt-4">

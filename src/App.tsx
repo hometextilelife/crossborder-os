@@ -16,6 +16,10 @@ import {
   SupplierVerificationPage,
   SUPPLIER_VERIFICATION_FAQS,
 } from './pages/SupplierVerificationPage';
+import { SuppliersDirectoryPage } from './pages/SuppliersDirectoryPage';
+import { SupplierDetailPage } from './pages/SupplierDetailPage';
+import { ClusterDetailPage } from './pages/ClusterDetailPage';
+import { getClusterBySlug, getSupplierBySlug } from './data/suppliers';
 import { ProBundlePage } from './pages/ProBundlePage';
 import { StackPage } from './pages/StackPage';
 import { AboutPage } from './pages/AboutPage';
@@ -32,11 +36,11 @@ import { BLUEPRINT_I18N, COMPARISON_I18N } from './i18n/content-i18n';
 export interface RouteMeta {
   title: string;
   description: string;
-  schemaType?: 'WebSite' | 'FAQPage' | 'SoftwareApplication';
+  schemaType?: 'WebSite' | 'FAQPage' | 'SoftwareApplication' | 'Organization';
   faqs?: { q: string; a: string }[];
 }
 
-export const ROUTE_META: Record<RoutePath, RouteMeta> = {
+export const ROUTE_META: Record<string, RouteMeta> = {
   '/': {
     title:
       'CrossBorderOS — Independent China Supplier Verification & Supply Chain Risk Monitoring',
@@ -220,6 +224,13 @@ export const ROUTE_META: Record<RoutePath, RouteMeta> = {
     schemaType: 'FAQPage',
     faqs: SUPPLIER_VERIFICATION_FAQS,
   },
+  '/suppliers': {
+    title:
+      'Public China Supplier & Exporter Directory (US FDA · Brazil ANVISA · EU) | CrossBorderOS',
+    description:
+      'Search 300+ publicly registered Chinese manufacturers across US openFDA and Brazil ANVISA open databases. Check cross-market footprints and request $299 domestic Chinese registry verification.',
+    schemaType: 'WebSite',
+  },
   '/pro-bundle': {
     title: 'CrossBorderOS Pro Bundle — 15+ Ecommerce AI Workflows & SKILL.md Pack ($39)',
     description:
@@ -244,14 +255,53 @@ export const ROUTE_META: Record<RoutePath, RouteMeta> = {
 
 export const ALL_ROUTES = Object.keys(ROUTE_META) as RoutePath[];
 
+export function getBaseRouteMeta(route: RoutePath): RouteMeta {
+  if (ROUTE_META[route]) return ROUTE_META[route];
+  if (route.startsWith('/suppliers/')) {
+    const slug = route.replace('/suppliers/', '');
+    const supplier = getSupplierBySlug(slug);
+    if (supplier) {
+      return {
+        title: `${supplier.canonical_name_en} — China Supplier Public Records & Verification | CrossBorderOS`,
+        description: `Inspect official ${supplier.target_markets.join(
+          ' & '
+        )} public compliance records for ${supplier.canonical_name_en}${
+          supplier.city ? ` (${supplier.city}, China)` : ''
+        }. Check naming structure signals and verify Chinese domestic registries before wiring your deposit.`,
+        schemaType: 'Organization',
+      };
+    }
+  }
+  if (route.startsWith('/clusters/')) {
+    const slug = route.replace('/clusters/', '');
+    const cluster = getClusterBySlug(slug);
+    if (cluster) {
+      return {
+        title: `${cluster.name} — Public China Suppliers (${cluster.count}) | CrossBorderOS`,
+        description: `Browse ${cluster.count} publicly registered Chinese exporters in ${cluster.name} across US FDA and Brazil ANVISA open registries.`,
+      };
+    }
+  }
+  return ROUTE_META['/'];
+}
+
 export function resolveBaseRoute(basePath: string): RoutePath | null {
   const lowered = (basePath || '/').toLowerCase();
   const normalized = lowered.length > 1 && lowered.endsWith('/') ? lowered.slice(0, -1) : lowered;
-  return ALL_ROUTES.includes(normalized as RoutePath) ? (normalized as RoutePath) : null;
+  if (ALL_ROUTES.includes(normalized as RoutePath)) return normalized as RoutePath;
+  if (normalized.startsWith('/suppliers/')) {
+    const slug = normalized.replace('/suppliers/', '');
+    if (getSupplierBySlug(slug)) return normalized as RoutePath;
+  }
+  if (normalized.startsWith('/clusters/')) {
+    const slug = normalized.replace('/clusters/', '');
+    if (getClusterBySlug(slug)) return normalized as RoutePath;
+  }
+  return null;
 }
 
 export function getLocalizedMeta(route: RoutePath, locale: Locale): { title: string; description: string } {
-  const base = ROUTE_META[route];
+  const base = getBaseRouteMeta(route);
   if (locale === 'en') return { title: base.title, description: base.description };
 
   const ui = TRANSLATIONS[locale];
@@ -324,6 +374,7 @@ export function App({ initialPath }: AppProps = {}) {
   const [locale, setLocaleState] = useState<Locale>(parsedInitial.locale);
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   const [searchOpen, setSearchOpen] = useState(false);
+  const [prefillSupplier, setPrefillSupplier] = useState<string>('');
   const [currentRoute, setCurrentRoute] = useState<RoutePath | null>(() =>
     resolveBaseRoute(parsedInitial.basePath)
   );
@@ -410,6 +461,18 @@ export function App({ initialPath }: AppProps = {}) {
     setCurrentRoute(path);
   };
 
+  const handleVerifySupplier = (supplierName: string) => {
+    setPrefillSupplier(supplierName);
+    const baseUrl = localizePath('/supplier-verification', locale);
+    const nextUrl = supplierName
+      ? `${baseUrl}?supplier=${encodeURIComponent(supplierName)}`
+      : baseUrl;
+    if (typeof window !== 'undefined') {
+      window.history.pushState({}, '', nextUrl);
+    }
+    setCurrentRoute('/supplier-verification');
+  };
+
   const setLocale = (nextLocale: Locale) => {
     const targetRoute: RoutePath = currentRoute ?? '/';
     const nextUrl = localizePath(targetRoute, nextLocale);
@@ -478,6 +541,16 @@ export function App({ initialPath }: AppProps = {}) {
       ? currentRoute.replace('/guides/', '')
       : undefined;
 
+  const supplierSlug =
+    currentRoute && currentRoute.startsWith('/suppliers/')
+      ? currentRoute.replace('/suppliers/', '')
+      : undefined;
+
+  const clusterSlug =
+    currentRoute && currentRoute.startsWith('/clusters/')
+      ? currentRoute.replace('/clusters/', '')
+      : undefined;
+
   const ui = TRANSLATIONS[locale];
 
   return (
@@ -517,7 +590,27 @@ export function App({ initialPath }: AppProps = {}) {
             <SupplierRiskCheckPage navigate={navigate} />
           )}
           {currentRoute === '/supplier-verification' && (
-            <SupplierVerificationPage navigate={navigate} />
+            <SupplierVerificationPage navigate={navigate} prefillSupplier={prefillSupplier} />
+          )}
+          {currentRoute === '/suppliers' && (
+            <SuppliersDirectoryPage
+              navigate={navigate}
+              onVerifySupplier={handleVerifySupplier}
+            />
+          )}
+          {supplierSlug && (
+            <SupplierDetailPage
+              slug={supplierSlug}
+              navigate={navigate}
+              onVerifySupplier={handleVerifySupplier}
+            />
+          )}
+          {clusterSlug && (
+            <ClusterDetailPage
+              slug={clusterSlug}
+              navigate={navigate}
+              onVerifySupplier={handleVerifySupplier}
+            />
           )}
           {currentRoute === '/pro-bundle' && <ProBundlePage navigate={navigate} />}
           {currentRoute === '/stack' && <StackPage />}

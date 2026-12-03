@@ -50,7 +50,9 @@ export type AnalyticsEventName =
   | 'verification_tier_select'
   | 'supplier_verification_request'
   | 'supplier_risk_checklist_copy'
-  | 'supplier_risk_to_verification_click';
+  | 'supplier_risk_to_verification_click'
+  | 'supplier_profile_verify_click'
+  | 'directory_export_cta_click';
 
 let lastEventKey = '';
 let lastEventTime = 0;

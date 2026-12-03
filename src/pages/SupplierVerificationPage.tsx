@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   AlertCircle,
   ArrowRight,
@@ -26,6 +26,7 @@ import type { RoutePath } from '../components/Navbar';
 
 interface SupplierVerificationPageProps {
   navigate: (path: RoutePath) => void;
+  prefillSupplier?: string;
 }
 
 export const SUPPLIER_VERIFICATION_FAQS: { q: string; a: string }[] = [
@@ -51,14 +52,17 @@ export const SUPPLIER_VERIFICATION_FAQS: { q: string; a: string }[] = [
   },
 ];
 
-export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> = ({ navigate }) => {
+export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> = ({
+  navigate,
+  prefillSupplier,
+}) => {
   const [sampleTab, setSampleTab] = useState<'facts' | 'inference' | 'checklist'>('facts');
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   // Pilot intake form state
   const [plan, setPlan] = useState<'pilot-single' | 'pilot-plus-monitoring'>('pilot-single');
   const [workEmail, setWorkEmail] = useState('');
-  const [supplierName, setSupplierName] = useState('');
+  const [supplierName, setSupplierName] = useState(prefillSupplier || '');
   const [supplierUrl, setSupplierUrl] = useState('');
   const [orderRange, setOrderRange] = useState('$10k – $30k USD');
   const [primaryConcern, setPrimaryConcern] = useState('Factory vs. trading company');
@@ -66,6 +70,22 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
   const [agreedTerms, setAgreedTerms] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    let incoming = (prefillSupplier || '').trim();
+    if (!incoming && typeof window !== 'undefined') {
+      const sp = new URLSearchParams(window.location.search);
+      incoming = (sp.get('supplier') || '').trim();
+    }
+    if (incoming) {
+      setSupplierName(incoming);
+      if (typeof document !== 'undefined') {
+        setTimeout(() => {
+          document.getElementById('request-pilot')?.scrollIntoView({ behavior: 'smooth' });
+        }, 120);
+      }
+    }
+  }, [prefillSupplier]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
