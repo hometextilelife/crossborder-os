@@ -11,6 +11,11 @@ import { ComparePage } from './pages/ComparePage';
 import { CalculatorsPage } from './pages/CalculatorsPage';
 import { SkillGeneratorPage } from './pages/SkillGeneratorPage';
 import { StackQuizPage } from './pages/StackQuizPage';
+import { SupplierRiskCheckPage } from './pages/SupplierRiskCheckPage';
+import {
+  SupplierVerificationPage,
+  SUPPLIER_VERIFICATION_FAQS,
+} from './pages/SupplierVerificationPage';
 import { ProBundlePage } from './pages/ProBundlePage';
 import { StackPage } from './pages/StackPage';
 import { AboutPage } from './pages/AboutPage';
@@ -100,6 +105,24 @@ export const ROUTE_META: Record<RoutePath, RouteMeta> = {
     schemaType: 'FAQPage',
     faqs: GUIDES[5].faqs,
   },
+  '/guides/verify-chinese-supplier-before-wiring-deposit': {
+    title: GUIDES[6].seoTitle,
+    description: GUIDES[6].subheadline,
+    schemaType: 'FAQPage',
+    faqs: GUIDES[6].faqs,
+  },
+  '/guides/alibaba-verified-supplier-limits-due-diligence': {
+    title: GUIDES[7].seoTitle,
+    description: GUIDES[7].subheadline,
+    schemaType: 'FAQPage',
+    faqs: GUIDES[7].faqs,
+  },
+  '/guides/five-china-supplier-red-flags-before-deposit': {
+    title: GUIDES[8].seoTitle,
+    description: GUIDES[8].subheadline,
+    schemaType: 'FAQPage',
+    faqs: GUIDES[8].faqs,
+  },
   '/compare': {
     title: 'Cross-Border & AI Tool Head-to-Head Comparisons (2026) | CrossBorderOS',
     description:
@@ -182,6 +205,19 @@ export const ROUTE_META: Record<RoutePath, RouteMeta> = {
     description:
       'Answer 3 quick questions to get a custom lean 3-layer ecommerce AI tool stack, monthly cost breakdown, and free matching n8n/Make blueprints.',
     schemaType: 'SoftwareApplication',
+  },
+  '/tools/supplier-risk-check': {
+    title: 'Free China Supplier Pre-Wire Risk Self-Check (8 Checks) | CrossBorderOS',
+    description:
+      'Score your Chinese supplier across 8 practical pre-wire checks before sending a deposit: license verification, factory vs. trading entity, SWIFT match & QC terms.',
+    schemaType: 'SoftwareApplication',
+  },
+  '/supplier-verification': {
+    title: 'Independent China Supplier Verification & Supply Chain Monitoring | CrossBorderOS',
+    description:
+      '100% buyer-funded China supplier verification before you wire your deposit: official corporate registry, linked parent plant, 3-year judicial records & redacted sample ($299 pilot).',
+    schemaType: 'FAQPage',
+    faqs: SUPPLIER_VERIFICATION_FAQS,
   },
   '/pro-bundle': {
     title: 'CrossBorderOS Pro Bundle — 15+ Ecommerce AI Workflows & SKILL.md Pack ($39)',
@@ -473,6 +509,12 @@ export function App({ initialPath }: AppProps = {}) {
             <SkillGeneratorPage navigate={navigate} />
           )}
           {currentRoute === '/tools/stack-quiz' && <StackQuizPage navigate={navigate} />}
+          {currentRoute === '/tools/supplier-risk-check' && (
+            <SupplierRiskCheckPage navigate={navigate} />
+          )}
+          {currentRoute === '/supplier-verification' && (
+            <SupplierVerificationPage navigate={navigate} />
+          )}
           {currentRoute === '/pro-bundle' && <ProBundlePage navigate={navigate} />}
           {currentRoute === '/stack' && <StackPage />}
           {currentRoute === '/about' && <AboutPage navigate={navigate} />}

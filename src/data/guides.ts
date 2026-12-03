@@ -309,4 +309,175 @@ docker compose pull && docker compose up -d`,
       },
     ],
   },
+  {
+    slug: 'verify-chinese-supplier-before-wiring-deposit',
+    route: '/guides/verify-chinese-supplier-before-wiring-deposit',
+    kind: 'how-to',
+    badge: 'How-To Guide · Pre-Wire Due Diligence',
+    seoTitle:
+      'How to Verify a Chinese Supplier Before Wiring Your Deposit (Factory vs. Trading Company Guide)',
+    headline:
+      'How to Verify a Chinese Supplier Before Wiring Your Deposit (Factory vs. Export Subsidiary)',
+    subheadline:
+      'A practical, evidence-based due-diligence guide for Shopify brands and Amazon FBA buyers: check Chinese corporate registries, distinguish legitimate factory export arms from blind brokers, and lock in safe payment terms.',
+    readTime: '7 min read',
+    updatedAt: 'Updated 2026',
+    tldr: 'Never rely solely on English trade names or marketplace badges. Collect the supplier’s 18-digit Unified Social Credit Code, inspect statutory business scope and shareholder linkages to parent plants, screen 3-year court enforcement records, and confirm SWIFT beneficiary match before wiring a deposit.',
+    featuredToolIds: ['wise', 'payoneer'],
+    sections: [
+      {
+        heading: '1. Why Marketplace Badges & English Names Are Not Enough',
+        body: 'In China, only the official Chinese legal entity name and 18-digit Unified Social Credit Code are legally binding. Two completely different companies can use nearly identical English names on Alibaba or Proforma Invoices.',
+        bullets: [
+          'Always request a clear photo or scan of the Chinese Business License (营业执照).',
+          'Check whether the registered address sits inside an industrial park/workshop or a commercial office suite.',
+          'Read the statutory Business Scope (经营范围) carefully for explicit "manufacturing / processing" (生产、制造、加工) vs. pure "wholesale / import & export".',
+        ],
+      },
+      {
+        heading: '2. Avoid the "Low Headcount = Fake Factory" Trap',
+        body: 'A common mistake among overseas buyers is immediately dismissing a supplier whose annual report lists only 3–5 social-security employees. Many legitimate Chinese factories set up a dedicated export subsidiary to handle foreign currency settlement and VAT export rebates while manufacturing workers remain registered under the parent factory.',
+        bullets: [
+          'Do not jump to conclusions from single-entity headcount alone—always cross-check common shareholders and legal representatives.',
+          'If the export subsidiary shares controlling ownership with an active domestic plant, ask for a written production confirmation stamped by the plant.',
+          'If no corporate linkage exists, recognize you are negotiating with an independent trading intermediary and price-check against verified industrial-cluster plants.',
+        ],
+      },
+      {
+        heading: '3. Three Pre-Wire Red Flags That Should Pause Your Deposit',
+        body: 'Before wiring $10,000+ via Wise Business or SWIFT, verify three non-negotiable safety checks:',
+        bullets: [
+          'Bank beneficiary mismatch: Never wire to a personal account or an unrelated third-party offshore shell without written bilateral authorization.',
+          'Active court enforcement or dishonest judgment-debtor flags (失信被执行人) inside China’s public judicial registries.',
+          'Refusal to perform a 10-minute uncut live video walkthrough from the exterior factory gate nameplate onto the active production line.',
+        ],
+        recommendedToolIds: ['wise'],
+      },
+    ],
+    relatedBlueprintRoute: '/supplier-verification',
+    relatedBlueprintLabel: 'Order Independent Supplier Verification ($299 Pilot) or View Sample',
+    faqs: [
+      {
+        q: 'Can I run a quick pre-wire check myself before paying for a full dossier?',
+        a: 'Yes. Use our free 60-second China Supplier Pre-Wire Risk Self-Check tool to score your current supplier across 8 practical checks and export a custom pre-wire checklist.',
+      },
+      {
+        q: 'When is independent supplier verification worth $299?',
+        a: 'Whenever your first order or deposit + tooling exceeds $10,000 with an unvisited supplier, confirming real factory linkage and clean judicial records protects far more capital than the cost of a verification report.',
+      },
+    ],
+  },
+  {
+    slug: 'alibaba-verified-supplier-limits-due-diligence',
+    route: '/guides/alibaba-verified-supplier-limits-due-diligence',
+    kind: 'how-to',
+    badge: 'How-To Guide · Sourcing Reality',
+    seoTitle:
+      'Alibaba Verified Supplier Badge Limits: What Independent China Due Diligence Catches (2026)',
+    headline:
+      'Alibaba Verified Supplier vs. Independent Registry Checks: What Badges Actually Miss',
+    subheadline:
+      'Why a blue "Verified" badge or Trade Assurance profile does not confirm direct manufacturing ownership, clean court enforcement history, or bank-account alignment before you wire a deposit.',
+    readTime: '6 min read',
+    updatedAt: 'Updated 2026',
+    tldr: 'Marketplace verification badges confirm a paid membership and a point-in-time third-party profile check—they do not continuously track Chinese court enforcements, zero paid-in capital trading arms, or last-minute offshore bank switches. Pair marketplace screening with independent Chinese public-registry verification before wiring $10,000+.',
+    featuredToolIds: ['wise', 'payoneer'],
+    sections: [
+      {
+        heading: '1. What an Alibaba Verified Badge Actually Confirms (and What It Doesn’t)',
+        body: 'Third-party inspection firms audit a supplier’s profile once per year for marketplace badges. While helpful for filtering obvious fake accounts, badges are paid marketing tiers and have three major blind spots for buyers placing real bulk orders:',
+        bullets: [
+          'Snapshot lag: A factory verified 9 months ago can enter severe cash-flow distress or court enforcement long before its badge expires.',
+          'Trading company framing: An export company can legitimately hold a Verified Trading Company badge while presenting showroom photos that look like an owned factory.',
+          'Off-platform payment exposure: Once negotiations move to WhatsApp/email and a Proforma Invoice (PI) is issued for direct T/T wire, Trade Assurance no longer protects mismatched bank accounts.',
+        ],
+      },
+      {
+        heading: '2. How to Cross-Check an Alibaba Storefront Against Official Chinese Registries',
+        body: 'Before wiring your 30% deposit, run four independent public checks outside the marketplace interface:',
+        bullets: [
+          'Pull the exact Chinese legal name from the bottom of the Verified assessment report or request the Business License scan directly.',
+          'Verify whether statutory Business Scope explicitly includes "manufacturing / processing" (生产、制造、加工) rather than wholesale/export only.',
+          'Cross-check controlling shareholders to see if the contracting entity owns or is owned by an active domestic manufacturing plant.',
+          'Confirm that certificates (CE, UL, FDA, ISO, BSCI) are issued to the contracting entity or its verified parent plant—not an unrelated third party.',
+        ],
+      },
+      {
+        heading: '3. The Smart 2-Step Workflow for $10,000+ First Orders',
+        body: 'You do not need to pay for an expensive on-site audit on day one just to shortlist suppliers. Use a staged risk gate:',
+        bullets: [
+          'Step 1 (Free, 60 seconds): Run our Pre-Wire Supplier Risk Self-Check across 8 core red flags.',
+          'Step 2 (Pre-deposit gate): Commission an independent registry, parent-plant linkage, and 3-year judicial verification dossier before wiring your deposit, then tie your 70% balance to AQL 2.5 physical pre-shipment inspection.',
+        ],
+        recommendedToolIds: ['wise'],
+      },
+    ],
+    relatedBlueprintRoute: '/supplier-verification',
+    relatedBlueprintLabel: 'Inspect Redacted Verification Sample & $299 Pilot',
+    faqs: [
+      {
+        q: 'Does Alibaba Trade Assurance eliminate the need for independent supplier verification?',
+        a: 'Trade Assurance helps on small platform-checkout orders, but disputes on custom OEM specifications, hidden trading markups, and off-platform T/T wire deposits still leave buyers exposed if the contracting entity lacks assets or direct factory control.',
+      },
+      {
+        q: 'Should I automatically walk away if an Alibaba supplier is a trading company?',
+        a: 'No. Many reputable factories operate through a wholly owned export subsidiary. The key is verifying whether common shareholders link the trading arm to a real domestic manufacturing plant.',
+      },
+    ],
+  },
+  {
+    slug: 'five-china-supplier-red-flags-before-deposit',
+    route: '/guides/five-china-supplier-red-flags-before-deposit',
+    kind: 'how-to',
+    badge: 'How-To Guide · Risk Signals',
+    seoTitle:
+      '5 Red Flags Buyers Miss in Chinese Supplier Public Records Before Wiring a Deposit',
+    headline:
+      '5 Risk Signals Overseas Buyers Miss When Checking Chinese Supplier Public Records',
+    subheadline:
+      'From zero paid-in capital export shells and unrelated Hong Kong bank accounts to active contract-dispute enforcement orders—here is what actually signals pre-wire trouble.',
+    readTime: '6 min read',
+    updatedAt: 'Updated 2026',
+    tldr: 'The biggest pre-wire risks rarely show up in a supplier’s English PDF brochure. Watch for five verifiable signals: unlinked commercial-office trading entities, active court enforcement orders, certificate holder mismatches, last-minute SWIFT beneficiary changes, and refusal to run an uncut live factory-gate video walkthrough.',
+    featuredToolIds: ['wise'],
+    sections: [
+      {
+        heading: '1. Commercial Office Address + Zero Manufacturing Scope + No Linked Plant',
+        body: 'An export subsidiary linked to a real parent plant is normal. A recently registered office-suite entity with zero manufacturing scope, zero paid-in capital, and zero equity ties to any industrial-zone plant indicates an unlinked trading intermediary—meaning weaker quality control and weaker legal recourse if a batch fails.',
+        bullets: [
+          'Always check whether the registered address is an industrial park workshop or a CBD office room.',
+          'Cross-check controlling shareholders before assuming low single-entity headcount equals a scam.',
+        ],
+      },
+      {
+        heading: '2. Active Enforcement Orders & Repeated Contract Lawsuits',
+        body: 'A single old commercial dispute settled years ago is common in manufacturing. Multiple recent buyer/supplier payment lawsuits, active court enforcement orders (被执行人), or dishonest debtor listings (失信被执行人) signal acute liquidity stress—meaning your 30% deposit could be absorbed to pay old debts.',
+        bullets: [
+          'Screen the last 36 months of public judicial and abnormal-operations registries.',
+          'Check both the contracting export entity and its parent manufacturing plant.',
+        ],
+      },
+      {
+        heading: '3. Mismatched Certificate Holders & Last-Minute Bank Account Switches',
+        body: 'Two fast operational checks prevent the majority of costly cross-border disputes:',
+        bullets: [
+          'Certificate mismatch: Verify that BSCI, ISO 9001, FDA, or UL certificates belong to your contracting supplier or its documented parent factory—never an unlinked plant.',
+          'Beneficiary switch: Reject last-minute requests to wire deposits to a personal account or an unrelated Hong Kong trading company unless backed by a stamped bilingual authorization agreement.',
+          'Video walkthrough refusal: A legitimate plant or factory-backed export team can arrange a 10-minute uncut video call from the exterior gate nameplate onto the active production line.',
+        ],
+      },
+    ],
+    relatedBlueprintRoute: '/tools/supplier-risk-check',
+    relatedBlueprintLabel: 'Run the Free 60-Second Pre-Wire Risk Self-Check (8 Checks)',
+    faqs: [
+      {
+        q: 'Can public records alone guarantee a supplier will ship defect-free goods?',
+        a: 'No. Public registry verification screens entity legitimacy, corporate factory linkage, and financial/legal distress before you wire a deposit. Always pair it with golden-sample sign-off and independent AQL pre-shipment inspection before paying your final balance.',
+      },
+      {
+        q: 'What if a supplier claims their public registry data is outdated?',
+        a: 'Public annual reports can lag behind recent hires or corporate changes. That is why professional due diligence separates verified facts from inferences and gives suppliers a clear way to verify claims with official documentation.',
+      },
+    ],
+  },
 ];

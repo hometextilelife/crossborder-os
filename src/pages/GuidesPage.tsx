@@ -53,8 +53,14 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({ slug, navigate }) => {
         <div className="flex flex-wrap items-center gap-2 mb-6">
           {[
             { id: 'all', label: `All Guides (${GUIDES.length})` },
-            { id: 'how-to', label: 'How-To Tutorials (3)' },
-            { id: 'best-of', label: '2026 Best-Of Lists (3)' },
+            {
+              id: 'how-to',
+              label: `How-To Tutorials (${GUIDES.filter((g) => g.kind === 'how-to').length})`,
+            },
+            {
+              id: 'best-of',
+              label: `2026 Best-Of Lists (${GUIDES.filter((g) => g.kind === 'best-of').length})`,
+            },
           ].map((tab) => (
             <button
               key={tab.id}

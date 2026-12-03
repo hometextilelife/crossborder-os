@@ -45,7 +45,12 @@ export type AnalyticsEventName =
   | 'newsletter_subscribe'
   | 'calculator_share'
   | 'quiz_complete'
-  | 'tool_submit';
+  | 'tool_submit'
+  | 'verification_cta_click'
+  | 'verification_tier_select'
+  | 'supplier_verification_request'
+  | 'supplier_risk_checklist_copy'
+  | 'supplier_risk_to_verification_click';
 
 let lastEventKey = '';
 let lastEventTime = 0;

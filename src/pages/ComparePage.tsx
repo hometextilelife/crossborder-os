@@ -7,6 +7,7 @@ import {
   ExternalLink,
   Info,
   Scale,
+  ShieldCheck,
   Sparkles,
   Trophy,
 } from 'lucide-react';
@@ -264,6 +265,43 @@ export const ComparePage: React.FC<ComparePageProps> = ({ slug, navigate }) => {
           {article.relatedBlueprintLabel}
           <ArrowRight className="w-4 h-4" />
         </button>
+      </section>
+
+      {/* Contextual Supplier Due Diligence Conversion Card */}
+      <section className="mb-12 dir-card p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="max-w-2xl">
+          <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-primary mb-1.5">
+            <ShieldCheck className="w-3.5 h-3.5" /> Pre-Wire Supplier Due Diligence
+          </div>
+          <h3 className="text-base font-semibold text-foreground mb-1">
+            Sourcing inventory from China alongside this stack?
+          </h3>
+          <p className="text-xs sm:text-sm text-secondary-foreground leading-relaxed">
+            Run our free 60-second pre-wire risk self-check or order an independent corporate
+            registry &amp; linked-factory verification report ($299 pilot) before wiring your next
+            deposit.
+          </p>
+        </div>
+        <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
+          <button
+            onClick={() => {
+              trackEvent('verification_cta_click', {
+                placement: `compare-${article.slug}`,
+              });
+              navigate('/supplier-verification');
+            }}
+            className="h-9 px-4 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer btn-primary-peach"
+          >
+            View Sample &amp; Pilot
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+          <button
+            onClick={() => navigate('/tools/supplier-risk-check')}
+            className="h-9 px-3.5 rounded-md border border-border bg-background hover:border-ring text-foreground text-xs font-medium cursor-pointer"
+          >
+            Free 60s Check
+          </button>
+        </div>
       </section>
 
       {/* FAQs */}

@@ -18,6 +18,7 @@ const expectedDownloads = [
   'n8n-crossborder-ops-finance-workflow.json',
   'make-crossborder-ops-finance-blueprint.json',
   'clickup-crossborder-ops-template.csv',
+  'sample-supplier-verification-report-redacted.md',
 ];
 
 let validFiles = 0;

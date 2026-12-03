@@ -14,10 +14,11 @@ export const Footer: React.FC<FooterProps> = ({ currentPath, navigate }) => {
 
   return (
     <footer className="bg-background text-muted-foreground border-t border-border mt-20">
-      <div className="max-w-[1088px] mx-auto px-4 sm:px-6 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-border">
+      <div className="max-w-[1120px] mx-auto px-4 sm:px-6 py-12">
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-8 pb-10 border-b border-border">
+          {/* Brand & Compliance (2 cols) */}
           <div className="md:col-span-2">
-            <div className="flex items-center gap-2 text-foreground font-medium text-base mb-3">
+            <div className="flex items-center gap-2 text-foreground font-semibold text-base mb-3">
               <Radar className="w-4 h-4 text-primary" />
               CrossBorderOS
             </div>
@@ -54,6 +55,54 @@ export const Footer: React.FC<FooterProps> = ({ currentPath, navigate }) => {
             </div>
           </div>
 
+          {/* Col 1: Verification & Tools */}
+          <div>
+            <h4 className="text-foreground font-medium text-sm mb-3">Verification &amp; Tools</h4>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <button
+                  onClick={() => navigate('/supplier-verification')}
+                  className="text-primary hover:underline font-medium transition-colors cursor-pointer text-left"
+                >
+                  Supplier Verification ($299)
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => navigate('/tools/supplier-risk-check')}
+                  className="hover:text-foreground transition-colors cursor-pointer text-left"
+                >
+                  Pre-Wire Risk Self-Check
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => navigate('/tools/calculators')}
+                  className="hover:text-foreground transition-colors cursor-pointer text-left"
+                >
+                  {t.footer.calcLink}
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => navigate('/tools/skill-generator')}
+                  className="hover:text-foreground transition-colors cursor-pointer text-left"
+                >
+                  {t.footer.skillGenLink}
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => navigate('/tools/stack-quiz')}
+                  className="hover:text-foreground transition-colors cursor-pointer text-left"
+                >
+                  30s Stack Matcher Quiz
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          {/* Col 2: AI Blueprints */}
           <div>
             <h4 className="text-foreground font-medium text-sm mb-3">{t.footer.colPlaybooks}</h4>
             <ul className="space-y-2 text-sm">
@@ -84,7 +133,7 @@ export const Footer: React.FC<FooterProps> = ({ currentPath, navigate }) => {
               <li>
                 <button
                   onClick={() => navigate('/pro-bundle')}
-                  className="text-primary hover:underline font-medium transition-colors cursor-pointer text-left"
+                  className="hover:text-foreground font-medium transition-colors cursor-pointer text-left"
                 >
                   {t.footer.proLink}
                 </button>
@@ -92,39 +141,16 @@ export const Footer: React.FC<FooterProps> = ({ currentPath, navigate }) => {
             </ul>
           </div>
 
+          {/* Col 3: Research & Legal */}
           <div>
-            <h4 className="text-foreground font-medium text-sm mb-3">{t.footer.colTools}</h4>
+            <h4 className="text-foreground font-medium text-sm mb-3">Research &amp; Legal</h4>
             <ul className="space-y-2 text-sm">
               <li>
                 <button
                   onClick={() => navigate('/guides')}
                   className="hover:text-foreground transition-colors cursor-pointer text-left"
                 >
-                  How-To Guides &amp; Best-Of (6)
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => navigate('/tools/stack-quiz')}
-                  className="hover:text-foreground transition-colors cursor-pointer text-left"
-                >
-                  30s Stack Matcher Quiz
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => navigate('/tools/calculators')}
-                  className="hover:text-foreground transition-colors cursor-pointer text-left"
-                >
-                  {t.footer.calcLink}
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => navigate('/tools/skill-generator')}
-                  className="hover:text-foreground transition-colors cursor-pointer text-left"
-                >
-                  {t.footer.skillGenLink}
+                  How-To Guides (9)
                 </button>
               </li>
               <li>
@@ -133,6 +159,14 @@ export const Footer: React.FC<FooterProps> = ({ currentPath, navigate }) => {
                   className="hover:text-foreground transition-colors cursor-pointer text-left"
                 >
                   {t.footer.compareLink}
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => navigate('/stack')}
+                  className="hover:text-foreground transition-colors cursor-pointer text-left"
+                >
+                  {t.footer.stackLink}
                 </button>
               </li>
               <li>

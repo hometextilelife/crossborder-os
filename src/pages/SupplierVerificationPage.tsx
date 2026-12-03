@@ -1,0 +1,1002 @@
+import React, { useState } from 'react';
+import {
+  AlertCircle,
+  ArrowRight,
+  Building2,
+  CheckCircle2,
+  ChevronDown,
+  ClipboardCheck,
+  Clock,
+  Download,
+  FileSearch,
+  Lock,
+  Mail,
+  Scale,
+  Send,
+  ShieldAlert,
+  ShieldCheck,
+  XCircle,
+} from 'lucide-react';
+import { SITE_CONFIG } from '../config/site';
+import { trackEvent } from '../utils/analytics';
+import type { RoutePath } from '../components/Navbar';
+
+interface SupplierVerificationPageProps {
+  navigate: (path: RoutePath) => void;
+}
+
+export const SUPPLIER_VERIFICATION_FAQS: { q: string; a: string }[] = [
+  {
+    q: 'Why not just rely on Alibaba Verified Supplier badges or ImportYeti?',
+    a: 'Marketplace badges and English trade names rarely show whether a contracting entity is a 3-person trading arm, whether it shares equity with a real parent factory, or whether it has active court enforcement or tax anomalies inside China’s domestic registries. We bridge that Chinese-language public registry gap with timestamped primary evidence.',
+  },
+  {
+    q: 'Do you automatically label a company with low headcount as a "fake factory"?',
+    a: 'No. In real Chinese manufacturing, legitimate factories frequently invoice overseas buyers through a dedicated export subsidiary that reports only 2–5 direct staff while manufacturing workers sit under an affiliated plant. Our reports strictly separate Verified Facts from Analytical Inference (with confidence ratings) and check shareholder linkages before drawing conclusions.',
+  },
+  {
+    q: 'How does payment work during the pilot?',
+    a: 'Submit the supplier details first with zero upfront payment. Within 2–4 business hours, we verify whether the target entity is traceable in Chinese public registries. Only after confirming we can deliver a high-evidence report do we email your Stripe invoice/payment link. Delivery takes 48–72 hours after payment.',
+  },
+  {
+    q: 'Is my supplier list or Proforma Invoice kept confidential?',
+    a: 'Yes. Client-submitted quotes, invoices, and product specs are used solely to complete your requested verification, are never shared with third parties, are never reused for other clients, and are never used to train external AI models.',
+  },
+  {
+    q: 'Does this replace a pre-shipment quality inspection (QC) or legal audit?',
+    a: 'No. This is an independent pre-wire commercial due-diligence report based on public registries and client-supplied documents. It does not constitute legal advice or on-site physical product QC—in fact, our checklist helps you structure a stronger third-party PSI gate before paying your final balance.',
+  },
+];
+
+export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> = ({ navigate }) => {
+  const [sampleTab, setSampleTab] = useState<'facts' | 'inference' | 'checklist'>('facts');
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  // Pilot intake form state
+  const [plan, setPlan] = useState<'pilot-single' | 'pilot-plus-monitoring'>('pilot-single');
+  const [workEmail, setWorkEmail] = useState('');
+  const [supplierName, setSupplierName] = useState('');
+  const [supplierUrl, setSupplierUrl] = useState('');
+  const [orderRange, setOrderRange] = useState('$10k – $30k USD');
+  const [primaryConcern, setPrimaryConcern] = useState('Factory vs. trading company');
+  const [notes, setNotes] = useState('');
+  const [agreedTerms, setAgreedTerms] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!workEmail.trim() || !supplierName.trim() || !agreedTerms) return;
+
+    setSubmitting(true);
+    const endpoint = SITE_CONFIG.verificationEndpoint || SITE_CONFIG.newsletterEndpoint;
+    if (endpoint) {
+      try {
+        await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            type: 'supplier_verification_pilot',
+            plan,
+            email: workEmail.trim(),
+            supplierName: supplierName.trim(),
+            supplierUrl: supplierUrl.trim(),
+            orderRange,
+            primaryConcern,
+            notes: notes.trim(),
+          }),
+        });
+      } catch {
+        // graceful fallback to mailto option
+      }
+    }
+
+    trackEvent('supplier_verification_request', {
+      plan,
+      order_range: orderRange,
+      primary_concern: primaryConcern,
+    });
+    setSubmitting(false);
+    setSubmitted(true);
+  };
+
+  const mailtoFallback = `mailto:${SITE_CONFIG.contactEmail}?subject=${encodeURIComponent(
+    `[CrossBorderOS Verification Pilot] ${supplierName || 'Supplier Verification Request'}`
+  )}&body=${encodeURIComponent(
+    `Plan: ${plan}\nWork Email: ${workEmail}\nTarget Supplier Name (EN/CN): ${supplierName}\nAlibaba / 1688 / Website URL: ${supplierUrl}\nEstimated Order Size: ${orderRange}\nPrimary Concern: ${primaryConcern}\nNotes / PI details: ${notes}`
+  )}`;
+
+  return (
+    <div className="bg-background text-foreground">
+      {/* HERO SECTION */}
+      <section className="relative overflow-hidden border-b border-border">
+        <div className="absolute inset-0 hero-grid-bg pointer-events-none" />
+        <div className="relative max-w-[1088px] mx-auto px-4 sm:px-6 py-14 sm:py-18">
+          <div className="max-w-3xl">
+            <div className="inline-flex flex-wrap items-center gap-2 px-2.5 py-1 rounded-sm bg-card border border-border text-secondary-foreground text-xs font-medium mb-5">
+              <ShieldCheck className="w-3.5 h-3.5 text-trend-green" />
+              <span>CrossBorderOS Verification</span>
+              <span className="text-muted-foreground">·</span>
+              <span>100% Buyer-Funded</span>
+              <span className="text-muted-foreground">·</span>
+              <span className="text-primary">Zero Factory Commissions</span>
+            </div>
+
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-foreground tracking-[-0.025em] leading-[1.08] mb-5">
+              Independent China Supplier Verification{' '}
+              <span className="text-primary">Before You Wire Your Deposit.</span>
+            </h1>
+
+            <p className="text-base sm:text-lg text-secondary-foreground leading-relaxed max-w-2xl mb-7">
+              We verify Chinese corporate registries, linked manufacturing plants, 3-year judicial
+              enforcement records, and claimed certificates—delivering a timestamped{' '}
+              <strong className="text-foreground">Facts / Inference / Action Checklist</strong>{' '}
+              report in 48–72 hours.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href="#request-pilot"
+                onClick={() =>
+                  trackEvent('verification_cta_click', { placement: 'hero-primary-pilot' })
+                }
+                className="h-10 px-5 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-sm font-medium inline-flex items-center gap-2 transition-opacity btn-primary-peach"
+              >
+                Request Pilot Verification ($299)
+                <ArrowRight className="w-4 h-4" />
+              </a>
+              <a
+                href="#sample-preview"
+                className="h-10 px-4 rounded-md border border-border bg-card hover:bg-accent hover:border-ring text-foreground text-sm font-medium inline-flex items-center gap-1.5 transition-colors"
+              >
+                <FileSearch className="w-4 h-4 text-primary" />
+                Inspect Redacted Sample
+              </a>
+              <button
+                onClick={() => navigate('/tools/supplier-risk-check')}
+                className="h-10 px-4 rounded-md border border-border bg-background hover:bg-card hover:border-ring text-secondary-foreground hover:text-foreground text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+              >
+                <ClipboardCheck className="w-4 h-4 text-trend-green" />
+                Free 60s Risk Self-Check
+              </button>
+            </div>
+
+            {/* Trust Strip */}
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl text-xs">
+              <div className="p-3 rounded-md bg-card/80 border border-border flex items-start gap-2">
+                <Clock className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                <div>
+                  <div className="font-semibold text-foreground">48–72 Hour Delivery</div>
+                  <div className="text-muted-foreground">Human-verified with screenshots</div>
+                </div>
+              </div>
+              <div className="p-3 rounded-md bg-card/80 border border-border flex items-start gap-2">
+                <Scale className="w-4 h-4 text-info shrink-0 mt-0.5" />
+                <div>
+                  <div className="font-semibold text-foreground">Strict Fact / Inference Split</div>
+                  <div className="text-muted-foreground">Confidence scores, no reckless labels</div>
+                </div>
+              </div>
+              <div className="p-3 rounded-md bg-card/80 border border-border flex items-start gap-2">
+                <Lock className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+                <div>
+                  <div className="font-semibold text-foreground">Verify-First Billing</div>
+                  <div className="text-muted-foreground">Pay only after we confirm traceability</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* MAIN CONTENT CONTAINER */}
+      <div className="max-w-[1088px] mx-auto px-4 sm:px-6 py-14 space-y-16">
+        {/* SECTION 1: WE VERIFY VS WHAT THIS IS NOT */}
+        <section>
+          <div className="mb-6">
+            <h2 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight">
+              Clear Scope: What We Verify vs. What This Service Is NOT
+            </h2>
+            <p className="text-sm text-muted-foreground mt-1">
+              Built for solo DTC brand founders, Amazon FBA sellers, and SMB importers wiring
+              $10,000–$200,000+ to new suppliers.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="dir-card p-6">
+              <div className="text-xs font-semibold uppercase tracking-wider text-trend-green mb-3 flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4" /> What Every Verification Report Covers
+              </div>
+              <ul className="space-y-3 text-sm text-secondary-foreground">
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+                  <span>
+                    <strong className="text-foreground">Official Chinese Corporate Profile:</strong>{' '}
+                    Legal name, credit code, paid-in capital, registered address type (industrial
+                    park vs. office suite), and statutory manufacturing vs. trading scope.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+                  <span>
+                    <strong className="text-foreground">Affiliate &amp; Parent Plant Linkage:</strong>{' '}
+                    Shareholder cross-checks to determine whether an export subsidiary shares
+                    ownership with an active domestic manufacturing plant.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+                  <span>
+                    <strong className="text-foreground">3-Year Legal &amp; Credit Screening:</strong>{' '}
+                    Public court disputes, active enforcement orders, dishonest debtor flags,
+                    administrative penalties, and abnormal-operations listings.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+                  <span>
+                    <strong className="text-foreground">Certificates &amp; PI Cross-Check:</strong>{' '}
+                    Matching certificate holder names and beneficiary bank account names against the
+                    verified contracting entity.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+                  <span>
+                    <strong className="text-foreground">
+                      Pre-Wire Checklist + 2–3 Alternative Plants:
+                    </strong>{' '}
+                    Custom video-walkthrough steps plus 2–3 publicly verifiable domestic
+                    manufacturers in the same industrial cluster as backup leverage.
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="dir-card p-6">
+              <div className="text-xs font-semibold uppercase tracking-wider text-warning mb-3 flex items-center gap-1.5">
+                <AlertCircle className="w-4 h-4" /> Explicit Boundaries (What This Is NOT)
+              </div>
+              <ul className="space-y-3 text-sm text-secondary-foreground">
+                <li className="flex items-start gap-2.5">
+                  <XCircle className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
+                  <span>
+                    <strong className="text-foreground">Not a Sourcing Agent / Broker:</strong> We
+                    never take hidden factory commissions, negotiate rebates behind your back, or
+                    touch your merchandise payment.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <XCircle className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
+                  <span>
+                    <strong className="text-foreground">No Reckless “Fake Factory” Labels:</strong>{' '}
+                    Public social-security headcount can lag or sit in an affiliated plant. We report
+                    verifiable facts, state confidence levels, and guide final verification.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <XCircle className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
+                  <span>
+                    <strong className="text-foreground">Not On-Site QC or Legal Counsel:</strong>{' '}
+                    This desk due-diligence report complements—but does not replace—physical
+                    pre-shipment inspection (AQL QC) or formal legal advice.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <XCircle className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
+                  <span>
+                    <strong className="text-foreground">No Resold Third-Party SaaS Exports:</strong>{' '}
+                    We do not resell scraped contact lists or unauthorized SaaS database exports.
+                    Every report is an on-demand research dossier built from legal public records
+                    and your submitted documents.
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 2: INTERACTIVE REDACTED SAMPLE REPORT PREVIEW */}
+        <section id="sample-preview" className="scroll-mt-20">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+            <div>
+              <div className="text-xs font-medium text-primary uppercase tracking-wider mb-1">
+                Inspect Before You Buy
+              </div>
+              <h2 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight">
+                Interactive Preview: Redacted Verification Report
+              </h2>
+              <p className="text-sm text-muted-foreground mt-0.5">
+                Example case: A $42,000 drinkware order quoted by a Ningbo export entity—and how
+                shareholder cross-checking uncovered its real Yongkang parent plant.
+              </p>
+            </div>
+            <a
+              href="/downloads/sample-supplier-verification-report-redacted.md"
+              download
+              data-placement="verification-sample-download"
+              className="h-9 px-3.5 rounded-md border border-border bg-card hover:border-ring text-xs font-medium text-foreground inline-flex items-center gap-1.5 transition-colors self-start sm:self-auto shrink-0"
+            >
+              <Download className="w-3.5 h-3.5 text-primary" />
+              Download Full Redacted Sample (.md)
+            </a>
+          </div>
+
+          <div className="dir-card overflow-hidden">
+            {/* Report Header Bar */}
+            <div className="px-5 py-3.5 border-b border-border bg-secondary/50 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div className="flex items-center gap-2 font-mono text-foreground">
+                <Building2 className="w-4 h-4 text-primary" />
+                <span>CASE #CBOS-SV-2026-SAMPLE-01 · Ningbo [REDACTED] Imp &amp; Exp Co., Ltd.</span>
+              </div>
+              <span className="text-muted-foreground font-mono">Timestamp: 2026-11-18 UTC+8</span>
+            </div>
+
+            {/* 3 Layer Tabs */}
+            <div className="px-5 pt-4 border-b border-border flex flex-wrap gap-2">
+              {(
+                [
+                  { id: 'facts', label: '1. Verified Public Facts' },
+                  { id: 'inference', label: '2. Inference & Risk Rating' },
+                  { id: 'checklist', label: '3. Pre-Wire Checklist & Backups' },
+                ] as const
+              ).map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => setSampleTab(tab.id)}
+                  className={`px-3.5 py-2 text-xs font-medium border-b-2 transition-colors cursor-pointer ${
+                    sampleTab === tab.id
+                      ? 'border-primary text-primary'
+                      : 'border-transparent text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+
+            {/* Tab Content */}
+            <div className="p-5 sm:p-6">
+              {sampleTab === 'facts' && (
+                <div className="space-y-4">
+                  <div className="overflow-x-auto rounded-md border border-border">
+                    <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                      <thead>
+                        <tr className="bg-secondary/60 border-b border-border text-[11px] uppercase tracking-wider text-muted-foreground">
+                          <th className="py-2.5 px-3.5 font-medium">Public Registry Field</th>
+                          <th className="py-2.5 px-3.5 font-medium text-foreground">
+                            Quoted Contracting Entity (PI)
+                          </th>
+                          <th className="py-2.5 px-3.5 font-medium text-primary">
+                            Discovered Linked Parent Plant
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-border text-xs">
+                        <tr>
+                          <td className="py-2.5 px-3.5 font-medium text-foreground">
+                            Entity Name (CN)
+                          </td>
+                          <td className="py-2.5 px-3.5 text-secondary-foreground">
+                            宁波[已脱敏]进出口有限公司 (Est. 2021)
+                          </td>
+                          <td className="py-2.5 px-3.5 text-foreground font-medium">
+                            永康市[已脱敏]金属制品有限公司 (Est. 2016)
+                          </td>
+                        </tr>
+                        <tr>
+                          <td className="py-2.5 px-3.5 font-medium text-foreground">
+                            Address Type
+                          </td>
+                          <td className="py-2.5 px-3.5 text-secondary-foreground">
+                            Commercial office suite (Haishu, Ningbo)
+                          </td>
+                          <td className="py-2.5 px-3.5 text-foreground">
+                            Industrial park workshop (Hardware Zone, Yongkang)
+                          </td>
+                        </tr>
+                        <tr>
+                          <td className="py-2.5 px-3.5 font-medium text-foreground">
+                            Business Scope
+                          </td>
+                          <td className="py-2.5 px-3.5 text-warning">
+                            Wholesale &amp; Import/Export only (No manufacturing)
+                          </td>
+                          <td className="py-2.5 px-3.5 text-trend-green">
+                            Explicit manufacturing &amp; processing of vacuum flasks
+                          </td>
+                        </tr>
+                        <tr>
+                          <td className="py-2.5 px-3.5 font-medium text-foreground">
+                            Disclosed Social-Security Staff*
+                          </td>
+                          <td className="py-2.5 px-3.5 font-mono text-secondary-foreground">
+                            4 (2025 annual report)
+                          </td>
+                          <td className="py-2.5 px-3.5 font-mono text-foreground">
+                            84 (2025 annual report)
+                          </td>
+                        </tr>
+                        <tr>
+                          <td className="py-2.5 px-3.5 font-medium text-foreground">
+                            Public IP &amp; Certificates
+                          </td>
+                          <td className="py-2.5 px-3.5 text-secondary-foreground">
+                            0 patents · 1 trademark
+                          </td>
+                          <td className="py-2.5 px-3.5 text-foreground">
+                            17 patents · Valid BSCI / ISO 9001 through 2027-05
+                          </td>
+                        </tr>
+                        <tr>
+                          <td className="py-2.5 px-3.5 font-medium text-foreground">
+                            3-Year Judicial / Abnormal List
+                          </td>
+                          <td className="py-2.5 px-3.5 text-trend-green">
+                            0 active enforcements · 0 abnormal flags
+                          </td>
+                          <td className="py-2.5 px-3.5 text-secondary-foreground">
+                            1 settled contract dispute (2023) · 0 active enforcements
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p className="text-[11px] text-muted-foreground leading-relaxed">
+                    *Headcount note: Single-entity social-security filings do not include affiliate
+                    factory staff or dispatched workers. Full client deliveries include timestamped
+                    registry screenshots for each line item.
+                  </p>
+                </div>
+              )}
+
+              {sampleTab === 'inference' && (
+                <div className="space-y-4 text-sm text-secondary-foreground">
+                  <div className="p-4 rounded-md bg-background border border-border space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-semibold text-foreground">
+                        Entity Profile Assessment
+                      </span>
+                      <span className="px-2 py-0.5 rounded-sm border border-primary text-primary text-[11px] font-mono">
+                        Confidence: High
+                      </span>
+                    </div>
+                    <p className="text-xs sm:text-sm leading-relaxed">
+                      Public registry records indicate the quoted Ningbo entity operates primarily
+                      as a <strong className="text-foreground">trading / export arm</strong>, and
+                      its independent manufacturing capability requires further verification.
+                      However, shareholder cross-checks confirm the 70% majority owner also holds
+                      65% equity in the active Yongkang manufacturing plant—meaning this is likely a
+                      legitimate factory-owned export subsidiary rather than a blind third-party
+                      broker.
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-md bg-background border border-border space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-semibold text-foreground">
+                        Deposit &amp; Recourse Watch-Out
+                      </span>
+                      <span className="px-2 py-0.5 rounded-sm border border-warning text-warning text-[11px] font-mono">
+                        Risk: Low-to-Moderate (Conditional)
+                      </span>
+                    </div>
+                    <p className="text-xs sm:text-sm leading-relaxed">
+                      The Ningbo export entity reports 0 RMB paid-in capital. While its onshore USD
+                      corporate bank account matches the PI, legal recourse against the Ningbo
+                      entity alone is limited unless the Yongkang parent plant confirms production
+                      responsibility in writing before you wire the $12,600 deposit.
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {sampleTab === 'checklist' && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+                  <div className="p-4 rounded-md bg-background border border-border space-y-2.5">
+                    <div className="font-semibold text-foreground">
+                      5 Mandatory Pre-Wire Steps
+                    </div>
+                    <ol className="space-y-2 text-secondary-foreground list-decimal list-inside">
+                      <li>
+                        Request a written production confirmation stamped with the Yongkang plant’s
+                        red company chop.
+                      </li>
+                      <li>
+                        Run a 10-minute uncut live video call from the Yongkang gate nameplate into
+                        the welding &amp; laser-logo lines.
+                      </li>
+                      <li>
+                        Confirm the SWIFT beneficiary matches the contracting entity (reject
+                        last-minute offshore switches).
+                      </li>
+                      <li>
+                        Tie the 70% final balance to passing an independent AQL 2.5 PSI at the
+                        Yongkang workshop address.
+                      </li>
+                      <li>
+                        Confirm custom lid tooling ownership in writing given the plant’s 11 active
+                        design patents.
+                      </li>
+                    </ol>
+                  </div>
+
+                  <div className="p-4 rounded-md bg-background border border-border space-y-2.5">
+                    <div className="font-semibold text-foreground">
+                      Publicly Verifiable Backup Manufacturers (2 Included)
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      Screened in the Yongkang/Wuyi cluster (explicit manufacturing scope, &gt;50
+                      disclosed staff, clean 3-year enforcement record) for buyer quote leverage:
+                    </p>
+                    <ul className="space-y-2 text-secondary-foreground text-xs">
+                      <li className="p-2.5 rounded bg-card border border-border">
+                        <div className="font-medium text-foreground">
+                          1. Zhejiang [REDACTED] Vacuum Flask Co., Ltd.
+                        </div>
+                        <div className="text-muted-foreground mt-0.5">
+                          Est. 2013 · Wuyi Industrial Park · 142 disclosed staff · 19 public patents
+                        </div>
+                      </li>
+                      <li className="p-2.5 rounded bg-card border border-border">
+                        <div className="font-medium text-foreground">
+                          2. Yongkang [REDACTED] Drinkware Mfg Co., Ltd.
+                        </div>
+                        <div className="text-muted-foreground mt-0.5">
+                          Est. 2015 · Yongkang Eco. Dev. Zone · 96 disclosed staff · Clean 3-yr
+                          court record
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 3: SIMPLE 2-TIER PRICING */}
+        <section>
+          <div className="mb-6">
+            <h2 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight">
+              Simple, Transparent Pricing (Pilot Cohort)
+            </h2>
+            <p className="text-sm text-muted-foreground mt-1">
+              Start with a single supplier verification. Upgrade to ongoing risk monitoring only if
+              you place bulk production orders.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {/* Tier 1: Single Verification */}
+            <div className="dir-card p-6 border-ring flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span className="px-2 py-0.5 rounded-sm bg-accent border border-ring text-primary text-[11px] font-semibold">
+                    V1 Pilot Offer · Limited Manual Slots
+                  </span>
+                  <span className="text-xs text-muted-foreground font-mono">48–72h turnaround</span>
+                </div>
+                <h3 className="text-lg font-semibold text-foreground mb-1">
+                  Single Supplier Verification Report
+                </h3>
+                <div className="flex items-baseline gap-2 mb-4">
+                  <span className="text-3xl font-bold font-mono text-foreground">$299</span>
+                  <span className="text-sm text-muted-foreground line-through font-mono">$499</span>
+                  <span className="text-xs text-muted-foreground">/ one-time per supplier</span>
+                </div>
+                <ul className="space-y-2.5 text-xs sm:text-sm text-secondary-foreground mb-6">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+                    <span>Full Chinese registry, scope, capital &amp; address verification</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+                    <span>Shareholder &amp; linked manufacturing plant investigation</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+                    <span>3-year court, enforcement &amp; abnormal-operations check</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+                    <span>Certificate &amp; Proforma Invoice bank-name consistency check</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+                    <span>Custom pre-wire checklist + 2–3 publicly verifiable backup factories</span>
+                  </li>
+                </ul>
+              </div>
+
+              <a
+                href="#request-pilot"
+                onClick={() => {
+                  setPlan('pilot-single');
+                  trackEvent('verification_tier_select', { tier: 'pilot-single' });
+                }}
+                className="w-full h-10 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-opacity btn-primary-peach"
+              >
+                Request $299 Pilot Verification
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            </div>
+
+            {/* Tier 2: Ongoing Monitoring */}
+            <div className="dir-card p-6 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span className="px-2 py-0.5 rounded-sm bg-secondary border border-border text-secondary-foreground text-[11px] font-medium">
+                    Post-Verification Add-On
+                  </span>
+                  <span className="text-xs text-muted-foreground font-mono">Cancel anytime</span>
+                </div>
+                <h3 className="text-lg font-semibold text-foreground mb-1">
+                  Ongoing Supply Chain Risk Monitoring
+                </h3>
+                <div className="flex items-baseline gap-2 mb-4">
+                  <span className="text-3xl font-bold font-mono text-foreground">$199</span>
+                  <span className="text-xs text-muted-foreground">
+                    – $499 / month (3 to 10 suppliers)
+                  </span>
+                </div>
+                <ul className="space-y-2.5 text-xs sm:text-sm text-secondary-foreground mb-6">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                    <span>
+                      Monthly digest + prompt email alerts on material public-record changes
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                    <span>
+                      Tracks legal representative changes, major equity transfers &amp; pledges
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                    <span>Monitors new contract lawsuits, active enforcements &amp; tax flags</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                    <span>
+                      Refreshes 1–2 alternative backup plants whenever a core supplier shows risk
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <AlertCircle className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
+                    <span className="text-muted-foreground">
+                      Best-effort timely monitoring based on public registry updates (no guaranteed
+                      fixed-hour SLA)
+                    </span>
+                  </li>
+                </ul>
+              </div>
+
+              <a
+                href="#request-pilot"
+                onClick={() => {
+                  setPlan('pilot-plus-monitoring');
+                  trackEvent('verification_tier_select', { tier: 'pilot-plus-monitoring' });
+                }}
+                className="w-full h-10 rounded-md border border-border bg-background hover:bg-accent hover:border-ring text-foreground text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
+              >
+                Join Monitoring Waitlist with Pilot
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 4: VERIFY-FIRST PILOT INTAKE FORM */}
+        <section id="request-pilot" className="scroll-mt-20 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div className="lg:col-span-5 space-y-4">
+            <div className="inline-flex items-center gap-1.5 text-xs font-medium text-primary">
+              <ShieldAlert className="w-3.5 h-3.5" /> Verify-First Intake · Zero Upfront Risk
+            </div>
+            <h2 className="text-2xl font-semibold text-foreground tracking-tight">
+              Submit Your Target Supplier for Feasibility Check
+            </h2>
+            <p className="text-sm text-secondary-foreground leading-relaxed">
+              Do not pay upfront before we confirm your supplier is traceable in Chinese public
+              registries. Here is how our 3-step pilot flow works:
+            </p>
+
+            <ol className="space-y-3 text-xs sm:text-sm text-secondary-foreground">
+              <li className="flex items-start gap-2.5">
+                <span className="w-5 h-5 rounded-full bg-secondary border border-border text-primary font-mono text-[11px] flex items-center justify-center shrink-0 mt-0.5">
+                  1
+                </span>
+                <span>
+                  <strong className="text-foreground">Submit supplier info (2 min):</strong> Share
+                  the company name (EN or CN) and their Alibaba/1688/website link.
+                </span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <span className="w-5 h-5 rounded-full bg-secondary border border-border text-primary font-mono text-[11px] flex items-center justify-center shrink-0 mt-0.5">
+                  2
+                </span>
+                <span>
+                  <strong className="text-foreground">Free traceability check (2–4 hrs):</strong> We
+                  confirm the legal entity exists in official records and send your Stripe Invoice
+                  only if verifiable.
+                </span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <span className="w-5 h-5 rounded-full bg-secondary border border-border text-primary font-mono text-[11px] flex items-center justify-center shrink-0 mt-0.5">
+                  3
+                </span>
+                <span>
+                  <strong className="text-foreground">Report delivery (48–72 hrs):</strong> Receive
+                  your PDF + Notion dossier with timestamped screenshots and pre-wire checklist.
+                </span>
+              </li>
+            </ol>
+
+            <div className="p-4 rounded-md bg-card border border-border text-xs text-muted-foreground space-y-1.5">
+              <div className="font-medium text-foreground flex items-center gap-1.5">
+                <Lock className="w-3.5 h-3.5 text-trend-green" /> Confidentiality Guarantee
+              </div>
+              <p className="leading-relaxed">
+                Your supplier names, quotes, and product files are strictly confidential, never
+                shared with other buyers or suppliers, and never used to train external AI models.
+              </p>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7 dir-card p-6">
+            {submitted ? (
+              <div className="py-6 space-y-4 text-center">
+                <div className="w-11 h-11 rounded-full bg-secondary border border-border flex items-center justify-center mx-auto">
+                  <CheckCircle2 className="w-6 h-6 text-trend-green" />
+                </div>
+                <h3 className="text-lg font-semibold text-foreground">
+                  Verification Request Received
+                </h3>
+                <p className="text-sm text-secondary-foreground max-w-md mx-auto leading-relaxed">
+                  We have logged your pilot inquiry for{' '}
+                  <strong className="text-foreground">{supplierName}</strong>. We will check
+                  public-registry traceability within 2–4 business hours and email{' '}
+                  <strong className="text-foreground">{workEmail}</strong> before sending any
+                  invoice.
+                </p>
+                <div className="pt-2 flex flex-wrap items-center justify-center gap-2.5">
+                  <a
+                    href={mailtoFallback}
+                    className="h-9 px-4 rounded-md bg-primary text-primary-foreground text-xs font-medium inline-flex items-center gap-1.5 btn-primary-peach"
+                  >
+                    <Mail className="w-3.5 h-3.5" />
+                    Also Send PI / License via Email
+                  </a>
+                  <button
+                    onClick={() => setSubmitted(false)}
+                    className="h-9 px-4 rounded-md border border-border bg-background hover:border-ring text-xs font-medium text-foreground cursor-pointer"
+                  >
+                    Submit Another Supplier
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-medium text-foreground mb-1.5">
+                      Service Scope *
+                    </label>
+                    <select
+                      value={plan}
+                      onChange={(e) =>
+                        setPlan(e.target.value as 'pilot-single' | 'pilot-plus-monitoring')
+                      }
+                      className="w-full h-9 px-3 rounded-md border border-border bg-background text-xs sm:text-sm text-foreground"
+                    >
+                      <option value="pilot-single">Single Pilot Verification ($299)</option>
+                      <option value="pilot-plus-monitoring">
+                        Pilot ($299) + Monitoring Waitlist ($199/mo)
+                      </option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium text-foreground mb-1.5">
+                      Work Email *
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      value={workEmail}
+                      onChange={(e) => setWorkEmail(e.target.value)}
+                      placeholder="founder@yourbrand.com"
+                      className="w-full h-9 px-3 rounded-md border border-border bg-background text-xs sm:text-sm text-foreground"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-medium text-foreground mb-1.5">
+                      Target Supplier Name (EN or CN) *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={supplierName}
+                      onChange={(e) => setSupplierName(e.target.value)}
+                      placeholder="e.g., Ningbo XYZ Imp & Exp Co., Ltd."
+                      className="w-full h-9 px-3 rounded-md border border-border bg-background text-xs sm:text-sm text-foreground"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium text-foreground mb-1.5">
+                      Alibaba / 1688 / Website URL
+                    </label>
+                    <input
+                      type="url"
+                      value={supplierUrl}
+                      onChange={(e) => setSupplierUrl(e.target.value)}
+                      placeholder="https://..."
+                      className="w-full h-9 px-3 rounded-md border border-border bg-background text-xs sm:text-sm text-foreground"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-medium text-foreground mb-1.5">
+                      Estimated Order Exposure
+                    </label>
+                    <select
+                      value={orderRange}
+                      onChange={(e) => setOrderRange(e.target.value)}
+                      className="w-full h-9 px-3 rounded-md border border-border bg-background text-xs sm:text-sm text-foreground"
+                    >
+                      <option value="< $10k USD">&lt; $10k USD</option>
+                      <option value="$10k – $30k USD">$10k – $30k USD</option>
+                      <option value="$30k – $100k USD">$30k – $100k USD</option>
+                      <option value="$100k+ USD">$100k+ USD</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium text-foreground mb-1.5">
+                      Primary Verification Goal
+                    </label>
+                    <select
+                      value={primaryConcern}
+                      onChange={(e) => setPrimaryConcern(e.target.value)}
+                      className="w-full h-9 px-3 rounded-md border border-border bg-background text-xs sm:text-sm text-foreground"
+                    >
+                      <option value="Factory vs. trading company">
+                        Factory vs. trading company
+                      </option>
+                      <option value="Verify before wiring deposit">
+                        Verify before wiring deposit
+                      </option>
+                      <option value="Lawsuits & abnormal status">
+                        Lawsuits &amp; abnormal status
+                      </option>
+                      <option value="Certificates & backup plants">
+                        Certificates &amp; backup plants
+                      </option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-foreground mb-1.5">
+                    Additional Context (Product category, bank beneficiary name, or questions)
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={notes}
+                    onChange={(e) => setNotes(e.target.value)}
+                    placeholder="Optional: Mention if they sent a Proforma Invoice (PI), business license, or HK bank account details."
+                    className="w-full p-3 rounded-md border border-border bg-background text-xs sm:text-sm text-foreground resize-none focus:outline-none focus:border-ring"
+                  />
+                </div>
+
+                <label className="flex items-start gap-2 text-xs text-muted-foreground cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={agreedTerms}
+                    onChange={(e) => setAgreedTerms(e.target.checked)}
+                    required
+                    className="mt-0.5"
+                  />
+                  <span>
+                    I understand this report provides public-record commercial due-diligence
+                    reference (not legal advice or physical QC), and that no payment is charged
+                    until traceability is confirmed.
+                  </span>
+                </label>
+
+                <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="h-10 px-5 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-sm font-medium inline-flex items-center gap-1.5 transition-opacity cursor-pointer disabled:opacity-60 btn-primary-peach"
+                  >
+                    <Send className="w-3.5 h-3.5" />
+                    {submitting ? 'Submitting...' : 'Request Free Traceability Check'}
+                  </button>
+                  <a
+                    href={mailtoFallback}
+                    className="h-10 px-4 rounded-md border border-border bg-background hover:border-ring text-xs font-medium text-secondary-foreground hover:text-foreground inline-flex items-center gap-1.5 transition-colors"
+                  >
+                    <Mail className="w-3.5 h-3.5" />
+                    Email Directly Instead
+                  </a>
+                </div>
+              </form>
+            )}
+          </div>
+        </section>
+
+        {/* SECTION 5: FAQS */}
+        <section>
+          <h2 className="text-xl font-semibold text-foreground mb-4">
+            Frequently Asked Questions
+          </h2>
+          <div className="space-y-2.5">
+            {SUPPLIER_VERIFICATION_FAQS.map((faq, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div
+                  key={faq.q}
+                  className="bg-card border border-border rounded-lg overflow-hidden"
+                >
+                  <button
+                    onClick={() => setOpenFaq(isOpen ? null : idx)}
+                    className="w-full px-5 py-3.5 text-left flex items-center justify-between gap-4 text-sm font-medium text-foreground cursor-pointer"
+                  >
+                    <span>{faq.q}</span>
+                    <ChevronDown
+                      className={`w-4 h-4 text-muted-foreground shrink-0 transition-transform ${
+                        isOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="px-5 pb-4 pt-2 border-t border-border text-sm text-secondary-foreground leading-relaxed">
+                      {faq.a}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* SECTION 6: COMPLIANCE DISCLAIMER & CORRECTION CHANNEL */}
+        <section className="rounded-lg bg-card border border-border p-5 sm:p-6 space-y-3 text-xs text-muted-foreground leading-relaxed">
+          <div className="text-foreground font-semibold text-sm flex items-center gap-2">
+            <Scale className="w-4 h-4 text-primary" />
+            Compliance, Methodology Disclaimer &amp; Supplier Correction Channel
+          </div>
+          <p>
+            <strong className="text-foreground">Commercial Due-Diligence Disclaimer:</strong>{' '}
+            CrossBorderOS Verification reports are compiled strictly from legally accessible public
+            commercial registries and client-provided documents as of the report timestamp. Reports
+            clearly distinguish verifiable facts from analytical inferences and do not constitute
+            legal advice, financial audits, physical product inspections, or transaction guarantees.
+          </p>
+          <p>
+            <strong className="text-foreground">Right of Correction:</strong> Public corporate
+            registries may experience update lags or omit private subcontracting agreements. Any
+            supplier believing a cited public fact in a CrossBorderOS report is inaccurate or
+            outdated may submit official supporting documentation to{' '}
+            <a
+              href={`mailto:${SITE_CONFIG.correctionEmail}`}
+              className="text-primary hover:underline font-mono"
+            >
+              {SITE_CONFIG.correctionEmail}
+            </a>{' '}
+            for prompt review and factual correction.
+          </p>
+        </section>
+      </div>
+    </div>
+  );
+};

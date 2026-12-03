@@ -17,6 +17,9 @@ import {
   Crown,
   Search,
   BookOpen,
+  ShieldCheck,
+  ClipboardCheck,
+  Info,
 } from 'lucide-react';
 import { useI18n } from '../i18n/I18nContext';
 import { SUPPORTED_LOCALES, type Locale } from '../i18n/translations';
@@ -33,6 +36,9 @@ export type RoutePath =
   | '/guides/best-ai-agents-for-shopify'
   | '/guides/best-antidetect-browsers-tiktok-shop'
   | '/guides/best-notion-clickup-templates-ecommerce'
+  | '/guides/verify-chinese-supplier-before-wiring-deposit'
+  | '/guides/alibaba-verified-supplier-limits-due-diligence'
+  | '/guides/five-china-supplier-red-flags-before-deposit'
   | '/compare'
   | '/compare/make-vs-n8n'
   | '/compare/adspower-vs-multilogin'
@@ -47,6 +53,8 @@ export type RoutePath =
   | '/tools/calculators'
   | '/tools/skill-generator'
   | '/tools/stack-quiz'
+  | '/tools/supplier-risk-check'
+  | '/supplier-verification'
   | '/pro-bundle'
   | '/stack'
   | '/about'
@@ -60,6 +68,8 @@ interface NavbarProps {
   onOpenSearch: () => void;
 }
 
+type OpenMenu = 'blueprints' | 'tools' | 'lang' | null;
+
 export const Navbar: React.FC<NavbarProps> = ({
   currentPath,
   navigate,
@@ -69,19 +79,27 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const { locale, t, setLocale } = useI18n();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [langOpen, setLangOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<OpenMenu>(null);
   const navRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onDocClick = (e: MouseEvent) => {
       if (navRef.current && !navRef.current.contains(e.target as Node)) {
-        setDropdownOpen(false);
-        setLangOpen(false);
+        setOpenMenu(null);
+      }
+    };
+    const onEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpenMenu(null);
+        setMobileOpen(false);
       }
     };
     document.addEventListener('mousedown', onDocClick);
-    return () => document.removeEventListener('mousedown', onDocClick);
+    window.addEventListener('keydown', onEsc);
+    return () => {
+      document.removeEventListener('mousedown', onDocClick);
+      window.removeEventListener('keydown', onEsc);
+    };
   }, []);
 
   const currentLangMeta =
@@ -113,57 +131,103 @@ export const Navbar: React.FC<NavbarProps> = ({
     },
   ];
 
-  const isBlueprintActive = currentPath.startsWith('/blueprints/');
+  const toolLinks: {
+    label: string;
+    sub: string;
+    path: RoutePath;
+    icon: React.ReactNode;
+    badge?: string;
+  }[] = [
+    {
+      label: 'Pre-Wire Supplier Risk Check',
+      sub: '8 practical checks before wiring a China deposit',
+      path: '/tools/supplier-risk-check',
+      icon: <ClipboardCheck className="w-3.5 h-3.5 text-trend-green shrink-0" />,
+      badge: 'New',
+    },
+    {
+      label: 'ROAS & FX Margin Calculators',
+      sub: 'Break-even ROAS, bank FX leakage & Make vs n8n cost',
+      path: '/tools/calculators',
+      icon: <Calculator className="w-3.5 h-3.5 text-primary shrink-0" />,
+    },
+    {
+      label: 'SKILL.md Agent Builder',
+      sub: 'Generate strict JSON-schema ecommerce agent skills',
+      path: '/tools/skill-generator',
+      icon: <Wand2 className="w-3.5 h-3.5 text-info shrink-0" />,
+    },
+    {
+      label: '30s Tech Stack Quiz',
+      sub: 'Match your store size to a lean 3-layer AI stack',
+      path: '/tools/stack-quiz',
+      icon: <Sparkles className="w-3.5 h-3.5 text-warning shrink-0" />,
+    },
+  ];
+
+  const isBlueprintActive =
+    currentPath.startsWith('/blueprints/') || currentPath === '/pro-bundle';
+  const isToolsActive = currentPath.startsWith('/tools/');
+  const isVerificationActive = currentPath === '/supplier-verification';
 
   const handleNav = (path: RoutePath) => {
     navigate(path);
     setMobileOpen(false);
-    setDropdownOpen(false);
+    setOpenMenu(null);
   };
 
   const handleLocalePick = (code: Locale) => {
     setLocale(code);
-    setLangOpen(false);
+    setOpenMenu(null);
     setMobileOpen(false);
   };
 
+  const toggleMenu = (menu: Exclude<OpenMenu, null>) => {
+    setOpenMenu((prev) => (prev === menu ? null : menu));
+  };
+
   return (
-    <header ref={navRef} className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border/60">
-      <div className="max-w-[1088px] mx-auto px-4 sm:px-6 h-[50px] flex items-center justify-between gap-4">
-        {/* Left: Brand + Minimal Nav Links */}
-        <div className="flex items-center gap-6 min-w-0">
+    <header
+      ref={navRef}
+      className="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-border/70"
+    >
+      <div className="max-w-[1120px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+        {/* Left: Brand + 5 Compact Top-Level Nav Items (Zero Overflow at >=1024px) */}
+        <div className="flex items-center gap-5 xl:gap-7 min-w-0">
           <button
             onClick={() => handleNav('/')}
             className="flex items-center gap-2 text-left group cursor-pointer shrink-0"
           >
             <Radar className="w-4 h-4 text-primary" />
-            <span className="font-medium text-sm text-foreground tracking-tight">
+            <span className="font-semibold text-sm text-foreground tracking-tight">
               CrossBorderOS
             </span>
           </button>
 
-          {/* Desktop Minimal Links */}
-          <nav className="hidden lg:flex items-center gap-5 shrink-0">
+          {/* Desktop Navigation */}
+          <nav className="hidden lg:flex items-center gap-4 xl:gap-5 shrink-0">
             {/* Blueprints Dropdown */}
             <div className="relative">
               <button
-                onClick={() => {
-                  setDropdownOpen((prev) => !prev);
-                  setLangOpen(false);
-                }}
-                className={`py-1.5 text-[13.5px] font-normal whitespace-nowrap flex items-center gap-1 transition-colors cursor-pointer ${
+                onClick={() => toggleMenu('blueprints')}
+                aria-expanded={openMenu === 'blueprints'}
+                className={`py-1.5 text-[13.5px] whitespace-nowrap flex items-center gap-1 transition-colors cursor-pointer ${
                   isBlueprintActive
                     ? 'text-foreground font-medium'
                     : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
-                {t.nav.blueprints}
-                <ChevronDown className="w-3.5 h-3.5 opacity-70" />
+                Blueprints
+                <ChevronDown
+                  className={`w-3.5 h-3.5 opacity-70 transition-transform ${
+                    openMenu === 'blueprints' ? 'rotate-180' : ''
+                  }`}
+                />
               </button>
 
-              {dropdownOpen && (
+              {openMenu === 'blueprints' && (
                 <div className="absolute left-0 top-full pt-2 w-80 z-50">
-                  <div className="bg-popover rounded-lg border border-border p-1.5 space-y-0.5">
+                  <div className="bg-popover rounded-lg border border-border p-1.5 space-y-0.5 shadow-lg">
                     {blueprintLinks.map((bp) => (
                       <button
                         key={bp.path}
@@ -179,6 +243,74 @@ export const Navbar: React.FC<NavbarProps> = ({
                         </div>
                       </button>
                     ))}
+                    <div className="my-1 border-t border-border" />
+                    <button
+                      onClick={() => handleNav('/pro-bundle')}
+                      className={`w-full text-left p-2.5 rounded-md flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                        currentPath === '/pro-bundle' ? 'bg-accent' : 'hover:bg-accent'
+                      }`}
+                    >
+                      <span className="flex items-center gap-2 text-xs font-medium text-primary">
+                        <Crown className="w-3.5 h-3.5 shrink-0" />
+                        {t.nav.proBundle}
+                      </span>
+                      <span className="text-[10px] font-mono text-muted-foreground">
+                        15+ Workflows
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Free Tools Dropdown (consolidates 4 tools cleanly) */}
+            <div className="relative">
+              <button
+                onClick={() => toggleMenu('tools')}
+                aria-expanded={openMenu === 'tools'}
+                className={`py-1.5 text-[13.5px] whitespace-nowrap flex items-center gap-1 transition-colors cursor-pointer ${
+                  isToolsActive
+                    ? 'text-foreground font-medium'
+                    : 'text-muted-foreground hover:text-foreground'
+                }`}
+              >
+                Free Tools
+                <ChevronDown
+                  className={`w-3.5 h-3.5 opacity-70 transition-transform ${
+                    openMenu === 'tools' ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+
+              {openMenu === 'tools' && (
+                <div className="absolute left-0 top-full pt-2 w-80 z-50">
+                  <div className="bg-popover rounded-lg border border-border p-1.5 space-y-0.5 shadow-lg">
+                    {toolLinks.map((item) => (
+                      <button
+                        key={item.path}
+                        onClick={() => handleNav(item.path)}
+                        className={`w-full text-left p-2.5 rounded-md flex items-start gap-2.5 transition-colors cursor-pointer ${
+                          currentPath === item.path ? 'bg-accent' : 'hover:bg-accent'
+                        }`}
+                      >
+                        <div className="mt-0.5">{item.icon}</div>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center gap-1.5">
+                            <span className="text-xs font-medium text-foreground">
+                              {item.label}
+                            </span>
+                            {item.badge && (
+                              <span className="px-1.5 py-0.2 rounded-sm bg-accent border border-ring text-[10px] font-medium text-primary">
+                                {item.badge}
+                              </span>
+                            )}
+                          </div>
+                          <div className="text-[11px] text-muted-foreground mt-0.5">
+                            {item.sub}
+                          </div>
+                        </div>
+                      </button>
+                    ))}
                   </div>
                 </div>
               )}
@@ -186,7 +318,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             <button
               onClick={() => handleNav('/guides')}
-              className={`py-1.5 text-[13.5px] font-normal whitespace-nowrap transition-colors cursor-pointer ${
+              className={`py-1.5 text-[13.5px] whitespace-nowrap transition-colors cursor-pointer ${
                 currentPath.startsWith('/guides')
                   ? 'text-foreground font-medium'
                   : 'text-muted-foreground hover:text-foreground'
@@ -197,65 +329,43 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             <button
               onClick={() => handleNav('/compare')}
-              className={`py-1.5 text-[13.5px] font-normal whitespace-nowrap transition-colors cursor-pointer ${
+              className={`py-1.5 text-[13.5px] whitespace-nowrap transition-colors cursor-pointer ${
                 currentPath.startsWith('/compare')
                   ? 'text-foreground font-medium'
                   : 'text-muted-foreground hover:text-foreground'
               }`}
             >
-              {t.nav.comparisons}
-            </button>
-
-            <button
-              onClick={() => handleNav('/tools/calculators')}
-              className={`py-1.5 text-[13.5px] font-normal whitespace-nowrap transition-colors cursor-pointer ${
-                currentPath === '/tools/calculators'
-                  ? 'text-foreground font-medium'
-                  : 'text-muted-foreground hover:text-foreground'
-              }`}
-            >
-              {t.nav.calculators}
-            </button>
-
-            <button
-              onClick={() => handleNav('/tools/stack-quiz')}
-              className={`py-1.5 text-[13.5px] font-normal whitespace-nowrap transition-colors cursor-pointer ${
-                currentPath === '/tools/stack-quiz'
-                  ? 'text-foreground font-medium'
-                  : 'text-muted-foreground hover:text-foreground'
-              }`}
-            >
-              Stack Quiz
+              Compare
             </button>
 
             <button
               onClick={() => handleNav('/stack')}
-              className={`py-1.5 text-[13.5px] font-normal whitespace-nowrap transition-colors cursor-pointer ${
+              className={`py-1.5 text-[13.5px] whitespace-nowrap transition-colors cursor-pointer ${
                 currentPath === '/stack'
                   ? 'text-foreground font-medium'
                   : 'text-muted-foreground hover:text-foreground'
               }`}
             >
-              {t.nav.techStack}
+              Stack
             </button>
           </nav>
         </div>
 
-        {/* Right: Search, Theme Toggle, Language Switcher & Compact Bordered Buttons */}
+        {/* Right: Clean Compact Controls + Single Primary CTA */}
         <div className="flex items-center gap-2 shrink-0">
           <button
             onClick={onOpenSearch}
-            className="h-7 px-2 rounded-md border border-border bg-background hover:bg-card hover:border-ring text-muted-foreground hover:text-foreground text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="h-8 px-2.5 rounded-md border border-border bg-card/60 hover:bg-card hover:border-ring text-muted-foreground hover:text-foreground text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
             aria-label="Global Search"
             title="Search (⌘K)"
           >
             <Search className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline font-mono text-[10px] opacity-75">⌘K</span>
+            <span className="hidden sm:inline font-mono text-[10px] opacity-80">⌘K</span>
           </button>
 
           <button
             onClick={toggleTheme}
-            className="p-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent transition-colors cursor-pointer"
+            className="h-8 w-8 rounded-md flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-accent transition-colors cursor-pointer"
             aria-label="Toggle theme"
             title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
           >
@@ -265,20 +375,18 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Language Switcher */}
           <div className="relative">
             <button
-              onClick={() => {
-                setLangOpen((prev) => !prev);
-                setDropdownOpen(false);
-              }}
-              className="h-7 px-2 rounded-md border border-border bg-background hover:bg-card hover:border-ring text-secondary-foreground hover:text-foreground text-xs font-medium flex items-center gap-1 transition-colors cursor-pointer"
+              onClick={() => toggleMenu('lang')}
+              aria-expanded={openMenu === 'lang'}
+              className="h-8 px-2 rounded-md border border-border bg-background hover:bg-card hover:border-ring text-secondary-foreground hover:text-foreground text-xs font-medium flex items-center gap-1 transition-colors cursor-pointer"
               aria-label="Select Language"
             >
               <Globe className="w-3.5 h-3.5 text-muted-foreground" />
               <span>{currentLangMeta.short}</span>
             </button>
 
-            {langOpen && (
+            {openMenu === 'lang' && (
               <div className="absolute right-0 top-full pt-1.5 w-40 z-50">
-                <div className="bg-popover rounded-lg border border-border p-1 space-y-0.5">
+                <div className="bg-popover rounded-lg border border-border p-1 space-y-0.5 shadow-lg">
                   {SUPPORTED_LOCALES.map((item) => (
                     <button
                       key={item.code}
@@ -293,7 +401,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                         <span>{item.flag}</span>
                         <span>{item.nativeName}</span>
                       </span>
-                      <span className="text-[10px] font-mono text-muted-foreground">{item.short}</span>
+                      <span className="text-[10px] font-mono text-muted-foreground">
+                        {item.short}
+                      </span>
                     </button>
                   ))}
                 </div>
@@ -302,23 +412,21 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           <button
-            onClick={() => handleNav('/about')}
-            className="hidden sm:inline-flex h-7 px-2.5 rounded-md border border-border bg-background hover:bg-card hover:border-ring text-secondary-foreground hover:text-foreground text-[13px] font-medium items-center transition-colors cursor-pointer whitespace-nowrap"
+            onClick={() => handleNav('/supplier-verification')}
+            className={`hidden md:inline-flex h-8 px-3 rounded-md text-xs font-medium items-center gap-1.5 transition-opacity cursor-pointer whitespace-nowrap btn-primary-peach ${
+              isVerificationActive
+                ? 'bg-primary text-primary-foreground ring-1 ring-primary/40'
+                : 'bg-primary hover:opacity-90 text-primary-foreground'
+            }`}
           >
-            Submit
-          </button>
-
-          <button
-            onClick={() => handleNav('/pro-bundle')}
-            className="hidden md:inline-flex h-7 px-2.5 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-[13px] font-medium items-center gap-1 transition-opacity cursor-pointer whitespace-nowrap"
-          >
-            {t.nav.proBundle}
+            <ShieldCheck className="w-3.5 h-3.5" />
+            Verify Supplier
           </button>
 
           {/* Mobile / Tablet menu button */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden p-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent"
+            className="lg:hidden h-8 w-8 rounded-md flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-accent cursor-pointer"
             aria-label="Toggle Menu"
           >
             {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -326,75 +434,106 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </div>
 
-      {/* Mobile Dropdown */}
+      {/* Grouped Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-border bg-background px-4 py-3 space-y-1">
-          <button
-            onClick={() => handleNav('/')}
-            className="w-full text-left px-3 py-2 rounded-md text-sm text-foreground hover:bg-accent"
-          >
-            {t.nav.home}
-          </button>
-          <div className="pl-2 border-l border-border ml-2 space-y-1 my-1">
-            {blueprintLinks.map((bp) => (
-              <button
-                key={bp.path}
-                onClick={() => handleNav(bp.path)}
-                className="w-full text-left px-2.5 py-1.5 rounded-md text-xs font-medium text-secondary-foreground hover:text-foreground hover:bg-accent flex items-center gap-2"
-              >
-                {bp.icon}
-                {bp.label}
-              </button>
-            ))}
+        <div className="lg:hidden border-t border-border bg-background px-4 py-4 space-y-4 max-h-[82vh] overflow-y-auto">
+          {/* Primary Service CTA on Mobile */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button
+              onClick={() => handleNav('/supplier-verification')}
+              className="w-full py-2.5 px-3 rounded-md bg-primary text-primary-foreground text-xs font-semibold flex items-center justify-center gap-1.5 btn-primary-peach cursor-pointer"
+            >
+              <ShieldCheck className="w-4 h-4" />
+              Verify Supplier ($299 Pilot)
+            </button>
+            <button
+              onClick={() => handleNav('/tools/supplier-risk-check')}
+              className="w-full py-2.5 px-3 rounded-md border border-border bg-card text-foreground text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <ClipboardCheck className="w-4 h-4 text-trend-green" />
+              Free 60s Risk Check
+            </button>
           </div>
-          <button
-            onClick={() => handleNav('/guides')}
-            className="w-full text-left px-3 py-2 rounded-md text-sm text-secondary-foreground hover:text-foreground hover:bg-accent flex items-center gap-2"
-          >
-            <BookOpen className="w-4 h-4 text-muted-foreground" /> Guides &amp; Roundups
-          </button>
-          <button
-            onClick={() => handleNav('/compare')}
-            className="w-full text-left px-3 py-2 rounded-md text-sm text-secondary-foreground hover:text-foreground hover:bg-accent flex items-center gap-2"
-          >
-            <Scale className="w-4 h-4 text-muted-foreground" /> {t.nav.comparisons}
-          </button>
-          <button
-            onClick={() => handleNav('/tools/stack-quiz')}
-            className="w-full text-left px-3 py-2 rounded-md text-sm text-secondary-foreground hover:text-foreground hover:bg-accent flex items-center gap-2"
-          >
-            <Sparkles className="w-4 h-4 text-primary" /> 30s Stack Quiz
-          </button>
-          <button
-            onClick={() => handleNav('/tools/calculators')}
-            className="w-full text-left px-3 py-2 rounded-md text-sm text-secondary-foreground hover:text-foreground hover:bg-accent flex items-center gap-2"
-          >
-            <Calculator className="w-4 h-4 text-muted-foreground" /> {t.nav.calculators}
-          </button>
-          <button
-            onClick={() => handleNav('/tools/skill-generator')}
-            className="w-full text-left px-3 py-2 rounded-md text-sm text-secondary-foreground hover:text-foreground hover:bg-accent flex items-center gap-2"
-          >
-            <Wand2 className="w-4 h-4 text-muted-foreground" /> {t.nav.skillBuilder}
-          </button>
-          <button
-            onClick={() => handleNav('/stack')}
-            className="w-full text-left px-3 py-2 rounded-md text-sm text-secondary-foreground hover:text-foreground hover:bg-accent flex items-center gap-2"
-          >
-            <Layers className="w-4 h-4 text-muted-foreground" /> {t.nav.techStack}
-          </button>
-          <button
-            onClick={() => handleNav('/about')}
-            className="w-full text-left px-3 py-2 rounded-md text-sm text-secondary-foreground hover:text-foreground hover:bg-accent flex items-center gap-2"
-          >
-            <Layers className="w-4 h-4 text-muted-foreground" /> About &amp; Submit Tool
-          </button>
-          <button
-            onClick={() => handleNav('/pro-bundle')}
-            className="w-full mt-2 py-2 px-3 rounded-md bg-primary text-primary-foreground text-sm font-medium flex items-center justify-center gap-1.5"
-          >
-            <Crown className="w-4 h-4" /> {t.nav.proBundle}
-          </button>
+
+          {/* Group 1: Free Tools */}
+          <div>
+            <div className="px-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+              Free Interactive Tools
+            </div>
+            <div className="space-y-0.5">
+              {toolLinks.map((item) => (
+                <button
+                  key={item.path}
+                  onClick={() => handleNav(item.path)}
+                  className="w-full text-left px-2.5 py-2 rounded-md text-xs font-medium text-secondary-foreground hover:text-foreground hover:bg-accent flex items-center gap-2 cursor-pointer"
+                >
+                  {item.icon}
+                  <span>{item.label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Group 2: AI Blueprints */}
+          <div>
+            <div className="px-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+              Free AI Blueprints
+            </div>
+            <div className="space-y-0.5">
+              {blueprintLinks.map((bp) => (
+                <button
+                  key={bp.path}
+                  onClick={() => handleNav(bp.path)}
+                  className="w-full text-left px-2.5 py-2 rounded-md text-xs font-medium text-secondary-foreground hover:text-foreground hover:bg-accent flex items-center gap-2 cursor-pointer"
+                >
+                  {bp.icon}
+                  <span>{bp.label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Group 3: Research & Directory */}
+          <div>
+            <div className="px-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+              Research &amp; Directory
+            </div>
+            <div className="grid grid-cols-2 gap-1">
+              <button
+                onClick={() => handleNav('/guides')}
+                className="text-left px-2.5 py-2 rounded-md text-xs text-secondary-foreground hover:text-foreground hover:bg-accent flex items-center gap-2 cursor-pointer"
+              >
+                <BookOpen className="w-3.5 h-3.5 text-muted-foreground" /> Guides
+              </button>
+              <button
+                onClick={() => handleNav('/compare')}
+                className="text-left px-2.5 py-2 rounded-md text-xs text-secondary-foreground hover:text-foreground hover:bg-accent flex items-center gap-2 cursor-pointer"
+              >
+                <Scale className="w-3.5 h-3.5 text-muted-foreground" /> Compare
+              </button>
+              <button
+                onClick={() => handleNav('/stack')}
+                className="text-left px-2.5 py-2 rounded-md text-xs text-secondary-foreground hover:text-foreground hover:bg-accent flex items-center gap-2 cursor-pointer"
+              >
+                <Layers className="w-3.5 h-3.5 text-muted-foreground" /> Tech Stack
+              </button>
+              <button
+                onClick={() => handleNav('/about')}
+                className="text-left px-2.5 py-2 rounded-md text-xs text-secondary-foreground hover:text-foreground hover:bg-accent flex items-center gap-2 cursor-pointer"
+              >
+                <Info className="w-3.5 h-3.5 text-muted-foreground" /> About / Submit
+              </button>
+            </div>
+          </div>
+
+          <div className="pt-2 border-t border-border">
+            <button
+              onClick={() => handleNav('/pro-bundle')}
+              className="w-full py-2 px-3 rounded-md border border-border bg-card hover:border-ring text-foreground text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <Crown className="w-3.5 h-3.5 text-primary" /> {t.nav.proBundle}
+            </button>
+          </div>
         </div>
       )}
     </header>

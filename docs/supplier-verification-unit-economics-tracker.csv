@@ -1,0 +1,7 @@
+Record_ID,Stage,Date,Client_Source,Supplier_Profile_Type,Product_Category,Quoted_Price_USD,Net_Revenue_USD,Data_API_Cost_USD,Intake_Hours,Registry_Check_Hours,Backup_Screening_Hours,Writing_QA_Hours,Followup_Hours,Total_Hours,Effective_Hourly_USD,Factual_Errors_Count,Refund_Or_Dispute,Monitoring_Interest,Referral_Generated,Key_Client_Feedback_And_Notes
+SAMPLE-01,Internal_Sample,2026-12-04,Internal,Export_Subsidiary_With_Linked_Plant,Drinkware,0,0,5,0.2,1.8,0.8,1.0,0.0,3.8,0,0,No,N/A,No,Example template row — replace with real 10-sample benchmark data
+SAMPLE-02,Internal_Sample,,Internal,Direct_Manufacturer,,,,,,0,0,0,0,0,0,0,0,No,N/A,No,
+SAMPLE-03,Internal_Sample,,Internal,Unlinked_Trading_Entity,,,,,,0,0,0,0,0,0,0,0,No,N/A,No,
+PILOT-01,Paid_Pilot,,CrossBorderOS_Organic,,,299,0,0,0,0,0,0,0,0,0,0,No,Pending,No,Log first real paid pilot here
+PILOT-02,Paid_Pilot,,Direct_Outreach,,,299,0,0,0,0,0,0,0,0,0,0,No,Pending,No,
+PILOT-03,Paid_Pilot,,Direct_Outreach,,,399,0,0,0,0,0,0,0,0,0,0,No,Pending,No,
