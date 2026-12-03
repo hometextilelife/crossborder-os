@@ -4,7 +4,7 @@ import path from 'node:path';
 const root = process.cwd();
 let hasErrors = false;
 
-console.log('\n🔍 CrossBorderOS V2.0 上线前自动化自检...\n');
+console.log('\n🔍 SinoDossier V2.0 上线前自动化自检...\n');
 
 // 1. 校验 9 个可下载模板文件与 JSON 合法性
 const downloadsDir = path.join(root, 'public', 'downloads');

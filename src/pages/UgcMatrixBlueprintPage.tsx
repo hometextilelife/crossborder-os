@@ -628,7 +628,7 @@ export const UgcMatrixBlueprintPage: React.FC<UgcMatrixBlueprintPageProps> = ({ 
                 <th className="py-3.5 px-4 font-semibold">Function</th>
                 <th className="py-3.5 px-4 font-semibold">Traditional Creators & Agency</th>
                 <th className="py-3.5 px-4 font-semibold text-indigo-700">
-                  CrossBorderOS Matrix Stack
+                  SinoDossier Matrix Stack
                 </th>
               </tr>
             </thead>

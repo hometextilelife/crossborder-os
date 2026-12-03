@@ -124,7 +124,7 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
   };
 
   const mailtoFallback = `mailto:${SITE_CONFIG.contactEmail}?subject=${encodeURIComponent(
-    `[CrossBorderOS Verification Pilot] ${supplierName || 'Supplier Verification Request'}`
+    `[SinoDossier Verification Pilot] ${supplierName || 'Supplier Verification Request'}`
   )}&body=${encodeURIComponent(
     `Plan: ${plan}\nWork Email: ${workEmail}\nTarget Supplier Name (EN/CN): ${supplierName}\nAlibaba / 1688 / Website URL: ${supplierUrl}\nEstimated Order Size: ${orderRange}\nPrimary Concern: ${primaryConcern}\nNotes / PI details: ${notes}`
   )}`;
@@ -138,7 +138,7 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
           <div className="max-w-3xl">
             <div className="inline-flex flex-wrap items-center gap-2 px-2.5 py-1 rounded-sm bg-card border border-border text-secondary-foreground text-xs font-medium mb-5">
               <ShieldCheck className="w-3.5 h-3.5 text-trend-green" />
-              <span>CrossBorderOS Verification</span>
+              <span>SinoDossier Verification</span>
               <span className="text-muted-foreground">·</span>
               <span>100% Buyer-Funded</span>
               <span className="text-muted-foreground">·</span>
@@ -680,7 +680,7 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                       <th className="py-3 px-4 font-medium">Traditional Sourcing Agent</th>
                       <th className="py-3 px-4 font-medium">On-Site Physical Audit</th>
                       <th className="py-3 px-4 font-semibold text-primary">
-                        CrossBorderOS Verification
+                        SinoDossier Verification
                       </th>
                     </tr>
                   </thead>
@@ -1175,7 +1175,7 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
           </div>
           <p>
             <strong className="text-foreground">Commercial Due-Diligence Disclaimer:</strong>{' '}
-            CrossBorderOS Verification reports are compiled strictly from legally accessible public
+            SinoDossier Verification reports are compiled strictly from legally accessible public
             commercial registries and client-provided documents as of the report timestamp. Reports
             clearly distinguish verifiable facts from analytical inferences and do not constitute
             legal advice, financial audits, physical product inspections, or transaction guarantees.
@@ -1183,7 +1183,7 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
           <p>
             <strong className="text-foreground">Right of Correction:</strong> Public corporate
             registries may experience update lags or omit private subcontracting agreements. Any
-            supplier believing a cited public fact in a CrossBorderOS report is inaccurate or
+            supplier believing a cited public fact in a SinoDossier report is inaccurate or
             outdated may submit official supporting documentation to{' '}
             <a
               href={`mailto:${SITE_CONFIG.correctionEmail}`}

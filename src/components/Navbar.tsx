@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  Radar,
   Menu,
   X,
   ChevronDown,
@@ -23,6 +22,7 @@ import {
 } from 'lucide-react';
 import { useI18n } from '../i18n/I18nContext';
 import { SUPPORTED_LOCALES, type Locale } from '../i18n/translations';
+import { BrandLogo } from './BrandLogo';
 
 export type RoutePath =
   | '/'
@@ -206,12 +206,10 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="flex items-center gap-6 xl:gap-8 min-w-0">
           <button
             onClick={() => handleNav('/')}
-            className="flex items-center gap-2 text-left group cursor-pointer shrink-0"
+            className="flex items-center text-left group cursor-pointer shrink-0"
+            aria-label="SinoDossier Home"
           >
-            <Radar className="w-4 h-4 text-primary" />
-            <span className="font-semibold text-sm text-foreground tracking-tight">
-              CrossBorderOS
-            </span>
+            <BrandLogo iconSize={20} textClassName="text-sm" />
           </button>
 
           {/* Desktop Navigation */}

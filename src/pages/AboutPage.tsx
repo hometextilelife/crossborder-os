@@ -27,7 +27,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
   const methodology = [
     {
       title: '1. Real Workflow Verification Only',
-      desc: 'Every blueprint and tool listed in CrossBorderOS must solve a concrete cross-border ecommerce bottleneck (product validation, review mining, localization, multi-account hygiene, or FX margin protection).',
+      desc: 'Every blueprint and tool listed in SinoDossier must solve a concrete cross-border ecommerce bottleneck (product validation, review mining, localization, multi-account hygiene, or FX margin protection).',
     },
     {
       title: '2. Transparent Unit Economics',
@@ -72,7 +72,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
   };
 
   const mailtoHref = `mailto:${SITE_CONFIG.contactEmail}?subject=${encodeURIComponent(
-    `[CrossBorderOS ${submitType === 'sponsor' ? 'Sponsor Inquiry' : 'Tool Submission'}] ${toolName}`
+    `[SinoDossier ${submitType === 'sponsor' ? 'Sponsor Inquiry' : 'Tool Submission'}] ${toolName}`
   )}&body=${encodeURIComponent(
     `Type: ${submitType}\nTool/Brand: ${toolName}\nURL: ${toolUrl}\nContact: ${contactEmail}\nNotes: ${notes}`
   )}`;
@@ -83,13 +83,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
       <section className="max-w-3xl">
         <div className="inline-flex items-center gap-2 text-xs font-medium text-secondary-foreground bg-card border border-border px-2.5 py-1 rounded-sm mb-4">
           <FlaskConical className="w-3.5 h-3.5 text-primary" />
-          About CrossBorderOS · Independent Testing Methodology
+          About SinoDossier · Independent Testing Methodology
         </div>
         <h1 className="text-3xl sm:text-4xl font-semibold text-foreground tracking-tight mb-4">
           Built by Cross-Border Operators Who Were Tired of Bloated SaaS &amp; Fake AI Hype.
         </h1>
         <p className="text-base text-secondary-foreground leading-relaxed">
-          CrossBorderOS is an independent resource hub dedicated to helping solo Shopify founders,
+          SinoDossier is an independent resource hub dedicated to helping solo Shopify founders,
           TikTok Shop sellers, Amazon FBA brands, and global ecommerce agencies replace repetitive
           manual work with lean, modular <strong>AI Agent Skills</strong>,{' '}
           <strong>Notion &amp; ClickUp systems</strong>, and low-cost automation stacks.

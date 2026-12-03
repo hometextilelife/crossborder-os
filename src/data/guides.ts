@@ -58,7 +58,7 @@ export const GUIDES: GuideArticle[] = [
           'Step A: Launch Hostinger KVM 1 or KVM 2 and choose Ubuntu + n8n 1-Click Template.',
           'Step B: Set a strong root password and wait ~3 minutes for Docker & SSL provisioning.',
           'Step C: Point an A-record (e.g. automation.yourdomain.com) to your VPS IPv4 address.',
-          'Step D: Open your n8n dashboard, create your owner account, and import any CrossBorderOS .json workflow.',
+          'Step D: Open your n8n dashboard, create your owner account, and import any SinoDossier .json workflow.',
         ],
         codeSnippet: `# Optional: Check container health or update n8n anytime via SSH
 docker compose ps
@@ -79,7 +79,7 @@ docker compose pull && docker compose up -d`,
     relatedBlueprintLabel: 'Import Playbook #01 n8n JSON onto Your New VPS',
     faqs: [
       {
-        q: 'Is Hostinger KVM 1 enough for all 3 CrossBorderOS AI Agent blueprints?',
+        q: 'Is Hostinger KVM 1 enough for all 3 SinoDossier AI Agent blueprints?',
         a: 'Yes. Because heavy scraping is offloaded to Apify/Firecrawl and LLM inference runs via OpenAI/Anthropic APIs, n8n itself uses very little CPU/RAM—4 GB RAM easily runs all 3 playbooks 24/7.',
       },
       {
@@ -304,7 +304,7 @@ docker compose pull && docker compose up -d`,
     relatedBlueprintLabel: 'Download Free Notion, ClickUp & Matrix CSV Templates',
     faqs: [
       {
-        q: 'Are all three CrossBorderOS CSV templates really free to import?',
+        q: 'Are all three SinoDossier CSV templates really free to import?',
         a: 'Yes. Every blueprint page includes direct 1-click CSV downloads ready to import into Notion, ClickUp, monday.com, or Google Sheets with zero paywall.',
       },
     ],

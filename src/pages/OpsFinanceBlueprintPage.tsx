@@ -621,7 +621,7 @@ export const OpsFinanceBlueprintPage: React.FC<OpsFinanceBlueprintPageProps> = (
                 <th className="py-3.5 px-4 font-semibold">Ops Category</th>
                 <th className="py-3.5 px-4 font-semibold">Manual Multi-Store Setup</th>
                 <th className="py-3.5 px-4 font-semibold text-emerald-700">
-                  CrossBorderOS Ops & Finance Stack
+                  SinoDossier Ops & Finance Stack
                 </th>
               </tr>
             </thead>

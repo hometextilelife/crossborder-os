@@ -22,61 +22,67 @@
   <!-- Outer Matte Card Frame -->
   <rect x="40" y="40" width="1120" height="550" rx="16" fill="#141414" fill-opacity="0.92" stroke="#262626" stroke-width="2"/>
 
-  <!-- Top Brand Header -->
-  <g transform="translate(84, 82)">
-    <rect width="42" height="42" rx="10" fill="#1A1A1A" stroke="#262626" stroke-width="1.5"/>
-    <circle cx="21" cy="21" r="12" stroke="#FFBE87" stroke-width="2" stroke-opacity="0.45"/>
-    <path d="M21 21L30 12" stroke="#FFBE87" stroke-width="2.4" stroke-linecap="round"/>
-    <circle cx="21" cy="21" r="2.8" fill="#FFBE87"/>
-    <text x="58" y="27" fill="#E5E5E5" font-family="Helvetica Neue, Arial, sans-serif" font-size="24" font-weight="600" letter-spacing="-0.4">CrossBorderOS</text>
+  <!-- Top Brand Header (SinoDossier Dossier Mark + Wordmark) -->
+  <g transform="translate(84, 80)">
+    <rect width="46" height="46" rx="11" fill="#0D0D0D" stroke="#262626" stroke-width="1.5"/>
+    <g transform="translate(8, 8) scale(1.25)">
+      <path d="M5.5 3.25H13.6L18.5 8.15V12.5" stroke="#FFBE87" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M13.5 3.25V8.25H18.5" stroke="#FFBE87" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M11.75 20.75H5.5C4.5335 20.75 3.75 19.9665 3.75 19V5C3.75 4.0335 4.5335 3.25 5.5 3.25" stroke="#FFBE87" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7.5 11.25H13.25" stroke="#FFBE87" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.85"/>
+      <path d="M7.5 14.75H10.75" stroke="#FFBE87" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.65"/>
+      <circle cx="16.75" cy="17" r="4.25" fill="#0D0D0D" stroke="#7BF1A8" stroke-width="1.75"/>
+      <path d="M14.95 17.05L16.2 18.3L18.65 15.8" stroke="#7BF1A8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="62" y="31" fill="#E5E5E5" font-family="Helvetica Neue, Arial, sans-serif" font-size="26" font-weight="600" letter-spacing="-0.5">SinoDossier</text>
   </g>
 
   <!-- Top Right Badge -->
-  <g transform="translate(824, 86)">
-    <rect width="292" height="34" rx="6" fill="#0D0D0D" stroke="#262626" stroke-width="1.5"/>
+  <g transform="translate(760, 86)">
+    <rect width="356" height="34" rx="6" fill="#0D0D0D" stroke="#262626" stroke-width="1.5"/>
     <circle cx="18" cy="17" r="4" fill="#7BF1A8"/>
-    <text x="32" y="22" fill="#B2B2B2" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="600">EN · ES · DE · FR · JA · FREE JSONs</text>
+    <text x="32" y="22" fill="#B2B2B2" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="600">100% BUYER-FUNDED · ZERO COMMISSIONS</text>
   </g>
 
   <!-- Main Headline -->
-  <text x="84" y="224" fill="#E5E5E5" font-family="Helvetica Neue, Arial, sans-serif" font-size="52" font-weight="600" letter-spacing="-1.2">Run Your Global Store on</text>
-  <text x="84" y="288" fill="#FFBE87" font-family="Helvetica Neue, Arial, sans-serif" font-size="52" font-weight="600" letter-spacing="-1.2">AI Agents &amp; Notion,</text>
-  <text x="84" y="346" fill="#999999" font-family="Helvetica Neue, Arial, sans-serif" font-size="36" font-weight="500" letter-spacing="-0.6">Not 40-Hour Spreadsheets.</text>
+  <text x="84" y="224" fill="#E5E5E5" font-family="Helvetica Neue, Arial, sans-serif" font-size="50" font-weight="600" letter-spacing="-1.2">Verify Your Chinese Supplier</text>
+  <text x="84" y="288" fill="#FFBE87" font-family="Helvetica Neue, Arial, sans-serif" font-size="50" font-weight="600" letter-spacing="-1.2">Before You Wire Your Deposit.</text>
+  <text x="84" y="346" fill="#999999" font-family="Helvetica Neue, Arial, sans-serif" font-size="30" font-weight="500" letter-spacing="-0.5">Independent Corporate, Parent-Plant &amp; Judicial Due Diligence.</text>
 
   <!-- Subtitle -->
-  <text x="84" y="398" fill="#B2B2B2" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="400">Free n8n / Make workflows, SKILL.md playbooks &amp; ROAS/FX calculators for global sellers.</text>
+  <text x="84" y="396" fill="#B2B2B2" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="400">Official Chinese registries, timestamped screenshots &amp; ongoing supplier risk monitoring · sinodossier.com</text>
 
-  <!-- Bottom 3 Directory Style Cards -->
+  <!-- Bottom 3 Evidence Cards -->
   <g transform="translate(84, 446)">
     <rect width="328" height="104" rx="10" fill="#0D0D0D" stroke="#262626" stroke-width="1.5"/>
-    <text x="20" y="34" fill="#E5E5E5" font-family="Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="600">Notion Product Radar</text>
-    <rect x="278" y="18" width="32" height="22" rx="4" fill="#262626"/>
-    <text x="287" y="33" fill="#B2B2B2" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="600">AI</text>
-    <text x="20" y="64" fill="#999999" font-family="Helvetica Neue, Arial, sans-serif" font-size="13">Time Saved</text>
-    <text x="218" y="64" fill="#7BF1A8" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="600">▲ 12 hrs/wk</text>
-    <text x="20" y="88" fill="#999999" font-family="Helvetica Neue, Arial, sans-serif" font-size="13">Stack</text>
-    <text x="166" y="88" fill="#E5E5E5" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="500">Notion · Make · Apify</text>
+    <text x="20" y="34" fill="#E5E5E5" font-family="Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="600">Verification Dossier</text>
+    <rect x="256" y="18" width="54" height="22" rx="4" fill="#262626"/>
+    <text x="267" y="33" fill="#FFBE87" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="600">$299</text>
+    <text x="20" y="64" fill="#999999" font-family="Helvetica Neue, Arial, sans-serif" font-size="13">Turnaround</text>
+    <text x="218" y="64" fill="#7BF1A8" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="600">48–72 Hours</text>
+    <text x="20" y="88" fill="#999999" font-family="Helvetica Neue, Arial, sans-serif" font-size="13">Deliverable</text>
+    <text x="152" y="88" fill="#E5E5E5" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="500">3-File Evidence Pack</text>
   </g>
 
   <g transform="translate(436, 446)">
     <rect width="328" height="104" rx="10" fill="#0D0D0D" stroke="#262626" stroke-width="1.5"/>
-    <text x="20" y="34" fill="#E5E5E5" font-family="Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="600">Global UGC Matrix</text>
-    <rect x="278" y="18" width="32" height="22" rx="4" fill="#262626"/>
-    <text x="287" y="33" fill="#B2B2B2" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="600">AI</text>
-    <text x="20" y="64" fill="#999999" font-family="Helvetica Neue, Arial, sans-serif" font-size="13">Time Saved</text>
-    <text x="218" y="64" fill="#7BF1A8" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="600">▲ 18 hrs/wk</text>
-    <text x="20" y="88" fill="#999999" font-family="Helvetica Neue, Arial, sans-serif" font-size="13">Stack</text>
-    <text x="148" y="88" fill="#E5E5E5" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="500">beehiiv · AdsPower</text>
+    <text x="20" y="34" fill="#E5E5E5" font-family="Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="600">Public Exporter Directory</text>
+    <rect x="256" y="18" width="54" height="22" rx="4" fill="#262626"/>
+    <text x="268" y="33" fill="#7BF1A8" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="600">FREE</text>
+    <text x="20" y="64" fill="#999999" font-family="Helvetica Neue, Arial, sans-serif" font-size="13">Entities Indexed</text>
+    <text x="236" y="64" fill="#7BF1A8" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="600">550+ CN</text>
+    <text x="20" y="88" fill="#999999" font-family="Helvetica Neue, Arial, sans-serif" font-size="13">Registries</text>
+    <text x="128" y="88" fill="#E5E5E5" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="500">FDA · EUDAMED · ANATEL</text>
   </g>
 
   <g transform="translate(788, 446)">
     <rect width="328" height="104" rx="10" fill="#0D0D0D" stroke="#262626" stroke-width="1.5"/>
-    <text x="20" y="34" fill="#E5E5E5" font-family="Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="600">Ops &amp; FX Margin OS</text>
-    <rect x="278" y="18" width="32" height="22" rx="4" fill="#262626"/>
-    <text x="287" y="33" fill="#B2B2B2" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="600">AI</text>
-    <text x="20" y="64" fill="#999999" font-family="Helvetica Neue, Arial, sans-serif" font-size="13">Time Saved</text>
-    <text x="218" y="64" fill="#7BF1A8" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="600">▲ 15 hrs/wk</text>
-    <text x="20" y="88" fill="#999999" font-family="Helvetica Neue, Arial, sans-serif" font-size="13">Stack</text>
-    <text x="150" y="88" fill="#E5E5E5" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="500">ClickUp · Wise · H10</text>
+    <text x="20" y="34" fill="#E5E5E5" font-family="Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="600">Ongoing Risk Monitor</text>
+    <rect x="252" y="18" width="58" height="22" rx="4" fill="#262626"/>
+    <text x="260" y="33" fill="#B2B2B2" font-family="Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="600">ALERT</text>
+    <text x="20" y="64" fill="#999999" font-family="Helvetica Neue, Arial, sans-serif" font-size="13">Coverage</text>
+    <text x="192" y="64" fill="#7BF1A8" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="600">3–10 Suppliers</text>
+    <text x="20" y="88" fill="#999999" font-family="Helvetica Neue, Arial, sans-serif" font-size="13">Signals</text>
+    <text x="126" y="88" fill="#E5E5E5" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="500">Equity · Court · Enforcement</text>
   </g>
 </svg>

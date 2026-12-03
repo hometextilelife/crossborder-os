@@ -34,7 +34,7 @@ export const COMPARISONS: ComparisonArticle[] = [
   {
     slug: 'make-vs-n8n',
     route: '/compare/make-vs-n8n',
-    seoTitle: 'Make.com vs Self-Hosted n8n (2026) for Ecommerce AI Agents | CrossBorderOS',
+    seoTitle: 'Make.com vs Self-Hosted n8n (2026) for Ecommerce AI Agents | SinoDossier',
     badge: 'AI Automation Showdown',
     headline: 'Make.com vs. n8n (Cloud & $5 Self-Hosted VPS) for Ecommerce AI Agents',
     subheadline:
@@ -99,7 +99,7 @@ export const COMPARISONS: ComparisonArticle[] = [
       },
       {
         q: 'Can I switch from Make.com to n8n later without rebuilding my stack?',
-        a: 'Yes. All three CrossBorderOS playbooks ship with both Make.com and n8n JSON templates using the exact same Notion, ClickUp, Apify, and Shopify fields.',
+        a: 'Yes. All three SinoDossier playbooks ship with both Make.com and n8n JSON templates using the exact same Notion, ClickUp, Apify, and Shopify fields.',
       },
     ],
   },

@@ -1,10 +1,10 @@
 {
-  "/go/notion": "https://www.notion.so/?utm_source=crossborderos&ref=YOUR_NOTION_ID",
-  "/go/clickup": "https://clickup.com/?utm_source=crossborderos&ref=YOUR_CLICKUP_ID",
+  "/go/notion": "https://www.notion.so/?utm_source=sinodossier&ref=YOUR_NOTION_ID",
+  "/go/clickup": "https://clickup.com/?utm_source=sinodossier&ref=YOUR_CLICKUP_ID",
   "/go/monday": "https://try.monday.com/YOUR_MONDAY_ID",
-  "/go/beehiiv": "https://www.beehiiv.com/?utm_source=crossborderos&via=YOUR_BEEHIIV_ID",
+  "/go/beehiiv": "https://www.beehiiv.com/?utm_source=sinodossier&via=YOUR_BEEHIIV_ID",
   "/go/make": "https://www.make.com/en/register?pc=YOUR_MAKE_ID",
-  "/go/n8n": "https://n8n.io/?utm_source=crossborderos&ref=YOUR_N8N_ID",
+  "/go/n8n": "https://n8n.io/?utm_source=sinodossier&ref=YOUR_N8N_ID",
   "/go/gumloop": "https://www.gumloop.com/?via=YOUR_GUMLOOP_ID",
   "/go/lindy": "https://www.lindy.ai/?via=YOUR_LINDY_ID",
   "/go/apify": "https://apify.com/?fpr=YOUR_APIFY_ID",
@@ -21,6 +21,6 @@
   "/go/helium10": "https://crushtrk.com/?a=YOUR_HELIUM10_ID",
   "/go/junglescout": "https://get.junglescout.com/YOUR_JUNGLESCOUT_ID",
   "/go/kalodata": "https://www.kalodata.com/signup?tc=YOUR_KALODATA_ID",
-  "/go/klaviyo": "https://www.klaviyo.com/?utm_source=crossborderos&ref=YOUR_KLAVIYO_ID",
+  "/go/klaviyo": "https://www.klaviyo.com/?utm_source=sinodossier&ref=YOUR_KLAVIYO_ID",
   "/go/pro-bundle": "https://crossborderos.lemonsqueezy.com/checkout/buy/YOUR_PRO_BUNDLE_ID"
 }

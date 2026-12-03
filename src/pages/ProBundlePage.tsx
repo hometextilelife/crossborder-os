@@ -182,7 +182,7 @@ export const ProBundlePage: React.FC<ProBundlePageProps> = ({ navigate }) => {
             <div className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-emerald-400 mb-1">
               <Sparkles className="w-3.5 h-3.5" /> Complete Operator System
             </div>
-            <h3 className="text-2xl font-extrabold text-white mb-1">CrossBorderOS Pro Bundle</h3>
+            <h3 className="text-2xl font-extrabold text-white mb-1">SinoDossier Pro Bundle</h3>
             <div className="flex items-baseline gap-2 mb-4">
               <span className="text-4xl font-extrabold font-mono text-emerald-400">$39</span>
               <span className="text-sm text-slate-400 line-through font-mono">$99</span>

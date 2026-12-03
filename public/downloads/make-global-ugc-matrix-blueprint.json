@@ -1,5 +1,5 @@
 {
-  "name": "CrossBorderOS — Global Multilingual UGC Matrix & beehiiv Retention",
+  "name": "SinoDossier — Global Multilingual UGC Matrix & beehiiv Retention",
   "flow": [
     {
       "id": 1,
@@ -42,7 +42,7 @@
         "bodyType": "raw",
         "parseResponse": true,
         "contentType": "application/json",
-        "data": "{\"model\":\"gpt-4o-mini\",\"response_format\":{\"type\":\"json_object\"},\"messages\":[{\"role\":\"system\",\"content\":\"You are the CrossBorderOS global-ugc-localization Skill. Transcreate the product into US, ES, and DE 35s UGC scripts plus a beehiiv email draft. Return strict JSON with keys: product_name, us_script, es_script, de_script, beehiiv_subject, beehiiv_preview.\"},{\"role\":\"user\",\"content\":\"Product: {{1.product_name}} | Points: {{1.selling_points}}\"}]}"
+        "data": "{\"model\":\"gpt-4o-mini\",\"response_format\":{\"type\":\"json_object\"},\"messages\":[{\"role\":\"system\",\"content\":\"You are the SinoDossier global-ugc-localization Skill. Transcreate the product into US, ES, and DE 35s UGC scripts plus a beehiiv email draft. Return strict JSON with keys: product_name, us_script, es_script, de_script, beehiiv_subject, beehiiv_preview.\"},{\"role\":\"user\",\"content\":\"Product: {{1.product_name}} | Points: {{1.selling_points}}\"}]}"
       },
       "metadata": {
         "designer": {

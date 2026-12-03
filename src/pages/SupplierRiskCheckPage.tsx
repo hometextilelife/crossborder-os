@@ -229,7 +229,7 @@ export const SupplierRiskCheckPage: React.FC<SupplierRiskCheckPageProps> = ({ na
         (item, idx) => `${idx + 1}. [${item.category}] ${item.actionStep}`
       ),
       ``,
-      `Generated with CrossBorderOS Pre-Wire Supplier Risk Check (crossborderos.com/tools/supplier-risk-check)`,
+      `Generated with SinoDossier Pre-Wire Supplier Risk Check (www.sinodossier.com/tools/supplier-risk-check)`,
     ];
     return lines.join('\n');
   }, [assessment]);
@@ -471,7 +471,7 @@ export const SupplierRiskCheckPage: React.FC<SupplierRiskCheckPageProps> = ({ na
           {/* Independent Verification Service CTA Card */}
           <div className="dir-card p-5 border-ring">
             <div className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-primary mb-2">
-              <FileSearch className="w-3.5 h-3.5" /> CrossBorderOS Verification · Pilot
+              <FileSearch className="w-3.5 h-3.5" /> SinoDossier Verification · Pilot
             </div>
             <h3 className="text-base font-semibold text-foreground leading-snug mb-2">
               Want Us to Verify This Supplier in China’s Official Registries?

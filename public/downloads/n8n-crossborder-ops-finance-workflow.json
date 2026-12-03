@@ -1,5 +1,5 @@
 {
-  "name": "CrossBorderOS — Cross-Border Ops, Review Triage & FX Margin Agent",
+  "name": "SinoDossier — Cross-Border Ops, Review Triage & FX Margin Agent",
   "nodes": [
     {
       "parameters": {
@@ -63,7 +63,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"model\": \"gpt-4o-mini\",\n  \"response_format\": { \"type\": \"json_object\" },\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"You are the CrossBorderOS crossborder-ops-finance-agent Skill. Classify incoming negative reviews, support messages, or payout FX spreads into priority (P0 | P1 | P2) and root_cause (SHIPPING_DELAY | PACKAGING_DAMAGE | PRODUCT_DEFECT | WRONG_ITEM | FX_FEE_ALERT | PRE_SALE_QA). Draft a concise empathetic native reply under 90 words. Return strict JSON with keys: priority, root_cause, language, task_title, assigned_team, customer_reply_draft, supplier_action_note, fx_alert (boolean).\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"Scraped content & event context:\\n{{ ($json.data?.markdown || JSON.stringify($('1. Receive Review URL or Payout Event').first().json.body)).slice(0, 10000) }}\"\n    }\n  ]\n}",
+        "jsonBody": "={\n  \"model\": \"gpt-4o-mini\",\n  \"response_format\": { \"type\": \"json_object\" },\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"You are the SinoDossier crossborder-ops-finance-agent Skill. Classify incoming negative reviews, support messages, or payout FX spreads into priority (P0 | P1 | P2) and root_cause (SHIPPING_DELAY | PACKAGING_DAMAGE | PRODUCT_DEFECT | WRONG_ITEM | FX_FEE_ALERT | PRE_SALE_QA). Draft a concise empathetic native reply under 90 words. Return strict JSON with keys: priority, root_cause, language, task_title, assigned_team, customer_reply_draft, supplier_action_note, fx_alert (boolean).\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"Scraped content & event context:\\n{{ ($json.data?.markdown || JSON.stringify($('1. Receive Review URL or Payout Event').first().json.body)).slice(0, 10000) }}\"\n    }\n  ]\n}",
         "options": {}
       },
       "id": "ops-node-llm",
@@ -240,7 +240,7 @@
   "pinData": {},
   "tags": [
     {
-      "name": "CrossBorderOS"
+      "name": "SinoDossier"
     },
     {
       "name": "Ops-Finance"

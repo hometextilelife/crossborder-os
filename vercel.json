@@ -26,12 +26,12 @@
   "redirects": [
     {
       "source": "/go/notion",
-      "destination": "https://www.notion.so/?utm_source=crossborderos&ref=YOUR_NOTION_ID",
+      "destination": "https://www.notion.so/?utm_source=sinodossier&ref=YOUR_NOTION_ID",
       "permanent": false
     },
     {
       "source": "/go/clickup",
-      "destination": "https://clickup.com/?utm_source=crossborderos&ref=YOUR_CLICKUP_ID",
+      "destination": "https://clickup.com/?utm_source=sinodossier&ref=YOUR_CLICKUP_ID",
       "permanent": false
     },
     {
@@ -41,7 +41,7 @@
     },
     {
       "source": "/go/beehiiv",
-      "destination": "https://www.beehiiv.com/?utm_source=crossborderos&via=YOUR_BEEHIIV_ID",
+      "destination": "https://www.beehiiv.com/?utm_source=sinodossier&via=YOUR_BEEHIIV_ID",
       "permanent": false
     },
     {
@@ -51,7 +51,7 @@
     },
     {
       "source": "/go/n8n",
-      "destination": "https://n8n.io/?utm_source=crossborderos&ref=YOUR_N8N_ID",
+      "destination": "https://n8n.io/?utm_source=sinodossier&ref=YOUR_N8N_ID",
       "permanent": false
     },
     {
@@ -136,7 +136,7 @@
     },
     {
       "source": "/go/klaviyo",
-      "destination": "https://www.klaviyo.com/?utm_source=crossborderos&ref=YOUR_KLAVIYO_ID",
+      "destination": "https://www.klaviyo.com/?utm_source=sinodossier&ref=YOUR_KLAVIYO_ID",
       "permanent": false
     },
     {

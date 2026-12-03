@@ -1,5 +1,5 @@
 {
-  "name": "CrossBorderOS — Cross-Border Ops, Review Triage & FX Margin Alert",
+  "name": "SinoDossier — Cross-Border Ops, Review Triage & FX Margin Alert",
   "flow": [
     {
       "id": 1,
@@ -76,7 +76,7 @@
         "bodyType": "raw",
         "parseResponse": true,
         "contentType": "application/json",
-        "data": "{\"model\":\"gpt-4o-mini\",\"response_format\":{\"type\":\"json_object\"},\"messages\":[{\"role\":\"system\",\"content\":\"You are the CrossBorderOS crossborder-ops-finance-agent Skill. Classify severity (P0|P1|P2), root_cause, language, task_title, assigned_team, customer_reply_draft, and supplier_action_note. Return strict JSON.\"},{\"role\":\"user\",\"content\":\"Analyze: {{2.data.data.markdown}}\"}]}"
+        "data": "{\"model\":\"gpt-4o-mini\",\"response_format\":{\"type\":\"json_object\"},\"messages\":[{\"role\":\"system\",\"content\":\"You are the SinoDossier crossborder-ops-finance-agent Skill. Classify severity (P0|P1|P2), root_cause, language, task_title, assigned_team, customer_reply_draft, and supplier_action_note. Return strict JSON.\"},{\"role\":\"user\",\"content\":\"Analyze: {{2.data.data.markdown}}\"}]}"
       },
       "metadata": {
         "designer": {

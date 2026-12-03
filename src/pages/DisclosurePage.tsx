@@ -19,7 +19,7 @@ export const DisclosurePage: React.FC = () => {
           <h2 className="text-lg font-bold text-slate-900 mb-2">{t.disclosure.s1Title}</h2>
           <p>
             In accordance with the Federal Trade Commission (FTC) 16 CFR Part 255 guidelines,
-            CrossBorderOS discloses that certain outbound links on this website—including links to
+            SinoDossier discloses that certain outbound links on this website—including links to
             Notion, Make.com, n8n, Apify, Firecrawl, Pipiads, Shopify, ClickUp, beehiiv, AdsPower,
             Hostinger, Wise, Helium 10, and ElevenLabs—are affiliate referral links.
           </p>
@@ -40,7 +40,7 @@ export const DisclosurePage: React.FC = () => {
         <section>
           <h2 className="text-lg font-bold text-slate-900 mb-2">{t.disclosure.s3Title}</h2>
           <p>
-            All interactive calculators on CrossBorderOS run 100% locally inside your web browser.
+            All interactive calculators on SinoDossier run 100% locally inside your web browser.
             We do not store your product prices, ad costs, or revenue inputs on any server. If you
             voluntarily subscribe to our newsletter, your email is used solely to deliver requested
             AI Skills, workflow updates, and templates, and you may opt out at any time with one click.

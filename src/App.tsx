@@ -43,34 +43,34 @@ export interface RouteMeta {
 export const ROUTE_META: Record<string, RouteMeta> = {
   '/': {
     title:
-      'CrossBorderOS — Independent China Supplier Verification & Supply Chain Risk Monitoring',
+      'SinoDossier — Independent China Supplier Verification & Supply Chain Risk Monitoring',
     description:
       'Independent, 100% buyer-funded China supplier verification before you wire your deposit: official corporate registries, linked parent plants, 3-year judicial records & ongoing risk monitoring.',
     schemaType: 'WebSite',
   },
   '/blueprints/notion-ecom-radar-agent': {
-    title: 'Notion AI Product Research Radar Blueprint + Free SKILL.md | CrossBorderOS',
+    title: 'Notion AI Product Research Radar Blueprint + Free SKILL.md | SinoDossier',
     description:
       'Automate winning product scoring, 1-3 star review mining, and Shopify drafts with Notion, Make/n8n, Apify, and Pipiads. Free JSON & SKILL.md included.',
     schemaType: 'FAQPage',
     faqs: RADAR_FAQS,
   },
   '/blueprints/global-ugc-matrix-agent': {
-    title: 'Global Multilingual UGC Matrix & beehiiv Retention Agent | CrossBorderOS',
+    title: 'Global Multilingual UGC Matrix & beehiiv Retention Agent | SinoDossier',
     description:
       'Turn 1 winning product video into native US, Spanish, and German UGC creatives with ElevenLabs, HeyGen, AdsPower, and automated beehiiv email drafts.',
     schemaType: 'FAQPage',
     faqs: UGC_MATRIX_FAQS,
   },
   '/blueprints/crossborder-ops-finance-os': {
-    title: 'Cross-Border Multi-Store Support, Review & FX Margin Agent | CrossBorderOS',
+    title: 'Cross-Border Multi-Store Support, Review & FX Margin Agent | SinoDossier',
     description:
       'Monitor Amazon & Shopify 1-star reviews with Firecrawl, route P0 tasks into ClickUp, and stop bank FX fee leakage with Wise Business.',
     schemaType: 'FAQPage',
     faqs: OPS_FINANCE_FAQS,
   },
   '/guides': {
-    title: 'Cross-Border AI Guides, Tutorials & 2026 Best-Of Stacks | CrossBorderOS',
+    title: 'Cross-Border AI Guides, Tutorials & 2026 Best-Of Stacks | SinoDossier',
     description:
       'Step-by-step tutorials on self-hosting n8n on $4.99 VPS, connecting Notion to Shopify, saving 3% FX fees with Wise, and choosing 2026 ecommerce AI stacks.',
   },
@@ -129,7 +129,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     faqs: GUIDES[8].faqs,
   },
   '/compare': {
-    title: 'Cross-Border & AI Tool Head-to-Head Comparisons (2026) | CrossBorderOS',
+    title: 'Cross-Border & AI Tool Head-to-Head Comparisons (2026) | SinoDossier',
     description:
       'Side-by-side unit economics and workflow tests: Make vs n8n, AdsPower vs Multilogin, Notion vs ClickUp, Apify vs Firecrawl, Wise vs Payoneer & more.',
   },
@@ -194,31 +194,31 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     faqs: COMPARISONS[9].faqs,
   },
   '/tools/calculators': {
-    title: 'Free Cross-Border Profit, Break-Even ROAS & AI Stack Cost Calculator | CrossBorderOS',
+    title: 'Free Cross-Border Profit, Break-Even ROAS & AI Stack Cost Calculator | SinoDossier',
     description:
       'Calculate real Shopify/Amazon net margin, break-even ROAS, annual bank FX fee leakage, and compare Make vs Zapier vs self-hosted n8n costs.',
     schemaType: 'SoftwareApplication',
   },
   '/tools/skill-generator': {
-    title: 'Free Cross-Border AI SKILL.md Generator (Claude, Cursor & n8n) | CrossBorderOS',
+    title: 'Free Cross-Border AI SKILL.md Generator (Claude, Cursor & n8n) | SinoDossier',
     description:
       'Generate custom production-ready ecommerce SKILL.md files with strict JSON output schemas for Shopify, TikTok Shop, Amazon, Notion, and ClickUp.',
     schemaType: 'SoftwareApplication',
   },
   '/tools/stack-quiz': {
-    title: '30-Second Cross-Border AI Tech Stack Matcher Quiz | CrossBorderOS',
+    title: '30-Second Cross-Border AI Tech Stack Matcher Quiz | SinoDossier',
     description:
       'Answer 3 quick questions to get a custom lean 3-layer ecommerce AI tool stack, monthly cost breakdown, and free matching n8n/Make blueprints.',
     schemaType: 'SoftwareApplication',
   },
   '/tools/supplier-risk-check': {
-    title: 'Free China Supplier Pre-Wire Risk Self-Check (8 Checks) | CrossBorderOS',
+    title: 'Free China Supplier Pre-Wire Risk Self-Check (8 Checks) | SinoDossier',
     description:
       'Score your Chinese supplier across 8 practical pre-wire checks before sending a deposit: license verification, factory vs. trading entity, SWIFT match & QC terms.',
     schemaType: 'SoftwareApplication',
   },
   '/supplier-verification': {
-    title: 'Independent China Supplier Verification & Supply Chain Monitoring | CrossBorderOS',
+    title: 'Independent China Supplier Verification & Supply Chain Monitoring | SinoDossier',
     description:
       '100% buyer-funded China supplier verification before you wire your deposit: official corporate registry, linked parent plant, 3-year judicial records & redacted sample ($299 pilot).',
     schemaType: 'FAQPage',
@@ -226,30 +226,30 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   },
   '/suppliers': {
     title:
-      'Public China Supplier & Exporter Directory (US FDA · EU EUDAMED · Brazil ANVISA & ANATEL) | CrossBorderOS',
+      'Public China Supplier & Exporter Directory (US FDA · EU EUDAMED · Brazil ANVISA & ANATEL) | SinoDossier',
     description:
       'Search 500+ publicly registered Chinese medical, electronics, IoT & solar inverter manufacturers across US openFDA, EU EUDAMED, and Brazil ANVISA/ANATEL open databases.',
     schemaType: 'WebSite',
   },
   '/pro-bundle': {
-    title: 'CrossBorderOS Pro Bundle — 15+ Ecommerce AI Workflows & SKILL.md Pack ($39)',
+    title: 'SinoDossier Pro Bundle — 15+ Ecommerce AI Workflows & SKILL.md Pack ($39)',
     description:
       'One-time purchase: 15+ importable n8n & Make workflows, 10 ecommerce SKILL.md packs, relational Notion + ClickUp OS, and setup walkthrough videos.',
   },
   '/stack': {
-    title: 'Curated Cross-Border × AI Tech Stack (23 Tools) | CrossBorderOS',
+    title: 'Curated Cross-Border × AI Tech Stack (23 Tools) | SinoDossier',
     description:
       '23 verified productivity, AI automation, scraping, multi-account, and cross-border finance tools powering lean global ecommerce stores.',
   },
   '/about': {
-    title: 'About CrossBorderOS, Testing Methodology & Tool Submission',
+    title: 'About SinoDossier, Testing Methodology & Tool Submission',
     description:
-      'Learn how CrossBorderOS benchmarks AI agents and cross-border SaaS tools, submit your tool to our directory, or inquire about Featured sponsorships.',
+      'Learn how SinoDossier benchmarks AI agents and cross-border SaaS tools, submit your tool to our directory, or inquire about Featured sponsorships.',
   },
   '/disclosure': {
-    title: 'FTC Affiliate Disclosure & Privacy Policy | CrossBorderOS',
+    title: 'FTC Affiliate Disclosure & Privacy Policy | SinoDossier',
     description:
-      'Transparent FTC 16 CFR Part 255 affiliate disclosure and privacy policy for CrossBorderOS.',
+      'Transparent FTC 16 CFR Part 255 affiliate disclosure and privacy policy for SinoDossier.',
   },
 };
 
@@ -262,7 +262,7 @@ export function getBaseRouteMeta(route: RoutePath): RouteMeta {
     const supplier = getSupplierBySlug(slug);
     if (supplier) {
       return {
-        title: `${supplier.canonical_name_en} — China Supplier Public Records & Verification | CrossBorderOS`,
+        title: `${supplier.canonical_name_en} — China Supplier Public Records & Verification | SinoDossier`,
         description: `Inspect official ${supplier.target_markets.join(
           ' & '
         )} public compliance records for ${supplier.canonical_name_en}${
@@ -277,7 +277,7 @@ export function getBaseRouteMeta(route: RoutePath): RouteMeta {
     const cluster = getClusterBySlug(slug);
     if (cluster) {
       return {
-        title: `${cluster.name} — Public China Suppliers (${cluster.count}) | CrossBorderOS`,
+        title: `${cluster.name} — Public China Suppliers (${cluster.count}) | SinoDossier`,
         description: `Browse ${cluster.count} publicly registered Chinese exporters in ${cluster.name} across US FDA and Brazil ANVISA open registries.`,
       };
     }
@@ -305,11 +305,11 @@ export function getLocalizedMeta(route: RoutePath, locale: Locale): { title: str
   if (locale === 'en') return { title: base.title, description: base.description };
 
   const ui = TRANSLATIONS[locale];
-  const suffix = ` | CrossBorderOS (${locale.toUpperCase()})`;
+  const suffix = ` | SinoDossier (${locale.toUpperCase()})`;
 
   if (route === '/') {
     return {
-      title: `CrossBorderOS — Independent China Supplier Verification${suffix}`,
+      title: `SinoDossier — Independent China Supplier Verification${suffix}`,
       description: base.description,
     };
   }
@@ -342,7 +342,7 @@ export function getLocalizedMeta(route: RoutePath, locale: Locale): { title: str
     return { title: `${ui.disclosure.title}${suffix}`, description: base.description };
   }
   return {
-    title: `${base.title.replace(' | CrossBorderOS', '')}${suffix}`,
+    title: `${base.title.replace(' | SinoDossier', '')}${suffix}`,
     description: base.description,
   };
 }
@@ -496,7 +496,7 @@ export function App({ initialPath }: AppProps = {}) {
     const meta = currentRoute
       ? getLocalizedMeta(currentRoute, locale)
       : {
-          title: `${TRANSLATIONS[locale].blueprintCommon.notFoundTitle} | CrossBorderOS`,
+          title: `${TRANSLATIONS[locale].blueprintCommon.notFoundTitle} | SinoDossier`,
           description: ROUTE_META['/'].description,
         };
 

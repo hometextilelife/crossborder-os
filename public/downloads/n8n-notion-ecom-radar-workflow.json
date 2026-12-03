@@ -1,5 +1,5 @@
 {
-  "name": "CrossBorderOS — Notion AI Product Research Radar & Shopify Auto-Drafter",
+  "name": "SinoDossier — Notion AI Product Research Radar & Shopify Auto-Drafter",
   "nodes": [
     {
       "parameters": {
@@ -59,7 +59,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"model\": \"gpt-4o-mini\",\n  \"response_format\": { \"type\": \"json_object\" },\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"You are the CrossBorderOS ecom-product-radar Skill. Evaluate the product across 5 criteria (20 pts each): Wow Factor, Margin Potential, Review Gap, Evergreen Demand, Shipping Friendliness. Return strict JSON with keys: product_name, category, viability_score (0-100 number), verdict (LAUNCH NOW | TEST WITH ANGLE | SKIP), est_retail_price (string like $49.00), top_pain_points (string), differentiation_angle (string), shopify_title (string), shopify_body_html (string with 3 bullets + 3 FAQs), ad_hooks (array of 3 strings).\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"Analyze this scraped ecommerce product & customer review data:\\n{{ JSON.stringify($json).slice(0, 12000) }}\"\n    }\n  ]\n}",
+        "jsonBody": "={\n  \"model\": \"gpt-4o-mini\",\n  \"response_format\": { \"type\": \"json_object\" },\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"You are the SinoDossier ecom-product-radar Skill. Evaluate the product across 5 criteria (20 pts each): Wow Factor, Margin Potential, Review Gap, Evergreen Demand, Shipping Friendliness. Return strict JSON with keys: product_name, category, viability_score (0-100 number), verdict (LAUNCH NOW | TEST WITH ANGLE | SKIP), est_retail_price (string like $49.00), top_pain_points (string), differentiation_angle (string), shopify_title (string), shopify_body_html (string with 3 bullets + 3 FAQs), ad_hooks (array of 3 strings).\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"Analyze this scraped ecommerce product & customer review data:\\n{{ JSON.stringify($json).slice(0, 12000) }}\"\n    }\n  ]\n}",
         "options": {}
       },
       "id": "node-ai-scorer",
@@ -256,7 +256,7 @@
   "pinData": {},
   "tags": [
     {
-      "name": "CrossBorderOS"
+      "name": "SinoDossier"
     },
     {
       "name": "Ecommerce"

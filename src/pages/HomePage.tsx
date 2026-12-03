@@ -77,7 +77,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
           </h1>
 
           <p className="mt-5 text-base md:text-lg text-secondary-foreground leading-relaxed max-w-2xl mx-auto font-normal">
-            CrossBorderOS helps overseas DTC brands, Amazon FBA sellers, and SMB importers
+            SinoDossier helps overseas DTC brands, Amazon FBA sellers, and SMB importers
             independently verify official Chinese corporate registries, linked parent plants, and
             3-year judicial records—then monitor ongoing supplier risk after you order.
           </p>

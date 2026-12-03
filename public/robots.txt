@@ -11,4 +11,4 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
-Sitemap: https://crossborder-os.vercel.app/sitemap.xml
+Sitemap: https://www.sinodossier.com/sitemap.xml

@@ -661,7 +661,7 @@ export const RadarBlueprintPage: React.FC<RadarBlueprintPageProps> = ({ navigate
                 <th className="py-3.5 px-4 font-semibold">Workflow Step</th>
                 <th className="py-3.5 px-4 font-semibold">Manual / Part-Time VA</th>
                 <th className="py-3.5 px-4 font-semibold text-emerald-700">
-                  CrossBorderOS AI Agent Stack
+                  SinoDossier AI Agent Stack
                 </th>
               </tr>
             </thead>

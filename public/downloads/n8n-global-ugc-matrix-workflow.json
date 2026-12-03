@@ -1,5 +1,5 @@
 {
-  "name": "CrossBorderOS — Global Multilingual UGC Matrix & beehiiv Retention Agent",
+  "name": "SinoDossier — Global Multilingual UGC Matrix & beehiiv Retention Agent",
   "nodes": [
     {
       "parameters": {
@@ -33,7 +33,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"model\": \"gpt-4o-mini\",\n  \"response_format\": { \"type\": \"json_object\" },\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"You are the CrossBorderOS global-ugc-localization Skill. Transcreate the product pitch into culturally native US English (en-US), Spanish (es-ES), and German (de-DE) 35-second UGC scripts (75-95 words each). Also write a 180-word DTC retention email for beehiiv. Output strict JSON with keys: product_name, markets (array of { lang, hook, spoken_script, cta, adspower_profile_tag }), beehiiv_subject, beehiiv_preview, beehiiv_html.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"Product: {{ $json.body.product_name }}\\nSelling points: {{ $json.body.selling_points }}\\nSource video URL: {{ $json.body.source_video_url || '' }}\"\n    }\n  ]\n}",
+        "jsonBody": "={\n  \"model\": \"gpt-4o-mini\",\n  \"response_format\": { \"type\": \"json_object\" },\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"You are the SinoDossier global-ugc-localization Skill. Transcreate the product pitch into culturally native US English (en-US), Spanish (es-ES), and German (de-DE) 35-second UGC scripts (75-95 words each). Also write a 180-word DTC retention email for beehiiv. Output strict JSON with keys: product_name, markets (array of { lang, hook, spoken_script, cta, adspower_profile_tag }), beehiiv_subject, beehiiv_preview, beehiiv_html.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"Product: {{ $json.body.product_name }}\\nSelling points: {{ $json.body.selling_points }}\\nSource video URL: {{ $json.body.source_video_url || '' }}\"\n    }\n  ]\n}",
         "options": {}
       },
       "id": "ugc-node-llm",
@@ -189,7 +189,7 @@
   "pinData": {},
   "tags": [
     {
-      "name": "CrossBorderOS"
+      "name": "SinoDossier"
     },
     {
       "name": "Multilingual-UGC"

@@ -1,5 +1,5 @@
 {
-  "name": "CrossBorderOS — Notion AI Product Research Radar & Shopify Drafts",
+  "name": "SinoDossier — Notion AI Product Research Radar & Shopify Drafts",
   "flow": [
     {
       "id": 1,
@@ -72,7 +72,7 @@
         "bodyType": "raw",
         "parseResponse": true,
         "contentType": "application/json",
-        "data": "{\"model\":\"gpt-4o-mini\",\"response_format\":{\"type\":\"json_object\"},\"messages\":[{\"role\":\"system\",\"content\":\"You are the CrossBorderOS ecom-product-radar Skill. Score this ecommerce product 0-100 across Wow Factor, Margin, Review Gap, Evergreen Demand, and Shipping Friendliness. Output strict JSON with keys: product_name, category, viability_score, verdict, est_retail_price, top_pain_points, differentiation_angle, shopify_title, shopify_body_html, ad_hooks_text.\"},{\"role\":\"user\",\"content\":\"Analyze this product data: {{2.data}}\"}]}"
+        "data": "{\"model\":\"gpt-4o-mini\",\"response_format\":{\"type\":\"json_object\"},\"messages\":[{\"role\":\"system\",\"content\":\"You are the SinoDossier ecom-product-radar Skill. Score this ecommerce product 0-100 across Wow Factor, Margin, Review Gap, Evergreen Demand, and Shipping Friendliness. Output strict JSON with keys: product_name, category, viability_score, verdict, est_retail_price, top_pain_points, differentiation_angle, shopify_title, shopify_body_html, ad_hooks_text.\"},{\"role\":\"user\",\"content\":\"Analyze this product data: {{2.data}}\"}]}"
       },
       "metadata": {
         "designer": {

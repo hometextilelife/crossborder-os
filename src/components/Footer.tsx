@@ -1,8 +1,9 @@
 import React from 'react';
-import { Globe, Radar, ShieldCheck } from 'lucide-react';
+import { Globe, ShieldCheck } from 'lucide-react';
 import { useI18n, localizePath } from '../i18n/I18nContext';
 import { SUPPORTED_LOCALES } from '../i18n/translations';
 import { SITE_CONFIG } from '../config/site';
+import { BrandLogo } from './BrandLogo';
 import type { RoutePath } from './Navbar';
 
 interface FooterProps {
@@ -19,9 +20,8 @@ export const Footer: React.FC<FooterProps> = ({ currentPath, navigate }) => {
         <div className="grid grid-cols-1 md:grid-cols-5 gap-8 pb-10 border-b border-border">
           {/* Brand & Independent Positioning (2 cols) */}
           <div className="md:col-span-2">
-            <div className="flex items-center gap-2 text-foreground font-semibold text-base mb-3">
-              <Radar className="w-4 h-4 text-primary" />
-              CrossBorderOS
+            <div className="mb-3">
+              <BrandLogo iconSize={22} textClassName="text-base" />
             </div>
             <p className="text-sm leading-relaxed max-w-md text-muted-foreground">
               Independent China supplier verification and ongoing supply chain risk monitoring for
@@ -194,7 +194,7 @@ export const Footer: React.FC<FooterProps> = ({ currentPath, navigate }) => {
 
         <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-muted-foreground">
           <p>
-            © {new Date().getFullYear()} CrossBorderOS. Independent commercial due-diligence
+            © {new Date().getFullYear()} SinoDossier. Independent commercial due-diligence
             research — not legal advice or on-site QC.
           </p>
           <p className="max-w-md sm:text-right">

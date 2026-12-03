@@ -1,6 +1,6 @@
 # REDACTED SAMPLE: Independent China Supplier Verification Report
 
-**Prepared by:** CrossBorderOS Verification (Independent Buyer-Funded Research)  
+**Prepared by:** SinoDossier Verification (Independent Buyer-Funded Research)  
 **Report ID:** CBOS-SV-2026-SAMPLE-01  
 **Verification Date / Timestamp:** 2026-11-18 (UTC+8)  
 **Target Entity (Redacted):** Ningbo [REDACTED] Import & Export Co., Ltd. (宁波[已脱敏]进出口有限公司)  
@@ -80,4 +80,4 @@ Before wiring the $12,600 deposit, complete these 5 verification steps:
 
 - **Disclaimer:** This report is compiled solely from publicly accessible commercial registries and client-supplied documents as of the verification date shown above. It is intended as an independent business due-diligence reference and does **not** constitute legal advice, a financial audit, an on-site quality inspection (QC), or a transaction guarantee. Public records may experience reporting delays or omit informal subcontracting arrangements. Final purchasing and payment decisions remain solely with the buyer.
 - **Confidentiality:** Client-submitted invoices, quotes, and product files are used strictly to complete the requested verification, are never shared with third parties, and are never used to train external AI models.
-- **Supplier Correction Channel:** If any entity referenced in a CrossBorderOS Verification report believes public facts cited are inaccurate or have since been updated, official documentation may be submitted to `corrections@crossborder-os.vercel.app` for prompt review and correction.
+- **Supplier Correction Channel:** If any entity referenced in a SinoDossier Verification report believes public facts cited are inaccurate or have since been updated, official documentation may be submitted to `corrections@sinodossier.com` for prompt review and correction.

@@ -4,14 +4,14 @@
 // ============================================================================
 
 export const SITE_CONFIG = {
-  name: 'CrossBorderOS',
+  name: 'SinoDossier',
   tagline: 'Independent China Supplier Verification & Ongoing Supply Chain Risk Monitoring',
   /** 上线后替换为你的正式域名（不带末尾斜杠） */
-  siteUrl: import.meta.env.VITE_SITE_URL || 'https://crossborder-os.vercel.app',
-  contactEmail: import.meta.env.VITE_CONTACT_EMAIL || 'hello@crossborder-os.vercel.app',
+  siteUrl: import.meta.env.VITE_SITE_URL || 'https://www.sinodossier.com',
+  contactEmail: import.meta.env.VITE_CONTACT_EMAIL || 'hello@sinodossier.com',
   /** 供应商公开信息更正与申诉专用邮箱 */
   correctionEmail:
-    import.meta.env.VITE_CORRECTION_EMAIL || 'corrections@crossborder-os.vercel.app',
+    import.meta.env.VITE_CORRECTION_EMAIL || 'corrections@sinodossier.com',
   /** Google Analytics 4 衡量 ID（例如 G-XXXXXXXXXX） */
   gaMeasurementId: import.meta.env.VITE_GA_ID || '',
   /**
@@ -25,7 +25,7 @@ export const SITE_CONFIG = {
    */
   verificationEndpoint: import.meta.env.VITE_VERIFICATION_ENDPOINT || '',
   /**
-   * 自有数字产品（CrossBorderOS Pro Bundle $39）结账链接（Lemon Squeezy / Gumroad）
+   * 自有数字产品（SinoDossier Pro Bundle $39）结账链接（Lemon Squeezy / Gumroad）
    * 修改后运行 `npm run sync:links` 会自动同步到 /go/pro-bundle
    */
   proBundleCheckoutUrl:
