@@ -52,7 +52,7 @@ async function notifyResend(record) {
   const toEmail =
     (isCorrection ? process.env.CORRECTION_TO_EMAIL : process.env.NOTIFY_TO_EMAIL) ||
     process.env.NOTIFY_TO_EMAIL ||
-    'hello@sinodossier.com';
+    'support@sinodossier.com';
   const fromEmail = process.env.RESEND_FROM_EMAIL || 'SinoDossier Desk <onboarding@resend.dev>';
 
   const rows = [

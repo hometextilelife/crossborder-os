@@ -8,10 +8,10 @@ export const SITE_CONFIG = {
   tagline: 'Independent China Supplier Verification & Ongoing Supply Chain Risk Monitoring',
   /** 上线后替换为你的正式域名（不带末尾斜杠） */
   siteUrl: import.meta.env.VITE_SITE_URL || 'https://www.sinodossier.com',
-  contactEmail: import.meta.env.VITE_CONTACT_EMAIL || 'hello@sinodossier.com',
+  contactEmail: import.meta.env.VITE_CONTACT_EMAIL || 'support@sinodossier.com',
   /** 供应商公开信息更正与申诉专用邮箱 */
   correctionEmail:
-    import.meta.env.VITE_CORRECTION_EMAIL || 'corrections@sinodossier.com',
+    import.meta.env.VITE_CORRECTION_EMAIL || 'support@sinodossier.com',
   /** Google Analytics 4 衡量 ID（例如 G-XXXXXXXXXX） */
   gaMeasurementId: import.meta.env.VITE_GA_ID || '',
   /**
