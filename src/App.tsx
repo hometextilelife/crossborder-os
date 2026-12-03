@@ -226,9 +226,9 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   },
   '/suppliers': {
     title:
-      'Public China Supplier & Exporter Directory (US FDA · Brazil ANVISA · EU) | CrossBorderOS',
+      'Public China Supplier & Exporter Directory (US FDA · EU EUDAMED · Brazil ANVISA & ANATEL) | CrossBorderOS',
     description:
-      'Search 300+ publicly registered Chinese manufacturers across US openFDA and Brazil ANVISA open databases. Check cross-market footprints and request $299 domestic Chinese registry verification.',
+      'Search 500+ publicly registered Chinese medical, electronics, IoT & solar inverter manufacturers across US openFDA, EU EUDAMED, and Brazil ANVISA/ANATEL open databases.',
     schemaType: 'WebSite',
   },
   '/pro-bundle': {

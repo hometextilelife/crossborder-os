@@ -449,9 +449,10 @@ export const SupplierDetailPage: React.FC<SupplierDetailPageProps> = ({
         {/* 7. COMPLIANCE DISCLAIMER */}
         <div className="mt-8 pt-6 border-t border-border text-xs text-muted-foreground leading-relaxed">
           <strong className="text-foreground">Methodology &amp; Neutrality Notice:</strong> This
-          public profile summarizes official government open-data records (US FDA / Brazil ANVISA)
-          and objective English naming patterns. It is provided strictly for commercial research
-          reference and does not constitute legal advice or a negative credit assertion.
+          public profile summarizes official government open-data records (US FDA, EU EUDAMED SANTE
+          DataLake, Brazil ANVISA &amp; ANATEL) and objective English naming patterns. It is
+          provided strictly for commercial research reference and does not constitute legal advice
+          or a negative credit assertion.
         </div>
       </div>
     </div>

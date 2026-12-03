@@ -74,7 +74,7 @@ export const Footer: React.FC<FooterProps> = ({ currentPath, navigate }) => {
                   onClick={() => navigate('/suppliers')}
                   className="hover:text-foreground transition-colors cursor-pointer text-left"
                 >
-                  Public Supplier Directory (US/BR)
+                  Public Supplier Directory (US/EU/BR)
                 </button>
               </li>
               <li>

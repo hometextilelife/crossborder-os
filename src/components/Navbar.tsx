@@ -447,7 +447,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={() => handleNav('/suppliers')}
                 className="w-full text-left px-2.5 py-2 rounded-md text-xs font-medium text-foreground hover:bg-accent flex items-center gap-2 cursor-pointer"
               >
-                <Globe2 className="w-3.5 h-3.5 text-trend-green" /> Public Supplier Directory (300)
+                <Globe2 className="w-3.5 h-3.5 text-trend-green" /> Public Supplier Directory (550)
               </button>
               <button
                 onClick={() => handleNav('/guides')}

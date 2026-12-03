@@ -106,7 +106,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
               className="h-10 px-4 rounded-md border border-border bg-card hover:bg-accent hover:border-ring text-foreground text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer"
             >
               <Building2 className="w-4 h-4 text-primary" />
-              Search 300+ Public Suppliers
+              Search 550+ US/EU/BR Suppliers
             </button>
           </div>
 

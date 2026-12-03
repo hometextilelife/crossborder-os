@@ -176,11 +176,6 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://crossborder-os.vercel.app/clusters/suzhou-wuxi-changzhou-medtech-cluster</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://crossborder-os.vercel.app/clusters/shenzhen-medical-electronics-cluster</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -191,17 +186,12 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://crossborder-os.vercel.app/clusters/suzhou-wuxi-changzhou-medtech-cluster</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://crossborder-os.vercel.app/clusters/dongguan-smart-hardware-cluster</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://crossborder-os.vercel.app/clusters/ningbo-export-appliances-cluster</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://crossborder-os.vercel.app/clusters/shanghai-medtech-export-cluster</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -211,7 +201,12 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://crossborder-os.vercel.app/clusters/qingdao-shandong-consumables-cluster</loc>
+    <loc>https://crossborder-os.vercel.app/clusters/shanghai-medtech-export-cluster</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/clusters/ningbo-export-appliances-cluster</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -221,7 +216,7 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://crossborder-os.vercel.app/clusters/yongkang-jinhua-drinkware-tools-cluster</loc>
+    <loc>https://crossborder-os.vercel.app/clusters/qingdao-shandong-consumables-cluster</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -231,7 +226,7 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/shenzhen-mindray-biomedical-electronics-co-ltd</loc>
+    <loc>https://crossborder-os.vercel.app/clusters/yongkang-jinhua-drinkware-tools-cluster</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -241,7 +236,32 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/brosmed-medical-co-ltd</loc>
+    <loc>https://crossborder-os.vercel.app/suppliers/hangzhou-alltest-biotech-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/sterilance-medical-suzhou-inc</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/hangzhou-biotest-biotech-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/shenzhen-mindray-biomedical-electronics-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/medcaptain-medical-technology-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/tianjin-empecs-medical-device-co-ltd</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -256,6 +276,16 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/shenzhen-comen-medical-instruments-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/brosmed-medical-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://crossborder-os.vercel.app/suppliers/canwell-medical-co-ltd</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -266,142 +296,27 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/shenzhen-comen-medical-instruments-co-ltd</loc>
+    <loc>https://crossborder-os.vercel.app/suppliers/shenzhen-aoj-medical-technology-co-ltd</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/ningbo-xinwell-medical-technology-co-ltd</loc>
+    <loc>https://crossborder-os.vercel.app/suppliers/hunan-ventmed-medical-technology-co-ltda</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/sonoscape-medical-corp</loc>
+    <loc>https://crossborder-os.vercel.app/suppliers/better-medical-technology-co-ltd</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/hangzhou-alltest-biotech-co-ltd</loc>
+    <loc>https://crossborder-os.vercel.app/suppliers/double-medical-technology-inc</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/xiantao-rayxin-medical-products-co-ltd</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/sterilance-medical-suzhou-inc</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/getein-biotech-inc</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/medwill-group-heal-force-developing-industrial-ltd</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/boen-healthcare-co-ltd</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/shenzhen-dian-fong-abrasives-co-ltd</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/taizhou-healthsea-medical-co-ltd</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/changsha-sinocare-inc</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/hangzhou-formed-medical-devices-co-ltd</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/ge-medical-systems-china-co-ltd</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/amsino-medical-kunshan-co-ltd</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/shandong-ande-healthcare-apparatus-co-ltd</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/zhejiang-orient-gene-biotech-co-ltd</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/anping-guardian-medical-equipment-co-ltd</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/xiantao-daoqi-plastic-co-ltd</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/shenzhen-lifotronic-technology-co-ltd</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/changshu-rozer-sterilization-technology-co-ltd</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/huzhou-junda-industry-co-ltd</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/zimmer-shanghai-medical-international-trading-co-ltd</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/shanghai-joy-crown-industry-co-ltd</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/guang-zhou-wondfo-biotech-co-ltda</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/sinway-medical-co-ltd</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/yangzhou-medline-industry-co-ltd</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/anhui-tiankang-medical-technology-co-ltd</loc>
+    <loc>https://crossborder-os.vercel.app/suppliers/zhejiang-gongdong-medical-technology-co-ltd</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -411,72 +326,307 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/well-lead-medical-co-ltd</loc>
+    <loc>https://crossborder-os.vercel.app/suppliers/zheijiang-kindly-medical-devices-co-ltd</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/yancheng-huida-medical-instruments-co-ltd</loc>
+    <loc>https://crossborder-os.vercel.app/suppliers/beijing-fule-science-and-technology-development-co-ltd</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/qingdao-hightop-biotech-co-ltd</loc>
+    <loc>https://crossborder-os.vercel.app/suppliers/mcreat-guangzhou-bio-technology-co-ltd</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/tianjin-suowei-electronic-technology-co-ltd</loc>
+    <loc>https://crossborder-os.vercel.app/suppliers/ningbo-xinwell-medical-technology-co-ltd</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/zhejiang-biomet-medical-products-co-ltd</loc>
+    <loc>https://crossborder-os.vercel.app/suppliers/zhejiang-yo-medical-technology-co-ltd</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/shenzhen-aoj-medical-technology-co-ltd</loc>
+    <loc>https://crossborder-os.vercel.app/suppliers/guangzhou-xinbo-electronic-co-ltd</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/ekong-technology-co-ltd</loc>
+    <loc>https://crossborder-os.vercel.app/suppliers/shenzhen-jumper-medical-equipment-co-ltd</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/hospital-and-homecare-import-and-export-co-ltd</loc>
+    <loc>https://crossborder-os.vercel.app/suppliers/zhongke-meiling-cryogenics-co-ltd</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/shenzhen-jie-bishi-technology-co-ltd</loc>
+    <loc>https://crossborder-os.vercel.app/suppliers/zhangjiagang-dayu-rubber-products-co-ltd</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/conod-medical-co-ltd</loc>
+    <loc>https://crossborder-os.vercel.app/suppliers/gri-medical-and-electronic-technology-co-ltd</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/heifeng-zhizao-shenzhen-technology-co-ltd</loc>
+    <loc>https://crossborder-os.vercel.app/suppliers/kunshan-hi-fortune-health-products-co-ltd</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/helen-of-troy-macao-ltd</loc>
+    <loc>https://crossborder-os.vercel.app/suppliers/xiantao-rayxin-medical-products-co-ltd</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/jiangsu-grit-medical-technology-co-ltd</loc>
+    <loc>https://crossborder-os.vercel.app/suppliers/creative-biosciences-guangzhou-co-ltd</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://crossborder-os.vercel.app/suppliers/sihong-ophsurin-co-ltd</loc>
+    <loc>https://crossborder-os.vercel.app/suppliers/guangdong-tidakang-medical-technology-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/shenzhen-superline-technology-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/shenzhen-hgv-technology-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/sonoscape-medical-corp</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/shenzhen-yhlo-biotech-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/ningbo-greetmed-medical-instruments-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/zhongshan-first-medical-equipment-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/dynamiker-biotechnology-tianjin-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/nantong-egens-biotechnology-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/anji-spenq-industrial-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/shanwei-perfect-medical-instruments-co</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/zhuhai-meihua-medical-technology-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/huizhou-for-you-medical-devices-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/shanghai-microport-medbot-group-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/shenzhen-g-tide-technology-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/shenzhen-wisme-technology-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/daan-gene-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/jiangsu-senolo-medical-technology-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/dongguan-hems-electronic-technology-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/haiyan-kangyuan-medical-instrument-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/w-h-p-m-bioresearch-and-technology-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/double-care-medical-technology-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/jiangsu-yuyue-medical-equipment-and-supply-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/suqian-glorimed-medical-products-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/vega-technologies-inc</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/wuhan-huawei-technology-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/wuxi-nest-biotechnology-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/xiamen-twe-orthopedics-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/dragon-crown-medical-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/wenzhou-dongtian-glasses-manufacture-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/intco-medical-hk-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/jiangsu-changmei-medtech-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/suzhou-letai-medical-technology-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/jiangsu-ostup-medical-products-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/jiangsu-rongye-technology-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/joan-lab-equipment-zhejiang-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/shanghai-everpure-plastics-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/blue-sail-medical-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/haichang-contact-lens-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/zhejiang-geyi-medical-instrument-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/qingdao-zhixing-medical-instrument-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/ningbo-besmed-medical-equipment-corp</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/jiangsu-tuyun-medical-technology-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/suzhou-sunmed-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/wujiang-city-cloud-and-dragon-medical-device-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/getein-biotech-inc</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/shenzhen-lifotronic-technology-co-ltd</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://crossborder-os.vercel.app/suppliers/boen-healthcare-co-ltd</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>

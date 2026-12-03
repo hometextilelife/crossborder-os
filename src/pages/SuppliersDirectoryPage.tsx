@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import {
   ArrowRight,
   Building2,
+  Cpu,
   Database,
   Globe2,
   Lock,
@@ -15,6 +16,7 @@ import {
   MARKET_SHORT,
   PUBLIC_SUPPLIERS,
   SUPPLIER_DB_META,
+  VERTICAL_LABELS,
   type PublicSupplier,
 } from '../data/suppliers';
 import { useI18n } from '../i18n/I18nContext';
@@ -50,7 +52,8 @@ export const SuppliersDirectoryPage: React.FC<SuppliersDirectoryPageProps> = ({
 }) => {
   const { locale } = useI18n();
   const [query, setQuery] = useState('');
-  const [marketFilter, setMarketFilter] = useState<'ALL' | 'MULTI' | 'US' | 'BR'>('ALL');
+  const [marketFilter, setMarketFilter] = useState<'ALL' | 'MULTI' | 'US' | 'EU' | 'BR'>('ALL');
+  const [verticalFilter, setVerticalFilter] = useState<'ALL' | 'medical_beauty' | 'electronics_iot'>('ALL');
   const [patternFilter, setPatternFilter] = useState<
     'ALL' | 'trading_indicative' | 'manufacturing_indicative' | 'mixed'
   >('ALL');
@@ -61,8 +64,12 @@ export const SuppliersDirectoryPage: React.FC<SuppliersDirectoryPageProps> = ({
     () => PUBLIC_SUPPLIERS.filter((s) => s.cross_market_score >= 2).length,
     []
   );
-  const tradingTotal = useMemo(
-    () => PUBLIC_SUPPLIERS.filter((s) => s.name_pattern === 'trading_indicative').length,
+  const euTotal = useMemo(
+    () => PUBLIC_SUPPLIERS.filter((s) => s.target_markets.includes('EU')).length,
+    []
+  );
+  const electronicsTotal = useMemo(
+    () => PUBLIC_SUPPLIERS.filter((s) => s.core_vertical === 'electronics_iot').length,
     []
   );
 
@@ -71,7 +78,9 @@ export const SuppliersDirectoryPage: React.FC<SuppliersDirectoryPageProps> = ({
     return PUBLIC_SUPPLIERS.filter((s) => {
       if (marketFilter === 'MULTI' && s.cross_market_score < 2) return false;
       if (marketFilter === 'US' && !s.target_markets.includes('US')) return false;
+      if (marketFilter === 'EU' && !s.target_markets.includes('EU')) return false;
       if (marketFilter === 'BR' && !s.target_markets.includes('BR')) return false;
+      if (verticalFilter !== 'ALL' && s.core_vertical !== verticalFilter) return false;
       if (patternFilter !== 'ALL' && s.name_pattern !== patternFilter) return false;
       if (clusterFilter !== 'ALL' && s.industrial_cluster_slug !== clusterFilter) return false;
       if (!q) return true;
@@ -80,10 +89,11 @@ export const SuppliersDirectoryPage: React.FC<SuppliersDirectoryPageProps> = ({
         s.aliases.some((a) => a.toLowerCase().includes(q)) ||
         (s.city || '').toLowerCase().includes(q) ||
         (s.industrial_cluster_name || '').toLowerCase().includes(q) ||
-        s.primary_categories.some((c) => c.toLowerCase().includes(q))
+        s.primary_categories.some((c) => c.toLowerCase().includes(q)) ||
+        s.data_sources.some((src) => src.toLowerCase().includes(q))
       );
     });
-  }, [query, marketFilter, patternFilter, clusterFilter]);
+  }, [query, marketFilter, verticalFilter, patternFilter, clusterFilter]);
 
   const shown = filtered.slice(0, visibleCount);
   const isEs = locale === 'es';
@@ -97,21 +107,21 @@ export const SuppliersDirectoryPage: React.FC<SuppliersDirectoryPageProps> = ({
           <div className="max-w-3xl">
             <div className="inline-flex flex-wrap items-center gap-2 px-2.5 py-1 rounded-sm bg-card border border-border text-xs text-secondary-foreground mb-4">
               <Database className="w-3.5 h-3.5 text-primary" />
-              <span>US · EU · South America Public Compliance Directory</span>
+              <span>US FDA · EU EUDAMED · Brazil ANVISA &amp; ANATEL Open Registries</span>
               <span className="text-muted-foreground">·</span>
               <span className="text-trend-green">Updated {SUPPLIER_DB_META.generatedAt}</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] leading-[1.1] text-foreground">
               {isEs
-                ? 'Directorio Público de Fabricantes y Exportadores de China (EE. UU. · Brasil · UE)'
-                : 'Public China Exporter & Manufacturer Directory (US · Brazil · EU)'}
+                ? 'Directorio Público de Fabricantes de China (EE. UU. · Unión Europea · Brasil)'
+                : 'Public China Exporter & Manufacturer Directory (US · EU · South America)'}
             </h1>
 
             <p className="mt-4 text-sm sm:text-base text-secondary-foreground leading-relaxed">
               {isEs
-                ? 'Consulta registros públicos oficiales (US openFDA y ANVISA de Brasil), detecta estructuras de trading y solicita verificación profunda del registro empresarial chino antes de enviar tu depósito.'
-                : 'Search Chinese manufacturers registered in official US openFDA and Brazil ANVISA public databases. Inspect cross-market footprints for free, then run a $299 human-verified domestic Chinese registry & parent-plant check before wiring your deposit.'}
+                ? 'Explora fabricantes chinos en registros oficiales de EE. UU. (openFDA), Unión Europea (EUDAMED) y Brasil (ANVISA + ANATEL electrónica y solar). Verifica el registro empresarial chino real antes de transferir tu depósito.'
+                : 'Search Chinese medical, beauty-tech, smart electronics, IoT, and solar inverter manufacturers registered across US openFDA, European Commission EUDAMED, and Brazil ANVISA/ANATEL public databases—then order a $299 human-verified domestic Chinese registry dossier before wiring a deposit.'}
             </p>
           </div>
 
@@ -123,34 +133,34 @@ export const SuppliersDirectoryPage: React.FC<SuppliersDirectoryPageProps> = ({
                 {SUPPLIER_DB_META.publishedCount}
               </div>
               <div className="mt-0.5 text-[11px] text-muted-foreground">
-                From {SUPPLIER_DB_META.totalIndexedRaw} merged official records
+                From {SUPPLIER_DB_META.totalIndexedRaw.toLocaleString()} merged official entities
               </div>
             </div>
             <div className="rounded-lg border border-border bg-card/80 p-4">
-              <div className="text-xs text-muted-foreground">Cross-Market (US + Brazil)</div>
+              <div className="text-xs text-muted-foreground">Cross-Continent Verified</div>
               <div className="mt-1 text-2xl font-semibold font-mono text-trend-green">
                 {crossMarketTotal}
               </div>
               <div className="mt-0.5 text-[11px] text-muted-foreground">
-                Dual-registered active factories
+                Registered across 2–3 regions (US/EU/BR)
               </div>
             </div>
             <div className="rounded-lg border border-border bg-card/80 p-4">
-              <div className="text-xs text-muted-foreground">Trading-Pattern Entities</div>
-              <div className="mt-1 text-2xl font-semibold font-mono text-warning">
-                {tradingTotal}
+              <div className="text-xs text-muted-foreground">EU EUDAMED Registered</div>
+              <div className="mt-1 text-2xl font-semibold font-mono text-info">
+                {euTotal}
               </div>
               <div className="mt-0.5 text-[11px] text-muted-foreground">
-                Structure B/C check recommended
+                Official EU SRN medical/health actors
               </div>
             </div>
             <div className="rounded-lg border border-border bg-card/80 p-4">
-              <div className="text-xs text-muted-foreground">Mapped China Clusters</div>
-              <div className="mt-1 text-2xl font-semibold font-mono text-foreground">
-                {INDUSTRIAL_CLUSTERS.length}
+              <div className="text-xs text-muted-foreground">Electronics, IoT &amp; Solar</div>
+              <div className="mt-1 text-2xl font-semibold font-mono text-primary">
+                {electronicsTotal}
               </div>
               <div className="mt-0.5 text-[11px] text-muted-foreground">
-                Shenzhen · Suzhou · Hangzhou · Ningbo
+                Active Brazil ANATEL certified plants
               </div>
             </div>
           </div>
@@ -168,7 +178,7 @@ export const SuppliersDirectoryPage: React.FC<SuppliersDirectoryPageProps> = ({
           </span>
         </div>
         <div className="flex flex-wrap gap-2">
-          {INDUSTRIAL_CLUSTERS.slice(0, 8).map((c) => (
+          {INDUSTRIAL_CLUSTERS.slice(0, 9).map((c) => (
             <a
               key={c.slug}
               href={`/clusters/${c.slug}`}
@@ -189,7 +199,7 @@ export const SuppliersDirectoryPage: React.FC<SuppliersDirectoryPageProps> = ({
       {/* SEARCH & FILTERS */}
       <section className="max-w-[1120px] mx-auto px-4 sm:px-6 py-8">
         <div className="rounded-xl border border-border bg-card p-4 grid grid-cols-1 md:grid-cols-12 gap-3">
-          <div className="md:col-span-5 relative">
+          <div className="md:col-span-4 relative">
             <Search className="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
@@ -198,7 +208,7 @@ export const SuppliersDirectoryPage: React.FC<SuppliersDirectoryPageProps> = ({
                 setQuery(e.target.value);
                 setVisibleCount(36);
               }}
-              placeholder="Search supplier name, city, or product (e.g. Mindray, Shenzhen, Monitor)..."
+              placeholder="Search supplier, city, or product (e.g. Sungrow, Mindray, Solar)..."
               className="w-full h-10 pl-9 pr-3 rounded-md border border-border bg-background text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-ring"
             />
           </div>
@@ -207,16 +217,33 @@ export const SuppliersDirectoryPage: React.FC<SuppliersDirectoryPageProps> = ({
             <select
               value={marketFilter}
               onChange={(e) => {
-                setMarketFilter(e.target.value as 'ALL' | 'MULTI' | 'US' | 'BR');
+                setMarketFilter(e.target.value as 'ALL' | 'MULTI' | 'US' | 'EU' | 'BR');
                 setVisibleCount(36);
               }}
               aria-label="Filter by target market"
               className="w-full h-10 px-3 rounded-md border border-border bg-background text-xs text-foreground focus:outline-none focus:border-ring"
             >
-              <option value="ALL">All Markets (US + BR)</option>
-              <option value="MULTI">US + Brazil Dual (13)</option>
-              <option value="US">🇺🇸 US FDA Only/All</option>
-              <option value="BR">🇧🇷 Brazil ANVISA</option>
+              <option value="ALL">All Markets (US/EU/BR)</option>
+              <option value="MULTI">Multi-Continent ({crossMarketTotal})</option>
+              <option value="US">🇺🇸 US (openFDA)</option>
+              <option value="EU">🇪🇺 EU (EUDAMED)</option>
+              <option value="BR">🇧🇷 Brazil (ANVISA/ANATEL)</option>
+            </select>
+          </div>
+
+          <div className="md:col-span-2">
+            <select
+              value={verticalFilter}
+              onChange={(e) => {
+                setVerticalFilter(e.target.value as 'ALL' | 'medical_beauty' | 'electronics_iot');
+                setVisibleCount(36);
+              }}
+              aria-label="Filter by core vertical"
+              className="w-full h-10 px-3 rounded-md border border-border bg-background text-xs text-foreground focus:outline-none focus:border-ring"
+            >
+              <option value="ALL">All Core Verticals</option>
+              <option value="medical_beauty">Medical &amp; Beauty Devices</option>
+              <option value="electronics_iot">Electronics, IoT &amp; Solar</option>
             </select>
           </div>
 
@@ -243,7 +270,7 @@ export const SuppliersDirectoryPage: React.FC<SuppliersDirectoryPageProps> = ({
             </select>
           </div>
 
-          <div className="md:col-span-3">
+          <div className="md:col-span-2">
             <select
               value={clusterFilter}
               onChange={(e) => {
@@ -285,7 +312,7 @@ export const SuppliersDirectoryPage: React.FC<SuppliersDirectoryPageProps> = ({
               className="h-8 px-3 rounded-md bg-primary text-primary-foreground text-xs font-medium inline-flex items-center gap-1.5 btn-primary-peach cursor-pointer"
             >
               <ShieldCheck className="w-3.5 h-3.5" />
-              Supplier Not Listed? Verify Any China Entity ($299)
+              Verify Any China Entity ($299)
             </button>
           </div>
         </div>
@@ -298,9 +325,9 @@ export const SuppliersDirectoryPage: React.FC<SuppliersDirectoryPageProps> = ({
               No public overseas registration matched “{query}”
             </h3>
             <p className="mt-1.5 text-sm text-secondary-foreground max-w-lg mx-auto">
-              Many Chinese trading companies and newly formed export subsidiaries do not appear in
-              US FDA or Brazil ANVISA records. Submit the company name for a free Chinese domestic
-              registry traceability check first.
+              Many Chinese trading companies and export subsidiaries do not appear directly in US
+              FDA, EU EUDAMED, or Brazil ANATEL/ANVISA records. Submit the company name for a free
+              Chinese domestic registry traceability check first.
             </p>
             <button
               onClick={() => onVerifySupplier(query.trim())}
@@ -314,6 +341,9 @@ export const SuppliersDirectoryPage: React.FC<SuppliersDirectoryPageProps> = ({
           <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
             {shown.map((s) => {
               const badge = PATTERN_BADGE[s.name_pattern] || PATTERN_BADGE.mixed;
+              const authorities = Array.from(
+                new Set(s.compliance_badges.map((b) => b.body).filter(Boolean))
+              );
               return (
                 <a
                   key={s.slug}
@@ -335,11 +365,15 @@ export const SuppliersDirectoryPage: React.FC<SuppliersDirectoryPageProps> = ({
                             {MARKET_SHORT[m] || m}
                           </span>
                         ))}
-                        {s.cross_market_score >= 2 && (
-                          <span className="px-2 py-0.5 rounded-sm bg-emerald-500/15 border border-emerald-500/30 text-[11px] font-semibold text-trend-green">
-                            Multi-Region
+                        {s.cross_market_score >= 3 ? (
+                          <span className="px-2 py-0.5 rounded-sm bg-emerald-500/20 border border-emerald-500/40 text-[11px] font-semibold text-trend-green">
+                            3-Continent Verified
                           </span>
-                        )}
+                        ) : s.cross_market_score === 2 ? (
+                          <span className="px-2 py-0.5 rounded-sm bg-emerald-500/15 border border-emerald-500/30 text-[11px] font-semibold text-trend-green">
+                            Dual-Region
+                          </span>
+                        ) : null}
                       </div>
                       <span
                         className={`px-2 py-0.5 rounded-sm border text-[10px] font-medium ${badge.className}`}
@@ -351,6 +385,17 @@ export const SuppliersDirectoryPage: React.FC<SuppliersDirectoryPageProps> = ({
                     <h2 className="mt-3 text-sm sm:text-base font-semibold text-foreground group-hover:text-primary transition-colors leading-snug">
                       {s.canonical_name_en}
                     </h2>
+
+                    <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground">
+                      <span className="inline-flex items-center gap-1 text-secondary-foreground font-medium">
+                        {s.core_vertical === 'electronics_iot' ? (
+                          <Cpu className="w-3 h-3 text-primary" />
+                        ) : null}
+                        {VERTICAL_LABELS[s.core_vertical] || 'Export Manufacturing'}
+                      </span>
+                      <span>·</span>
+                      <span className="font-mono text-[10px]">{authorities.join(' + ')}</span>
+                    </div>
 
                     <p className="mt-1.5 text-xs text-muted-foreground line-clamp-2">
                       {s.primary_categories.slice(0, 3).join(' · ')}
@@ -392,10 +437,10 @@ export const SuppliersDirectoryPage: React.FC<SuppliersDirectoryPageProps> = ({
             <Globe2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />
             <div className="text-xs text-secondary-foreground leading-relaxed">
               <strong className="text-foreground">100% Legal Public Government Sources:</strong>{' '}
-              Compiled strictly from official open-data registries (US FDA Device Registrations &amp;
-              Brazil ANVISA Health Products Registry). EU EUDAMED &amp; Brazil ANATEL datasets are
-              merged continuously. Domestic Chinese corporate credit and court checks are performed
-              on-demand per client verification order.
+              Compiled strictly from official open-data registries: US openFDA Device Registrations,
+              European Commission EUDAMED SANTE DataLake, Brazil ANVISA Health Registry, and Brazil
+              ANATEL Certified Electronics &amp; Solar Registry. Domestic Chinese corporate credit
+              and court checks are performed on-demand per $299 client verification order.
             </div>
           </div>
         </div>

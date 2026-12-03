@@ -104,21 +104,28 @@ export function getSuppliersInCluster(clusterSlug: string): PublicSupplier[] {
   return PUBLIC_SUPPLIERS.filter((s) => s.industrial_cluster_slug === clusterSlug);
 }
 
-/** 预渲染优先级最高的 Top 50 实体（包含全部跨洲双认证 + 高记录数 + 贸易命名特征实体） */
-export const TOP_PRERENDER_SUPPLIER_SLUGS: string[] = PUBLIC_SUPPLIERS.slice(0, 50).map(
+/** 预渲染优先级最高的 Top 80 实体（涵盖三洲/双洲认证、欧盟 EUDAMED 与光伏/消费电子代表厂） */
+export const TOP_PRERENDER_SUPPLIER_SLUGS: string[] = PUBLIC_SUPPLIERS.slice(0, 80).map(
   (s) => s.slug
 );
 
+export const VERTICAL_LABELS: Record<string, string> = {
+  medical_beauty: 'Medical & Beauty',
+  electronics_iot: 'Electronics, IoT & Solar',
+  home_hardware: 'Drinkware & Hardware',
+  general: 'General Export',
+};
+
 export const MARKET_LABELS: Record<string, string> = {
   US: '🇺🇸 US (FDA)',
-  BR: '🇧🇷 Brazil (ANVISA)',
   EU: '🇪🇺 EU (EUDAMED)',
+  BR: '🇧🇷 Brazil (ANVISA / ANATEL)',
   CL: '🇨🇱 Chile',
 };
 
 export const MARKET_SHORT: Record<string, string> = {
   US: '🇺🇸 US',
-  BR: '🇧🇷 Brazil',
   EU: '🇪🇺 EU',
+  BR: '🇧🇷 Brazil',
   CL: '🇨🇱 Chile',
 };
