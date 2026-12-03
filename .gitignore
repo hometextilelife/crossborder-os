@@ -16,6 +16,11 @@ output/
 .env.local
 .env.*.local
 
+# Python data pipeline cache
+data-pipeline/.cache/
+**/__pycache__/
+*.pyc
+
 # Editor & OS files
 .DS_Store
 *.local

@@ -1,0 +1,109 @@
+name: Auto Sync Suppliers & Deploy to Vercel
+
+on:
+  # 每周一、周四 UTC 00:00（北京时间 08:00）自动拉取最新美/欧/巴官方数据并更新上线
+  schedule:
+    - cron: '0 0 * * 1,4'
+  # 支持在 GitHub Actions 页面随时点击「Run workflow」手动立即触发
+  workflow_dispatch:
+    inputs:
+      force_deploy:
+        description: '即使数据无变化也强制重新构建并部署 Vercel'
+        required: false
+        default: 'false'
+        type: boolean
+      limit:
+        description: '单个官方源最大拉取条数'
+        required: false
+        default: '600'
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-sync-suppliers
+  cancel-in-progress: false
+
+jobs:
+  sync-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install optional fast matcher (rapidfuzz)
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install rapidfuzz || true
+
+      - name: Run 4-source US/EU/Brazil supplier sync pipeline
+        env:
+          OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          LIMIT="${{ github.event.inputs.limit || '600' }}"
+          python3 data-pipeline/sync_to_site.py \
+            --limit "$LIMIT" \
+            --max-publish 550 \
+            --min-entities 300 \
+            --output src/data/suppliers-live.json
+
+      - name: Check if supplier dataset changed
+        id: diff
+        run: |
+          if git diff --quiet src/data/suppliers-live.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "ℹ️ 本次官方公开数据无实质变更。"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "✅ 检测到最新跨洲公开供应商数据变更！"
+          fi
+
+      - name: Setup Node.js 22
+        if: steps.diff.outputs.changed == 'true' || github.event.inputs.force_deploy == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install frontend dependencies & build 656+ SSG SEO pages
+        if: steps.diff.outputs.changed == 'true' || github.event.inputs.force_deploy == 'true'
+        run: |
+          npm ci
+          npm run build
+          npm run check:launch
+
+      - name: Commit refreshed suppliers data & sitemap back to main
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          git config user.name "CrossBorderOS Data Bot"
+          git config user.email "bot@crossborder-os.local"
+          git add src/data/suppliers-live.json public/sitemap.xml
+          git commit -m "chore(data): 自动同步最新美欧巴官方公开供应商目录与 sitemap"
+          git push origin HEAD:main
+
+      - name: Deploy production build to Vercel (if VERCEL_TOKEN secret is set)
+        if: steps.diff.outputs.changed == 'true' || github.event.inputs.force_deploy == 'true'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "ℹ️ 未配置 VERCEL_TOKEN Secret；若 Vercel 已绑定本 GitHub 仓库，push 到 main 将自动触发部署。"
+            exit 0
+          fi
+          npx --yes vercel@latest pull --yes --environment=production --token="$VERCEL_TOKEN"
+          npx --yes vercel@latest build --prod --token="$VERCEL_TOKEN"
+          npx --yes vercel@latest deploy --prebuilt --prod --token="$VERCEL_TOKEN"
