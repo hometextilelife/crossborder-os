@@ -219,9 +219,62 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
               className="rounded-lg border border-border bg-background/70 p-4 space-y-2"
             >
               <div className="text-sm font-semibold text-foreground">{layer.label}</div>
-              <p className="text-xs text-secondary-foreground leading-relaxed">{layer.detail}</p>
+              <p className="text-sm text-secondary-foreground leading-relaxed">{layer.detail}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Analyst & Quality Review Chain (Accountability & SLA) */}
+      <section className="dir-card p-6 sm:p-8 space-y-5">
+        <div>
+          <div className="text-xs font-medium text-primary uppercase tracking-wider mb-1">
+            Accountability &amp; Review Chain
+          </div>
+          <h2 className="text-xl font-semibold text-foreground">
+            How Every Dossier Is Researched, QA-Reviewed &amp; Governed
+          </h2>
+          <p className="text-sm text-secondary-foreground mt-1 max-w-2xl leading-relaxed">
+            Our bilingual research desk specializes in mainland China’s core export manufacturing
+            corridors—Pearl River Delta (Shenzhen, Dongguan, Guangzhou, Foshan) and Yangtze River
+            Delta (Ningbo, Yongkang, Yiwu, Suzhou, Hangzhou).
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-sm">
+          <div className="rounded-lg border border-border bg-background/70 p-4 space-y-1.5">
+            <div className="text-[11px] font-mono text-primary">01 · RESEARCHED BY</div>
+            <div className="font-semibold text-foreground">Native CN Registry Analyst</div>
+            <p className="text-xs sm:text-[13px] text-secondary-foreground leading-relaxed">
+              Pulls primary SAMR/GSXT filings, shareholder trees, CNIPA patents, and 3-year court
+              enforcement lookups with exact timestamps.
+            </p>
+          </div>
+          <div className="rounded-lg border border-border bg-background/70 p-4 space-y-1.5">
+            <div className="text-[11px] font-mono text-trend-green">02 · REVIEWED BY</div>
+            <div className="font-semibold text-foreground">Bilingual Fact/Inference QA</div>
+            <p className="text-xs sm:text-[13px] text-secondary-foreground leading-relaxed">
+              Audits every statement to enforce strict Fact vs. Inference separation, PI beneficiary
+              alignment, and confidence ratings before sign-off.
+            </p>
+          </div>
+          <div className="rounded-lg border border-border bg-background/70 p-4 space-y-1.5">
+            <div className="text-[11px] font-mono text-info">03 · DELIVERED &amp; PURGED</div>
+            <div className="font-semibold text-foreground">48–72h + 30-Day Deletion</div>
+            <p className="text-xs sm:text-[13px] text-secondary-foreground leading-relaxed">
+              3-file Evidence Pack delivered via private link; client PIs and quotes are auto-purged
+              30 days post-delivery (Mutual NDA available).
+            </p>
+          </div>
+          <div className="rounded-lg border border-border bg-background/70 p-4 space-y-1.5">
+            <div className="text-[11px] font-mono text-warning">04 · DISPUTE SLA</div>
+            <div className="font-semibold text-foreground">48-Hour Correction Review</div>
+            <p className="text-xs sm:text-[13px] text-secondary-foreground leading-relaxed">
+              Any supplier submitting updated official registry proof to{' '}
+              <span className="font-mono text-foreground">{SITE_CONFIG.correctionEmail}</span>{' '}
+              receives formal review within 48 business hours.
+            </p>
+          </div>
         </div>
       </section>
 

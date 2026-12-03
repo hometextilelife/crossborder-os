@@ -18,6 +18,7 @@ import type { RoutePath } from '../components/Navbar';
 
 interface SupplierRiskCheckPageProps {
   navigate: (path: RoutePath) => void;
+  onVerifySupplier?: (supplierName: string) => void;
 }
 
 type AnswerState = 'safe' | 'unsure' | 'flag';
@@ -40,7 +41,8 @@ const RISK_QUESTIONS: RiskQuestion[] = [
   {
     id: 'cn_legal_name',
     category: 'Legal Entity Identity',
-    question: 'Do you have the supplier’s exact Chinese legal name & 18-digit Unified Social Credit Code?',
+    question:
+      'Do you have the supplier’s exact Chinese legal name & 18-digit Unified Social Credit Code?',
     helper:
       'English trade names on Alibaba or email signatures are not legally binding in China and cannot be verified in official corporate registries.',
     safeLabel: 'Yes, verified from license',
@@ -56,7 +58,8 @@ const RISK_QUESTIONS: RiskQuestion[] = [
   {
     id: 'trading_vs_mfg',
     category: 'Entity Profile',
-    question: 'Does the quoted entity name or business scope suggest a trading/export company rather than a factory?',
+    question:
+      'Does the quoted entity name or business scope suggest a trading/export company rather than a factory?',
     helper:
       'Names containing “Import & Export”, “Trading”, or “Technology” often indicate an export subsidiary or trading broker. Note: legitimate factories sometimes invoice through an affiliated export arm.',
     safeLabel: 'Explicit manufacturing scope',
@@ -72,7 +75,8 @@ const RISK_QUESTIONS: RiskQuestion[] = [
   {
     id: 'bank_beneficiary',
     category: 'Payment Safety',
-    question: 'Does the SWIFT beneficiary bank account name exactly match the contracting company on your Proforma Invoice (PI)?',
+    question:
+      'Does the SWIFT beneficiary bank account name exactly match the contracting company on your Proforma Invoice (PI)?',
     helper:
       'Mismatched beneficiary accounts, personal bank accounts, or last-minute switches to an unrelated offshore shell are the #1 source of wire-transfer disputes.',
     safeLabel: 'Exact onshore corporate match',
@@ -88,7 +92,8 @@ const RISK_QUESTIONS: RiskQuestion[] = [
   {
     id: 'live_video_walkthrough',
     category: 'Production Proof',
-    question: 'Has the supplier completed an uncut live video walkthrough from the exterior factory gate into the production line?',
+    question:
+      'Has the supplier completed an uncut live video walkthrough from the exterior factory gate into the production line?',
     helper:
       'Pre-recorded showroom videos and Alibaba stock photos are easily reused across dozens of unrelated brokers.',
     safeLabel: 'Completed live uncut call',
@@ -104,7 +109,8 @@ const RISK_QUESTIONS: RiskQuestion[] = [
   {
     id: 'cert_entity_match',
     category: 'Certifications & Compliance',
-    question: 'If they sent CE, UL, FDA, ISO, or BSCI certificates, does the certificate holder name match the supplier’s Chinese entity?',
+    question:
+      'If they sent CE, UL, FDA, ISO, or BSCI certificates, does the certificate holder name match the supplier’s Chinese entity?',
     helper:
       'Brokers frequently forward certificates belonging to an unrelated factory or expired audit reports.',
     safeLabel: 'Exact match & verified valid',
@@ -120,7 +126,8 @@ const RISK_QUESTIONS: RiskQuestion[] = [
   {
     id: 'judicial_abnormal',
     category: 'Legal & Credit Risk',
-    question: 'Have you checked China’s public court, enforcement, and abnormal-operations registries for the last 3 years?',
+    question:
+      'Have you checked China’s public court, enforcement, and abnormal-operations registries for the last 3 years?',
     helper:
       'Active judgment-debtor flags (失信被执行人) or repeated supplier/buyer contract lawsuits indicate severe cash-flow stress.',
     safeLabel: 'Checked & clean record',
@@ -136,7 +143,8 @@ const RISK_QUESTIONS: RiskQuestion[] = [
   {
     id: 'deposit_terms',
     category: 'Contract & QC Terms',
-    question: 'Is your final balance (e.g., 70%) contractually gated on passing an independent Pre-Shipment Inspection (PSI)?',
+    question:
+      'Is your final balance (e.g., 70%) contractually gated on passing an independent Pre-Shipment Inspection (PSI)?',
     helper:
       'Paying 100% upfront or releasing the balance based solely on supplier photos removes your strongest quality leverage.',
     safeLabel: 'Yes, PSI gate in written PO',
@@ -152,7 +160,8 @@ const RISK_QUESTIONS: RiskQuestion[] = [
   {
     id: 'order_size_exposure',
     category: 'Financial Exposure',
-    question: 'Is your total first order (or deposit + tooling) above $10,000 USD with a supplier you have never visited?',
+    question:
+      'Is your total first order (or deposit + tooling) above $10,000 USD with a supplier you have never visited?',
     helper:
       'Larger first-time orders amplify both markup leakage (15%–25% broker spread) and deposit loss exposure.',
     safeLabel: 'Small trial order (< $5,000)',
@@ -167,79 +176,109 @@ const RISK_QUESTIONS: RiskQuestion[] = [
   },
 ];
 
-export const SupplierRiskCheckPage: React.FC<SupplierRiskCheckPageProps> = ({ navigate }) => {
-  const [answers, setAnswers] = useState<Record<string, AnswerState>>(() => {
-    const initial: Record<string, AnswerState> = {};
-    for (const q of RISK_QUESTIONS) {
-      initial[q.id] = 'unsure';
-    }
-    return initial;
-  });
+export const SupplierRiskCheckPage: React.FC<SupplierRiskCheckPageProps> = ({
+  navigate,
+  onVerifySupplier,
+}) => {
+  const [supplierLabel, setSupplierLabel] = useState('');
+  const [answers, setAnswers] = useState<Partial<Record<string, AnswerState>>>({});
   const [copied, setCopied] = useState(false);
-  const [trackedHigh, setTrackedHigh] = useState(false);
 
   const handleSelect = (id: string, val: AnswerState) => {
     setAnswers((prev) => ({ ...prev, [id]: val }));
   };
 
   const handleReset = () => {
-    const next: Record<string, AnswerState> = {};
-    for (const q of RISK_QUESTIONS) next[q.id] = 'unsure';
-    setAnswers(next);
+    setAnswers({});
     setCopied(false);
   };
 
   const assessment = useMemo(() => {
+    const totalCount = RISK_QUESTIONS.length;
+    const answeredCount = RISK_QUESTIONS.filter((q) => Boolean(answers[q.id])).length;
+    const isComplete = answeredCount === totalCount;
+
     const maxScore = RISK_QUESTIONS.reduce((sum, q) => sum + q.flagPoints, 0);
     let rawScore = 0;
-    const triggeredFlags: RiskQuestion[] = [];
-    const triggeredUnsure: RiskQuestion[] = [];
+    const riskFlags: RiskQuestion[] = [];
+    const evidenceGaps: RiskQuestion[] = [];
+    const verifiedItems: RiskQuestion[] = [];
 
     for (const q of RISK_QUESTIONS) {
-      const a = answers[q.id] ?? 'unsure';
+      const a = answers[q.id];
+      if (!a) continue;
       if (a === 'flag') {
         rawScore += q.flagPoints;
-        triggeredFlags.push(q);
+        riskFlags.push(q);
       } else if (a === 'unsure') {
         rawScore += q.unsurePoints;
-        triggeredUnsure.push(q);
+        evidenceGaps.push(q);
+      } else {
+        verifiedItems.push(q);
       }
     }
 
-    const score = Math.min(100, Math.round((rawScore / maxScore) * 100));
-    const level: 'low' | 'moderate' | 'high' =
-      score >= 55 ? 'high' : score >= 28 ? 'moderate' : 'low';
+    const score = isComplete ? Math.min(100, Math.round((rawScore / maxScore) * 100)) : null;
+    const level: 'insufficient' | 'low' | 'moderate' | 'high' =
+      score === null
+        ? 'insufficient'
+        : score >= 55
+        ? 'high'
+        : score >= 28
+        ? 'moderate'
+        : 'low';
 
     return {
+      totalCount,
+      answeredCount,
+      isComplete,
       score,
       level,
-      triggeredFlags,
-      triggeredUnsure,
-      actionItems: [...triggeredFlags, ...triggeredUnsure],
+      riskFlags,
+      evidenceGaps,
+      verifiedItems,
+      nextActions: [...riskFlags, ...evidenceGaps],
     };
   }, [answers]);
 
   const checklistMarkdown = useMemo(() => {
+    const headerScore =
+      assessment.score !== null
+        ? `${assessment.score}/100 (${assessment.level.toUpperCase()} CAUTION)`
+        : `Insufficient Evidence (${assessment.answeredCount}/${assessment.totalCount} checks completed)`;
     const lines = [
       `# Pre-Wire China Supplier Risk Self-Check Summary`,
-      `Risk Index: ${assessment.score}/100 (${assessment.level.toUpperCase()} CAUTION)`,
+      supplierLabel.trim() ? `Supplier: ${supplierLabel.trim()}` : '',
+      `Assessment Status: ${headerScore}`,
       ``,
-      `## Priority Verification Steps Before Wiring Deposit`,
-      ...assessment.actionItems.map(
-        (item, idx) => `${idx + 1}. [${item.category}] ${item.actionStep}`
-      ),
+      `## Risk Flags (${assessment.riskFlags.length})`,
+      ...(assessment.riskFlags.length > 0
+        ? assessment.riskFlags.map((item) => `- [${item.category}] ${item.flagExplanation}`)
+        : ['- None flagged yet']),
+      ``,
+      `## Evidence Gaps (${assessment.evidenceGaps.length})`,
+      ...(assessment.evidenceGaps.length > 0
+        ? assessment.evidenceGaps.map((item) => `- [${item.category}] ${item.unsureLabel}`)
+        : ['- None marked']),
+      ``,
+      `## Next Actions Before Wiring Deposit`,
+      ...(assessment.nextActions.length > 0
+        ? assessment.nextActions.map(
+            (item, idx) => `${idx + 1}. [${item.category}] ${item.actionStep}`
+          )
+        : ['Complete all 8 checks to generate prioritized pre-wire actions.']),
       ``,
       `Generated with SinoDossier Pre-Wire Supplier Risk Check (www.sinodossier.com/tools/supplier-risk-check)`,
-    ];
+    ].filter((line) => line !== '');
     return lines.join('\n');
-  }, [assessment]);
+  }, [assessment, supplierLabel]);
 
   const handleCopyChecklist = async () => {
     try {
       await navigator.clipboard.writeText(checklistMarkdown);
       setCopied(true);
       trackEvent('supplier_risk_checklist_copy', {
-        risk_score: assessment.score,
+        risk_score: assessment.score ?? -1,
         risk_level: assessment.level,
       });
       setTimeout(() => setCopied(false), 2200);
@@ -249,15 +288,16 @@ export const SupplierRiskCheckPage: React.FC<SupplierRiskCheckPageProps> = ({ na
   };
 
   const handleGoVerification = (placement: string) => {
-    if (!trackedHigh) {
-      setTrackedHigh(true);
-    }
     trackEvent('supplier_risk_to_verification_click', {
       placement,
-      risk_score: assessment.score,
+      risk_score: assessment.score ?? -1,
       risk_level: assessment.level,
     });
-    navigate('/supplier-verification');
+    if (supplierLabel.trim() && onVerifySupplier) {
+      onVerifySupplier(supplierLabel.trim());
+    } else {
+      navigate('/supplier-verification');
+    }
   };
 
   return (
@@ -266,16 +306,32 @@ export const SupplierRiskCheckPage: React.FC<SupplierRiskCheckPageProps> = ({ na
       <div className="mb-8 max-w-3xl">
         <div className="inline-flex items-center gap-2 text-xs font-medium text-secondary-foreground bg-card border border-border px-2.5 py-1 rounded-sm mb-3">
           <ClipboardCheck className="w-3.5 h-3.5 text-primary" />
-          Free Pre-Wire Self-Assessment · 60 Seconds · Zero Login
+          Free Pre-Wire Self-Assessment · Evidence-Based (No Preset Score) · Zero Login
         </div>
         <h1 className="text-3xl sm:text-4xl font-semibold text-foreground tracking-tight mb-3">
           China Supplier Pre-Wire Risk Self-Check
         </h1>
         <p className="text-sm sm:text-base text-secondary-foreground leading-relaxed">
-          Answer 8 practical checks before wiring a deposit to a new Chinese supplier. Spot
-          unverified trading intermediaries, bank-account mismatches, and registry blind spots—then
-          export an actionable pre-wire checklist.
+          Answer all 8 practical checks before wiring a deposit to a new Chinese supplier. No
+          artificial default score is shown until you complete every check—results break down into{' '}
+          <strong className="text-foreground">Risk Flags</strong>,{' '}
+          <strong className="text-foreground">Evidence Gaps</strong>, and{' '}
+          <strong className="text-foreground">Next Actions</strong>.
         </p>
+      </div>
+
+      {/* Optional Supplier Name Bar (Carries Into Checklist & Verification Form) */}
+      <div className="mb-6 dir-card p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <label className="text-xs font-medium text-foreground shrink-0">
+          Supplier Name (Optional):
+        </label>
+        <input
+          type="text"
+          value={supplierLabel}
+          onChange={(e) => setSupplierLabel(e.target.value)}
+          placeholder="e.g. Ningbo Example Imp & Exp Co., Ltd. (pre-fills checklist & verification request)"
+          className="flex-1 h-9 px-3 rounded-md border border-border bg-background text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-ring"
+        />
       </div>
 
       {/* Main 2-Column Layout */}
@@ -283,31 +339,44 @@ export const SupplierRiskCheckPage: React.FC<SupplierRiskCheckPageProps> = ({ na
         {/* Left: 8 Interactive Questions */}
         <div className="lg:col-span-7 space-y-3.5">
           <div className="flex items-center justify-between text-xs text-muted-foreground px-1">
-            <span>8 Practical Pre-Wire Checks</span>
+            <span>
+              Progress:{' '}
+              <strong className="text-foreground">
+                {assessment.answeredCount} / {assessment.totalCount} checks completed
+              </strong>
+            </span>
             <button
               onClick={handleReset}
               className="inline-flex items-center gap-1 hover:text-foreground transition-colors cursor-pointer"
             >
-              <RotateCcw className="w-3 h-3" /> Reset answers
+              <RotateCcw className="w-3 h-3" /> Clear all answers
             </button>
           </div>
 
           {RISK_QUESTIONS.map((q, idx) => {
-            const current = answers[q.id] ?? 'unsure';
+            const current = answers[q.id];
             return (
               <div key={q.id} className="dir-card p-4 sm:p-5">
                 <div className="flex items-center justify-between gap-2 mb-1.5">
                   <span className="text-[11px] font-mono uppercase tracking-wider text-primary">
                     0{idx + 1} · {q.category}
                   </span>
+                  {!current && (
+                    <span className="text-[11px] font-mono text-muted-foreground">Unanswered</span>
+                  )}
                   {current === 'flag' && (
+                    <span className="text-[11px] font-medium text-rose-400 inline-flex items-center gap-1">
+                      <AlertTriangle className="w-3 h-3" /> Risk Flag
+                    </span>
+                  )}
+                  {current === 'unsure' && (
                     <span className="text-[11px] font-medium text-warning inline-flex items-center gap-1">
-                      <AlertTriangle className="w-3 h-3" /> Needs verification
+                      <HelpCircle className="w-3 h-3" /> Evidence Gap
                     </span>
                   )}
                   {current === 'safe' && (
                     <span className="text-[11px] font-medium text-trend-green inline-flex items-center gap-1">
-                      <CheckCircle2 className="w-3 h-3" /> Verified
+                      <CheckCircle2 className="w-3 h-3" /> Confirmed
                     </span>
                   )}
                 </div>
@@ -315,7 +384,9 @@ export const SupplierRiskCheckPage: React.FC<SupplierRiskCheckPageProps> = ({ na
                 <h2 className="text-sm sm:text-[15px] font-semibold text-foreground leading-snug mb-1.5">
                   {q.question}
                 </h2>
-                <p className="text-xs text-muted-foreground leading-relaxed mb-3.5">{q.helper}</p>
+                <p className="text-xs sm:text-[13px] text-muted-foreground leading-relaxed mb-3.5">
+                  {q.helper}
+                </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   {(
@@ -328,10 +399,10 @@ export const SupplierRiskCheckPage: React.FC<SupplierRiskCheckPageProps> = ({ na
                     const active = current === opt.key;
                     const activeClass =
                       opt.key === 'safe'
-                        ? 'bg-accent border-success text-foreground'
+                        ? 'bg-emerald-500/15 border-emerald-500/60 text-foreground'
                         : opt.key === 'flag'
-                        ? 'bg-accent border-warning text-foreground'
-                        : 'bg-accent border-ring text-foreground';
+                        ? 'bg-rose-500/15 border-rose-500/60 text-foreground'
+                        : 'bg-amber-500/15 border-amber-500/60 text-foreground';
                     return (
                       <button
                         key={opt.key}
@@ -353,71 +424,100 @@ export const SupplierRiskCheckPage: React.FC<SupplierRiskCheckPageProps> = ({ na
           })}
         </div>
 
-        {/* Right: Live Risk Score + Action Checklist + Verification Conversion */}
+        {/* Right: Evidence-Based Assessment Panel */}
         <div className="lg:col-span-5 lg:sticky lg:top-20 space-y-4">
-          {/* Score Card */}
-          <div className="dir-card p-5">
-            <div className="flex items-center justify-between gap-2 mb-3">
+          <div className="dir-card p-5 space-y-4">
+            <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                Pre-Wire Caution Index
+                Evidence Assessment
               </span>
               <span
                 className={`px-2 py-0.5 rounded-sm text-[11px] font-semibold border ${
-                  assessment.level === 'high'
-                    ? 'border-warning text-warning bg-background'
+                  assessment.level === 'insufficient'
+                    ? 'border-border text-muted-foreground bg-background'
+                    : assessment.level === 'high'
+                    ? 'border-rose-500/60 text-rose-400 bg-rose-500/10'
                     : assessment.level === 'moderate'
-                    ? 'border-primary text-primary bg-background'
-                    : 'border-success text-trend-green bg-background'
+                    ? 'border-amber-500/60 text-warning bg-amber-500/10'
+                    : 'border-emerald-500/50 text-trend-green bg-emerald-500/10'
                 }`}
               >
-                {assessment.level === 'high'
+                {assessment.level === 'insufficient'
+                  ? 'Insufficient Evidence'
+                  : assessment.level === 'high'
                   ? 'High Pre-Wire Caution'
                   : assessment.level === 'moderate'
-                  ? 'Verification Recommended'
+                  ? 'Moderate Caution'
                   : 'Low Immediate Caution'}
               </span>
             </div>
 
-            <div className="flex items-baseline gap-2 mb-3">
-              <span className="text-4xl font-bold font-mono text-foreground">
-                {assessment.score}
-              </span>
-              <span className="text-sm text-muted-foreground font-mono">/ 100</span>
-            </div>
-
-            {/* Progress Bar */}
-            <div className="w-full h-2 rounded-full bg-secondary overflow-hidden mb-4">
-              <div
-                className={`h-full transition-all duration-300 ${
-                  assessment.level === 'high'
-                    ? 'bg-warning'
-                    : assessment.level === 'moderate'
-                    ? 'bg-primary'
-                    : 'bg-success'
-                }`}
-                style={{ width: `${Math.max(6, assessment.score)}%` }}
-              />
-            </div>
-
-            <p className="text-xs text-secondary-foreground leading-relaxed mb-4">
-              {assessment.level === 'high'
-                ? 'Multiple high-impact items remain unverified or flagged. Pause your deposit transfer until corporate registration, factory linkage, and bank beneficiary details are independently confirmed.'
-                : assessment.level === 'moderate'
-                ? 'Several critical details are not yet verified. Complete the priority checks below before releasing a deposit, especially if your order exceeds $10,000.'
-                : 'Your baseline checks look solid. Keep timestamped records of the business license, bank beneficiary match, and pre-shipment inspection gate in your purchase contract.'}
-            </p>
-
-            {/* Triggered Risk Signals */}
-            {assessment.triggeredFlags.length > 0 && (
-              <div className="border-t border-border pt-3.5 mb-3.5 space-y-2.5">
-                <div className="text-xs font-semibold text-warning flex items-center gap-1.5">
-                  <ShieldAlert className="w-3.5 h-3.5" />
-                  Key Flagged Signals ({assessment.triggeredFlags.length})
+            {assessment.isComplete && assessment.score !== null ? (
+              <div>
+                <div className="flex items-baseline gap-2 mb-2.5">
+                  <span className="text-4xl font-bold font-mono text-foreground">
+                    {assessment.score}
+                  </span>
+                  <span className="text-sm text-muted-foreground font-mono">/ 100 Caution Index</span>
                 </div>
-                {assessment.triggeredFlags.slice(0, 4).map((item) => (
+                <div className="w-full h-2 rounded-full bg-secondary overflow-hidden mb-3">
+                  <div
+                    className={`h-full transition-all duration-300 ${
+                      assessment.level === 'high'
+                        ? 'bg-rose-500'
+                        : assessment.level === 'moderate'
+                        ? 'bg-warning'
+                        : 'bg-success'
+                    }`}
+                    style={{ width: `${Math.max(6, assessment.score)}%` }}
+                  />
+                </div>
+                <p className="text-xs sm:text-[13px] text-secondary-foreground leading-relaxed">
+                  {assessment.level === 'high'
+                    ? 'Multiple high-impact risk flags or missing evidence items detected. Pause deposit transfer until corporate registration, parent-plant linkage, and PI beneficiary alignment are confirmed.'
+                    : assessment.level === 'moderate'
+                    ? 'Key evidence gaps remain unverified. Close the priority gaps below before wiring a $10k+ deposit.'
+                    : 'Your baseline answers show strong controls. Keep timestamped registry proof, chopped contract terms, and PSI gates on file.'}
+                </p>
+              </div>
+            ) : (
+              <div>
+                <div className="flex items-baseline justify-between mb-2">
+                  <span className="text-lg font-semibold text-foreground">
+                    {assessment.answeredCount} / {assessment.totalCount} Checks Completed
+                  </span>
+                  <span className="text-xs font-mono text-muted-foreground">
+                    {assessment.totalCount - assessment.answeredCount} left
+                  </span>
+                </div>
+                <div className="w-full h-2 rounded-full bg-secondary overflow-hidden mb-3">
+                  <div
+                    className="h-full bg-primary transition-all duration-300"
+                    style={{
+                      width: `${Math.round(
+                        (assessment.answeredCount / assessment.totalCount) * 100
+                      )}%`,
+                    }}
+                  />
+                </div>
+                <p className="text-xs sm:text-[13px] text-secondary-foreground leading-relaxed">
+                  Answer all 8 checks on the left to compute your Caution Index. We refuse to show a
+                  preset marketing score before you provide actual supplier evidence.
+                </p>
+              </div>
+            )}
+
+            {/* 1. Risk Flags */}
+            {assessment.riskFlags.length > 0 && (
+              <div className="border-t border-border pt-3.5 space-y-2">
+                <div className="text-xs font-semibold text-rose-400 flex items-center gap-1.5">
+                  <ShieldAlert className="w-3.5 h-3.5" />
+                  Risk Flags ({assessment.riskFlags.length})
+                </div>
+                {assessment.riskFlags.map((item) => (
                   <div
                     key={item.id}
-                    className="p-2.5 rounded-md bg-background border border-border text-xs space-y-1"
+                    className="p-2.5 rounded-md bg-rose-500/10 border border-rose-500/30 text-xs space-y-1"
                   >
                     <div className="font-medium text-foreground">{item.category}</div>
                     <p className="text-secondary-foreground leading-relaxed">
@@ -428,36 +528,64 @@ export const SupplierRiskCheckPage: React.FC<SupplierRiskCheckPageProps> = ({ na
               </div>
             )}
 
-            {/* Actionable Checklist */}
+            {/* 2. Evidence Gaps */}
+            {assessment.evidenceGaps.length > 0 && (
+              <div className="border-t border-border pt-3.5 space-y-1.5">
+                <div className="text-xs font-semibold text-warning flex items-center gap-1.5">
+                  <HelpCircle className="w-3.5 h-3.5" />
+                  Evidence Gaps ({assessment.evidenceGaps.length})
+                </div>
+                <ul className="space-y-1 text-xs text-secondary-foreground">
+                  {assessment.evidenceGaps.map((item) => (
+                    <li key={item.id} className="flex items-start gap-1.5">
+                      <span className="text-warning font-mono">•</span>
+                      <span>
+                        <strong className="text-foreground">{item.category}:</strong>{' '}
+                        {item.unsureLabel}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {/* 3. Next Actions */}
             <div className="border-t border-border pt-3.5 space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold text-foreground flex items-center gap-1.5">
-                  <HelpCircle className="w-3.5 h-3.5 text-primary" />
-                  Next Steps ({assessment.actionItems.length})
+                  <CheckCircle2 className="w-3.5 h-3.5 text-primary" />
+                  Next Actions ({assessment.nextActions.length})
                 </span>
-                <button
-                  onClick={handleCopyChecklist}
-                  className="text-[11px] font-medium text-primary hover:underline inline-flex items-center gap-1 cursor-pointer"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="w-3 h-3" /> Copied
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3 h-3" /> Copy checklist
-                    </>
-                  )}
-                </button>
+                {assessment.answeredCount > 0 && (
+                  <button
+                    onClick={handleCopyChecklist}
+                    className="text-[11px] font-medium text-primary hover:underline inline-flex items-center gap-1 cursor-pointer"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="w-3 h-3" /> Copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3 h-3" /> Copy checklist
+                      </>
+                    )}
+                  </button>
+                )}
               </div>
 
-              {assessment.actionItems.length === 0 ? (
+              {assessment.answeredCount === 0 ? (
+                <p className="text-xs text-muted-foreground">
+                  Select answers on the left to populate tailored pre-wire actions.
+                </p>
+              ) : assessment.nextActions.length === 0 && assessment.isComplete ? (
                 <div className="text-xs text-trend-green flex items-center gap-1.5 py-1">
-                  <ShieldCheck className="w-4 h-4 shrink-0" /> All 8 baseline checks marked verified.
+                  <ShieldCheck className="w-4 h-4 shrink-0" /> All 8 baseline checks marked
+                  confirmed.
                 </div>
               ) : (
                 <ul className="space-y-2 text-xs text-secondary-foreground">
-                  {assessment.actionItems.slice(0, 5).map((item) => (
+                  {assessment.nextActions.slice(0, 5).map((item) => (
                     <li key={item.id} className="flex items-start gap-2">
                       <span className="text-primary font-mono mt-0.5">→</span>
                       <span>{item.actionStep}</span>
@@ -471,15 +599,14 @@ export const SupplierRiskCheckPage: React.FC<SupplierRiskCheckPageProps> = ({ na
           {/* Independent Verification Service CTA Card */}
           <div className="dir-card p-5 border-ring">
             <div className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-primary mb-2">
-              <FileSearch className="w-3.5 h-3.5" /> SinoDossier Verification · Pilot
+              <FileSearch className="w-3.5 h-3.5" /> SinoDossier Verification · Verify-First
             </div>
             <h3 className="text-base font-semibold text-foreground leading-snug mb-2">
-              Want Us to Verify This Supplier in China’s Official Registries?
+              Want Us to Close These Evidence Gaps in China’s Official Registries?
             </h3>
-            <p className="text-xs text-secondary-foreground leading-relaxed mb-4">
-              Before you wire your deposit, we run an independent corporate registry, linked-factory
-              shareholder, judicial, and certification check—delivered in 48–72 hours with
-              timestamped evidence. 100% buyer-funded; zero factory commissions.
+            <p className="text-xs sm:text-[13px] text-secondary-foreground leading-relaxed mb-4">
+              Submit your supplier name for a free 2–4 hr Chinese registry traceability check ($0
+              upfront). Full 3-file Evidence Pack delivered in 48–72 hours ($299).
             </p>
 
             <div className="space-y-2">
@@ -487,7 +614,9 @@ export const SupplierRiskCheckPage: React.FC<SupplierRiskCheckPageProps> = ({ na
                 onClick={() => handleGoVerification('risk-check-sidebar-primary')}
                 className="w-full h-9 px-4 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-opacity cursor-pointer btn-primary-peach"
               >
-                Request Pilot Verification ($299)
+                {supplierLabel.trim()
+                  ? `Check “${supplierLabel.trim()}” Free (Verify-First)`
+                  : 'Check Supplier Traceability — Free'}
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
 

@@ -233,9 +233,9 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   },
   '/suppliers': {
     title:
-      'Public China Supplier & Exporter Directory (US FDA · EU EUDAMED · Brazil ANVISA & ANATEL) | SinoDossier',
+      '550+ Chinese Exporters With US FDA, EU EUDAMED & Brazil ANVISA/ANATEL Public Registrations | SinoDossier',
     description:
-      'Search 500+ publicly registered Chinese medical, electronics, IoT & solar inverter manufacturers across US openFDA, EU EUDAMED, and Brazil ANVISA/ANATEL open databases.',
+      'Search 550+ Chinese exporters with US openFDA, EU EUDAMED, and Brazil ANVISA/ANATEL public registrations—then verify mainland corporate ownership & judicial records before wiring.',
     schemaType: 'WebSite',
   },
   '/pro-bundle': {
@@ -599,7 +599,7 @@ export function App({ initialPath }: AppProps = {}) {
           )}
           {currentRoute === '/tools/stack-quiz' && <StackQuizPage navigate={navigate} />}
           {currentRoute === '/tools/supplier-risk-check' && (
-            <SupplierRiskCheckPage navigate={navigate} />
+            <SupplierRiskCheckPage navigate={navigate} onVerifySupplier={handleVerifySupplier} />
           )}
           {currentRoute === '/tools/uscc-decoder' && (
             <UsccDecoderPage navigate={navigate} onVerifySupplier={handleVerifySupplier} />

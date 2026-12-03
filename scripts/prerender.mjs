@@ -101,7 +101,7 @@ async function run() {
   // 清理临时 SSR 目录
   fs.rmSync(ssrDir, { recursive: true, force: true });
   console.log(
-    `✅ 多语言 SSG 静态预渲染完成：已生成 ${targets.length} 个独立页面（EN/ES/DE/FR/JA，含 hreflang、OG 图与 JSON-LD）并更新 sitemap.xml`
+    `✅ 纯英文尽调 SSG 静态预渲染完成：已生成 ${targets.length} 个独立页面（含 canonical、OG 图与 JSON-LD）并更新 sitemap.xml`
   );
 }
 

@@ -158,12 +158,12 @@ export const SuppliersDirectoryPage: React.FC<SuppliersDirectoryPageProps> = ({
               </div>
             </div>
             <div className="rounded-lg border border-border bg-card/80 p-4">
-              <div className="text-xs text-muted-foreground">Cross-Continent Verified</div>
+              <div className="text-xs text-muted-foreground">Cross-Source Match</div>
               <div className="mt-1 text-2xl font-semibold font-mono text-trend-green">
                 {crossMarketTotal}
               </div>
               <div className="mt-0.5 text-[11px] text-muted-foreground">
-                Registered across 2–3 regions (US/EU/BR)
+                Matched across 2–3 overseas registries
               </div>
             </div>
             <div className="rounded-lg border border-border bg-card/80 p-4">
@@ -181,9 +181,33 @@ export const SuppliersDirectoryPage: React.FC<SuppliersDirectoryPageProps> = ({
                 {electronicsTotal}
               </div>
               <div className="mt-0.5 text-[11px] text-muted-foreground">
-                Active Brazil ANATEL certified plants
+                Brazil ANATEL public listings
               </div>
             </div>
+          </div>
+
+          {/* Explicit Verification Tier Scale (Registration != Due Diligence) */}
+          <div className="mt-4 rounded-lg border border-border bg-background/70 px-4 py-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted-foreground">
+            <span className="font-semibold text-foreground">Verification Levels:</span>
+            <span className="px-2 py-0.5 rounded-sm bg-card border border-border text-foreground font-mono text-[11px]">
+              1. Registered (Directory)
+            </span>
+            <span>→</span>
+            <span className="px-2 py-0.5 rounded-sm bg-card border border-border text-foreground font-mono text-[11px]">
+              2. Cross-Source Match
+            </span>
+            <span>→</span>
+            <span className="px-2 py-0.5 rounded-sm bg-card border border-border text-secondary-foreground font-mono text-[11px]">
+              3. China Registry Reviewed
+            </span>
+            <span>→</span>
+            <span className="px-2 py-0.5 rounded-sm bg-card border border-border text-secondary-foreground font-mono text-[11px]">
+              4. Ownership Reviewed
+            </span>
+            <span>→</span>
+            <span className="px-2 py-0.5 rounded-sm bg-primary/15 border border-ring text-primary font-mono text-[11px]">
+              5. Dossier Verified ($299)
+            </span>
           </div>
         </div>
       </section>
@@ -245,10 +269,10 @@ export const SuppliersDirectoryPage: React.FC<SuppliersDirectoryPageProps> = ({
               className="w-full h-10 px-3 rounded-md border border-border bg-background text-xs text-foreground focus:outline-none focus:border-ring"
             >
               <option value="ALL">All Markets (US/EU/BR)</option>
-              <option value="MULTI">Multi-Continent ({crossMarketTotal})</option>
-              <option value="US">🇺🇸 US (openFDA)</option>
-              <option value="EU">🇪🇺 EU (EUDAMED)</option>
-              <option value="BR">🇧🇷 Brazil (ANVISA/ANATEL)</option>
+              <option value="MULTI">Cross-Source Match ({crossMarketTotal})</option>
+              <option value="US">US · openFDA</option>
+              <option value="EU">EU · EUDAMED</option>
+              <option value="BR">BR · ANVISA / ANATEL</option>
             </select>
           </div>
 
@@ -387,14 +411,18 @@ export const SuppliersDirectoryPage: React.FC<SuppliersDirectoryPageProps> = ({
                           </span>
                         ))}
                         {s.cross_market_score >= 3 ? (
-                          <span className="px-2 py-0.5 rounded-sm bg-emerald-500/20 border border-emerald-500/40 text-[11px] font-semibold text-trend-green">
-                            3-Continent Verified
+                          <span className="px-2 py-0.5 rounded-sm bg-emerald-500/15 border border-emerald-500/35 text-[11px] font-semibold text-trend-green">
+                            3-Region Cross-Source Match
                           </span>
                         ) : s.cross_market_score === 2 ? (
-                          <span className="px-2 py-0.5 rounded-sm bg-emerald-500/15 border border-emerald-500/30 text-[11px] font-semibold text-trend-green">
-                            Dual-Region
+                          <span className="px-2 py-0.5 rounded-sm bg-emerald-500/10 border border-emerald-500/25 text-[11px] font-medium text-trend-green">
+                            2-Region Match
                           </span>
-                        ) : null}
+                        ) : (
+                          <span className="px-2 py-0.5 rounded-sm bg-secondary border border-border text-[11px] font-medium text-secondary-foreground">
+                            Registered
+                          </span>
+                        )}
                       </div>
                       <span
                         className={`px-2 py-0.5 rounded-sm border text-[10px] font-medium ${badge.className}`}
@@ -403,11 +431,11 @@ export const SuppliersDirectoryPage: React.FC<SuppliersDirectoryPageProps> = ({
                       </span>
                     </div>
 
-                    <h2 className="mt-3 text-sm sm:text-base font-semibold text-foreground group-hover:text-primary transition-colors leading-snug">
+                    <h2 className="mt-3 text-base font-semibold text-foreground group-hover:text-primary transition-colors leading-snug">
                       {s.canonical_name_en}
                     </h2>
 
-                    <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground">
+                    <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
                       <span className="inline-flex items-center gap-1 text-secondary-foreground font-medium">
                         {s.core_vertical === 'electronics_iot' ? (
                           <Cpu className="w-3 h-3 text-primary" />
@@ -415,19 +443,23 @@ export const SuppliersDirectoryPage: React.FC<SuppliersDirectoryPageProps> = ({
                         {VERTICAL_LABELS[s.core_vertical] || 'Export Manufacturing'}
                       </span>
                       <span>·</span>
-                      <span className="font-mono text-[10px]">{authorities.join(' + ')}</span>
+                      <span className="font-mono text-[11px]">{authorities.join(' + ')}</span>
                     </div>
 
-                    <p className="mt-1.5 text-xs text-muted-foreground line-clamp-2">
-                      {s.primary_categories.slice(0, 3).join(' · ')}
-                    </p>
+                    <div className="mt-2.5 text-xs text-amber-300/90 bg-amber-500/10 border border-amber-500/25 rounded px-2.5 py-1.5">
+                      Registered in {s.target_markets.join('/')} public database ·{' '}
+                      <strong className="font-medium text-foreground">
+                        Mainland China registry not yet reviewed
+                      </strong>
+                    </div>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-border/70 flex items-center justify-between gap-2 text-xs text-muted-foreground">
+                  <div className="mt-3.5 pt-3 border-t border-border/70 flex items-center justify-between gap-2 text-xs text-muted-foreground">
                     <span className="inline-flex items-center gap-1.5 truncate">
                       <Building2 className="w-3.5 h-3.5 shrink-0" />
                       <span className="truncate">
-                        {s.city ? `${s.city}, ${s.province || 'China'}` : 'China (Public Filing)'}
+                        {s.city ? `${s.city}, ${s.province || 'China'}` : 'China (Public Filing)'} ·
+                        Sync {SUPPLIER_DB_META.generatedAt}
                       </span>
                     </span>
                     <span className="inline-flex items-center gap-1 text-foreground font-medium shrink-0 group-hover:text-primary">

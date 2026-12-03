@@ -6,7 +6,6 @@ import {
   BookOpen,
   Building2,
   CheckCircle2,
-  ClipboardCheck,
   Clock,
   CreditCard,
   Download,
@@ -102,7 +101,9 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
         <div className="relative max-w-[1120px] mx-auto px-4 sm:px-6 pt-12 pb-14 sm:pt-18 sm:pb-16 text-center">
           <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3 py-1 rounded-sm bg-card border border-border text-secondary-foreground text-xs font-medium mb-5">
             <ShieldCheck className="w-3.5 h-3.5 text-trend-green" />
-            <span>Independent China Supplier Due Diligence</span>
+            <span className="text-foreground font-semibold">
+              China Supplier Entity Intelligence Before Payment
+            </span>
             <span className="text-muted-foreground">·</span>
             <span className="text-primary">100% Buyer-Funded · Zero Factory Commissions</span>
           </div>
@@ -282,11 +283,14 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                   </button>
                 ))}
               </div>
-              <span>550+ US/EU/BR open filings · Any CN factory vetted via SAMR</span>
+              <span>
+                550+ Chinese exporters with US/EU/BR public registrations · Any CN factory vetted
+                via SAMR
+              </span>
             </div>
           </div>
 
-          {/* Focused Secondary Action Row */}
+          {/* Focused 2-Level Primary Action Row (Clean Path: Free Traceability Check + Redacted Dossier) */}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <button
               onClick={() => {
@@ -296,23 +300,16 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
               className="h-10 px-5 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-sm font-medium inline-flex items-center gap-2 transition-opacity cursor-pointer btn-primary-peach"
             >
               <ShieldCheck className="w-4 h-4" />
-              Request Pilot Verification ($299)
-            </button>
-            <button
-              onClick={() => navigate('/tools/supplier-risk-check')}
-              className="h-10 px-5 rounded-md border border-border bg-card hover:bg-accent hover:border-ring text-foreground text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer"
-            >
-              <ClipboardCheck className="w-4 h-4 text-trend-green" />
-              Run Free 60s Risk Check
+              Check Supplier Traceability — Free
             </button>
             <a
               href="/downloads/SinoDossier-Sample-Verification-Dossier-Redacted.pdf"
               download
               data-placement="home-hero-sample-download"
-              className="h-10 px-4 rounded-md border border-border bg-background hover:bg-card hover:border-ring text-secondary-foreground hover:text-foreground text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition-colors"
+              className="h-10 px-5 rounded-md border border-border bg-card hover:bg-accent hover:border-ring text-foreground text-sm font-medium inline-flex items-center gap-2 transition-colors"
             >
-              <Download className="w-3.5 h-3.5 text-primary" />
-              Download 4-Page Sample PDF
+              <Download className="w-4 h-4 text-primary" />
+              See 4-Page Redacted Dossier (PDF)
             </a>
           </div>
 
@@ -467,8 +464,8 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                   Structure A
                 </span>
               </div>
-              <h3 className="text-sm font-semibold text-foreground">Direct Operating Factory</h3>
-              <p className="text-xs text-secondary-foreground leading-relaxed">
+              <h3 className="text-base font-semibold text-foreground">Direct Operating Factory</h3>
+              <p className="text-sm text-secondary-foreground leading-relaxed">
                 Registered inside an industrial park with explicit manufacturing/processing scope,
                 production permits, disclosed staff scale, and matching onshore corporate bank
                 account.
@@ -484,10 +481,10 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                   Structure B · Most Misread
                 </span>
               </div>
-              <h3 className="text-sm font-semibold text-foreground">
+              <h3 className="text-base font-semibold text-foreground">
                 Export Subsidiary + Linked Plant
               </h3>
-              <p className="text-xs text-secondary-foreground leading-relaxed">
+              <p className="text-sm text-secondary-foreground leading-relaxed">
                 A 3–5 person export office invoices overseas buyers while common controlling
                 shareholders own the real manufacturing plant. Naive checks mislabel this as a fake
                 factory; shareholder linkage proves the truth.
@@ -503,10 +500,10 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                   Structure C · Caution
                 </span>
               </div>
-              <h3 className="text-sm font-semibold text-foreground">
+              <h3 className="text-base font-semibold text-foreground">
                 Unlinked Trading Intermediary
               </h3>
-              <p className="text-xs text-secondary-foreground leading-relaxed">
+              <p className="text-sm text-secondary-foreground leading-relaxed">
                 Office-suite registration, zero manufacturing scope, low/zero paid-in capital, and
                 no equity link to any plant—even when the name includes “Industry &amp; Trade”.
                 Requires extra contract &amp; bank safeguards.

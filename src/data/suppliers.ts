@@ -115,15 +115,15 @@ export const VERTICAL_LABELS: Record<string, string> = {
 };
 
 export const MARKET_LABELS: Record<string, string> = {
-  US: '🇺🇸 US (FDA)',
-  EU: '🇪🇺 EU (EUDAMED)',
-  BR: '🇧🇷 Brazil (ANVISA / ANATEL)',
-  CL: '🇨🇱 Chile',
+  US: 'US · openFDA',
+  EU: 'EU · EUDAMED',
+  BR: 'BR · ANVISA / ANATEL',
+  CL: 'CL · Public Registry',
 };
 
 export const MARKET_SHORT: Record<string, string> = {
-  US: '🇺🇸 US',
-  EU: '🇪🇺 EU',
-  BR: '🇧🇷 Brazil',
-  CL: '🇨🇱 Chile',
+  US: 'US Registry',
+  EU: 'EU Registry',
+  BR: 'BR Registry',
+  CL: 'CL Registry',
 };

@@ -1,330 +1,517 @@
-import React from 'react';
-import { ArrowUpRight, Download, FileSearch, ShieldCheck } from 'lucide-react';
+import React, { useState } from 'react';
+import {
+  ArrowUpRight,
+  Building2,
+  CheckCircle2,
+  ClipboardCheck,
+  Download,
+  FileSearch,
+  GitBranch,
+  Landmark,
+  Scale,
+  ShieldCheck,
+} from 'lucide-react';
 import type { RoutePath } from './Navbar';
 
 interface EvidenceShowcaseProps {
   navigate: (path: RoutePath) => void;
 }
 
+type NodeKey = 'entity' | 'ownership' | 'factory' | 'bank' | 'court' | 'action';
+
+interface EvidenceNodeMeta {
+  key: NodeKey;
+  step: string;
+  label: string;
+  source: string;
+  timestamp: string;
+  tag: 'VERIFIED FACT' | 'ANALYTICAL INFERENCE' | 'PRE-WIRE ACTION';
+  confidence: string;
+  impact: string;
+}
+
+const NODES: EvidenceNodeMeta[] = [
+  {
+    key: 'entity',
+    step: '01',
+    label: 'Entity',
+    source: 'China SAMR / GSXT National Enterprise Credit System',
+    timestamp: '2026-11-18 14:15 UTC+8',
+    tag: 'VERIFIED FACT',
+    confidence: 'Primary Registry',
+    impact: 'Identifies contracting PI entity as a 4-staff, 0-paid-in-capital export office.',
+  },
+  {
+    key: 'ownership',
+    step: '02',
+    label: 'Ownership',
+    source: 'Chinese Corporate Shareholder & UBO Penetration Filings',
+    timestamp: '2026-11-18 14:19 UTC+8',
+    tag: 'VERIFIED FACT',
+    confidence: 'Primary Registry',
+    impact: 'Proves 70% exporter shareholder also owns 65% of an active Yongkang factory.',
+  },
+  {
+    key: 'factory',
+    step: '03',
+    label: 'Factory',
+    source: 'Zhejiang SAMR Annual Report + CNIPA Patents + BSCI/ISO',
+    timestamp: '2026-11-18 14:24 UTC+8',
+    tag: 'VERIFIED FACT',
+    confidence: 'High (Cross-Checked)',
+    impact: 'Confirms real 84-staff plant (est. 2016, 3.2M RMB paid-in, 17 drinkware patents).',
+  },
+  {
+    key: 'bank',
+    step: '04',
+    label: 'Bank Match',
+    source: 'Client PI + Onshore Corporate Beneficiary & SWIFT Alignment',
+    timestamp: '2026-11-18 14:31 UTC+8',
+    tag: 'ANALYTICAL INFERENCE',
+    confidence: 'High (Conditional)',
+    impact: 'Onshore USD account matches Ningbo entity; no unrelated HK shell diversion.',
+  },
+  {
+    key: 'court',
+    step: '05',
+    label: 'Court',
+    source: 'China ZXGKW Enforcement + Wenshu Court Portal (3-Year)',
+    timestamp: '2026-11-18 14:36 UTC+8',
+    tag: 'VERIFIED FACT',
+    confidence: 'Primary Portal',
+    impact: '0 dishonest-debtor flags, 0 active enforcements; 1 settled 2023 packaging dispute.',
+  },
+  {
+    key: 'action',
+    step: '06',
+    label: 'Action',
+    source: 'SinoDossier Pre-Wire Protocol + 03_Bilingual.md',
+    timestamp: 'Delivered in 52 Hours',
+    tag: 'PRE-WIRE ACTION',
+    confidence: 'Ready to Execute',
+    impact: 'Proceed conditionally: lock Yongkang red-chop letter + 10-min live video + AQL PSI.',
+  },
+];
+
 /**
- * 首页核心可视化证据区：中文官方工商红框批注 + 股权穿透找关联母厂拓扑图
+ * 6 节点交互式证据链工作台（Redacted Evidence Viewer）
+ * 让买家亲手点开每一条判断的原始来源、时间戳、Fact/Inference 标签与可执行动作
  */
 export const EvidenceShowcase: React.FC<EvidenceShowcaseProps> = ({ navigate }) => {
+  const [activeKey, setActiveKey] = useState<NodeKey>('entity');
+  const activeNode = NODES.find((n) => n.key === activeKey) ?? NODES[0];
+
+  const getTabIcon = (key: NodeKey) => {
+    switch (key) {
+      case 'entity':
+        return <FileSearch className="w-3.5 h-3.5" />;
+      case 'ownership':
+        return <GitBranch className="w-3.5 h-3.5" />;
+      case 'factory':
+        return <Building2 className="w-3.5 h-3.5" />;
+      case 'bank':
+        return <Landmark className="w-3.5 h-3.5" />;
+      case 'court':
+        return <Scale className="w-3.5 h-3.5" />;
+      case 'action':
+        return <ClipboardCheck className="w-3.5 h-3.5" />;
+    }
+  };
+
   return (
     <section className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div className="max-w-2xl">
           <div className="text-xs font-medium text-primary uppercase tracking-wider mb-1">
-            Visual Proof · Why SinoDossier Beats English Directories &amp; AI Guesswork
+            Interactive Redacted Evidence Viewer · Case SD-SV-2026-SAMPLE-01
           </div>
-          <h2 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight">
-            See What $299 Uncovers: Chinese Registry Red-Boxes + Parent-Plant Penetration
+          <h2 className="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight">
+            Trace Every Claim Back to Its Chinese Source
           </h2>
-          <p className="text-sm text-muted-foreground mt-1">
-            Real redacted case (<span className="font-mono text-xs">SD-SV-2026-SAMPLE-01</span>): a
-            $42,000 drinkware PO quoted by a 4-person Ningbo exporter—and how domestic equity
-            penetration proved its real 84-staff Yongkang parent plant.
+          <p className="text-sm text-secondary-foreground mt-1.5 leading-relaxed">
+            Click through all 6 nodes of a real redacted $42,000 drinkware dossier to inspect how
+            each conclusion maps to an official registry, timestamp, confidence level, and wire
+            decision.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2 shrink-0">
           <a
             href="/downloads/SinoDossier-Sample-Verification-Dossier-Redacted.pdf"
             download
-            className="h-8 px-3 rounded-md border border-border bg-card hover:border-ring text-xs font-medium text-foreground inline-flex items-center gap-1.5 transition-colors"
+            className="h-9 px-3.5 rounded-md border border-border bg-card hover:border-ring text-xs font-medium text-foreground inline-flex items-center gap-1.5 transition-colors"
           >
             <Download className="w-3.5 h-3.5 text-primary" />
             4-Page Sample PDF
           </a>
           <button
             onClick={() => navigate('/supplier-verification')}
-            className="h-8 px-3 rounded-md bg-secondary hover:bg-accent border border-border text-xs font-medium text-primary inline-flex items-center gap-1 cursor-pointer transition-colors"
+            className="h-9 px-3.5 rounded-md bg-secondary hover:bg-accent border border-border text-xs font-medium text-primary inline-flex items-center gap-1 cursor-pointer transition-colors"
           >
-            <FileSearch className="w-3.5 h-3.5" />
-            Full Interactive Sample
+            Full Sample Page
             <ArrowUpRight className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        {/* EXHIBIT A: Annotated Chinese Official Registry Card */}
-        <div className="lg:col-span-6 dir-card overflow-hidden flex flex-col">
-          <div className="px-4 py-2.5 bg-secondary/70 border-b border-border flex items-center justify-between gap-2 text-[11px]">
-            <span className="font-semibold text-foreground">
-              EXHIBIT A · Chinese Official Registry Extract (GSXT)
-            </span>
-            <span className="font-mono text-primary text-[10px]">
-              STAMP: 2026-11-18 14:15 UTC+8
-            </span>
+      {/* 6-Step Interactive Evidence Chain Workbench */}
+      <div className="dir-card overflow-hidden">
+        {/* Stepper Tabs */}
+        <div className="p-2.5 bg-secondary/50 border-b border-border grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+          {NODES.map((node) => {
+            const isActive = node.key === activeKey;
+            return (
+              <button
+                key={node.key}
+                type="button"
+                onClick={() => setActiveKey(node.key)}
+                className={`px-3 py-2.5 rounded-md border text-left transition-colors cursor-pointer flex items-center gap-2 ${
+                  isActive
+                    ? 'bg-background border-ring text-foreground shadow-sm'
+                    : 'bg-card/60 border-border text-muted-foreground hover:text-foreground hover:border-ring/60'
+                }`}
+              >
+                <span className={isActive ? 'text-primary' : 'text-muted-foreground'}>
+                  {getTabIcon(node.key)}
+                </span>
+                <div className="min-w-0">
+                  <div className="text-[10px] font-mono text-muted-foreground">{node.step}</div>
+                  <div className="text-xs font-semibold truncate">{node.label}</div>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Standardized Evidence Provenance Strip */}
+        <div className="px-5 py-3 bg-background/80 border-b border-border grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+          <div>
+            <div className="text-[10px] font-mono uppercase text-muted-foreground">Primary Source</div>
+            <div className="font-medium text-foreground mt-0.5">{activeNode.source}</div>
           </div>
-
-          <div className="p-4 sm:p-5 space-y-3 flex-1 bg-background/40">
-            <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-rose-500/30">
-              <div className="text-xs font-semibold text-foreground">
-                国家企业信用信息公示系统 · 基础登记信息（脱敏）
-              </div>
-              <span className="px-2 py-0.5 rounded-sm bg-emerald-500/15 border border-emerald-500/30 text-trend-green text-[10px] font-medium shrink-0">
-                存续（在营）
+          <div>
+            <div className="text-[10px] font-mono uppercase text-muted-foreground">
+              Query Timestamp
+            </div>
+            <div className="font-mono text-primary mt-0.5">{activeNode.timestamp}</div>
+          </div>
+          <div>
+            <div className="text-[10px] font-mono uppercase text-muted-foreground">
+              Classification &amp; Confidence
+            </div>
+            <div className="mt-0.5 flex items-center gap-1.5">
+              <span
+                className={`px-1.5 py-0.5 rounded-sm text-[10px] font-semibold ${
+                  activeNode.tag === 'VERIFIED FACT'
+                    ? 'bg-emerald-500/15 text-trend-green border border-emerald-500/30'
+                    : activeNode.tag === 'ANALYTICAL INFERENCE'
+                    ? 'bg-amber-500/15 text-warning border border-amber-500/30'
+                    : 'bg-primary/15 text-primary border border-ring'
+                }`}
+              >
+                {activeNode.tag}
               </span>
+              <span className="text-secondary-foreground">{activeNode.confidence}</span>
             </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-              <div className="p-2.5 rounded-md border border-border bg-card/80 space-y-1">
-                <div className="text-[11px] text-muted-foreground">Quoted Contracting Entity</div>
-                <div className="font-medium text-foreground">宁波[已脱敏]进出口有限公司</div>
-                <div className="font-mono text-[10px] text-muted-foreground">
-                  USCC: 91330200MA2H******
-                </div>
-                <div className="text-[11px] text-muted-foreground">Est. 2021-04-12 · Haishu Office</div>
-              </div>
-
-              {/* RED BOX #1 */}
-              <div className="p-2.5 rounded-md border-2 border-dashed border-rose-500/80 bg-rose-500/10 space-y-1">
-                <div className="text-[11px] text-foreground">
-                  注册资本：100万 ｜{' '}
-                  <strong className="text-rose-400">实缴：0万人民币</strong>
-                </div>
-                <div className="text-[11px] text-foreground">
-                  2025年报社保人数：<strong className="text-rose-400">4 人</strong>
-                </div>
-                <div className="inline-block mt-1 px-1.5 py-0.5 rounded bg-rose-600 text-white text-[10px] font-semibold">
-                  RED FLAG #1 · 0 Paid-In &amp; Thin Recourse
-                </div>
-              </div>
+          </div>
+          <div>
+            <div className="text-[10px] font-mono uppercase text-muted-foreground">
+              Transaction Impact
             </div>
-
-            {/* RED BOX #2 */}
-            <div className="p-2.5 rounded-md border-2 border-dashed border-rose-500/80 bg-rose-500/10 space-y-1.5 text-xs">
-              <div className="text-[11px] text-foreground leading-relaxed">
-                <strong>经营范围：</strong>货物进出口；技术进出口；日用百货销售；金属制品销售；塑料制品销售。（无任何生产、制造、加工许可范围）
-              </div>
-              <div className="inline-block px-1.5 py-0.5 rounded bg-rose-600 text-white text-[10px] font-semibold">
-                RED FLAG #2 · Trading Scope Only (Not a Licensed Factory)
-              </div>
-            </div>
-
-            {/* CLEAN JUDICIAL BAR */}
-            <div className="p-2.5 rounded-md border border-emerald-500/35 bg-emerald-500/10 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-              <span className="text-foreground inline-flex items-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-trend-green shrink-0" />
-                经营异常名录 / 失信被执行人（近3年）：<strong>0 条记录</strong>
-              </span>
-              <span className="px-1.5 py-0.5 rounded bg-emerald-600/90 text-white text-[10px] font-semibold">
-                CLEAN COURT SCREENING
-              </span>
-            </div>
+            <div className="text-secondary-foreground mt-0.5 leading-snug">{activeNode.impact}</div>
           </div>
         </div>
 
-        {/* EXHIBIT B: Equity Penetration Visual Topology */}
-        <div className="lg:col-span-6 dir-card overflow-hidden flex flex-col">
-          <div className="px-4 py-2.5 bg-secondary/70 border-b border-border flex items-center justify-between gap-2 text-[11px]">
-            <span className="font-semibold text-foreground">
-              EXHIBIT B · Shareholder Equity Penetration (Export Arm → Parent Plant)
-            </span>
-            <span className="font-mono text-trend-green text-[10px]">LINK CONFIRMED</span>
-          </div>
+        {/* Dynamic Node Viewport */}
+        <div className="p-5 sm:p-6 bg-background/40">
+          {activeKey === 'entity' && (
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-rose-500/30">
+                <div className="text-sm font-semibold text-foreground">
+                  国家企业信用信息公示系统 · 基础登记信息（脱敏原图样例）
+                </div>
+                <span className="px-2 py-0.5 rounded-sm bg-emerald-500/15 border border-emerald-500/30 text-trend-green text-xs font-medium">
+                  登记状态：存续（在营）
+                </span>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm">
+                <div className="p-4 rounded-lg border border-border bg-card space-y-1.5">
+                  <div className="text-xs text-muted-foreground">Quoted Contracting Entity</div>
+                  <div className="font-semibold text-foreground">宁波[已脱敏]进出口有限公司</div>
+                  <div className="font-mono text-xs text-muted-foreground">
+                    USCC: 91330200MA2H****** · Est. 2021-04-12
+                  </div>
+                  <div className="text-xs text-secondary-foreground">
+                    Registered Address: Room 1408, Commercial Office Suite, Haishu District, Ningbo
+                  </div>
+                </div>
+                <div className="p-4 rounded-lg border-2 border-dashed border-rose-500/80 bg-rose-500/10 space-y-1.5">
+                  <div className="text-sm text-foreground">
+                    注册资本：100万人民币 ｜ <strong className="text-rose-400">实缴资本：0万</strong>
+                  </div>
+                  <div className="text-sm text-foreground">
+                    2025年报社保人数：<strong className="text-rose-400">4 人</strong>
+                  </div>
+                  <div className="inline-block mt-1 px-2 py-0.5 rounded bg-rose-600 text-white text-xs font-semibold">
+                    RED FLAG #1 · Zero Paid-In Capital &amp; Thin Legal Recourse
+                  </div>
+                </div>
+              </div>
+              <div className="p-4 rounded-lg border-2 border-dashed border-rose-500/80 bg-rose-500/10 space-y-2 text-sm">
+                <div className="text-foreground leading-relaxed">
+                  <strong>经营范围：</strong>货物进出口；技术进出口；日用百货销售；金属制品销售；塑料制品销售。（无任何生产、制造、加工许可范围）
+                </div>
+                <div className="inline-block px-2 py-0.5 rounded bg-rose-600 text-white text-xs font-semibold">
+                  RED FLAG #2 · Trading &amp; Export Scope Only — Not a Licensed Manufacturer
+                </div>
+              </div>
+            </div>
+          )}
 
-          <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between bg-background/40 space-y-3">
-            <svg
-              viewBox="0 0 540 236"
-              className="w-full h-auto"
-              role="img"
-              aria-label="Equity penetration diagram showing controlling shareholder owning 70% of Ningbo exporter and 65% of Yongkang factory"
-            >
-              {/* Top UBO Node */}
-              <rect
-                x="110"
-                y="6"
-                width="320"
-                height="48"
-                rx="8"
-                fill="#141414"
-                stroke="#FFBE87"
-                strokeWidth="1.5"
-              />
-              <text
-                x="270"
-                y="25"
-                textAnchor="middle"
-                fill="#FFBE87"
-                fontSize="10"
-                fontWeight="700"
-                fontFamily="ui-monospace, SFMono-Regular, monospace"
+          {activeKey === 'ownership' && (
+            <div className="space-y-4">
+              <svg
+                viewBox="0 0 640 226"
+                className="w-full max-w-3xl mx-auto h-auto"
+                role="img"
+                aria-label="Shareholder equity penetration diagram linking Ningbo exporter to Yongkang factory"
               >
-                CONTROLLING NATURAL PERSON SHAREHOLDER
-              </text>
-              <text
-                x="270"
-                y="43"
-                textAnchor="middle"
-                fill="#F5F5F5"
-                fontSize="12"
-                fontWeight="600"
-                fontFamily="Inter, system-ui, sans-serif"
-              >
-                Chen [REDACTED] · Legal Rep &amp; Majority UBO
-              </text>
+                <rect
+                  x="150"
+                  y="6"
+                  width="340"
+                  height="48"
+                  rx="8"
+                  fill="#141414"
+                  stroke="#FFBE87"
+                  strokeWidth="1.5"
+                />
+                <text
+                  x="320"
+                  y="25"
+                  textAnchor="middle"
+                  fill="#FFBE87"
+                  fontSize="10.5"
+                  fontWeight="700"
+                  fontFamily="ui-monospace, monospace"
+                >
+                  CONTROLLING NATURAL PERSON SHAREHOLDER (UBO)
+                </text>
+                <text
+                  x="320"
+                  y="43"
+                  textAnchor="middle"
+                  fill="#FAFAFA"
+                  fontSize="12.5"
+                  fontWeight="600"
+                  fontFamily="Inter, system-ui, sans-serif"
+                >
+                  Chen [REDACTED] · Common Majority Owner
+                </text>
 
-              {/* Connecting Lines */}
-              <path d="M210 54 L132 104" stroke="#F87171" strokeWidth="2" fill="none" />
-              <path d="M330 54 L408 104" stroke="#34D399" strokeWidth="2" fill="none" />
+                <path d="M250 54 L156 104" stroke="#F87171" strokeWidth="2" fill="none" />
+                <path d="M390 54 L484 104" stroke="#34D399" strokeWidth="2" fill="none" />
 
-              {/* Equity Badges */}
-              <rect
-                x="116"
-                y="68"
-                width="74"
-                height="20"
-                rx="4"
-                fill="#450A0A"
-                stroke="#F87171"
-                strokeWidth="1"
-              />
-              <text
-                x="153"
-                y="82"
-                textAnchor="middle"
-                fill="#FCA5A5"
-                fontSize="10"
-                fontWeight="700"
-                fontFamily="ui-monospace, monospace"
-              >
-                70% Stake
-              </text>
+                <rect x="148" y="68" width="84" height="20" rx="4" fill="#450A0A" stroke="#F87171" />
+                <text
+                  x="190"
+                  y="82"
+                  textAnchor="middle"
+                  fill="#FCA5A5"
+                  fontSize="10.5"
+                  fontWeight="700"
+                  fontFamily="ui-monospace, monospace"
+                >
+                  70% Equity
+                </text>
 
-              <rect
-                x="350"
-                y="68"
-                width="74"
-                height="20"
-                rx="4"
-                fill="#064E3B"
-                stroke="#34D399"
-                strokeWidth="1"
-              />
-              <text
-                x="387"
-                y="82"
-                textAnchor="middle"
-                fill="#6EE7B7"
-                fontSize="10"
-                fontWeight="700"
-                fontFamily="ui-monospace, monospace"
-              >
-                65% Stake
-              </text>
+                <rect x="408" y="68" width="84" height="20" rx="4" fill="#064E3B" stroke="#34D399" />
+                <text
+                  x="450"
+                  y="82"
+                  textAnchor="middle"
+                  fill="#6EE7B7"
+                  fontSize="10.5"
+                  fontWeight="700"
+                  fontFamily="ui-monospace, monospace"
+                >
+                  65% Equity
+                </text>
 
-              {/* Left Card: Ningbo Exporter */}
-              <rect
-                x="8"
-                y="106"
-                width="248"
-                height="122"
-                rx="8"
-                fill="#1C1917"
-                stroke="#F59E0B"
-                strokeWidth="1.5"
-              />
-              <text
-                x="22"
-                y="126"
-                fill="#FBBF24"
-                fontSize="9.5"
-                fontWeight="700"
-                fontFamily="ui-monospace, monospace"
-              >
-                QUOTED ON PI · EXPORT SUBSIDIARY
-              </text>
-              <text
-                x="22"
-                y="144"
-                fill="#FAFAFA"
-                fontSize="11.5"
-                fontWeight="700"
-                fontFamily="Inter, system-ui, sans-serif"
-              >
-                Ningbo [REDACTED] Imp &amp; Exp
-              </text>
-              <text x="22" y="164" fill="#D4D4D4" fontSize="10" fontFamily="Inter, sans-serif">
-                • Est. 2021 · 0 RMB Paid-In · 4 Staff
-              </text>
-              <text x="22" y="180" fill="#D4D4D4" fontSize="10" fontFamily="Inter, sans-serif">
-                • Commercial office · Trading scope only
-              </text>
-              <text x="22" y="196" fill="#D4D4D4" fontSize="10" fontFamily="Inter, sans-serif">
-                • Onshore USD corporate bank matches PI
-              </text>
-              <text
-                x="22"
-                y="215"
-                fill="#FCA5A5"
-                fontSize="9.5"
-                fontWeight="600"
-                fontFamily="Inter, sans-serif"
-              >
-                ⚠ Require parent factory co-confirmation
-              </text>
+                <rect
+                  x="12"
+                  y="106"
+                  width="288"
+                  height="112"
+                  rx="8"
+                  fill="#1C1917"
+                  stroke="#F59E0B"
+                  strokeWidth="1.5"
+                />
+                <text x="26" y="126" fill="#FBBF24" fontSize="10" fontWeight="700" fontFamily="ui-monospace, monospace">
+                  QUOTED ON PI · EXPORT SUBSIDIARY
+                </text>
+                <text x="26" y="145" fill="#FAFAFA" fontSize="12.5" fontWeight="700" fontFamily="Inter, sans-serif">
+                  Ningbo [REDACTED] Imp &amp; Exp Co.
+                </text>
+                <text x="26" y="165" fill="#D4D4D4" fontSize="11" fontFamily="Inter, sans-serif">
+                  • 0 RMB Paid-In · 4 Staff · Commercial Office
+                </text>
+                <text x="26" y="183" fill="#D4D4D4" fontSize="11" fontFamily="Inter, sans-serif">
+                  • Holds onshore USD bank account on PI
+                </text>
+                <text x="26" y="203" fill="#FCA5A5" fontSize="10.5" fontWeight="600" fontFamily="Inter, sans-serif">
+                  ⚠ Weak standalone recourse without factory chop
+                </text>
 
-              {/* Right Card: Yongkang Factory */}
-              <rect
-                x="284"
-                y="106"
-                width="248"
-                height="122"
-                rx="8"
-                fill="#052E16"
-                stroke="#34D399"
-                strokeWidth="1.6"
-              />
-              <text
-                x="298"
-                y="126"
-                fill="#6EE7B7"
-                fontSize="9.5"
-                fontWeight="700"
-                fontFamily="ui-monospace, monospace"
-              >
-                DISCOVERED · REAL PARENT PLANT
-              </text>
-              <text
-                x="298"
-                y="144"
-                fill="#FAFAFA"
-                fontSize="11.5"
-                fontWeight="700"
-                fontFamily="Inter, system-ui, sans-serif"
-              >
-                Yongkang [REDACTED] Metal Co.
-              </text>
-              <text x="298" y="164" fill="#D1FAE5" fontSize="10" fontFamily="Inter, sans-serif">
-                • Est. 2016 · 3.2M RMB Paid-In · 84 Staff
-              </text>
-              <text x="298" y="180" fill="#D1FAE5" fontSize="10" fontFamily="Inter, sans-serif">
-                • Industrial park workshop · Mfg. scope
-              </text>
-              <text x="298" y="196" fill="#D1FAE5" fontSize="10" fontFamily="Inter, sans-serif">
-                • 17 Patents · Valid ISO 9001 &amp; BSCI
-              </text>
-              <text
-                x="298"
-                y="215"
-                fill="#7BF1A8"
-                fontSize="9.5"
-                fontWeight="600"
-                fontFamily="Inter, sans-serif"
-              >
-                ✓ Legitimate export arm of real plant
-              </text>
-            </svg>
+                <rect
+                  x="340"
+                  y="106"
+                  width="288"
+                  height="112"
+                  rx="8"
+                  fill="#052E16"
+                  stroke="#34D399"
+                  strokeWidth="1.6"
+                />
+                <text x="354" y="126" fill="#6EE7B7" fontSize="10" fontWeight="700" fontFamily="ui-monospace, monospace">
+                  DISCOVERED AFFILIATE · REAL PARENT PLANT
+                </text>
+                <text x="354" y="145" fill="#FAFAFA" fontSize="12.5" fontWeight="700" fontFamily="Inter, sans-serif">
+                  Yongkang [REDACTED] Metal Products
+                </text>
+                <text x="354" y="165" fill="#D1FAE5" fontSize="11" fontFamily="Inter, sans-serif">
+                  • Est. 2016 · 3.2M RMB Paid-In · 84 Staff
+                </text>
+                <text x="354" y="183" fill="#D1FAE5" fontSize="11" fontFamily="Inter, sans-serif">
+                  • Explicit Mfg. Scope · 17 Patents · ISO/BSCI
+                </text>
+                <text x="354" y="203" fill="#7BF1A8" fontSize="10.5" fontWeight="600" fontFamily="Inter, sans-serif">
+                  ✓ Structure B confirmed — not a blind broker
+                </text>
+              </svg>
+            </div>
+          )}
 
-            <p className="text-[11px] text-secondary-foreground leading-relaxed border-t border-border pt-2.5">
-              <strong className="text-foreground">Why this matters:</strong> Basic English checks
-              either miss the 0-capital shell risk or wrongly kill a legitimate factory deal.
-              Shareholder penetration tells you the truth—and gives you exact red-chop contract
-              leverage before you wire.
-            </p>
-          </div>
+          {activeKey === 'factory' && (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+              <div className="p-4 rounded-lg border border-emerald-500/35 bg-emerald-500/10 space-y-1.5">
+                <div className="text-xs font-mono text-trend-green">STATUTORY SCOPE &amp; SCALE</div>
+                <div className="font-semibold text-foreground">84 Social-Security Employees</div>
+                <p className="text-xs sm:text-sm text-secondary-foreground leading-relaxed">
+                  Yongkang industrial park workshop established 2016-08-03 with 3.2M RMB paid-in
+                  capital and explicit stainless-steel vacuum flask &amp; lid manufacturing scope.
+                </p>
+              </div>
+              <div className="p-4 rounded-lg border border-border bg-card space-y-1.5">
+                <div className="text-xs font-mono text-primary">INTELLECTUAL PROPERTY</div>
+                <div className="font-semibold text-foreground">17 Active CNIPA Patents</div>
+                <p className="text-xs sm:text-sm text-secondary-foreground leading-relaxed">
+                  6 utility models and 11 design patents on drinkware lids &amp; handles—strong proof
+                  of in-house tooling rather than drop-shipped wholesale stock.
+                </p>
+              </div>
+              <div className="p-4 rounded-lg border border-border bg-card space-y-1.5">
+                <div className="text-xs font-mono text-info">CERTIFICATION MATCH</div>
+                <div className="font-semibold text-foreground">BSCI &amp; ISO 9001 Verified</div>
+                <p className="text-xs sm:text-sm text-secondary-foreground leading-relaxed">
+                  Audit certificates emailed by Ningbo sales belong directly to this Yongkang parent
+                  entity and remain valid in registry through 2027-05.
+                </p>
+              </div>
+            </div>
+          )}
+
+          {activeKey === 'bank' && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+              <div className="p-4 rounded-lg border border-emerald-500/35 bg-emerald-500/10 space-y-2">
+                <div className="text-xs font-mono text-trend-green font-semibold">
+                  ✓ ALIGNED ONSHORE CORPORATE BENEFICIARY
+                </div>
+                <p className="text-secondary-foreground leading-relaxed">
+                  The SWIFT beneficiary on the Proforma Invoice matches{' '}
+                  <strong className="text-foreground">Ningbo [REDACTED] Imp &amp; Exp Co., Ltd.</strong>{' '}
+                  at a mainland Ningbo commercial bank—no personal account or unrelated Hong Kong
+                  shell company diversion.
+                </p>
+              </div>
+              <div className="p-4 rounded-lg border border-amber-500/40 bg-amber-500/10 space-y-2">
+                <div className="text-xs font-mono text-warning font-semibold">
+                  ⚠ CONTRACTUAL RECOURSE WATCH-OUT
+                </div>
+                <p className="text-secondary-foreground leading-relaxed">
+                  Because the Ningbo account holder has 0 RMB paid-in capital, require the Yongkang
+                  parent factory to issue a red-chopped production confirmation before wiring the
+                  $12,600 deposit.
+                </p>
+              </div>
+            </div>
+          )}
+
+          {activeKey === 'court' && (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+              <div className="p-4 rounded-lg border border-emerald-500/35 bg-emerald-500/10 space-y-1">
+                <div className="text-xs text-trend-green font-semibold">Dishonest Debtor (失信)</div>
+                <div className="text-2xl font-bold font-mono text-foreground">0 Records</div>
+                <p className="text-xs text-secondary-foreground">
+                  Clean across both Ningbo exporter &amp; Yongkang parent plant.
+                </p>
+              </div>
+              <div className="p-4 rounded-lg border border-emerald-500/35 bg-emerald-500/10 space-y-1">
+                <div className="text-xs text-trend-green font-semibold">
+                  Active Enforcement (被执行)
+                </div>
+                <div className="text-2xl font-bold font-mono text-foreground">0 Active</div>
+                <p className="text-xs text-secondary-foreground">
+                  No frozen corporate bank accounts or consumption bans.
+                </p>
+              </div>
+              <div className="p-4 rounded-lg border border-amber-500/35 bg-amber-500/10 space-y-1">
+                <div className="text-xs text-warning font-semibold">3-Year Civil Cases</div>
+                <div className="text-2xl font-bold font-mono text-foreground">1 Closed (2023)</div>
+                <p className="text-xs text-secondary-foreground">
+                  Minor Yongkang packaging-box vendor dispute; formally settled.
+                </p>
+              </div>
+            </div>
+          )}
+
+          {activeKey === 'action' && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+              <ul className="space-y-2.5 text-secondary-foreground">
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+                  <span>
+                    <strong className="text-foreground">Step 1:</strong> Obtain a 1-page production
+                    confirmation stamped with the Yongkang plant’s red company chop.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+                  <span>
+                    <strong className="text-foreground">Step 2:</strong> Run a 10-minute uncut live
+                    video tour from the Yongkang gate nameplate to the vacuum-welding line.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+                  <span>
+                    <strong className="text-foreground">Step 3:</strong> Gate the final 70% balance
+                    on AQL 2.5 third-party PSI at the Yongkang workshop address.
+                  </span>
+                </li>
+              </ul>
+              <div className="p-4 rounded-lg border border-border bg-card space-y-2">
+                <div className="text-xs font-semibold text-primary flex items-center gap-1.5">
+                  <ShieldCheck className="w-4 h-4" /> Plus 2 Verified Backup Cluster Factories
+                </div>
+                <p className="text-xs sm:text-sm text-secondary-foreground leading-relaxed">
+                  The delivered dossier includes 2 publicly vetted backup vacuum-flask manufacturers
+                  in Wuyi &amp; Yongkang (142 &amp; 96 staff, clean 3-year court records) so you
+                  maintain instant pricing leverage.
+                </p>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </section>

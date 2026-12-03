@@ -150,7 +150,7 @@ export const SupplierDetailPage: React.FC<SupplierDetailPageProps> = ({
             ))}
             {supplier.cross_market_score >= 2 && (
               <span className="px-2.5 py-1 rounded-sm bg-emerald-500/15 border border-emerald-500/30 font-semibold text-trend-green">
-                Cross-Market Verified Footprint ({supplier.cross_market_score} Regions)
+                Cross-Source Public Match ({supplier.cross_market_score} Regions · CN Registry Not Yet Reviewed)
               </span>
             )}
           </div>
