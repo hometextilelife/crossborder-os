@@ -26,7 +26,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
   const [referenceUrl, setReferenceUrl] = useState('');
   const [contactEmail, setContactEmail] = useState('');
   const [notes, setNotes] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [referenceId, setReferenceId] = useState('');
+  const [submitError, setSubmitError] = useState('');
 
   const charter = [
     {
@@ -76,29 +79,43 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!entityName.trim() || !contactEmail.trim()) return;
-    const endpoint = SITE_CONFIG.verificationEndpoint || SITE_CONFIG.newsletterEndpoint;
-    if (endpoint) {
-      try {
-        await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
-            type: inquiryType,
-            entityName,
-            referenceUrl,
-            email: contactEmail,
-            notes,
-          }),
-        });
-      } catch {
-        // graceful fallback
+    setSubmitting(true);
+    setSubmitError('');
+    const endpoint = SITE_CONFIG.verificationEndpoint || '/api/inquiry';
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          type: inquiryType,
+          entityName: entityName.trim(),
+          referenceUrl: referenceUrl.trim(),
+          email: contactEmail.trim(),
+          notes: notes.trim(),
+          source: 'about-page',
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error || 'Could not submit inquiry. Please email us directly.');
       }
+      if (data.referenceId) {
+        setReferenceId(String(data.referenceId));
+      }
+      trackEvent('about_inquiry_submit', {
+        inquiry_type: inquiryType,
+        entity_name: entityName.trim(),
+      });
+      setSubmitted(true);
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : 'Network error submitting inquiry. Please send directly via email.'
+      );
+    } finally {
+      setSubmitting(false);
     }
-    trackEvent('about_inquiry_submit', {
-      inquiry_type: inquiryType,
-      entity_name: entityName.trim(),
-    });
-    setSubmitted(true);
   };
 
   const targetEmail =
@@ -292,6 +309,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
               <div className="text-base font-semibold text-foreground">
                 Message Logged — Thank You
               </div>
+              {referenceId && (
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-card border border-border font-mono text-xs text-primary">
+                  Reference ID: {referenceId}
+                </div>
+              )}
               <p className="text-xs text-secondary-foreground max-w-md mx-auto">
                 Our research desk reviews buyer inquiries and supplier correction documentation
                 within 1–2 business days. Use the button below to also send a direct email copy.
@@ -320,6 +342,14 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
+              {submitError && (
+                <div className="p-3 rounded-md border border-rose-500/40 bg-rose-500/10 text-xs text-rose-300 flex items-start justify-between gap-3">
+                  <span>{submitError}</span>
+                  <a href={mailtoHref} className="underline font-medium shrink-0 text-foreground">
+                    Email directly
+                  </a>
+                </div>
+              )}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-medium text-secondary-foreground mb-1.5">
@@ -395,10 +425,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
 
               <button
                 type="submit"
-                className="h-9 px-5 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-sm font-medium inline-flex items-center gap-2 transition-opacity cursor-pointer btn-primary-peach"
+                disabled={submitting}
+                className="h-9 px-5 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-sm font-medium inline-flex items-center gap-2 transition-opacity cursor-pointer disabled:opacity-60 btn-primary-peach"
               >
                 <Send className="w-3.5 h-3.5" />
-                {inquiryType === 'correction'
+                {submitting
+                  ? 'Submitting...'
+                  : inquiryType === 'correction'
                   ? 'Submit Record Correction'
                   : 'Send Inquiry to Research Desk'}
               </button>

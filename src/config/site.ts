@@ -15,22 +15,18 @@ export const SITE_CONFIG = {
   /** Google Analytics 4 衡量 ID（例如 G-XXXXXXXXXX） */
   gaMeasurementId: import.meta.env.VITE_GA_ID || '',
   /**
-   * 真实邮箱订阅接口（支持 beehiiv / Formspree / ConvertKit / 自建 Webhook）
-   * 留空时前端优雅演示提交成功状态；填入后自动 POST { email, source }
+   * 真实邮箱订阅接口（默认走同源 Vercel Serverless API /api/inquiry）
    */
-  newsletterEndpoint: import.meta.env.VITE_NEWSLETTER_ENDPOINT || '',
+  newsletterEndpoint: import.meta.env.VITE_NEWSLETTER_ENDPOINT || '/api/inquiry',
   /**
-   * 供应商核验申请表单接收接口（Formspree / Tally Webhook / 自建端点）
-   * 留空时自动回退到 newsletterEndpoint 或提供一键邮件发送备用通道
+   * 供应商核验申请与咨询接收接口（默认走同源 Vercel Serverless API /api/inquiry）
    */
-  verificationEndpoint: import.meta.env.VITE_VERIFICATION_ENDPOINT || '',
+  verificationEndpoint: import.meta.env.VITE_VERIFICATION_ENDPOINT || '/api/inquiry',
   /**
-   * 自有数字产品（SinoDossier Pro Bundle $39）结账链接（Lemon Squeezy / Gumroad）
-   * 修改后运行 `npm run sync:links` 会自动同步到 /go/pro-bundle
+   * Pro Bundle 保留路由（当前主站聚焦供应商尽调，指向主核验页避免死链）
    */
   proBundleCheckoutUrl:
-    import.meta.env.VITE_PRO_BUNDLE_URL ||
-    'https://sinodossier.lemonsqueezy.com/checkout/buy/YOUR_PRO_BUNDLE_ID',
+    import.meta.env.VITE_PRO_BUNDLE_URL || 'https://www.sinodossier.com/supplier-verification',
   ogImagePath: '/og-cover.png',
   socials: {
     youtube: 'https://youtube.com/@YOUR_CHANNEL',

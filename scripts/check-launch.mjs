@@ -19,6 +19,7 @@ const expectedDownloads = [
   'make-crossborder-ops-finance-blueprint.json',
   'clickup-crossborder-ops-template.csv',
   'sample-supplier-verification-report-redacted.md',
+  'SinoDossier-Sample-Verification-Dossier-Redacted.pdf',
 ];
 
 let validFiles = 0;

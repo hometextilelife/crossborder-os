@@ -70,6 +70,8 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
   const [agreedTerms, setAgreedTerms] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [referenceId, setReferenceId] = useState('');
+  const [submitError, setSubmitError] = useState('');
 
   useEffect(() => {
     let incoming = (prefillSupplier || '').trim();
@@ -92,35 +94,46 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
     if (!workEmail.trim() || !supplierName.trim() || !agreedTerms) return;
 
     setSubmitting(true);
-    const endpoint = SITE_CONFIG.verificationEndpoint || SITE_CONFIG.newsletterEndpoint;
-    if (endpoint) {
-      try {
-        await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
-            type: 'supplier_verification_pilot',
-            plan,
-            email: workEmail.trim(),
-            supplierName: supplierName.trim(),
-            supplierUrl: supplierUrl.trim(),
-            orderRange,
-            primaryConcern,
-            notes: notes.trim(),
-          }),
-        });
-      } catch {
-        // graceful fallback to mailto option
+    setSubmitError('');
+    const endpoint = SITE_CONFIG.verificationEndpoint || '/api/inquiry';
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          type: 'supplier_verification_pilot',
+          plan,
+          email: workEmail.trim(),
+          supplierName: supplierName.trim(),
+          supplierUrl: supplierUrl.trim(),
+          orderRange,
+          primaryConcern,
+          notes: notes.trim(),
+          source: 'supplier-verification-page',
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error || 'Submission failed. Please retry or email us directly.');
       }
+      if (data.referenceId) {
+        setReferenceId(String(data.referenceId));
+      }
+      trackEvent('supplier_verification_request', {
+        plan,
+        order_range: orderRange,
+        primary_concern: primaryConcern,
+      });
+      setSubmitted(true);
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : 'Could not reach our intake server. Please retry or send via direct email below.'
+      );
+    } finally {
+      setSubmitting(false);
     }
-
-    trackEvent('supplier_verification_request', {
-      plan,
-      order_range: orderRange,
-      primary_concern: primaryConcern,
-    });
-    setSubmitting(false);
-    setSubmitted(true);
   };
 
   const mailtoFallback = `mailto:${SITE_CONFIG.contactEmail}?subject=${encodeURIComponent(
@@ -343,13 +356,13 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
               </p>
             </div>
             <a
-              href="/downloads/sample-supplier-verification-report-redacted.md"
+              href="/downloads/SinoDossier-Sample-Verification-Dossier-Redacted.pdf"
               download
               data-placement="verification-sample-download"
               className="h-9 px-3.5 rounded-md border border-border bg-card hover:border-ring text-xs font-medium text-foreground inline-flex items-center gap-1.5 transition-colors self-start sm:self-auto shrink-0"
             >
               <Download className="w-3.5 h-3.5 text-primary" />
-              Download Full Redacted Sample (.md)
+              Download 4-Page Redacted Sample (PDF)
             </a>
           </div>
 
@@ -358,7 +371,7 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
             <div className="px-5 py-3.5 border-b border-border bg-secondary/50 flex flex-wrap items-center justify-between gap-2 text-xs">
               <div className="flex items-center gap-2 font-mono text-foreground">
                 <Building2 className="w-4 h-4 text-primary" />
-                <span>CASE #CBOS-SV-2026-SAMPLE-01 · Ningbo [REDACTED] Imp &amp; Exp Co., Ltd.</span>
+                <span>CASE #SD-SV-2026-SAMPLE-01 · Ningbo [REDACTED] Imp &amp; Exp Co., Ltd.</span>
               </div>
               <span className="text-muted-foreground font-mono">Timestamp: 2026-11-18 UTC+8</span>
             </div>
@@ -952,6 +965,11 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                 <h3 className="text-lg font-semibold text-foreground">
                   Verification Request Received
                 </h3>
+                {referenceId && (
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-background border border-border font-mono text-xs text-primary">
+                    Reference ID: {referenceId}
+                  </div>
+                )}
                 <p className="text-sm text-secondary-foreground max-w-md mx-auto leading-relaxed">
                   We have logged your pilot inquiry for{' '}
                   <strong className="text-foreground">{supplierName}</strong>. We will check
@@ -977,6 +995,17 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
+                {submitError && (
+                  <div className="p-3 rounded-md border border-rose-500/40 bg-rose-500/10 text-xs text-rose-300 flex items-start justify-between gap-3">
+                    <span>{submitError}</span>
+                    <a
+                      href={mailtoFallback}
+                      className="underline font-medium shrink-0 text-foreground"
+                    >
+                      Email directly
+                    </a>
+                  </div>
+                )}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-xs font-medium text-foreground mb-1.5">

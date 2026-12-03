@@ -112,13 +112,13 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
 
           <div className="mt-4">
             <a
-              href="/downloads/sample-supplier-verification-report-redacted.md"
+              href="/downloads/SinoDossier-Sample-Verification-Dossier-Redacted.pdf"
               download
               data-placement="home-hero-sample-download"
               className="text-xs text-muted-foreground hover:text-primary inline-flex items-center gap-1.5 transition-colors"
             >
               <Download className="w-3.5 h-3.5" />
-              Or download a complete redacted sample dossier (.md)
+              Or download the 4-page redacted sample dossier (PDF)
             </a>
           </div>
 

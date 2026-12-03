@@ -41,7 +41,7 @@ export const NewsletterForm: React.FC<NewsletterFormProps> = ({
         const res = await fetch(SITE_CONFIG.newsletterEndpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ email: cleaned, source }),
+          body: JSON.stringify({ type: 'newsletter', email: cleaned, source }),
         });
         if (!res.ok) throw new Error('Subscription failed');
       }

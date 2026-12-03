@@ -1,7 +1,6 @@
 import React from 'react';
-import { Globe, ShieldCheck } from 'lucide-react';
-import { useI18n, localizePath } from '../i18n/I18nContext';
-import { SUPPORTED_LOCALES } from '../i18n/translations';
+import { ShieldCheck } from 'lucide-react';
+import { useI18n } from '../i18n/I18nContext';
 import { SITE_CONFIG } from '../config/site';
 import { BrandLogo } from './BrandLogo';
 import type { RoutePath } from './Navbar';
@@ -11,8 +10,8 @@ interface FooterProps {
   navigate: (path: RoutePath) => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ currentPath, navigate }) => {
-  const { locale, t, setLocale } = useI18n();
+export const Footer: React.FC<FooterProps> = ({ navigate }) => {
+  const { t } = useI18n();
 
   return (
     <footer className="bg-background text-muted-foreground border-t border-border mt-20">
@@ -30,30 +29,6 @@ export const Footer: React.FC<FooterProps> = ({ currentPath, navigate }) => {
             <div className="mt-4 inline-flex items-center gap-2 text-xs text-secondary-foreground bg-card border border-border px-2.5 py-1 rounded-md">
               <ShieldCheck className="w-3.5 h-3.5 text-success-text shrink-0" />
               <span>100% Buyer-Funded · Zero Factory Commissions</span>
-            </div>
-
-            {/* Crawl-friendly language switcher bar for global SEO */}
-            <div className="mt-5 flex flex-wrap items-center gap-1.5">
-              <span className="text-xs text-muted-foreground inline-flex items-center gap-1 mr-1">
-                <Globe className="w-3.5 h-3.5" />
-              </span>
-              {SUPPORTED_LOCALES.map((item) => (
-                <a
-                  key={item.code}
-                  href={localizePath(currentPath, item.code)}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setLocale(item.code);
-                  }}
-                  className={`text-xs px-2 py-0.5 rounded-sm border transition-colors ${
-                    locale === item.code
-                      ? 'bg-accent border-ring text-primary font-medium'
-                      : 'border-border bg-card text-muted-foreground hover:text-foreground hover:border-ring'
-                  }`}
-                >
-                  {item.flag} {item.nativeName}
-                </a>
-              ))}
             </div>
           </div>
 
@@ -87,11 +62,11 @@ export const Footer: React.FC<FooterProps> = ({ currentPath, navigate }) => {
               </li>
               <li>
                 <a
-                  href="/downloads/sample-supplier-verification-report-redacted.md"
+                  href="/downloads/SinoDossier-Sample-Verification-Dossier-Redacted.pdf"
                   download
                   className="hover:text-foreground transition-colors text-left"
                 >
-                  Redacted Sample Dossier
+                  Redacted Sample Dossier (PDF)
                 </a>
               </li>
               <li>
@@ -181,12 +156,12 @@ export const Footer: React.FC<FooterProps> = ({ currentPath, navigate }) => {
                 </button>
               </li>
               <li>
-                <button
-                  onClick={() => navigate('/pro-bundle')}
-                  className="hover:text-foreground transition-colors cursor-pointer text-left"
+                <a
+                  href={`mailto:${SITE_CONFIG.contactEmail}`}
+                  className="hover:text-foreground transition-colors text-left"
                 >
-                  {t.footer.proLink}
-                </button>
+                  Enterprise Research Desk
+                </a>
               </li>
             </ul>
           </div>

@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SinoDossier — Redacted Sample Supplier Verification Dossier (SD-SV-2026-SAMPLE-01)</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 0;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: #171717;
+      background: #ffffff;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+    .page {
+      width: 210mm;
+      height: 297mm;
+      overflow: hidden;
+      padding: 0 0 12mm 0;
+      page-break-after: always;
+      position: relative;
+      background: #ffffff;
+    }
+    .page:last-child {
+      page-break-after: auto;
+    }
+    .top-banner {
+      background: #0d0d0d;
+      color: #f5f5f5;
+      padding: 13px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid #ffbe87;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-name {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: #ffffff;
+    }
+    .brand-sub {
+      font-size: 9.5px;
+      color: #a3a3a3;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    .stamp {
+      border: 1.5px solid #f87171;
+      color: #fca5a5;
+      background: rgba(220, 38, 38, 0.14);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+    .sub-header {
+      background: #141414;
+      color: #d4d4d4;
+      padding: 10px 28px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 9.5px;
+      border-bottom: 1px solid #262626;
+    }
+    .sub-header strong {
+      color: #ffffff;
+    }
+    .content {
+      padding: 12px 26px 8px 26px;
+    }
+    .section-kicker {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #b45309;
+      margin-bottom: 4px;
+    }
+    h1 {
+      margin: 0 0 6px 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: #0d0d0d;
+      letter-spacing: -0.4px;
+    }
+    h2 {
+      margin: 14px 0 8px 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0d0d0d;
+      border-bottom: 1.5px solid #e5e5e5;
+      padding-bottom: 4px;
+    }
+    h3 {
+      margin: 10px 0 5px 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #171717;
+    }
+    p {
+      margin: 0 0 8px 0;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 12px 0 14px 0;
+    }
+    .meta-box {
+      border: 1px solid #e5e5e5;
+      background: #fafafa;
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+    .meta-label {
+      font-size: 8.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #737373;
+      margin-bottom: 2px;
+    }
+    .meta-val {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #171717;
+    }
+    .verdict-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .v-card {
+      border-radius: 6px;
+      padding: 9px 11px;
+      border: 1px solid #e5e5e5;
+    }
+    .v-amber {
+      background: #fffbeb;
+      border-color: #fcd34d;
+    }
+    .v-green {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+    }
+    .v-slate {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+    .v-tag {
+      font-size: 8.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 3px;
+    }
+    .v-amber .v-tag { color: #b45309; }
+    .v-green .v-tag { color: #047857; }
+    .v-slate .v-tag { color: #334155; }
+    .v-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .v-sub {
+      font-size: 9.5px;
+      color: #525252;
+      margin-top: 2px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 8.5px;
+      font-weight: 700;
+      padding: 1.5px 6px;
+      border-radius: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-right: 4px;
+    }
+    .b-fact { background: #dcfce7; color: #166534; }
+    .b-inf { background: #fef3c7; color: #92400e; }
+    .b-act { background: #dbeafe; color: #1e40af; }
+    .b-red { background: #fee2e2; color: #991b1b; }
+
+    .summary-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .summary-list li {
+      margin-bottom: 7px;
+      padding: 8px 10px;
+      border-left: 3px solid #d4d4d4;
+      background: #fafafa;
+      border-radius: 0 4px 4px 0;
+    }
+    .summary-list li.fact { border-left-color: #10b981; }
+    .summary-list li.inf { border-left-color: #f59e0b; }
+    .summary-list li.act { border-left-color: #2563eb; }
+
+    table.matrix {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+      font-size: 9.4px;
+    }
+    table.matrix th {
+      background: #0d0d0d;
+      color: #ffffff;
+      text-align: left;
+      padding: 5.5px 7px;
+      font-weight: 600;
+      border: 1px solid #262626;
+    }
+    table.matrix td {
+      padding: 4.5px 7px;
+      border: 1px solid #e5e5e5;
+      vertical-align: top;
+    }
+    table.matrix tr:nth-child(even) td {
+      background: #fafafa;
+    }
+    .hl-red {
+      color: #b91c1c;
+      font-weight: 700;
+    }
+    .hl-green {
+      color: #047857;
+      font-weight: 700;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 9.2px;
+    }
+    .footnote {
+      font-size: 8.8px;
+      color: #737373;
+      margin-top: 6px;
+    }
+
+    /* Exhibit Visual Evidence Frames */
+    .exhibit-box {
+      border: 1.5px solid #d4d4d4;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      background: #ffffff;
+    }
+    .exhibit-header {
+      background: #171717;
+      color: #f5f5f5;
+      padding: 7px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9.5px;
+    }
+    .exhibit-header .ts {
+      font-family: ui-monospace, monospace;
+      color: #ffbe87;
+      font-size: 9px;
+    }
+    .gsxt-mock {
+      padding: 12px 14px;
+      background: #fcfcfd;
+      position: relative;
+    }
+    .gsxt-top {
+      border-bottom: 2px solid #b91c1c;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .gsxt-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #991b1b;
+    }
+    .gsxt-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 9.5px;
+    }
+    .gsxt-row {
+      padding: 5px 8px;
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+      border-radius: 4px;
+    }
+    .gsxt-row.annotated {
+      border: 2px dashed #dc2626;
+      background: #fef2f2;
+      position: relative;
+    }
+    .callout {
+      display: inline-block;
+      margin-top: 4px;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 8.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+    .callout-green {
+      background: #059669;
+    }
+
+    .checklist-item {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 8px;
+      padding: 8px 10px;
+      border: 1px solid #e5e5e5;
+      border-radius: 6px;
+      background: #fafafa;
+    }
+    .step-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #0d0d0d;
+      color: #ffbe87;
+      font-weight: 700;
+      font-size: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .script-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-size: 9.6px;
+      line-height: 1.55;
+      margin-top: 10px;
+    }
+    .script-box .cn {
+      color: #ffbe87;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid #334155;
+    }
+    .alt-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .alt-card {
+      border: 1px solid #d4d4d4;
+      border-radius: 6px;
+      padding: 10px 12px;
+      background: #fafafa;
+    }
+    .disclaimer-box {
+      margin-top: 14px;
+      border: 1px solid #e5e5e5;
+      background: #f9fafb;
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 9.2px;
+      color: #525252;
+    }
+    .cta-box {
+      margin-top: 14px;
+      background: #0d0d0d;
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-left: 4px solid #ffbe87;
+    }
+    .page-footer {
+      position: absolute;
+      bottom: 6mm;
+      left: 28px;
+      right: 28px;
+      border-top: 1px solid #e5e5e5;
+      padding-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 8.5px;
+      color: #737373;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PAGE 1 ==================== -->
+  <div class="page">
+    <div class="top-banner">
+      <div class="brand">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+          <path d="M5.5 3.25H13.6L18.5 8.15V12.5" stroke="#FFBE87" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M13.5 3.25V8.25H18.5" stroke="#FFBE87" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M11.75 20.75H5.5C4.5335 20.75 3.75 19.9665 3.75 19V5C3.75 4.0335 4.5335 3.25 5.5 3.25" stroke="#FFBE87" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7.5 11.25H13.25" stroke="#FFBE87" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M7.5 14.75H10.75" stroke="#FFBE87" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="16.75" cy="17" r="4.25" fill="#0D0D0D" stroke="#7BF1A8" stroke-width="1.75"/>
+          <path d="M14.95 17.05L16.2 18.3L18.65 15.8" stroke="#7BF1A8" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <div class="brand-name">SinoDossier</div>
+          <div class="brand-sub">100% Buyer-Funded · Independent China Supplier Due Diligence</div>
+        </div>
+      </div>
+      <div class="stamp">Redacted Sample Dossier</div>
+    </div>
+
+    <div class="sub-header">
+      <div>Report ID: <strong>SD-SV-2026-SAMPLE-01</strong></div>
+      <div>Verification Timestamp: <strong>2026-11-18 14:22 (UTC+8)</strong></div>
+      <div>Source: <strong>sinodossier.com</strong></div>
+    </div>
+
+    <div class="content">
+      <div class="section-kicker">Pre-Wire Commercial Verification Dossier · 3-File Evidence Pack Preview</div>
+      <h1>Ningbo [REDACTED] Import &amp; Export Co., Ltd.</h1>
+      <p style="color:#525252; font-size:10.5px;">
+        Chinese Legal Name: <strong>宁波[已脱敏]进出口有限公司</strong> · Cross-Checked Against Affiliated Parent Factory in Yongkang, Zhejiang
+      </p>
+
+      <div class="meta-grid">
+        <div class="meta-box">
+          <div class="meta-label">Product Category</div>
+          <div class="meta-val">Insulated Drinkware</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">Total PO Exposure</div>
+          <div class="meta-val">$42,000 USD</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">Pending Wire Deposit</div>
+          <div class="meta-val">$12,600 USD (30%)</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">Turnaround / QA</div>
+          <div class="meta-val">52 Hrs · Manual QA</div>
+        </div>
+      </div>
+
+      <div class="verdict-strip">
+        <div class="v-card v-amber">
+          <div class="v-tag">Contracting Entity Profile</div>
+          <div class="v-title">Export / Trading Subsidiary</div>
+          <div class="v-sub">0 RMB paid-in · 4 staff · No factory scope</div>
+        </div>
+        <div class="v-card v-green">
+          <div class="v-tag">Equity Penetration Finding</div>
+          <div class="v-title">Linked Parent Factory Confirmed</div>
+          <div class="v-sub">65% common shareholder · 84 staff plant</div>
+        </div>
+        <div class="v-card v-slate">
+          <div class="v-tag">Pre-Wire Risk Rating</div>
+          <div class="v-title">Low-to-Moderate (Conditional)</div>
+          <div class="v-sub">Proceed only after Section 3 factory lock-in</div>
+        </div>
+      </div>
+
+      <h2>Executive Summary — Strict Fact vs. Inference Separation</h2>
+      <ul class="summary-list">
+        <li class="inf">
+          <span class="badge b-inf">Inference · High Confidence</span>
+          Based on official corporate filings as of 2026-11-18, the quoted contracting entity displays characteristics solely of an <strong>export/trading vehicle</strong> (commercial office address, zero manufacturing scope, 0 RMB paid-in capital, 4 disclosed social-security staff).
+        </li>
+        <li class="fact">
+          <span class="badge b-fact">Verified Public Fact</span>
+          Shareholder cross-checks confirm the 70% controlling shareholder of the Ningbo entity also holds a <strong>65% majority stake in an active Yongkang manufacturing plant</strong> (永康市[已脱敏]金属制品有限公司, est. 2016, 84 social-security staff, 3.2M RMB paid-in capital, 17 public patents, valid BSCI/ISO 9001 through 2027-05).
+        </li>
+        <li class="act">
+          <span class="badge b-act">Recommended Buyer Action</span>
+          Do <strong>not</strong> walk away solely because the invoice is issued by a trading subsidiary—legitimate Chinese factories commonly export via Ningbo trading arms. Instead, require a red-chopped Yongkang factory confirmation letter and a 10-minute uncut video walkthrough before wiring the $12,600 deposit.
+        </li>
+      </ul>
+
+      <h2>Section 1 — Verified Public Registry Comparison Matrix</h2>
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th style="width:24%;">Registry Field</th>
+            <th style="width:38%;">Quoted Contracting Entity (PI Issuer)</th>
+            <th style="width:38%;">Discovered Affiliated Parent Factory</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Legal Name (CN)</strong></td>
+            <td>宁波[已脱敏]进出口有限公司</td>
+            <td>永康市[已脱敏]金属制品有限公司</td>
+          </tr>
+          <tr>
+            <td><strong>USCC (统一社会信用代码)</strong></td>
+            <td class="mono">91330200MA2H[REDACTED]</td>
+            <td class="mono">91330784MA28[REDACTED]</td>
+          </tr>
+          <tr>
+            <td><strong>Status &amp; Est. Date</strong></td>
+            <td>Active (存续) · Est. 2021-04-12</td>
+            <td class="hl-green">Active (存续) · Est. 2016-08-03 (10 yrs)</td>
+          </tr>
+          <tr>
+            <td><strong>Registered / Paid-In Capital</strong></td>
+            <td class="hl-red">1,000,000 RMB / 0 RMB Paid-In (2025)</td>
+            <td class="hl-green">5,000,000 RMB / 3,200,000 RMB Paid-In</td>
+          </tr>
+          <tr>
+            <td><strong>Registered Address</strong></td>
+            <td>Room 1408, Commercial Office Suite, Haishu, Ningbo</td>
+            <td>Hardware Industrial Zone Workshop, Yongkang, Zhejiang</td>
+          </tr>
+          <tr>
+            <td><strong>Registered Business Scope</strong></td>
+            <td class="hl-red">Wholesale, retail, import &amp; export only (No manufacturing)</td>
+            <td class="hl-green">Manufacturing &amp; processing of vacuum flasks, metal &amp; plastic lids</td>
+          </tr>
+          <tr>
+            <td><strong>Social-Security Headcount*</strong></td>
+            <td class="hl-red">4 employees (2025 Annual Report)</td>
+            <td class="hl-green">84 employees (2025 Annual Report)</td>
+          </tr>
+          <tr>
+            <td><strong>Patents &amp; Trademarks</strong></td>
+            <td>0 patents · 1 trademark</td>
+            <td class="hl-green">6 utility models · 11 design patents (drinkware lids/handles)</td>
+          </tr>
+          <tr>
+            <td><strong>3-Year Judicial / Enforcement</strong></td>
+            <td>0 dishonest-debtor · 0 active enforcement</td>
+            <td>1 closed 2023 contract dispute (settled) · 0 active enforcement</td>
+          </tr>
+          <tr>
+            <td><strong>Claimed ISO 9001 / BSCI</strong></td>
+            <td>Not issued to Ningbo entity</td>
+            <td class="hl-green">Matched to Yongkang entity · Valid through 2027-05</td>
+          </tr>
+          <tr>
+            <td><strong>SWIFT Beneficiary Match</strong></td>
+            <td class="hl-green">Matches Ningbo onshore USD corporate account</td>
+            <td>N/A (invoices routed via Ningbo export subsidiary)</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="footnote">
+        *Disclosed social-security headcount reflects direct statutory filings for that single legal entity in the prior annual report and excludes affiliate plant workers or seasonal contractors.
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>SinoDossier Verification · Confidential Commercial Due-Diligence Sample</span>
+      <span>Page 1 of 4</span>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 2: VISUAL EVIDENCE EXHIBITS ==================== -->
+  <div class="page">
+    <div class="sub-header">
+      <div><strong>SECTION 1B — ANNOTATED PRIMARY EVIDENCE EXHIBITS (02_Screenshots/ Preview)</strong></div>
+      <div>Report ID: <strong>SD-SV-2026-SAMPLE-01</strong></div>
+    </div>
+
+    <div class="content">
+      <div class="section-kicker">Visual Evidence Preview · How Full Client Deliveries Look</div>
+      <h1 style="font-size:17px;">Annotated Chinese Official Registry &amp; Equity Linkage Proof</h1>
+      <p style="color:#525252; margin-bottom:12px;">
+        In every $299 dossier, you receive raw timestamped screenshots from China's National Enterprise Credit Information Publicity System (GSXT), equity-penetration filings, and judicial portals—with English red-box callouts pinpointing risk signals that English Alibaba profiles hide.
+      </p>
+
+      <!-- EXHIBIT A: GSXT ANNOTATED SCREENSHOT MOCK -->
+      <div class="exhibit-box">
+        <div class="exhibit-header">
+          <span><strong>EXHIBIT A:</strong> Chinese Corporate Registry Extract — Contracting Entity (宁波[已脱敏]进出口有限公司)</span>
+          <span class="ts">CAPTURED: 2026-11-18 14:15 UTC+8 · GSXT / SAMR</span>
+        </div>
+        <div class="gsxt-mock">
+          <div class="gsxt-top">
+            <div class="gsxt-title">国家企业信用信息公示系统 · 基础登记信息（脱敏样本）</div>
+            <span class="badge b-fact">登记状态：存续（在营）</span>
+          </div>
+          <div class="gsxt-grid">
+            <div class="gsxt-row">
+              <strong>企业名称：</strong>宁波[已脱敏]进出口有限公司<br/>
+              <strong>统一社会信用代码：</strong><span class="mono">91330200MA2H******</span><br/>
+              <strong>成立日期：</strong>2021年04月12日 · <strong>类型：</strong>有限责任公司
+            </div>
+            <div class="gsxt-row annotated">
+              <strong>注册资本：</strong>100万人民币 &nbsp;|&nbsp; <strong style="color:#dc2626;">实缴资本：0万人民币</strong><br/>
+              <strong>2025年报社保人数：</strong><strong style="color:#dc2626;">4人</strong><br/>
+              <span class="callout">RED FLAG #1: 0 RMB Paid-In Capital &amp; 4 Staff — Thin Asset Recourse</span>
+            </div>
+            <div class="gsxt-row annotated" style="grid-column: 1 / -1;">
+              <strong>经营范围：</strong>一般项目：货物进出口；技术进出口；进出口代理；日用百货销售；金属制品销售；塑料制品销售；户外用品销售。（除依法须经批准的项目外，凭营业执照依法自主开展经营活动）<br/>
+              <span class="callout">RED FLAG #2: Trading &amp; Export Scope Only — Zero Manufacturing / Production Authorization</span>
+            </div>
+            <div class="gsxt-row" style="grid-column: 1 / -1; border-color:#10b981; background:#ecfdf5;">
+              <strong>经营异常名录 / 严重违法失信名单：</strong>暂无记录 &nbsp;|&nbsp; <strong>中国执行信息公开网（近3年）：</strong>0条被执行记录<br/>
+              <span class="callout callout-green">CLEAN SIGNAL: No Tax/Registry Anomalies or Dishonest Judgment-Debtor Flags</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXHIBIT B: EQUITY PENETRATION DIAGRAM -->
+      <div class="exhibit-box">
+        <div class="exhibit-header">
+          <span><strong>EXHIBIT B:</strong> Shareholder Equity Penetration — Linking Ningbo Exporter to Yongkang Factory</span>
+          <span class="ts">CROSS-VERIFIED: 2026-11-18 14:19 UTC+8</span>
+        </div>
+        <div style="padding:14px; background:#fcfcfd;">
+          <svg width="100%" height="196" viewBox="0 0 680 196" xmlns="http://www.w3.org/2000/svg">
+            <!-- Top Shareholder Node -->
+            <rect x="195" y="8" width="290" height="48" rx="7" fill="#0D0D0D" stroke="#FFBE87" stroke-width="1.6"/>
+            <text x="340" y="28" text-anchor="middle" fill="#FFBE87" font-size="10.5" font-weight="700">CONTROLLING NATURAL PERSON SHAREHOLDER</text>
+            <text x="340" y="44" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="600">Chen [REDACTED] (陈某 · Legal Rep / UBO)</text>
+
+            <!-- Connectors -->
+            <path d="M280 56 L165 98" stroke="#DC2626" stroke-width="2" fill="none"/>
+            <path d="M400 56 L515 98" stroke="#059669" stroke-width="2" fill="none"/>
+            <rect x="178" y="68" width="76" height="18" rx="4" fill="#FEE2E2" stroke="#DC2626"/>
+            <text x="216" y="80" text-anchor="middle" fill="#991B1B" font-size="9.5" font-weight="700">70% Equity</text>
+            <rect x="426" y="68" width="76" height="18" rx="4" fill="#DCFCE7" stroke="#059669"/>
+            <text x="464" y="80" text-anchor="middle" fill="#065F46" font-size="9.5" font-weight="700">65% Equity</text>
+
+            <!-- Left Entity: Ningbo Trading -->
+            <rect x="16" y="100" width="300" height="86" rx="7" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+            <text x="28" y="118" fill="#B45309" font-size="9.5" font-weight="700">QUOTED ON PI · EXPORT TRADING ARM</text>
+            <text x="28" y="134" fill="#0D0D0D" font-size="11.5" font-weight="700">Ningbo [REDACTED] Imp &amp; Exp Co., Ltd.</text>
+            <text x="28" y="150" fill="#525252" font-size="9.5">• Est. 2021 · 0 RMB Paid-In · 4 Staff (Office Suite)</text>
+            <text x="28" y="164" fill="#525252" font-size="9.5">• Trading scope only · Holds onshore USD bank acct</text>
+            <text x="28" y="178" fill="#B91C1C" font-size="9.2" font-weight="700">⚠ Weak standalone recourse if quality dispute occurs</text>
+
+            <!-- Right Entity: Yongkang Factory -->
+            <rect x="364" y="100" width="300" height="86" rx="7" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+            <text x="376" y="118" fill="#047857" font-size="9.5" font-weight="700">DISCOVERED AFFILIATE · REAL PARENT PLANT</text>
+            <text x="376" y="134" fill="#0D0D0D" font-size="11.5" font-weight="700">Yongkang [REDACTED] Metal Products Co.</text>
+            <text x="376" y="150" fill="#525252" font-size="9.5">• Est. 2016 · 3.2M RMB Paid-In · 84 Social-Sec Staff</text>
+            <text x="376" y="164" fill="#525252" font-size="9.5">• Manufacturing scope · 17 Patents · Valid ISO/BSCI</text>
+            <text x="376" y="178" fill="#047857" font-size="9.2" font-weight="700">✓ Require red-chopped factory production confirmation</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- EXHIBIT C: JUDICIAL SCREENING -->
+      <div class="exhibit-box">
+        <div class="exhibit-header">
+          <span><strong>EXHIBIT C:</strong> 3-Year Judicial, Court Enforcement &amp; Tax Anomaly Screening</span>
+          <span class="ts">PORTALS: ZXGKW · WENSHU · TAX CREDIT</span>
+        </div>
+        <div style="padding:10px 14px; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; font-size:9.5px;">
+          <div style="border:1px solid #d1fae5; background:#ecfdf5; border-radius:5px; padding:8px;">
+            <strong style="color:#065f46;">Dishonest Debtor (失信被执行人)</strong><br/>
+            <span style="font-size:15px; font-weight:700; color:#047857;">0 Records</span><br/>
+            <span style="color:#525252;">Clean across both Ningbo &amp; Yongkang entities.</span>
+          </div>
+          <div style="border:1px solid #d1fae5; background:#ecfdf5; border-radius:5px; padding:8px;">
+            <strong style="color:#065f46;">Active Enforcement (被执行人)</strong><br/>
+            <span style="font-size:15px; font-weight:700; color:#047857;">0 Active</span><br/>
+            <span style="color:#525252;">No frozen assets or consumption restrictions.</span>
+          </div>
+          <div style="border:1px solid #fde68a; background:#fffbeb; border-radius:5px; padding:8px;">
+            <strong style="color:#92400e;">Civil Litigation (近3年裁判文书)</strong><br/>
+            <span style="font-size:15px; font-weight:700; color:#b45309;">1 Closed (2023)</span><br/>
+            <span style="color:#525252;">Yongkang entity minor packaging dispute; settled.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>SinoDossier Verification · Primary Documentary Evidence Preview</span>
+      <span>Page 2 of 4</span>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 3: RISK SIGNALS & ACTION CHECKLIST ==================== -->
+  <div class="page">
+    <div class="sub-header">
+      <div><strong>SECTIONS 2 &amp; 3 — RISK ANALYSIS, PRE-WIRE CHECKLIST &amp; BILINGUAL SCRIPT</strong></div>
+      <div>Report ID: <strong>SD-SV-2026-SAMPLE-01</strong></div>
+    </div>
+
+    <div class="content">
+      <h2>Section 2 — Analytical Inference &amp; Commercial Leverage</h2>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
+        <div style="border:1px solid #e5e5e5; border-radius:6px; padding:10px; background:#fafafa;">
+          <h3 style="margin-top:0;">1. Why Recourse Matters on $12,600 Deposit</h3>
+          <p style="margin-bottom:0; color:#404040;">
+            Because the Ningbo contracting company holds <strong>0 RMB paid-in capital</strong> and no factory machinery, legal recourse against the Ningbo entity alone is weak if a defective batch ships. Requiring the Yongkang parent factory to co-confirm production on its red chop closes this liability gap.
+          </p>
+        </div>
+        <div style="border:1px solid #e5e5e5; border-radius:6px; padding:10px; background:#fafafa;">
+          <h3 style="margin-top:0;">2. Immediate Pricing &amp; Margin Leverage</h3>
+          <p style="margin-bottom:0; color:#404040;">
+            Unlike blind brokers marking up quotes 15%–25%, shared majority ownership indicates an in-house export office (typically 3%–5% handling overhead). Naming the Yongkang factory directly signals buyer sophistication and improves payment-term leverage.
+          </p>
+        </div>
+      </div>
+
+      <h2>Section 3 — 5-Step Pre-Wire Verification Checklist (Before Sending $12,600)</h2>
+
+      <div class="checklist-item">
+        <div class="step-num">1</div>
+        <div>
+          <strong>Request a Red-Chopped Factory Confirmation Letter:</strong> Require the Ningbo sales contact to return a one-page production confirmation stamped with the <strong>Yongkang plant's official red company seal</strong> stating PO #XXXX will be manufactured at the Yongkang workshop.
+        </div>
+      </div>
+      <div class="checklist-item">
+        <div class="step-num">2</div>
+        <div>
+          <strong>Run a 10-Minute Uncut Live Video Walkthrough:</strong> Ask the sales contact or plant engineer to walk continuously from the exterior gate nameplate (永康市[已脱敏]金属制品有限公司) into the vacuum-welding and laser-logo lines while holding today's date written on paper.
+        </div>
+      </div>
+      <div class="checklist-item">
+        <div class="step-num">3</div>
+        <div>
+          <strong>Lock SWIFT Beneficiary Match:</strong> Confirm the SWIFT beneficiary name exactly matches the Ningbo corporate entity on the bilingual contract. Immediately reject any last-minute switch to a personal account or unrelated Hong Kong shell company.
+        </div>
+      </div>
+      <div class="checklist-item">
+        <div class="step-num">4</div>
+        <div>
+          <strong>Tie Final 70% Balance to Third-Party PSI (AQL 2.5):</strong> Explicitly specify in the contract that final balance release is conditional on passing an independent pre-shipment inspection conducted at the Yongkang industrial address.
+        </div>
+      </div>
+      <div class="checklist-item">
+        <div class="step-num">5</div>
+        <div>
+          <strong>Verify Custom Lid Tooling / Patent Ownership:</strong> Because the Yongkang plant holds 11 domestic design patents, confirm in writing whether your custom lid uses their proprietary mold or your exclusive paid tooling.
+        </div>
+      </div>
+
+      <h2>Bilingual Verification Script (Excerpt from 03_Bilingual.md)</h2>
+      <p style="color:#525252;">Copy and send directly to your supplier sales representative via email or WeChat before wiring:</p>
+      <div class="script-box">
+        <div>
+          <strong>[English — Professional &amp; Non-Confrontational]</strong><br/>
+          "Hi [Name], our finance team is ready to release the 30% deposit for PO #XXXX. As part of our standard compliance procedure for new suppliers, since our Proforma Invoice is issued by Ningbo [REDACTED] Imp &amp; Exp Co., Ltd. while production and BSCI certification sit under your affiliated Yongkang facility, could you please share: (1) a brief signed confirmation stamped by the Yongkang factory confirming production of this PO, and (2) a quick 5-minute uncut video call from the Yongkang workshop floor? Once received, we will wire the deposit immediately."
+        </div>
+        <div class="cn">
+          <strong>[中文对照 — 礼貌专业、避免引发抵触]</strong><br/>
+          "您好 [姓名]，我们财务已准备好安排 PO #XXXX 的 30% 定金。按照公司对新供应商的标准合规流程，由于形式发票由宁波[已脱敏]进出口有限公司开具，而实际生产及 BSCI 认证主体为贵司关联的永康工厂，烦请配合提供两项资料：（1）由永康工厂加盖公章的简短生产确认函；（2）从永康工厂大门到焊接/包装车间的一镜到底 5 分钟实时视频连线。确认后我们立刻安排汇款，感谢配合！"
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>SinoDossier Verification · Actionable Pre-Wire Checklist &amp; Bilingual Scripts</span>
+      <span>Page 3 of 4</span>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 4: ALTERNATIVE FACTORIES & COMPLIANCE ==================== -->
+  <div class="page">
+    <div class="sub-header">
+      <div><strong>SECTION 4 — VERIFIED CLUSTER ALTERNATIVES &amp; INDEPENDENCE CHARTER</strong></div>
+      <div>Report ID: <strong>SD-SV-2026-SAMPLE-01</strong></div>
+    </div>
+
+    <div class="content">
+      <h2>Section 4 — Publicly Verifiable Alternative Manufacturers (Same Cluster)</h2>
+      <p style="color:#525252;">
+        Every SinoDossier report includes 2–3 publicly screened backup factories in the same Chinese industrial cluster (explicit manufacturing scope, &gt;50 social-security staff, zero active enforcement flags) so you always retain pricing and sourcing leverage:
+      </p>
+
+      <div class="alt-grid">
+        <div class="alt-card">
+          <span class="badge b-fact">Direct Manufacturer · Wuyi Cluster</span>
+          <h3>1. Zhejiang [REDACTED] Vacuum Flask Co., Ltd.</h3>
+          <p style="font-size:9.6px; color:#404040; margin-bottom:4px;">
+            <strong>Est.:</strong> 2013 &nbsp;|&nbsp; <strong>Location:</strong> Wuyi Industrial Park, Zhejiang<br/>
+            <strong>Disclosed Staff:</strong> 142 social-security employees<br/>
+            <strong>Manufacturing Scope:</strong> Explicit stainless steel vacuum vessel &amp; coating production<br/>
+            <strong>IP &amp; Judicial:</strong> 19 public patents · 0 active enforcement records
+          </p>
+          <p style="font-size:9px; color:#047857; font-weight:600; margin:0;">
+            Full report includes direct factory website, USCC &amp; export desk email.
+          </p>
+        </div>
+
+        <div class="alt-card">
+          <span class="badge b-fact">Direct Manufacturer · Yongkang Cluster</span>
+          <h3>2. Yongkang [REDACTED] Drinkware Mfg. Co., Ltd.</h3>
+          <p style="font-size:9.6px; color:#404040; margin-bottom:4px;">
+            <strong>Est.:</strong> 2015 &nbsp;|&nbsp; <strong>Location:</strong> Economic Dev. Zone, Yongkang<br/>
+            <strong>Disclosed Staff:</strong> 96 social-security employees<br/>
+            <strong>Manufacturing Scope:</strong> Explicit insulated bottle &amp; metalware manufacturing<br/>
+            <strong>IP &amp; Judicial:</strong> Clean 3-year court &amp; enforcement screening
+          </p>
+          <p style="font-size:9px; color:#047857; font-weight:600; margin:0;">
+            Full report includes direct factory website, USCC &amp; export desk email.
+          </p>
+        </div>
+      </div>
+
+      <h2>What You Receive in a Full $299 SinoDossier Client Delivery</h2>
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th style="width:28%;">Delivered File</th>
+            <th>Contents Included (48–72 Hour Turnaround)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono"><strong>01_Report.pdf</strong></td>
+            <td>Full executive verdict, side-by-side contracting vs. parent factory registry matrix, judicial/enforcement screening, risk rating &amp; 2–3 cluster backup factories.</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>02_Screenshots/</strong></td>
+            <td>Raw timestamped Chinese official registry, shareholder equity tree, and court portal screenshots with English red-box annotations.</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>03_Bilingual.md</strong></td>
+            <td>Tailored English + Mandarin verification emails, WeChat scripts, and red-chopped confirmation letter wording matched to your exact PO findings.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="disclaimer-box">
+        <p style="margin-bottom:5px;">
+          <strong>Scope Disclaimer:</strong> This dossier is compiled strictly from legally accessible public commercial registries and client-supplied documents as of the timestamp shown. It is intended as independent commercial due-diligence research and does <strong>not</strong> constitute legal advice, a certified financial audit, lab compliance testing, or an on-site physical QC inspection.
+        </p>
+        <p style="margin-bottom:5px;">
+          <strong>Buyer Confidentiality:</strong> Buyer identity, quotes, Proforma Invoices, and supplier lists are kept strictly confidential, are never disclosed to the subject supplier or third parties, and are never used to train external AI models.
+        </p>
+        <p style="margin-bottom:0;">
+          <strong>Right of Correction:</strong> Any entity referenced in a SinoDossier report or public directory believing a cited public fact is inaccurate or updated may submit official documentation to <strong>corrections@sinodossier.com</strong> for prompt review.
+        </p>
+      </div>
+
+      <div class="cta-box">
+        <div>
+          <div style="font-size:13px; font-weight:700; color:#ffbe87;">Need This Exact Verification Before Your Next Deposit?</div>
+          <div style="font-size:10px; color:#d4d4d4; margin-top:3px;">
+            Verify-First Billing ($299 Pilot) — Zero upfront payment until we confirm official registry traceability.
+          </div>
+        </div>
+        <div style="text-align:right; font-family:ui-monospace, monospace; font-size:9.6px; white-space:nowrap; flex-shrink:0; margin-left:14px;">
+          <div style="color:#ffffff; font-weight:700;">www.sinodossier.com/supplier-verification</div>
+          <div style="color:#7bf1a8; margin-top:2px;">hello@sinodossier.com</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>© 2026 SinoDossier · 100% Buyer-Funded · Zero Factory Commissions</span>
+      <span>Page 4 of 4</span>
+    </div>
+  </div>
+
+</body>
+</html>

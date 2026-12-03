@@ -75,7 +75,7 @@ const vercelConfig = {
     destination: e.destination,
     permanent: false,
   })),
-  rewrites: [{ source: '/(.*)', destination: '/index.html' }],
+  rewrites: [{ source: '/((?!api/).*)', destination: '/index.html' }],
 };
 fs.writeFileSync(
   path.join(root, 'vercel.json'),

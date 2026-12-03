@@ -1,7 +1,7 @@
 # REDACTED SAMPLE: Independent China Supplier Verification Report
 
 **Prepared by:** SinoDossier Verification (Independent Buyer-Funded Research)  
-**Report ID:** CBOS-SV-2026-SAMPLE-01  
+**Report ID:** SD-SV-2026-SAMPLE-01  
 **Verification Date / Timestamp:** 2026-11-18 (UTC+8)  
 **Target Entity (Redacted):** Ningbo [REDACTED] Import & Export Co., Ltd. (宁波[已脱敏]进出口有限公司)  
 **Product Category:** Insulated Stainless Steel Drinkware / Outdoor Gear  

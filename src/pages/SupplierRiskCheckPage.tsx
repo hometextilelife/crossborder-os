@@ -492,13 +492,13 @@ export const SupplierRiskCheckPage: React.FC<SupplierRiskCheckPageProps> = ({ na
               </button>
 
               <a
-                href="/downloads/sample-supplier-verification-report-redacted.md"
+                href="/downloads/SinoDossier-Sample-Verification-Dossier-Redacted.pdf"
                 download
                 data-placement="risk-check-sample-download"
                 className="w-full h-9 px-4 rounded-md border border-border bg-background hover:border-ring text-foreground text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
               >
                 <Download className="w-3.5 h-3.5 text-primary" />
-                Download Redacted Sample Report (.md)
+                Download 4-Page Redacted Sample (PDF)
               </a>
             </div>
           </div>
