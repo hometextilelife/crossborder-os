@@ -1,10 +1,14 @@
 import React, { useState } from 'react';
 import {
+  ArrowRight,
   BadgeCheck,
+  Building2,
   CheckCircle2,
-  FlaskConical,
+  ClipboardCheck,
+  FileSearch,
+  Lock,
   Mail,
-  Megaphone,
+  Scale,
   Send,
   ShieldCheck,
 } from 'lucide-react';
@@ -17,48 +21,71 @@ interface AboutPageProps {
 }
 
 export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
-  const [submitType, setSubmitType] = useState<'tool' | 'sponsor'>('tool');
-  const [toolName, setToolName] = useState('');
-  const [toolUrl, setToolUrl] = useState('');
+  const [inquiryType, setInquiryType] = useState<'enterprise' | 'correction'>('enterprise');
+  const [entityName, setEntityName] = useState('');
+  const [referenceUrl, setReferenceUrl] = useState('');
   const [contactEmail, setContactEmail] = useState('');
   const [notes, setNotes] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
-  const methodology = [
+  const charter = [
     {
-      title: '1. Real Workflow Verification Only',
-      desc: 'Every blueprint and tool listed in SinoDossier must solve a concrete cross-border ecommerce bottleneck (product validation, review mining, localization, multi-account hygiene, or FX margin protection).',
+      title: '1. 100% Buyer-Funded Independence',
+      desc: 'SinoDossier never accepts factory commissions, supplier listing fees, sourcing kickbacks, or paid verification badges. Our only clients are overseas buyers seeking objective risk intelligence.',
     },
     {
-      title: '2. Transparent Unit Economics',
-      desc: 'We benchmark every SaaS tool on real monthly costs at 50, 200, and 1,000+ products/month—not promotional entry tiers alone. When a $4.99 VPS beats a $99/mo cloud tier, we state it openly.',
+      title: '2. Primary Chinese Sources, Never AI Guesswork',
+      desc: 'Every verification dossier is manually compiled from primary Chinese corporate registries, equity linkage filings, and 3-year judicial/enforcement lookups—backed by timestamped original screenshots.',
     },
     {
-      title: '3. Free Assets First, Affiliate Support Second',
-      desc: 'Our core n8n JSONs, Make.com blueprints, SKILL.md playbooks, CSV templates, and calculators remain free to use without paywalls. Partner affiliate links fund ongoing updates.',
+      title: '3. Strict Fact vs. Inference Separation',
+      desc: 'We separate verifiable public registry records from analytical risk inferences, assign explicit confidence levels, and never label an entity a "fake factory" without primary documentary proof.',
     },
     {
-      title: '4. Multi-Market Compliance & Safety',
-      desc: 'We prioritize human-in-the-loop approvals for customer replies and clean residential proxy isolation for multi-region brand teams to protect store health.',
+      title: '4. Verify-First Billing Discipline',
+      desc: 'Before sending a Stripe invoice for our $299 Pilot Dossier, we first confirm the supplier entity is traceable in official Chinese records. If we cannot locate a traceable entity, you are not billed.',
     },
     {
-      title: '5. Continuous Pricing & API Audits',
-      desc: 'SaaS APIs and fee structures shift frequently. Every comparison table and JSON blueprint is reviewed quarterly to keep endpoints and pricing accurate.',
+      title: '5. Clear Commercial Scope Boundaries',
+      desc: 'SinoDossier provides commercial due-diligence research and ongoing public-record risk monitoring. Our reports do not replace on-site physical QC inspections, lab testing, or licensed legal counsel.',
+    },
+    {
+      title: '6. Open Supplier Right-of-Correction',
+      desc: 'Both our public exporter directory (550+ entities) and private verification methodology maintain a dedicated right-of-correction channel so suppliers can submit official updates at any time.',
+    },
+  ];
+
+  const dataLayers = [
+    {
+      label: 'Public Export Compliance Layer (Free Directory)',
+      detail:
+        'Merged and deduplicated public records from US openFDA, EU EUDAMED, and Brazil ANVISA & ANATEL across 550+ active Chinese manufacturers and exporters.',
+    },
+    {
+      label: 'Chinese Domestic Registry & Ownership Layer ($299 Dossier)',
+      detail:
+        'Unified Social Credit Code (USCC), registered vs. paid-in capital, business scope (manufacturing vs. trading), shareholder/parent-plant penetration, and 3-year civil & enforcement records.',
+    },
+    {
+      label: 'Post-Order Risk Monitoring Layer ($199–$499/mo)',
+      detail:
+        'Ongoing alerts for legal representative or equity changes, newly filed contract litigation, enforcement/dishonest-debtor flags, and backup factory refreshes across 3–10 core suppliers.',
     },
   ];
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!toolName.trim() || !contactEmail.trim()) return;
-    if (SITE_CONFIG.newsletterEndpoint) {
+    if (!entityName.trim() || !contactEmail.trim()) return;
+    const endpoint = SITE_CONFIG.verificationEndpoint || SITE_CONFIG.newsletterEndpoint;
+    if (endpoint) {
       try {
-        await fetch(SITE_CONFIG.newsletterEndpoint, {
+        await fetch(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({
-            type: submitType,
-            toolName,
-            toolUrl,
+            type: inquiryType,
+            entityName,
+            referenceUrl,
             email: contactEmail,
             notes,
           }),
@@ -67,14 +94,22 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
         // graceful fallback
       }
     }
-    trackEvent('tool_submit', { submit_type: submitType, tool_name: toolName.trim() });
+    trackEvent('about_inquiry_submit', {
+      inquiry_type: inquiryType,
+      entity_name: entityName.trim(),
+    });
     setSubmitted(true);
   };
 
-  const mailtoHref = `mailto:${SITE_CONFIG.contactEmail}?subject=${encodeURIComponent(
-    `[SinoDossier ${submitType === 'sponsor' ? 'Sponsor Inquiry' : 'Tool Submission'}] ${toolName}`
+  const targetEmail =
+    inquiryType === 'correction' ? SITE_CONFIG.correctionEmail : SITE_CONFIG.contactEmail;
+
+  const mailtoHref = `mailto:${targetEmail}?subject=${encodeURIComponent(
+    `[SinoDossier ${
+      inquiryType === 'correction' ? 'Supplier Record Correction' : 'Due-Diligence Inquiry'
+    }] ${entityName}`
   )}&body=${encodeURIComponent(
-    `Type: ${submitType}\nTool/Brand: ${toolName}\nURL: ${toolUrl}\nContact: ${contactEmail}\nNotes: ${notes}`
+    `Inquiry Type: ${inquiryType}\nCompany / Supplier Name: ${entityName}\nReference URL / Record Link: ${referenceUrl}\nContact Email: ${contactEmail}\nDetails:\n${notes}`
   )}`;
 
   return (
@@ -82,31 +117,57 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
       {/* Hero / About Header */}
       <section className="max-w-3xl">
         <div className="inline-flex items-center gap-2 text-xs font-medium text-secondary-foreground bg-card border border-border px-2.5 py-1 rounded-sm mb-4">
-          <FlaskConical className="w-3.5 h-3.5 text-primary" />
-          About SinoDossier · Independent Testing Methodology
+          <ShieldCheck className="w-3.5 h-3.5 text-trend-green" />
+          About SinoDossier · Independent Due-Diligence Methodology
         </div>
         <h1 className="text-3xl sm:text-4xl font-semibold text-foreground tracking-tight mb-4">
-          Built by Cross-Border Operators Who Were Tired of Bloated SaaS &amp; Fake AI Hype.
+          100% Buyer-Funded China Supplier Due Diligence.{' '}
+          <span className="text-primary">Built to Beat AI Guesswork.</span>
         </h1>
         <p className="text-base text-secondary-foreground leading-relaxed">
-          SinoDossier is an independent resource hub dedicated to helping solo Shopify founders,
-          TikTok Shop sellers, Amazon FBA brands, and global ecommerce agencies replace repetitive
-          manual work with lean, modular <strong>AI Agent Skills</strong>,{' '}
-          <strong>Notion &amp; ClickUp systems</strong>, and low-cost automation stacks.
+          <strong>SinoDossier</strong> is an independent commercial due-diligence and supply chain
+          risk research service built for overseas DTC brands, Amazon FBA sellers, and SMB
+          importers wiring <strong>$10,000–$200,000+</strong> deposits to Chinese suppliers. We
+          bridge the Chinese language and registry gap using primary documentary evidence—without
+          taking factory commissions or trading-agent markups.
         </p>
+
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <button
+            onClick={() => navigate('/supplier-verification')}
+            className="h-9 px-4 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs font-medium inline-flex items-center gap-1.5 transition-opacity cursor-pointer btn-primary-peach"
+          >
+            <FileSearch className="w-3.5 h-3.5" />
+            Request Pilot Verification ($299)
+          </button>
+          <button
+            onClick={() => navigate('/suppliers')}
+            className="h-9 px-4 rounded-md border border-border bg-card hover:bg-accent hover:border-ring text-foreground text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+          >
+            <Building2 className="w-3.5 h-3.5 text-primary" />
+            Browse 550+ Public Directory
+          </button>
+          <button
+            onClick={() => navigate('/tools/supplier-risk-check')}
+            className="h-9 px-4 rounded-md border border-border bg-card hover:bg-accent hover:border-ring text-foreground text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+          >
+            <ClipboardCheck className="w-3.5 h-3.5 text-trend-green" />
+            Run Free 60s Risk Check
+          </button>
+        </div>
       </section>
 
-      {/* 5-Pillar Methodology */}
+      {/* 6-Pillar Due Diligence & Independence Charter */}
       <section>
         <div className="flex items-center gap-2 mb-5">
           <BadgeCheck className="w-5 h-5 text-verified-gold" />
           <h2 className="text-xl font-semibold text-foreground">
-            Our 5-Pillar Tool &amp; Blueprint Testing Methodology
+            Our 6-Pillar Independence &amp; Evidence Charter
           </h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {methodology.map((item) => (
+          {charter.map((item) => (
             <div key={item.title} className="dir-card p-5">
               <h3 className="text-sm font-semibold text-foreground mb-2">{item.title}</h3>
               <p className="text-[13px] text-secondary-foreground leading-relaxed">{item.desc}</p>
@@ -115,46 +176,86 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
         </div>
       </section>
 
-      {/* Submit a Tool / Sponsor Advertising Slot (Direct B2B Revenue Channel) */}
-      <section id="submit" className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      {/* Three Data & Verification Layers */}
+      <section className="dir-card p-6 sm:p-8 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div className="text-xs font-medium text-primary mb-1">
+              How SinoDossier Combines Open Data &amp; Manual QA
+            </div>
+            <h2 className="text-xl font-semibold text-foreground">
+              Three-Layer Verification Architecture
+            </h2>
+          </div>
+          <button
+            onClick={() => navigate('/supplier-verification')}
+            className="text-xs text-primary hover:underline inline-flex items-center gap-1 cursor-pointer"
+          >
+            Inspect Redacted Sample Dossier <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {dataLayers.map((layer) => (
+            <div
+              key={layer.label}
+              className="rounded-lg border border-border bg-background/70 p-4 space-y-2"
+            >
+              <div className="text-sm font-semibold text-foreground">{layer.label}</div>
+              <p className="text-xs text-secondary-foreground leading-relaxed">{layer.detail}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Enterprise Inquiry / Supplier Right-of-Correction Channel */}
+      <section id="contact" className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-5 space-y-4">
           <div className="inline-flex items-center gap-1.5 text-xs font-medium text-primary">
-            <Megaphone className="w-3.5 h-3.5" /> Submit a Tool or Sponsor
+            <Scale className="w-3.5 h-3.5" /> Direct Desk &amp; Record Corrections
           </div>
           <h2 className="text-2xl font-semibold text-foreground tracking-tight">
-            Reach High-Intent Global Ecommerce Founders &amp; AI Operators
+            Enterprise Due Diligence or Supplier Record Updates
           </h2>
           <p className="text-sm text-secondary-foreground leading-relaxed">
-            Building an AI automation tool, scraping API, antidetect browser, fulfillment service,
-            or cross-border fintech product? Submit your tool for editorial review or inquire about
-            a Featured directory card placement.
+            Need multi-supplier screening before a seasonal PO cycle, ongoing quarterly monitoring
+            for an existing China supply base, or want to submit an official correction to a public
+            directory record? Reach our research desk directly.
           </p>
 
           <div className="dir-card p-4 space-y-2.5 text-xs">
             <div className="flex items-center justify-between">
-              <span className="text-secondary-foreground">Standard Directory Submission</span>
-              <span className="font-semibold text-trend-green">Free (Editorial Review)</span>
+              <span className="text-secondary-foreground">General &amp; Enterprise Desk</span>
+              <a
+                href={`mailto:${SITE_CONFIG.contactEmail}`}
+                className="font-medium text-foreground hover:text-primary underline"
+              >
+                {SITE_CONFIG.contactEmail}
+              </a>
             </div>
             <div className="flex items-center justify-between border-t border-border pt-2.5">
-              <span className="text-secondary-foreground">Featured Homepage Card (Slot #3)</span>
-              <span className="font-semibold text-foreground">Monthly Sponsorship</span>
+              <span className="text-secondary-foreground">Supplier Record Corrections</span>
+              <a
+                href={`mailto:${SITE_CONFIG.correctionEmail}`}
+                className="font-medium text-foreground hover:text-primary underline"
+              >
+                {SITE_CONFIG.correctionEmail}
+              </a>
             </div>
             <div className="flex items-center justify-between border-t border-border pt-2.5">
-              <span className="text-secondary-foreground">Dedicated Comparison + Blueprint</span>
-              <span className="font-semibold text-foreground">Partner Package</span>
+              <span className="text-secondary-foreground">Confidentiality Policy</span>
+              <span className="font-medium text-trend-green inline-flex items-center gap-1">
+                <Lock className="w-3 h-3" /> Buyer Identity Never Disclosed
+              </span>
             </div>
           </div>
 
           <div className="flex items-center gap-4 text-xs text-muted-foreground pt-1">
-            <span className="inline-flex items-center gap-1.5">
-              <Mail className="w-3.5 h-3.5 text-primary" />
-              {SITE_CONFIG.contactEmail}
-            </span>
             <button
               onClick={() => navigate('/disclosure')}
               className="inline-flex items-center gap-1 hover:text-foreground underline cursor-pointer"
             >
-              <ShieldCheck className="w-3.5 h-3.5" /> FTC Policy
+              <ShieldCheck className="w-3.5 h-3.5" /> Independence, Disclosure &amp; Privacy Policy
             </button>
           </div>
         </div>
@@ -163,25 +264,25 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
           <div className="inline-flex p-1 rounded-md bg-background border border-border gap-1 mb-5">
             <button
               type="button"
-              onClick={() => setSubmitType('tool')}
+              onClick={() => setInquiryType('enterprise')}
               className={`px-3 py-1.5 rounded text-xs font-medium cursor-pointer transition-colors ${
-                submitType === 'tool'
+                inquiryType === 'enterprise'
                   ? 'bg-accent text-foreground'
                   : 'text-muted-foreground hover:text-foreground'
               }`}
             >
-              Submit a Tool
+              Buyer / Enterprise Inquiry
             </button>
             <button
               type="button"
-              onClick={() => setSubmitType('sponsor')}
+              onClick={() => setInquiryType('correction')}
               className={`px-3 py-1.5 rounded text-xs font-medium cursor-pointer transition-colors ${
-                submitType === 'sponsor'
+                inquiryType === 'correction'
                   ? 'bg-accent text-foreground'
                   : 'text-muted-foreground hover:text-foreground'
               }`}
             >
-              Sponsor / Featured Slot
+              Supplier Record Correction
             </button>
           </div>
 
@@ -189,11 +290,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
             <div className="rounded-lg bg-background border border-border p-6 text-center space-y-3">
               <CheckCircle2 className="w-8 h-8 text-trend-green mx-auto" />
               <div className="text-base font-semibold text-foreground">
-                Submission Received — Thank You!
+                Message Logged — Thank You
               </div>
               <p className="text-xs text-secondary-foreground max-w-md mx-auto">
-                Our editorial team reviews every submitted tool &amp; sponsorship request within 48
-                hours.
+                Our research desk reviews buyer inquiries and supplier correction documentation
+                within 1–2 business days. Use the button below to also send a direct email copy.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
                 <a
@@ -201,19 +302,19 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
                   className="h-8 px-3.5 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs font-medium inline-flex items-center gap-1.5 btn-primary-peach"
                 >
                   <Mail className="w-3.5 h-3.5" />
-                  Send Direct Copy via Email
+                  Send Direct Copy to {targetEmail}
                 </a>
                 <button
                   type="button"
                   onClick={() => {
                     setSubmitted(false);
-                    setToolName('');
-                    setToolUrl('');
+                    setEntityName('');
+                    setReferenceUrl('');
                     setNotes('');
                   }}
                   className="h-8 px-3 rounded-md border border-border bg-card hover:border-ring text-xs text-foreground cursor-pointer"
                 >
-                  Submit Another
+                  Send Another
                 </button>
               </div>
             </div>
@@ -222,27 +323,38 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-medium text-secondary-foreground mb-1.5">
-                    Tool / Brand Name *
+                    {inquiryType === 'correction'
+                      ? 'Registered Entity Name (EN / CN) *'
+                      : 'Company / Brand Name *'}
                   </label>
                   <input
                     type="text"
                     required
-                    value={toolName}
-                    onChange={(e) => setToolName(e.target.value)}
-                    placeholder="e.g. Acme AI Scraper"
+                    value={entityName}
+                    onChange={(e) => setEntityName(e.target.value)}
+                    placeholder={
+                      inquiryType === 'correction'
+                        ? 'e.g. Shenzhen Example Tech Co., Ltd.'
+                        : 'e.g. Acme Consumer Goods LLC'
+                    }
                     className="w-full h-9 px-3 rounded-md border border-border bg-background text-sm text-foreground focus:outline-none focus:border-ring"
                   />
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-secondary-foreground mb-1.5">
-                    Website URL *
+                    {inquiryType === 'correction'
+                      ? 'SinoDossier Page URL or Official Registry Link'
+                      : 'Company Website / Store URL'}
                   </label>
                   <input
                     type="url"
-                    required
-                    value={toolUrl}
-                    onChange={(e) => setToolUrl(e.target.value)}
-                    placeholder="https://yourtool.com"
+                    value={referenceUrl}
+                    onChange={(e) => setReferenceUrl(e.target.value)}
+                    placeholder={
+                      inquiryType === 'correction'
+                        ? 'https://www.sinodossier.com/suppliers/...'
+                        : 'https://yourbrand.com'
+                    }
                     className="w-full h-9 px-3 rounded-md border border-border bg-background text-sm text-foreground focus:outline-none focus:border-ring"
                   />
                 </div>
@@ -257,22 +369,26 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
                   required
                   value={contactEmail}
                   onChange={(e) => setContactEmail(e.target.value)}
-                  placeholder="founder@yourtool.com"
+                  placeholder="you@company.com"
                   className="w-full h-9 px-3 rounded-md border border-border bg-background text-sm text-foreground focus:outline-none focus:border-ring"
                 />
               </div>
 
               <div>
                 <label className="block text-xs font-medium text-secondary-foreground mb-1.5">
-                  {submitType === 'tool'
-                    ? 'How does it help global ecommerce sellers? (Include affiliate program link if available)'
-                    : 'Preferred placement (Featured Card / Newsletter / Blueprint Partner) & target month'}
+                  {inquiryType === 'correction'
+                    ? 'Specific public record to update & supporting registration/USCC reference'
+                    : 'Number of suppliers to vet/monitor, target deposit size & timeline'}
                 </label>
                 <textarea
                   rows={3}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Share pricing, key differentiator, or sponsorship goals..."
+                  placeholder={
+                    inquiryType === 'correction'
+                      ? 'Cite the exact field and official filing number (FDA / EUDAMED / ANVISA / CN USCC)...'
+                      : 'Share how many Chinese suppliers you want vetted or monitored...'
+                  }
                   className="w-full p-3 rounded-md border border-border bg-background text-sm text-foreground focus:outline-none focus:border-ring"
                 />
               </div>
@@ -282,7 +398,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
                 className="h-9 px-5 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-sm font-medium inline-flex items-center gap-2 transition-opacity cursor-pointer btn-primary-peach"
               >
                 <Send className="w-3.5 h-3.5" />
-                {submitType === 'tool' ? 'Submit Tool for Review' : 'Request Sponsor Media Kit'}
+                {inquiryType === 'correction'
+                  ? 'Submit Record Correction'
+                  : 'Send Inquiry to Research Desk'}
               </button>
             </form>
           )}

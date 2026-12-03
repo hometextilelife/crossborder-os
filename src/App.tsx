@@ -242,14 +242,14 @@ export const ROUTE_META: Record<string, RouteMeta> = {
       '23 verified productivity, AI automation, scraping, multi-account, and cross-border finance tools powering lean global ecommerce stores.',
   },
   '/about': {
-    title: 'About SinoDossier, Testing Methodology & Tool Submission',
+    title: 'About SinoDossier — Independent China Supplier Due-Diligence Methodology',
     description:
-      'Learn how SinoDossier benchmarks AI agents and cross-border SaaS tools, submit your tool to our directory, or inquire about Featured sponsorships.',
+      'Learn how SinoDossier conducts 100% buyer-funded Chinese corporate registry, parent-plant, and 3-year judicial due diligence with zero factory commissions.',
   },
   '/disclosure': {
-    title: 'FTC Affiliate Disclosure & Privacy Policy | SinoDossier',
+    title: 'Independence, Compliance Disclosure & Privacy Policy | SinoDossier',
     description:
-      'Transparent FTC 16 CFR Part 255 affiliate disclosure and privacy policy for SinoDossier.',
+      'SinoDossier buyer-funded independence charter, commercial due-diligence scope boundaries, confidentiality policy, and FTC 16 CFR Part 255 disclosure.',
   },
 };
 
@@ -507,16 +507,19 @@ export function App({ initialPath }: AppProps = {}) {
     setMetaTag('property', 'og:description', meta.description);
 
     const localizedUrlPath = localizePath(activePath, locale);
+    const fullUrl = `${SITE_CONFIG.siteUrl}${localizedUrlPath === '/' ? '' : localizedUrlPath}`;
+    setMetaTag('property', 'og:site_name', SITE_CONFIG.name);
+    setMetaTag('property', 'og:url', fullUrl);
+    setMetaTag('name', 'twitter:title', meta.title);
+    setMetaTag('name', 'twitter:description', meta.description);
+
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) {
       canonical = document.createElement('link');
       canonical.setAttribute('rel', 'canonical');
       document.head.appendChild(canonical);
     }
-    canonical.setAttribute(
-      'href',
-      `${SITE_CONFIG.siteUrl}${localizedUrlPath === '/' ? '' : localizedUrlPath}`
-    );
+    canonical.setAttribute('href', fullUrl);
 
     trackPageView(window.location.pathname, meta.title);
   }, [currentRoute, locale]);

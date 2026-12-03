@@ -105,8 +105,16 @@ export function renderLocalizedRoute(baseRoute: RoutePath, locale: Locale) {
       '@type': 'WebSite',
       inLanguage: locale,
       name: SITE_CONFIG.name,
+      alternateName: 'SinoDossier China Supplier Verification',
       description: locMeta.description,
       url: fullUrl,
+      publisher: {
+        '@type': 'Organization',
+        name: SITE_CONFIG.name,
+        url: SITE_CONFIG.siteUrl,
+        logo: `${SITE_CONFIG.siteUrl}/favicon.svg`,
+        email: SITE_CONFIG.contactEmail,
+      },
     };
   } else if (baseMeta.schemaType === 'FAQPage' && baseMeta.faqs && baseMeta.faqs.length > 0) {
     jsonLd = {

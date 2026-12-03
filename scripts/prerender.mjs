@@ -48,6 +48,7 @@ async function run() {
       `<meta name="description" content="${escapeAttr(description)}" />`,
       `<link rel="canonical" href="${escapeAttr(fullUrl)}" />`,
       ...hreflangTags,
+      `<meta property="og:site_name" content="SinoDossier" />`,
       `<meta property="og:title" content="${escapeAttr(title)}" />`,
       `<meta property="og:description" content="${escapeAttr(description)}" />`,
       `<meta property="og:type" content="website" />`,

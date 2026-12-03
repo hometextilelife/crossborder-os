@@ -30,7 +30,7 @@ export const SITE_CONFIG = {
    */
   proBundleCheckoutUrl:
     import.meta.env.VITE_PRO_BUNDLE_URL ||
-    'https://crossborderos.lemonsqueezy.com/checkout/buy/YOUR_PRO_BUNDLE_ID',
+    'https://sinodossier.lemonsqueezy.com/checkout/buy/YOUR_PRO_BUNDLE_ID',
   ogImagePath: '/og-cover.png',
   socials: {
     youtube: 'https://youtube.com/@YOUR_CHANNEL',

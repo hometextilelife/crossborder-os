@@ -1,58 +1,96 @@
 import React from 'react';
-import { ShieldCheck } from 'lucide-react';
-import { useI18n } from '../i18n/I18nContext';
+import { Lock, Scale, ShieldCheck } from 'lucide-react';
+import { SITE_CONFIG } from '../config/site';
 
 export const DisclosurePage: React.FC = () => {
-  const { t } = useI18n();
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-14">
-      <div className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full mb-4">
-        <ShieldCheck className="w-4 h-4" />
-        {t.disclosure.badge}
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12 space-y-6">
+      <div>
+        <div className="inline-flex items-center gap-2 text-xs font-medium text-trend-green bg-card border border-border px-3 py-1 rounded-sm mb-4">
+          <ShieldCheck className="w-3.5 h-3.5" />
+          Independence Charter · Legal Boundaries · Privacy &amp; FTC Policy
+        </div>
+        <h1 className="text-3xl sm:text-4xl font-semibold text-foreground tracking-tight">
+          Disclosure, Scope Boundaries &amp; Privacy Policy
+        </h1>
+        <p className="mt-3 text-sm text-secondary-foreground leading-relaxed">
+          Transparency standards governing SinoDossier supplier due-diligence dossiers, public
+          exporter records, privacy handling, and optional seller resource links.
+        </p>
       </div>
-      <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-6">
-        {t.disclosure.title}
-      </h1>
 
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6 text-slate-700 text-sm sm:text-base leading-relaxed">
+      <div className="dir-card p-6 sm:p-8 space-y-6 text-secondary-foreground text-sm leading-relaxed">
         <section>
-          <h2 className="text-lg font-bold text-slate-900 mb-2">{t.disclosure.s1Title}</h2>
+          <h2 className="text-base font-semibold text-foreground mb-2 flex items-center gap-2">
+            <ShieldCheck className="w-4 h-4 text-trend-green" />
+            1. 100% Buyer-Funded Independence (Zero Factory Commissions)
+          </h2>
           <p>
-            In accordance with the Federal Trade Commission (FTC) 16 CFR Part 255 guidelines,
-            SinoDossier discloses that certain outbound links on this website—including links to
-            Notion, Make.com, n8n, Apify, Firecrawl, Pipiads, Shopify, ClickUp, beehiiv, AdsPower,
-            Hostinger, Wise, Helium 10, and ElevenLabs—are affiliate referral links.
+            SinoDossier operates strictly on a buyer-funded research model. We do{' '}
+            <strong className="text-foreground">not</strong> accept referral fees, commissions,
+            kickbacks, or paid placements from Chinese manufacturers, trading companies, or
+            sourcing agents. Inclusion in our public exporter directory is derived solely from
+            official overseas regulatory registries (US openFDA, EU EUDAMED, Brazil ANVISA &amp;
+            ANATEL).
+          </p>
+        </section>
+
+        <section className="pt-5 border-t border-border">
+          <h2 className="text-base font-semibold text-foreground mb-2 flex items-center gap-2">
+            <Scale className="w-4 h-4 text-primary" />
+            2. Commercial Due-Diligence Scope &amp; Non-Legal Disclaimer
+          </h2>
+          <p>
+            SinoDossier Verification reports and public supplier profiles are compiled from legally
+            accessible government and corporate registries for commercial risk screening. They do{' '}
+            <strong className="text-foreground">not</strong> constitute formal legal advice,
+            certified financial audits, laboratory product compliance testing, or on-site physical
+            quality control (PSI/QC) inspections. All reports explicitly distinguish verified
+            primary facts from analytical inferences.
           </p>
           <p className="mt-2">
-            If you click an affiliate link and sign up or make a purchase, we may receive a
-            commission at <strong>zero additional cost to you</strong>. In many cases, our partner
-            links unlock extended free trials, free monthly credits, or promotional discounts.
+            If any supplier or listed entity believes a cited public record is inaccurate or
+            outdated, official supporting documentation may be sent to{' '}
+            <a
+              href={`mailto:${SITE_CONFIG.correctionEmail}`}
+              className="text-foreground hover:text-primary underline"
+            >
+              {SITE_CONFIG.correctionEmail}
+            </a>{' '}
+            for prompt review and correction.
           </p>
         </section>
 
-        <section>
-          <h2 className="text-lg font-bold text-slate-900 mb-2">{t.disclosure.s2Title}</h2>
+        <section className="pt-5 border-t border-border">
+          <h2 className="text-base font-semibold text-foreground mb-2 flex items-center gap-2">
+            <Lock className="w-4 h-4 text-info" />
+            3. Buyer Confidentiality &amp; Local-First Tool Privacy
+          </h2>
           <p>
-            Our blueprints, <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">SKILL.md</code> files, and calculators are free for anyone to use. We only recommend software tools that we actively integrate into our automation workflows or verify for cross-border ecommerce operations.
+            When you submit a supplier verification request, your identity, brand name, order
+            volume, and uploaded quotes are kept strictly confidential and are{' '}
+            <strong className="text-foreground">never disclosed</strong> to the subject supplier or
+            any third party.
+          </p>
+          <p className="mt-2">
+            Interactive tools on SinoDossier—including the 60-Second Pre-Wire Risk Self-Check and
+            ROAS/FX calculators—run 100% locally in your web browser. We do not store your pricing,
+            margin, or supplier checklist inputs on our servers.
           </p>
         </section>
 
-        <section>
-          <h2 className="text-lg font-bold text-slate-900 mb-2">{t.disclosure.s3Title}</h2>
+        <section className="pt-5 border-t border-border">
+          <h2 className="text-base font-semibold text-foreground mb-2">
+            4. FTC 16 CFR Part 255 Affiliate Disclosure (Free Resources Section)
+          </h2>
           <p>
-            All interactive calculators on SinoDossier run 100% locally inside your web browser.
-            We do not store your product prices, ad costs, or revenue inputs on any server. If you
-            voluntarily subscribe to our newsletter, your email is used solely to deliver requested
-            AI Skills, workflow updates, and templates, and you may opt out at any time with one click.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="text-lg font-bold text-slate-900 mb-2">{t.disclosure.s4Title}</h2>
-          <p>
-            Any profit, ROAS, or cost-saving examples displayed in our calculators or sample Notion
-            databases are for illustrative and educational purposes only. Actual ecommerce results
-            depend on product selection, ad creatives, supply chain execution, and market demand.
+            Separately from our buyer-funded supplier verification services, the optional{' '}
+            <strong className="text-foreground">Free Seller Resources</strong> section of
+            SinoDossier (guides, tool comparisons, and automation blueprints) contains outbound
+            affiliate links to third-party software providers such as Wise, Notion, Make.com, n8n,
+            Shopify, ClickUp, and Hostinger. Clicking those links may earn SinoDossier a referral
+            commission at zero additional cost to you. Software affiliate partnerships have zero
+            influence over our China supplier verification reports or public exporter directory.
           </p>
         </section>
       </div>

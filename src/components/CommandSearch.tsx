@@ -345,16 +345,16 @@ export const CommandSearch: React.FC<CommandSearchProps> = ({ open, onClose, nav
                 </p>
                 <div className="flex items-center justify-center gap-2 pt-1">
                   <button
-                    onClick={() => goInternal('/tools/stack-quiz')}
+                    onClick={() => goInternal('/supplier-verification')}
                     className="h-8 px-3 rounded-md bg-primary text-primary-foreground text-xs font-medium cursor-pointer btn-primary-peach"
                   >
-                    Take 30s Stack Quiz
+                    Verify a Supplier ($299)
                   </button>
                   <button
                     onClick={() => goInternal('/about')}
                     className="h-8 px-3 rounded-md border border-border bg-card hover:border-ring text-foreground text-xs font-medium cursor-pointer"
                   >
-                    Submit a Tool
+                    About &amp; Methodology
                   </button>
                 </div>
               </div>

@@ -46,6 +46,7 @@ export type AnalyticsEventName =
   | 'calculator_share'
   | 'quiz_complete'
   | 'tool_submit'
+  | 'about_inquiry_submit'
   | 'verification_cta_click'
   | 'verification_tier_select'
   | 'supplier_verification_request'
