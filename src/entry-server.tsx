@@ -24,8 +24,15 @@ export const PUBLIC_SEO_CORE_ROUTES: RoutePath[] = [
   '/guides/verify-chinese-supplier-before-wiring-deposit',
   '/guides/alibaba-verified-supplier-limits-due-diligence',
   '/guides/five-china-supplier-red-flags-before-deposit',
+  '/guides/verify-hong-kong-bank-account-china-proforma-invoice',
+  '/guides/china-trading-company-vs-factory-how-to-tell',
+  '/guides/verify-shenzhen-electronics-medical-oem-factory',
+  '/guides/china-checkup-importyeti-vs-sinodossier',
   '/about',
   '/disclosure',
+  '/refund',
+  '/privacy',
+  '/terms',
 ];
 
 export interface PrerenderTarget {

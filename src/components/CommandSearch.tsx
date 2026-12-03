@@ -25,6 +25,10 @@ const DUE_DILIGENCE_GUIDE_SLUGS = new Set([
   'verify-chinese-supplier-before-wiring-deposit',
   'alibaba-verified-supplier-limits-due-diligence',
   'five-china-supplier-red-flags-before-deposit',
+  'verify-hong-kong-bank-account-china-proforma-invoice',
+  'china-trading-company-vs-factory-how-to-tell',
+  'verify-shenzhen-electronics-medical-oem-factory',
+  'china-checkup-importyeti-vs-sinodossier',
 ]);
 
 export const CommandSearch: React.FC<CommandSearchProps> = ({

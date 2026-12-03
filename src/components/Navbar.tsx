@@ -28,6 +28,10 @@ export type RoutePath =
   | '/guides/verify-chinese-supplier-before-wiring-deposit'
   | '/guides/alibaba-verified-supplier-limits-due-diligence'
   | '/guides/five-china-supplier-red-flags-before-deposit'
+  | '/guides/verify-hong-kong-bank-account-china-proforma-invoice'
+  | '/guides/china-trading-company-vs-factory-how-to-tell'
+  | '/guides/verify-shenzhen-electronics-medical-oem-factory'
+  | '/guides/china-checkup-importyeti-vs-sinodossier'
   | '/compare'
   | '/compare/make-vs-n8n'
   | '/compare/adspower-vs-multilogin'
@@ -51,7 +55,10 @@ export type RoutePath =
   | '/pro-bundle'
   | '/stack'
   | '/about'
-  | '/disclosure';
+  | '/disclosure'
+  | '/refund'
+  | '/privacy'
+  | '/terms';
 
 interface NavbarProps {
   currentPath: RoutePath;

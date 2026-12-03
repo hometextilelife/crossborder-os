@@ -26,6 +26,10 @@ const DUE_DILIGENCE_GUIDE_SLUGS = new Set([
   'verify-chinese-supplier-before-wiring-deposit',
   'alibaba-verified-supplier-limits-due-diligence',
   'five-china-supplier-red-flags-before-deposit',
+  'verify-hong-kong-bank-account-china-proforma-invoice',
+  'china-trading-company-vs-factory-how-to-tell',
+  'verify-shenzhen-electronics-medical-oem-factory',
+  'china-checkup-importyeti-vs-sinodossier',
 ]);
 
 export const GuidesPage: React.FC<GuidesPageProps> = ({ slug, navigate }) => {
@@ -121,20 +125,20 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({ slug, navigate }) => {
         onClick={() => navigate('/guides')}
         className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground mb-5 cursor-pointer"
       >
-        <ArrowLeft className="w-3.5 h-3.5" /> All Guides &amp; Roundups
+        <ArrowLeft className="w-3.5 h-3.5" /> All Due-Diligence Guides ({dueDiligenceGuides.length})
       </button>
 
-      {/* Affiliate Disclosure */}
+      {/* Independent Research Note */}
       <div className="mb-8 rounded-lg bg-card border border-border px-4 py-3 flex items-start gap-2.5 text-xs text-secondary-foreground">
-        <Info className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
+        <Info className="w-4 h-4 text-primary shrink-0 mt-0.5" />
         <p>
-          <strong className="text-foreground">{t.blueprintCommon.disclosurePrefix}</strong>{' '}
-          {t.blueprintCommon.disclosureBody}{' '}
+          <strong className="text-foreground">100% Buyer-Funded Research:</strong> SinoDossier
+          accepts zero factory commissions or supplier listing fees. Read our{' '}
           <button
             onClick={() => navigate('/disclosure')}
             className="underline text-foreground hover:text-primary cursor-pointer"
           >
-            {t.blueprintCommon.readFullDisclosure}
+            Independence &amp; Disclosure Charter
           </button>
           .
         </p>
@@ -239,12 +243,14 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({ slug, navigate }) => {
         ))}
       </div>
 
-      {/* Internal Link CTA to Related Free Blueprint / Calculator */}
-      <div className="dir-card p-6 mb-12 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      {/* Internal Link CTA to Pre-Wire Verification / Free Tools */}
+      <div className="dir-card p-6 mb-12 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-ring/70">
         <div>
-          <div className="text-xs font-medium text-primary mb-1">Next Step · Free Asset</div>
+          <div className="text-xs font-medium text-primary mb-1">
+            Next Step · Verify-First ($0 Upfront)
+          </div>
           <div className="text-base font-semibold text-foreground">
-            Ready to deploy this in your store?
+            Need primary Chinese registry proof before wiring your deposit?
           </div>
         </div>
         <button

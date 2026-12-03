@@ -63,9 +63,9 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   // Pilot intake form state
-  const [plan, setPlan] = useState<'pilot-single' | 'annual-watch' | 'pilot-plus-monitoring'>(
-    'pilot-single'
-  );
+  const [plan, setPlan] = useState<
+    'pilot-single' | 'shortlist-3' | 'annual-watch' | 'pilot-plus-monitoring'
+  >('pilot-single');
   const [workEmail, setWorkEmail] = useState('');
   const [supplierName, setSupplierName] = useState(prefillSupplier || '');
   const [supplierUrl, setSupplierUrl] = useState('');
@@ -844,12 +844,66 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
               </a>
             </div>
 
-            {/* Tier 2: Low-Friction Annual Core-Supplier Watch */}
-            <div className="dir-card p-6 flex flex-col justify-between">
+            {/* Tier 2: 3-Supplier Shortlist Comparison Pack ($699) */}
+            <div className="dir-card p-6 border-emerald-500/40 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <span className="px-2 py-0.5 rounded-sm bg-emerald-500/15 border border-emerald-500/35 text-trend-green text-[11px] font-semibold">
-                    Low-Friction Retention
+                    Save $198 · Compare 3 Quotes
+                  </span>
+                  <span className="text-xs text-muted-foreground font-mono">72–96h</span>
+                </div>
+                <h3 className="text-lg font-semibold text-foreground mb-1">
+                  3-Supplier Shortlist Pack
+                </h3>
+                <div className="flex items-baseline gap-2 mb-4">
+                  <span className="text-3xl font-bold font-mono text-foreground">$699</span>
+                  <span className="text-sm text-muted-foreground line-through font-mono">$897</span>
+                  <span className="text-xs text-muted-foreground">/ 3 factories</span>
+                </div>
+                <ul className="space-y-2.5 text-xs sm:text-[13px] text-secondary-foreground mb-6">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+                    <span>3 complete Verification Dossiers (PDF + screenshots + EN/CN scripts)</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+                    <span>
+                      Side-by-side comparison matrix with{' '}
+                      <strong className="text-foreground">Go / Conditional / Walk Away</strong>{' '}
+                      ranking
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+                    <span>PI bank beneficiary alignment checked across all 3 shortlisted quotes</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+                    <span>Free replacement slot if any candidate cannot be traced in SAMR</span>
+                  </li>
+                </ul>
+              </div>
+
+              <a
+                href="#request-pilot"
+                onClick={() => {
+                  setPlan('shortlist-3');
+                  trackEvent('verification_tier_select', { tier: 'shortlist-3' });
+                }}
+                className="w-full h-10 rounded-md border border-emerald-500/50 bg-emerald-500/10 hover:bg-emerald-500/20 text-foreground text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
+              >
+                Request $699 3-Supplier Pack
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            </div>
+
+            {/* Tier 3: Low-Friction Annual Core-Supplier Watch */}
+            <div className="dir-card p-6 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span className="px-2 py-0.5 rounded-sm bg-secondary border border-border text-secondary-foreground text-[11px] font-medium">
+                    Post-Order Retention
                   </span>
                   <span className="text-xs text-muted-foreground font-mono">1–3 Suppliers</span>
                 </div>
@@ -862,20 +916,22 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                 </div>
                 <ul className="space-y-2.5 text-xs sm:text-[13px] text-secondary-foreground mb-6">
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
-                    <span>Built for SMB brands managing 1–3 core Chinese factories</span>
+                    <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                    <span>Alerts on legal-rep shifts, equity pledges &amp; new enforcements</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
-                    <span>Email alerts on legal-rep shifts, equity transfers &amp; pledges</span>
+                    <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                    <span>Quarterly pre-reorder health snapshot before repeat seasonal POs</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
-                    <span>Tracks new contract lawsuits &amp; court enforcement orders</span>
+                    <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                    <span>Enterprise 5–15 factory monitoring available ($199–$499/mo)</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
-                    <span>Quarterly pre-reorder health snapshot before seasonal POs</span>
+                    <AlertCircle className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
+                    <span className="text-muted-foreground">
+                      Best-effort public registry monitoring (no guaranteed fixed-hour SLA)
+                    </span>
                   </li>
                 </ul>
               </div>
@@ -892,77 +948,26 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                 <ArrowRight className="w-4 h-4" />
               </a>
             </div>
-
-            {/* Tier 3: Enterprise Ongoing Monitoring */}
-            <div className="dir-card p-6 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="px-2 py-0.5 rounded-sm bg-secondary border border-border text-secondary-foreground text-[11px] font-medium">
-                    Enterprise Portfolio
-                  </span>
-                  <span className="text-xs text-muted-foreground font-mono">5–15 Suppliers</span>
-                </div>
-                <h3 className="text-lg font-semibold text-foreground mb-1">
-                  Enterprise Risk Monitoring
-                </h3>
-                <div className="flex items-baseline gap-2 mb-4">
-                  <span className="text-3xl font-bold font-mono text-foreground">$199</span>
-                  <span className="text-xs text-muted-foreground">– $499 / month</span>
-                </div>
-                <ul className="space-y-2.5 text-xs sm:text-[13px] text-secondary-foreground mb-6">
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                    <span>Monthly digest + prompt alerts across 5–15 active factories</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                    <span>Tracks lawsuits, enforcements, tax &amp; abnormal flags</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                    <span>Refreshes 1–2 backup plants if a core factory shows distress</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <AlertCircle className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
-                    <span className="text-muted-foreground">
-                      Best-effort monitoring from public registries (no fixed-hour SLA)
-                    </span>
-                  </li>
-                </ul>
-              </div>
-
-              <a
-                href="#request-pilot"
-                onClick={() => {
-                  setPlan('pilot-plus-monitoring');
-                  trackEvent('verification_tier_select', { tier: 'pilot-plus-monitoring' });
-                }}
-                className="w-full h-10 rounded-md border border-border bg-background hover:bg-accent hover:border-ring text-foreground text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
-              >
-                Join Monitoring Waitlist with Pilot
-                <ArrowRight className="w-4 h-4" />
-              </a>
-            </div>
           </div>
 
-          {/* Corporate Billing & Expense-Ready Invoice Guarantee */}
-          <div className="mt-4 dir-card p-4 sm:px-5 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs text-secondary-foreground">
+          {/* Corporate Billing, Commercial Invoice & 72-Hour Refund Guarantee */}
+          <div className="mt-4 dir-card p-4 sm:px-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs text-secondary-foreground">
             <div className="flex items-start sm:items-center gap-2">
               <CreditCard className="w-4 h-4 text-primary shrink-0 mt-0.5 sm:mt-0" />
               <span>
-                <strong className="text-foreground">Corporate Payment Methods:</strong> Corporate
-                Credit Card, Apple Pay, Stripe Invoice &amp; PayPal supported—billed only after free
-                traceability confirmation.
+                <strong className="text-foreground">Corporate Billing:</strong> Corporate Card,
+                Stripe Invoice &amp; PayPal · Includes{' '}
+                <strong className="text-foreground">Expense-Ready Commercial Invoice</strong>.
               </span>
             </div>
-            <div className="flex items-start sm:items-center gap-2 shrink-0">
-              <Receipt className="w-4 h-4 text-trend-green shrink-0 mt-0.5 sm:mt-0" />
-              <span>
-                <strong className="text-foreground">Expense-Ready Commercial Invoice:</strong>{' '}
-                Issued with your company name, PO/Ref ID &amp;{' '}
-                <em>Commercial Due-Diligence Research</em> line item for company bookkeeping.
-              </span>
-            </div>
+            <button
+              type="button"
+              onClick={() => navigate('/refund')}
+              className="inline-flex items-center gap-1.5 text-trend-green hover:underline font-medium shrink-0 cursor-pointer text-left"
+            >
+              <ShieldCheck className="w-4 h-4 shrink-0" />
+              <span>72-Hour Delivery or 100% Full Refund Policy →</span>
+            </button>
           </div>
         </section>
 
@@ -1095,18 +1100,22 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                         setPlan(
                           e.target.value as
                             | 'pilot-single'
+                            | 'shortlist-3'
                             | 'annual-watch'
                             | 'pilot-plus-monitoring'
                         )
                       }
                       className="w-full h-9 px-3 rounded-md border border-border bg-background text-xs sm:text-sm text-foreground"
                     >
-                      <option value="pilot-single">Single Pilot Verification ($299)</option>
+                      <option value="pilot-single">Single Verification Dossier ($299)</option>
+                      <option value="shortlist-3">
+                        3-Supplier Shortlist Comparison Pack ($699 — Save $198)
+                      </option>
                       <option value="annual-watch">
                         Pilot ($299) + Annual Core-Supplier Watch ($249/yr · 1–3 factories)
                       </option>
                       <option value="pilot-plus-monitoring">
-                        Pilot ($299) + Enterprise Monitoring ($199–$499/mo)
+                        Enterprise Portfolio Monitoring ($199–$499/mo · 5–15 factories)
                       </option>
                     </select>
                   </div>

@@ -480,4 +480,229 @@ docker compose pull && docker compose up -d`,
       },
     ],
   },
+  {
+    slug: 'verify-hong-kong-bank-account-china-proforma-invoice',
+    route: '/guides/verify-hong-kong-bank-account-china-proforma-invoice',
+    kind: 'how-to',
+    badge: 'Pre-Wire Bank Check · High Intent',
+    seoTitle:
+      'How to Verify a Hong Kong Bank Account on a China Proforma Invoice Before Wiring | SinoDossier',
+    headline:
+      'How to Verify a Hong Kong Bank Account on a China Proforma Invoice (Before Wiring a Deposit)',
+    subheadline:
+      'Your quote is from a mainland Chinese factory, but the Proforma Invoice asks you to wire USD to a Hong Kong Limited company. Here is how to tell legitimate export structures from wire-fraud shells.',
+    readTime: '7 min read',
+    updatedAt: 'Updated 2026',
+    tldr: 'Many legitimate Chinese factories collect USD through a Hong Kong offshore company to bypass mainland FX controls—but wire scammers and blind brokers copy the exact same setup. Never wire $10k+ to a HK beneficiary without verifying (1) Hong Kong Companies Registry (CR) common directors/shareholders, (2) a red-chopped mainland authorization letter, and (3) live voice/video bank confirmation.',
+    featuredToolIds: [],
+    sections: [
+      {
+        heading: '1. Why Mainland Chinese Factories Use Hong Kong Bank Accounts',
+        body: 'In China’s real export economy, small-to-midsize manufacturers frequently invoice overseas buyers through an affiliated Hong Kong Limited entity. Common legitimate reasons include faster USD settlement, simplified sample/tooling collections, and lower cross-border banking friction. However, the presence of a Hong Kong beneficiary automatically introduces a legal gap: your money goes to Entity B (Hong Kong) while your goods are allegedly built by Entity A (Mainland China).',
+        bullets: [
+          'Legitimate setup: The Hong Kong Limited shares common controlling directors/shareholders with the mainland factory and provides a red-chopped mainland export authorization letter.',
+          'High-risk setup: A newly incorporated (under 12 months) Hong Kong trading shell with zero shared directors/shareholders and a sudden last-minute bank change sent via email.',
+        ],
+      },
+      {
+        heading: '2. Four Checks to Run Before Wiring to a Hong Kong Beneficiary',
+        body: 'Do not rely on an emailed PDF Proforma Invoice alone—Business Email Compromise (BEC) attackers routinely intercept email threads and swap only the SWIFT details.',
+        bullets: [
+          'Check Hong Kong Companies Registry (ICRIS / CR): Confirm the exact English company name, incorporation date, and whether the entity is Live (not dissolved).',
+          'Check Mainland-to-HK Ownership Alignment: Cross-verify whether the Hong Kong company’s director or shareholder appears in the mainland Chinese factory’s domestic SAMR/GSXT corporate filings.',
+          'Demand a Red-Chopped Mainland Authorization Letter: Ask the mainland Chinese contracting entity to stamp a 1-page payment authorization letter with its official red corporate chop explicitly designating the Hong Kong account for PO #XXXX.',
+          'Run a Live Out-of-Band Callback: Confirm the last 4 digits of the beneficiary account and SWIFT code during a live video call on WeChat or WhatsApp—never solely over email.',
+        ],
+      },
+      {
+        heading: '3. Go / Conditional / Walk Away Decision Framework',
+        body: 'Use this practical threshold when evaluating a $10,000–$200,000+ deposit:',
+        bullets: [
+          'GO: Mainland factory verified in SAMR + HK entity shares UBO/director + stamped authorization letter + live video confirmation.',
+          'CONDITIONAL: HK entity is established (>2 years) with partial naming alignment, but ownership is unconfirmed—hold wire until stamped mainland factory confirmation and AQL 2.5 PSI clauses are added.',
+          'WALK AWAY: Supplier insists on wiring to a personal bank account, a third-country bank outside Mainland China/HK, or refuses a live video walkthrough and red-chopped confirmation.',
+        ],
+      },
+    ],
+    relatedBlueprintRoute: '/tools/uscc-decoder',
+    relatedBlueprintLabel: 'Run Free PI Beneficiary & 18-Digit USCC Alignment Check',
+    faqs: [
+      {
+        q: 'Is it always a scam when a Chinese factory asks me to wire to Hong Kong?',
+        a: 'No. Many legitimate factories use a Hong Kong trading affiliate for USD collection. The risk comes from wiring without verifying common ownership or obtaining a red-chopped mainland authorization letter tying the factory to the Hong Kong beneficiary.',
+      },
+      {
+        q: 'Can anyone legally check a Chinese supplier’s private bank balance or transaction history?',
+        a: 'No—private bank records are strictly protected by banking privacy laws. Legitimate due diligence verifies public mainland & HK corporate registries, shareholder/director overlap, judicial enforcement flags, and stamped contractual authorization.',
+      },
+    ],
+  },
+  {
+    slug: 'china-trading-company-vs-factory-how-to-tell',
+    route: '/guides/china-trading-company-vs-factory-how-to-tell',
+    kind: 'how-to',
+    badge: 'Entity Intelligence · Structure A/B/C',
+    seoTitle:
+      'China Trading Company vs. Real Factory: How to Tell (Including Export Subsidiaries) | SinoDossier',
+    headline:
+      'China Trading Company vs. Real Factory: How to Tell Without Misreading Export Subsidiaries',
+    subheadline:
+      'Most online guides tell you to reject any company with “Trading” or “Import & Export” in its name. In reality, that naive rule kills legitimate factory deals—and still misses disguised brokers.',
+    readTime: '8 min read',
+    updatedAt: 'Updated 2026',
+    tldr: 'Stop using a binary “factory vs. trading company” rule. Chinese suppliers fall into three real structures: Structure A (Direct Factory), Structure B (Factory-Owned Export Subsidiary), and Structure C (Unlinked Trading Intermediary). Only mainland SAMR business scope + shareholder equity penetration reveals which structure you are actually negotiating with.',
+    featuredToolIds: [],
+    sections: [
+      {
+        heading: '1. Why English Names & Alibaba “Manufacturer” Tags Mislead Buyers',
+        body: 'In China’s domestic registration system (SAMR / GSXT), every legal entity has a statutory Chinese name, an 18-digit Unified Social Credit Code (USCC), a registered address, paid-in capital, and an official Business Scope (经营范围). On English marketplaces, however, trading brokers routinely drop “Trading” from their English profile name and list themselves as “Custom Manufacturer”.',
+        bullets: [
+          'Key Chinese Scope Keywords (Factory): 生产 (production), 制造 (manufacturing), 加工 (processing), 装配 (assembly).',
+          'Key Chinese Scope Keywords (Trading Only): 销售 (sales), 批发 (wholesale), 零售 (retail), 货物进出口 (import & export of goods), 代理 (agency).',
+        ],
+      },
+      {
+        heading: '2. The Most Misread Pattern: Structure B (Export Subsidiary + Linked Plant)',
+        body: 'Across Zhejiang (Ningbo, Yongkang, Yiwu) and Guangdong (Shenzhen, Dongguan), reputable mid-size factories frequently register a 3–5 person sales & export office in a port city while keeping 80–200 workers inside an industrial-zone plant. If you only check the export office’s headcount or address, you will wrongly label a legitimate factory as a “fake”.',
+        bullets: [
+          'How to prove Structure B: Trace the controlling natural-person shareholder (UBO) of the export entity inside Chinese corporate registries to see if they also hold a controlling stake in a licensed manufacturing plant.',
+          'How to protect your deposit: Even when Structure B is real, the export office often has 0 RMB paid-in capital—require the parent plant’s red company chop on a 1-page production confirmation.',
+        ],
+      },
+      {
+        heading: '3. Five Instant Signals of an Unlinked Intermediary (Structure C)',
+        body: 'If your supplier exhibits three or more of these signals with zero equity linkage to any plant, assume you are dealing with an unlinked broker:',
+        bullets: [
+          'Registered in a CBD office suite or residential apartment with zero manufacturing scope.',
+          'Zero paid-in capital and fewer than 5 disclosed social-security staff—with no parent-factory shareholding.',
+          'Catalog spans unrelated industries (e.g., silicone kitchenware, LED masks, and pet harnesses).',
+          'Forwards BSCI, ISO 9001, or FDA certificates issued to a completely different Chinese legal entity.',
+          'Stalls or refuses a continuous 10-minute uncut video call from the exterior factory nameplate onto the production line.',
+        ],
+      },
+    ],
+    relatedBlueprintRoute: '/supplier-verification',
+    relatedBlueprintLabel: 'Order a $299 Parent-Plant Penetration Dossier (Verify-First)',
+    faqs: [
+      {
+        q: 'Is working with a Structure B export subsidiary safe?',
+        a: 'Yes, provided you confirm common ownership with the real manufacturing plant, verify clean 3-year judicial records on both entities, and obtain a red-chopped production confirmation plus an AQL 2.5 pre-shipment inspection gate.',
+      },
+      {
+        q: 'How can I check a supplier’s 18-digit business license code right now?',
+        a: 'Use our free 18-Digit USCC Decoder (/tools/uscc-decoder) to verify the GB 32100-2015 checksum, corporate vs. sole-proprietorship status, and registered city cluster before requesting a full domestic SAMR dossier.',
+      },
+    ],
+  },
+  {
+    slug: 'verify-shenzhen-electronics-medical-oem-factory',
+    route: '/guides/verify-shenzhen-electronics-medical-oem-factory',
+    kind: 'how-to',
+    badge: 'Regulated OEM · Electronics & FDA',
+    seoTitle:
+      'How to Verify a Shenzhen Electronics, IoT or FDA Medical Device OEM Factory | SinoDossier',
+    headline:
+      'How to Verify a Shenzhen Electronics, IoT or FDA Medical Device OEM Factory Before Paying',
+    subheadline:
+      'Borrowed FDA 510(k), EU EUDAMED, and CE certificates are the #1 cause of customs seizures and Amazon suspensions on $50k+ regulated hardware orders. Here is the exact cross-check workflow.',
+    readTime: '7 min read',
+    updatedAt: 'Updated 2026',
+    tldr: 'For regulated categories (LED/RF beauty devices, medical gear, IoT electronics, solar inverters), an overseas openFDA or EUDAMED registration proves a factory exists—but it does NOT prove the Shenzhen company emailing you owns that certificate or has clean domestic Chinese finances. Always cross-check certificate holder name, China NMPA production permits, and domestic equity ownership before wiring.',
+    featuredToolIds: [],
+    sections: [
+      {
+        heading: '1. The “Borrowed Certificate” Trap in Shenzhen & Dongguan OEM Sourcing',
+        body: 'In regulated beauty-tech and consumer electronics, small trading offices in Shenzhen routinely forward genuine US FDA Establishment Registrations, EU EUDAMED SRNs, or UL/CE test reports obtained from an upstream Dongguan factory—without holding any equity link or formal OEM authorization.',
+        bullets: [
+          'If US FDA, EU Customs, or Amazon Compliance audits your commercial invoice and sees an entity mismatch against the registered manufacturer, your entire container can be detained or delisted.',
+          'Always compare the exact legal name on the FDA/EUDAMED/ANATEL filing against both your Proforma Invoice issuer and the Chinese domestic business license.',
+        ],
+      },
+      {
+        heading: '2. Start With Public Overseas Registries — Then Penetrate Mainland China',
+        body: 'SinoDossier maintains 550+ publicly registered Chinese exporters across US openFDA, EU EUDAMED, and Brazil ANVISA/ANATEL as a free starting point. However, overseas filings never disclose mainland capital, active court freezes, or China NMPA Class II manufacturing permits.',
+        bullets: [
+          'Step 1 (Free): Look up the claimed factory name in our Public Exporter Directory (/suppliers) to see whether it holds active single- or multi-region overseas filings.',
+          'Step 2 (Domestic SAMR & NMPA): Verify the Chinese legal entity’s manufacturing scope, paid-in capital, social-security headcount, and valid China NMPA medical/industrial permits.',
+          'Step 3 (3-Year Judicial Screen): Check China’s enforcement portal (ZXGKW) for frozen bank accounts or component-supplier lawsuits that cause sudden shipment defaults.',
+        ],
+      },
+      {
+        heading: '3. Inspect Our Real Redacted Medical / Beauty OEM High-Risk Sample',
+        body: 'We published a complete 2-page redacted sample (SD-MED-2026-SAMPLE-02) showing how a $86,000 LED/RF beauty device PO quoted by a 2-person Shenzhen entity was traced to an unaffiliated Dongguan FDA holder—saving the buyer from wiring $25,800 to a 7-month-old Hong Kong shell.',
+        bullets: [
+          'Download the 2-page Regulated Medical/Beauty OEM Sample PDF directly from our Directory or Verification page.',
+          'Pair your $299 verification dossier with 2 verified direct OEM alternatives in the same Pearl River Delta cluster.',
+        ],
+      },
+    ],
+    relatedBlueprintRoute: '/suppliers',
+    relatedBlueprintLabel: 'Search 550+ Regulated Chinese Exporters (US FDA · EU EUDAMED · BR)',
+    faqs: [
+      {
+        q: 'Does appearing in US openFDA or EU EUDAMED mean a Chinese factory is safe to pay?',
+        a: 'No. Overseas registration confirms regulatory filing history, not current mainland Chinese financial health, court enforcement status, or whether the sales entity emailing you actually controls that plant.',
+      },
+      {
+        q: 'Do you cover non-medical Shenzhen electronics, IoT, and solar inverter factories?',
+        a: 'Yes. Our public directory includes 160+ Brazil ANATEL certified Chinese electronics, IoT, and solar inverter manufacturers, and our $299 custom dossiers cover any traceable mainland Chinese legal entity in any category.',
+      },
+    ],
+  },
+  {
+    slug: 'china-checkup-importyeti-vs-sinodossier',
+    route: '/guides/china-checkup-importyeti-vs-sinodossier',
+    kind: 'best-of',
+    badge: 'Buyer Comparison · Due Diligence',
+    seoTitle:
+      'China Checkup vs. ImportYeti vs. SinoDossier (2026): Which Verification Fits Your Order?',
+    headline:
+      'China Checkup vs. ImportYeti vs. SinoDossier: Which Pre-Wire Verification Fits Your Order?',
+    subheadline:
+      'Comparing US customs bill-of-lading databases, standard Chinese registry translations, and full buyer-funded procurement decision dossiers with parent-plant penetration.',
+    readTime: '6 min read',
+    updatedAt: 'Updated 2026',
+    tldr: 'ImportYeti is ideal for discovering who supplies US brands via historical shipping manifests, but shows zero Chinese domestic ownership or lawsuits. Standard registry-translation services translate Chinese corporate fields into English, but rarely trace affiliated parent plants or give procurement action plans. SinoDossier is built specifically for $10k–$200k+ pre-wire decisions: combining domestic registry proof, Structure B parent-plant penetration, PI beneficiary checks, bilingual scripts, and 2–3 verified backup factories.',
+    featuredToolIds: [],
+    sections: [
+      {
+        heading: '1. What ImportYeti Does Well — And Where It Stops',
+        body: 'ImportYeti indexes public US customs bills of lading. It is outstanding for top-of-funnel supplier discovery and checking whether an exporter has shipped to US importers before.',
+        bullets: [
+          'Strength: Free/low-cost historical US sea-freight shipment visibility.',
+          'Blind spots: Cannot show Chinese domestic SAMR registration, paid-in capital, active court enforcement orders, shareholder links to a parent factory, or EU/air-freight shipments—and trading brokers routinely appear as the shipper of record.',
+        ],
+      },
+      {
+        heading: '2. Standard Registry Translation Reports (e.g. China Checkup / QCC API)',
+        body: 'Registry translation providers pull Chinese corporate registration fields and translate them into an English report. This solves basic existence checks for a single named company.',
+        bullets: [
+          'Strength: Confirms whether a single named Chinese company is officially registered and active.',
+          'Blind spots: Rarely traces Structure B parent factories behind a 3-person Ningbo/Shenzhen export arm, does not cross-check your Proforma Invoice Hong Kong beneficiary, and leaves buyers without bilingual verification scripts or backup factory alternatives.',
+        ],
+      },
+      {
+        heading: '3. Where SinoDossier Fits: Pre-Wire Procurement Decision Dossier',
+        body: 'SinoDossier is engineered for overseas DTC brands, Amazon FBA sellers, and SMB importers making a concrete wire decision ($10k–$200k+):',
+        bullets: [
+          'Verify-First Billing: Free 2–4 hr Chinese registry traceability check before you pay $299 (or $699 for a 3-supplier shortlist comparison pack).',
+          'Structure B Equity Penetration: Traces controlling shareholders to distinguish factory-owned export subsidiaries from unlinked brokers.',
+          'Pre-Wire PI & Beneficiary Alignment: Flags unrelated Hong Kong shell accounts and BEC bank-switch scams.',
+          'Actionable Decision Pack: Explicit Go / Conditional / Walk Away verdict, timestamped Chinese screenshots, copy-paste EN/CN outreach scripts, and 2–3 verified backup factories—backed by our 72-Hour Delivery or 100% Refund Guarantee.',
+        ],
+      },
+    ],
+    relatedBlueprintRoute: '/supplier-verification',
+    relatedBlueprintLabel: 'Compare $299 Single Dossier vs. $699 3-Supplier Shortlist Pack',
+    faqs: [
+      {
+        q: 'Should I use ImportYeti and SinoDossier together?',
+        a: 'Yes—many buyers use ImportYeti or our 550+ Public Exporter Directory to shortlist 3 candidate factories, then order our $699 3-Supplier Shortlist Comparison Pack to verify mainland ownership, court status, and PI bank alignment before wiring.',
+      },
+      {
+        q: 'What if I need to compare 3 competing quotes from Alibaba before choosing one factory?',
+        a: 'Our $699 3-Supplier Shortlist Pack vets all 3 candidates side-by-side (saving $198 vs. single dossiers) and delivers a head-to-head comparison matrix with a clear Go / Conditional / Walk Away ranking.',
+      },
+    ],
+  },
 ];

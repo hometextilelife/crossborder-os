@@ -25,6 +25,7 @@ import { ProBundlePage } from './pages/ProBundlePage';
 import { StackPage } from './pages/StackPage';
 import { AboutPage } from './pages/AboutPage';
 import { DisclosurePage } from './pages/DisclosurePage';
+import { RefundPolicyPage, PrivacyPolicyPage, TermsOfServicePage } from './pages/LegalPages';
 import { COMPARISONS } from './data/comparisons';
 import { GUIDES } from './data/guides';
 import { OPS_FINANCE_FAQS, RADAR_FAQS, UGC_MATRIX_FAQS } from './data/blueprints';
@@ -128,6 +129,30 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     description: GUIDES[8].subheadline,
     schemaType: 'FAQPage',
     faqs: GUIDES[8].faqs,
+  },
+  '/guides/verify-hong-kong-bank-account-china-proforma-invoice': {
+    title: GUIDES[9].seoTitle,
+    description: GUIDES[9].subheadline,
+    schemaType: 'FAQPage',
+    faqs: GUIDES[9].faqs,
+  },
+  '/guides/china-trading-company-vs-factory-how-to-tell': {
+    title: GUIDES[10].seoTitle,
+    description: GUIDES[10].subheadline,
+    schemaType: 'FAQPage',
+    faqs: GUIDES[10].faqs,
+  },
+  '/guides/verify-shenzhen-electronics-medical-oem-factory': {
+    title: GUIDES[11].seoTitle,
+    description: GUIDES[11].subheadline,
+    schemaType: 'FAQPage',
+    faqs: GUIDES[11].faqs,
+  },
+  '/guides/china-checkup-importyeti-vs-sinodossier': {
+    title: GUIDES[12].seoTitle,
+    description: GUIDES[12].subheadline,
+    schemaType: 'FAQPage',
+    faqs: GUIDES[12].faqs,
   },
   '/compare': {
     title: 'Cross-Border & AI Tool Head-to-Head Comparisons (2026) | SinoDossier',
@@ -257,6 +282,21 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     title: 'Independence, Compliance Disclosure & Privacy Policy | SinoDossier',
     description:
       'SinoDossier buyer-funded independence charter, commercial due-diligence scope boundaries, confidentiality policy, and FTC 16 CFR Part 255 disclosure.',
+  },
+  '/refund': {
+    title: 'Refund Policy & 72-Hour Delivery Guarantee | SinoDossier',
+    description:
+      'Verify-First $0 upfront check, 72-hour delivery or 100% full refund guarantee, and pro-rata substitution terms for SinoDossier verification packs.',
+  },
+  '/privacy': {
+    title: 'Privacy Policy, Buyer Confidentiality & 30-Day Auto-Deletion | SinoDossier',
+    description:
+      'Strict buyer non-disclosure, optional Mutual NDA, 30-day automatic document deletion, and local-first browser privacy at SinoDossier.',
+  },
+  '/terms': {
+    title: 'Terms of Service & Commercial Due-Diligence Scope | SinoDossier',
+    description:
+      'Commercial due-diligence scope boundaries, turnaround SLAs, Verify-First billing, and 48-hour supplier correction terms for SinoDossier.',
   },
 };
 
@@ -631,6 +671,9 @@ export function App({ initialPath }: AppProps = {}) {
           {currentRoute === '/stack' && <StackPage />}
           {currentRoute === '/about' && <AboutPage navigate={navigate} />}
           {currentRoute === '/disclosure' && <DisclosurePage />}
+          {currentRoute === '/refund' && <RefundPolicyPage navigate={navigate} />}
+          {currentRoute === '/privacy' && <PrivacyPolicyPage navigate={navigate} />}
+          {currentRoute === '/terms' && <TermsOfServicePage navigate={navigate} />}
 
           {currentRoute === null && (
             <div className="max-w-xl mx-auto px-4 py-24 text-center">

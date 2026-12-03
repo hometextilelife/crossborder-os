@@ -39,11 +39,22 @@ const SAMPLE_SEARCH_CHIPS = ['Huawei', 'Shenzhen', 'Ningbo', 'Solar', 'Medical']
 export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }) => {
   const [lookupQuery, setLookupQuery] = useState('');
 
-  const dueDiligenceGuides = GUIDES.filter((g) =>
+  const allDueDiligenceGuides = GUIDES.filter((g) =>
     [
       'verify-chinese-supplier-before-wiring-deposit',
       'alibaba-verified-supplier-limits-due-diligence',
       'five-china-supplier-red-flags-before-deposit',
+      'verify-hong-kong-bank-account-china-proforma-invoice',
+      'china-trading-company-vs-factory-how-to-tell',
+      'verify-shenzhen-electronics-medical-oem-factory',
+      'china-checkup-importyeti-vs-sinodossier',
+    ].includes(g.slug)
+  );
+  const featuredGuides = allDueDiligenceGuides.filter((g) =>
+    [
+      'verify-hong-kong-bank-account-china-proforma-invoice',
+      'china-trading-company-vs-factory-how-to-tell',
+      'verify-shenzhen-electronics-medical-oem-factory',
     ].includes(g.slug)
   );
 
@@ -586,15 +597,15 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
           </div>
         </section>
 
-        {/* SECTION 5: THREE-TIER SERVICE PRICING + CORPORATE BILLING / INVOICE STRIP */}
+        {/* SECTION 5: THREE-TIER SERVICE PRICING ($299 Single / $699 3-Pack / $249/yr Watch) */}
         <section>
           <div className="mb-6">
             <h2 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight">
-              Start With One Supplier Dossier. Add Lightweight Annual Watch Only After You Order.
+              Verify 1 Factory or Compare 3 Competing Quotes Side-by-Side
             </h2>
             <p className="text-sm text-muted-foreground mt-1">
-              No long-term lock-in, no hidden sourcing markups. Verify first, pay only when entity
-              traceability is confirmed.
+              Every dossier delivers an explicit <strong>Go / Conditional / Walk Away</strong>{' '}
+              verdict. Verify first—pay only when entity traceability is confirmed.
             </p>
           </div>
 
@@ -604,7 +615,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <span className="px-2 py-0.5 rounded-sm bg-accent border border-ring text-primary text-[11px] font-semibold">
-                    Step 1 · Pilot (Cap 5/wk)
+                    Most Popular · 1 Supplier
                   </span>
                   <span className="text-xs font-mono text-muted-foreground">48–72h</span>
                 </div>
@@ -627,7 +638,10 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
-                    <span>3-file Evidence Pack + 2–3 verified cluster backup factories</span>
+                    <span>
+                      Explicit <strong>Go / Conditional / Walk Away</strong> verdict + 2–3 backup
+                      plants
+                    </span>
                   </li>
                 </ul>
               </div>
@@ -639,17 +653,64 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                 }}
                 className="w-full h-10 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-opacity cursor-pointer btn-primary-peach"
               >
-                Request Free Traceability Check
+                Check Traceability Free ($299)
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Tier 2: Low-Friction Annual Core-Supplier Watch */}
-            <div className="dir-card p-6 flex flex-col justify-between">
+            {/* Tier 2: 3-Supplier Shortlist Comparison Pack ($699) */}
+            <div className="dir-card p-6 border-emerald-500/40 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <span className="px-2 py-0.5 rounded-sm bg-emerald-500/15 border border-emerald-500/35 text-trend-green text-[11px] font-semibold">
-                    Best for SMB Importers
+                    Save $198 · Compare 3 Quotes
+                  </span>
+                  <span className="text-xs font-mono text-muted-foreground">72–96h</span>
+                </div>
+                <h3 className="text-lg font-semibold text-foreground mb-1">
+                  3-Supplier Shortlist Pack
+                </h3>
+                <div className="flex items-baseline gap-2 mb-4">
+                  <span className="text-3xl font-bold font-mono text-foreground">$699</span>
+                  <span className="text-sm text-muted-foreground line-through font-mono">$897</span>
+                  <span className="text-xs text-muted-foreground">/ 3 factories</span>
+                </div>
+                <ul className="space-y-2 text-xs sm:text-[13px] text-secondary-foreground mb-6">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+                    <span>3 full Verification Dossiers (PDF + screenshots + EN/CN scripts)</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+                    <span>
+                      Head-to-head comparison matrix ranking your top factory choice
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+                    <span>Free replacement slot if any candidate is untraceable in China</span>
+                  </li>
+                </ul>
+              </div>
+
+              <button
+                onClick={() => {
+                  trackEvent('verification_cta_click', { placement: 'home-pricing-shortlist3' });
+                  navigate('/supplier-verification');
+                }}
+                className="w-full h-10 rounded-md border border-emerald-500/50 bg-emerald-500/10 hover:bg-emerald-500/20 text-foreground text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+              >
+                Compare 3 Suppliers ($699)
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Tier 3: Low-Friction Annual Core-Supplier Watch */}
+            <div className="dir-card p-6 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span className="px-2 py-0.5 rounded-sm bg-secondary border border-border text-secondary-foreground text-[11px] font-medium">
+                    Post-Order Retention
                   </span>
                   <span className="text-xs font-mono text-muted-foreground">1–3 Factories</span>
                 </div>
@@ -660,18 +721,18 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                   <span className="text-3xl font-bold font-mono text-foreground">$249</span>
                   <span className="text-xs text-muted-foreground">/ year (up to 3 suppliers)</span>
                 </div>
-                <ul className="space-y-2 text-xs sm:text-[13px] text-secondary-foreground mb-6">
+                <ul className="space-y-2 text-xs sm:text-[13px] text-secondary-foreground mb-4">
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
-                    <span>Ideal for brands onboarding 1–3 core Chinese factories per year</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                     <span>Alerts on legal-rep changes, equity pledges &amp; new enforcements</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
-                    <span>Quarterly health summary before you wire repeat seasonal POs</span>
+                    <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                    <span>Quarterly pre-reorder health summary before repeat seasonal POs</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                    <span>Enterprise 5–15 factory monitoring available ($199–$499/mo)</span>
                   </li>
                 </ul>
               </div>
@@ -684,70 +745,30 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
-
-            {/* Tier 3: Enterprise Portfolio Monitoring */}
-            <div className="dir-card p-6 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="px-2 py-0.5 rounded-sm bg-secondary border border-border text-secondary-foreground text-[11px] font-medium">
-                    Enterprise · Active Supply Base
-                  </span>
-                  <span className="text-xs font-mono text-muted-foreground">5–15 Factories</span>
-                </div>
-                <h3 className="text-lg font-semibold text-foreground mb-1">
-                  Enterprise Portfolio Monitor
-                </h3>
-                <div className="flex items-baseline gap-2 mb-4">
-                  <span className="text-3xl font-bold font-mono text-foreground">$199</span>
-                  <span className="text-xs text-muted-foreground">– $499 / month</span>
-                </div>
-                <ul className="space-y-2 text-xs sm:text-[13px] text-secondary-foreground mb-6">
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                    <span>Monthly portfolio digest + prompt alerts across 5–15 suppliers</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                    <span>Continuous watch for contract lawsuits, tax &amp; abnormal flags</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                    <span>Backup manufacturer refresh whenever a core factory shows distress</span>
-                  </li>
-                </ul>
-              </div>
-
-              <button
-                onClick={() => navigate('/supplier-verification')}
-                className="w-full h-10 rounded-md border border-border bg-background hover:bg-accent hover:border-ring text-foreground text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-              >
-                Request Enterprise Scope
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
           </div>
 
-          {/* Corporate Billing & Expense-Ready Commercial Invoice Bar */}
-          <div className="mt-4 rounded-lg border border-border bg-card/80 px-5 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs text-secondary-foreground">
+          {/* Corporate Billing + 72-Hour Refund Guarantee Strip */}
+          <div className="mt-4 rounded-lg border border-border bg-card/80 px-5 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs text-secondary-foreground">
             <div className="flex items-center gap-2">
               <CreditCard className="w-4 h-4 text-primary shrink-0" />
               <span>
-                <strong className="text-foreground">Corporate Billing Supported:</strong> Pay via
-                Corporate Credit Card, Apple Pay, Stripe Invoice, or PayPal only after traceability
-                is confirmed.
+                <strong className="text-foreground">Corporate Billing:</strong> Credit Card, Stripe
+                Invoice &amp; PayPal · Includes{' '}
+                <strong className="text-foreground">Expense-Ready Commercial Invoice</strong>.
               </span>
             </div>
-            <div className="flex items-center gap-2 shrink-0">
-              <Receipt className="w-4 h-4 text-trend-green shrink-0" />
-              <span>
-                Includes <strong className="text-foreground">Expense-Ready Commercial Invoice</strong>{' '}
-                (company name, PO/ref &amp; due-diligence line item).
-              </span>
-            </div>
+            <button
+              type="button"
+              onClick={() => navigate('/refund')}
+              className="inline-flex items-center gap-1.5 text-trend-green hover:underline font-medium shrink-0 cursor-pointer text-left"
+            >
+              <ShieldCheck className="w-4 h-4 shrink-0" />
+              <span>72-Hour Delivery or 100% Full Refund Guarantee →</span>
+            </button>
           </div>
         </section>
 
-        {/* SECTION 6: 3 CORE PRE-WIRE DUE-DILIGENCE GUIDES */}
+        {/* SECTION 6: PRE-WIRE DUE-DILIGENCE GUIDES (7 HIGH-INTENT PLAYBOOKS) */}
         <section>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
             <div>
@@ -761,15 +782,15 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
             </div>
             <button
               onClick={() => navigate('/guides')}
-              className="text-xs font-medium text-muted-foreground hover:text-primary inline-flex items-center gap-1 transition-colors cursor-pointer self-start sm:self-auto"
+              className="text-xs font-medium text-primary hover:underline inline-flex items-center gap-1 transition-colors cursor-pointer self-start sm:self-auto"
             >
-              All Due-Diligence Guides ({dueDiligenceGuides.length})
+              All Due-Diligence Guides ({allDueDiligenceGuides.length})
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {dueDiligenceGuides.map((g) => (
+            {featuredGuides.map((g) => (
               <button
                 key={g.slug}
                 onClick={() => navigate(g.route)}

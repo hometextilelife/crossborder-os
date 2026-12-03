@@ -83,16 +83,16 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
             </ul>
           </div>
 
-          {/* Col 2: Research & Trust */}
+          {/* Col 2: Research & Legal Trust */}
           <div>
-            <h4 className="text-foreground font-medium text-sm mb-3">Research &amp; Trust</h4>
+            <h4 className="text-foreground font-medium text-sm mb-3">Research &amp; Legal</h4>
             <ul className="space-y-2 text-sm">
               <li>
                 <button
                   onClick={() => navigate('/guides')}
                   className="hover:text-foreground transition-colors cursor-pointer text-left"
                 >
-                  Pre-Wire Due-Diligence Guides (3)
+                  Pre-Wire Guides (7)
                 </button>
               </li>
               <li>
@@ -105,19 +105,35 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
               </li>
               <li>
                 <button
-                  onClick={() => navigate('/disclosure')}
-                  className="hover:text-foreground transition-colors cursor-pointer text-left"
+                  onClick={() => navigate('/refund')}
+                  className="text-trend-green hover:underline font-medium transition-colors cursor-pointer text-left"
                 >
-                  Disclosure &amp; Privacy Policy
+                  100% Refund Guarantee
                 </button>
               </li>
               <li>
-                <a
-                  href={`mailto:${SITE_CONFIG.contactEmail}`}
-                  className="hover:text-foreground transition-colors text-left"
+                <button
+                  onClick={() => navigate('/privacy')}
+                  className="hover:text-foreground transition-colors cursor-pointer text-left"
                 >
-                  Research &amp; Correction Desk
-                </a>
+                  Privacy &amp; NDA Policy
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => navigate('/terms')}
+                  className="hover:text-foreground transition-colors cursor-pointer text-left"
+                >
+                  Terms of Service
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => navigate('/disclosure')}
+                  className="hover:text-foreground transition-colors cursor-pointer text-left"
+                >
+                  Independence Disclosure
+                </button>
               </li>
             </ul>
           </div>
