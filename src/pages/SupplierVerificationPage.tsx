@@ -9,6 +9,9 @@ import {
   Clock,
   Download,
   FileSearch,
+  FileText,
+  FolderArchive,
+  Languages,
   Lock,
   Mail,
   Scale,
@@ -111,7 +114,7 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
       {/* HERO SECTION */}
       <section className="relative overflow-hidden border-b border-border">
         <div className="absolute inset-0 hero-grid-bg pointer-events-none" />
-        <div className="relative max-w-[1088px] mx-auto px-4 sm:px-6 py-14 sm:py-18">
+        <div className="relative max-w-[1120px] mx-auto px-4 sm:px-6 py-14 sm:py-18">
           <div className="max-w-3xl">
             <div className="inline-flex flex-wrap items-center gap-2 px-2.5 py-1 rounded-sm bg-card border border-border text-secondary-foreground text-xs font-medium mb-5">
               <ShieldCheck className="w-3.5 h-3.5 text-trend-green" />
@@ -161,27 +164,34 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
               </button>
             </div>
 
-            {/* Trust Strip */}
-            <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl text-xs">
+            {/* Trust Strip (4 compact pillars incl. Manual QA Capacity Gate) */}
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
               <div className="p-3 rounded-md bg-card/80 border border-border flex items-start gap-2">
                 <Clock className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                 <div>
                   <div className="font-semibold text-foreground">48–72 Hour Delivery</div>
-                  <div className="text-muted-foreground">Human-verified with screenshots</div>
+                  <div className="text-muted-foreground">Human-verified screenshots</div>
                 </div>
               </div>
               <div className="p-3 rounded-md bg-card/80 border border-border flex items-start gap-2">
                 <Scale className="w-4 h-4 text-info shrink-0 mt-0.5" />
                 <div>
                   <div className="font-semibold text-foreground">Strict Fact / Inference Split</div>
-                  <div className="text-muted-foreground">Confidence scores, no reckless labels</div>
+                  <div className="text-muted-foreground">Confidence scores, zero guesswork</div>
                 </div>
               </div>
               <div className="p-3 rounded-md bg-card/80 border border-border flex items-start gap-2">
                 <Lock className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
                 <div>
                   <div className="font-semibold text-foreground">Verify-First Billing</div>
-                  <div className="text-muted-foreground">Pay only after we confirm traceability</div>
+                  <div className="text-muted-foreground">Pay only after traceability check</div>
+                </div>
+              </div>
+              <div className="p-3 rounded-md bg-card/80 border border-border flex items-start gap-2">
+                <ShieldCheck className="w-4 h-4 text-warning shrink-0 mt-0.5" />
+                <div>
+                  <div className="font-semibold text-foreground">Cap: 5 Dossiers / Week</div>
+                  <div className="text-muted-foreground">Manual QA protects accuracy</div>
                 </div>
               </div>
             </div>
@@ -190,7 +200,7 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
       </section>
 
       {/* MAIN CONTENT CONTAINER */}
-      <div className="max-w-[1088px] mx-auto px-4 sm:px-6 py-14 space-y-16">
+      <div className="max-w-[1120px] mx-auto px-4 sm:px-6 py-14 space-y-16">
         {/* SECTION 1: WE VERIFY VS WHAT THIS IS NOT */}
         <section>
           <div className="mb-6">
@@ -556,6 +566,167 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
           </div>
         </section>
 
+        {/* SECTION 2.5: 3-FILE EVIDENCE PACK + 4-WAY DECISION COMPARISON */}
+        <section className="space-y-10">
+          {/* 3-File Evidence Pack */}
+          <div>
+            <div className="mb-5">
+              <div className="text-xs font-medium text-primary uppercase tracking-wider mb-1">
+                Primary Evidence · Not Generic AI Fluff
+              </div>
+              <h2 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight">
+                What’s Inside Your 3-File Verification Evidence Pack
+              </h2>
+              <p className="text-sm text-muted-foreground mt-1">
+                Generic AI prompts cannot verify Chinese shareholder trees or capture official
+                registry proof. Every order delivers a structured 3-part dossier ready for action.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="dir-card p-5 space-y-2">
+                <div className="flex items-center justify-between">
+                  <div className="w-8 h-8 rounded-md bg-secondary border border-border flex items-center justify-center">
+                    <FileText className="w-4 h-4 text-primary" />
+                  </div>
+                  <span className="text-[10px] font-mono text-muted-foreground">01_Report.pdf</span>
+                </div>
+                <h3 className="text-sm font-semibold text-foreground">
+                  3-Layer Verification Dossier
+                </h3>
+                <p className="text-xs text-secondary-foreground leading-relaxed">
+                  Clean PDF &amp; Notion dossier strictly separating Verified Facts, Analytical
+                  Inference (with confidence ratings), Pre-Wire Checklist, and 2–3 backup plants.
+                </p>
+              </div>
+
+              <div className="dir-card p-5 space-y-2">
+                <div className="flex items-center justify-between">
+                  <div className="w-8 h-8 rounded-md bg-secondary border border-border flex items-center justify-center">
+                    <FolderArchive className="w-4 h-4 text-trend-green" />
+                  </div>
+                  <span className="text-[10px] font-mono text-muted-foreground">
+                    02_Screenshots/
+                  </span>
+                </div>
+                <h3 className="text-sm font-semibold text-foreground">
+                  Timestamped Official Proof
+                </h3>
+                <p className="text-xs text-secondary-foreground leading-relaxed">
+                  Original Chinese corporate registry captures, shareholder linkage graphs, and
+                  3-year judicial/enforcement search screenshots stamped with the exact query date.
+                </p>
+              </div>
+
+              <div className="dir-card p-5 space-y-2">
+                <div className="flex items-center justify-between">
+                  <div className="w-8 h-8 rounded-md bg-secondary border border-border flex items-center justify-center">
+                    <Languages className="w-4 h-4 text-info" />
+                  </div>
+                  <span className="text-[10px] font-mono text-muted-foreground">
+                    03_Bilingual.md
+                  </span>
+                </div>
+                <h3 className="text-sm font-semibold text-foreground">
+                  EN / CN Supplier Outreach Scripts
+                </h3>
+                <p className="text-xs text-secondary-foreground leading-relaxed">
+                  3 copy-paste bilingual email &amp; WeChat scripts to politely request a business
+                  license, a parent-plant confirmation chop, and a 10-minute uncut live video tour.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* 4-Way Decision Comparison Table */}
+          <div>
+            <div className="mb-4">
+              <h2 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight">
+                How We Compare Against DIY Checks, Agents &amp; On-Site Audits
+              </h2>
+              <p className="text-sm text-muted-foreground mt-1">
+                Use desk registry verification as your fast, conflict-free pre-deposit filter before
+                spending thousands on samples, travel, or physical audits.
+              </p>
+            </div>
+
+            <div className="dir-card overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className="bg-secondary/60 border-b border-border text-[11px] uppercase tracking-wider text-muted-foreground">
+                      <th className="py-3 px-4 font-medium">Criteria</th>
+                      <th className="py-3 px-4 font-medium">DIY English Search / Badges</th>
+                      <th className="py-3 px-4 font-medium">Traditional Sourcing Agent</th>
+                      <th className="py-3 px-4 font-medium">On-Site Physical Audit</th>
+                      <th className="py-3 px-4 font-semibold text-primary">
+                        CrossBorderOS Verification
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border">
+                    <tr>
+                      <td className="py-3 px-4 font-medium text-foreground">Typical Cost</td>
+                      <td className="py-3 px-4 text-secondary-foreground">$0 upfront</td>
+                      <td className="py-3 px-4 text-warning">Often hidden 5%–15% markup</td>
+                      <td className="py-3 px-4 text-secondary-foreground">$800 – $1,500+</td>
+                      <td className="py-3 px-4 font-semibold text-foreground">
+                        $299 pilot ($499 std)
+                      </td>
+                    </tr>
+                    <tr>
+                      <td className="py-3 px-4 font-medium text-foreground">Turnaround</td>
+                      <td className="py-3 px-4 text-secondary-foreground">Hours of guesswork</td>
+                      <td className="py-3 px-4 text-secondary-foreground">3–7 days</td>
+                      <td className="py-3 px-4 text-secondary-foreground">1–2 weeks scheduling</td>
+                      <td className="py-3 px-4 font-semibold text-trend-green">48–72 hours</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3 px-4 font-medium text-foreground">
+                        Chinese Registry &amp; Parent Plant
+                      </td>
+                      <td className="py-3 px-4 text-muted-foreground">Missed (language barrier)</td>
+                      <td className="py-3 px-4 text-secondary-foreground">Rarely documented</td>
+                      <td className="py-3 px-4 text-secondary-foreground">
+                        Checks physical site only
+                      </td>
+                      <td className="py-3 px-4 font-semibold text-foreground">
+                        Full shareholder &amp; scope proof
+                      </td>
+                    </tr>
+                    <tr>
+                      <td className="py-3 px-4 font-medium text-foreground">
+                        Conflict of Interest
+                      </td>
+                      <td className="py-3 px-4 text-secondary-foreground">None</td>
+                      <td className="py-3 px-4 text-warning">High (factory kickbacks)</td>
+                      <td className="py-3 px-4 text-secondary-foreground">Low</td>
+                      <td className="py-3 px-4 font-semibold text-trend-green">
+                        Zero (100% buyer-funded)
+                      </td>
+                    </tr>
+                    <tr>
+                      <td className="py-3 px-4 font-medium text-foreground">Best Used When</td>
+                      <td className="py-3 px-4 text-secondary-foreground">
+                        Initial product browsing
+                      </td>
+                      <td className="py-3 px-4 text-secondary-foreground">
+                        Full outsourced procurement
+                      </td>
+                      <td className="py-3 px-4 text-secondary-foreground">
+                        $100k+ custom tooling / PSI
+                      </td>
+                      <td className="py-3 px-4 font-semibold text-primary">
+                        Before wiring $10k–$200k deposit
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* SECTION 3: SIMPLE 2-TIER PRICING */}
         <section>
           <div className="mb-6">
@@ -574,7 +745,7 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <span className="px-2 py-0.5 rounded-sm bg-accent border border-ring text-primary text-[11px] font-semibold">
-                    V1 Pilot Offer · Limited Manual Slots
+                    V1 Pilot · Cap 5 Dossiers/Week
                   </span>
                   <span className="text-xs text-muted-foreground font-mono">48–72h turnaround</span>
                 </div>
@@ -602,6 +773,13 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
                     <span>Certificate &amp; Proforma Invoice bank-name consistency check</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+                    <span>
+                      3-file Evidence Pack: PDF report, timestamped screenshots &amp; EN/CN outreach
+                      scripts
+                    </span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
