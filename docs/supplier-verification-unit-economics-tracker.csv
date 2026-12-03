@@ -1,7 +1,14 @@
-Record_ID,Stage,Date,Client_Source,Supplier_Profile_Type,Product_Category,Quoted_Price_USD,Net_Revenue_USD,Data_API_Cost_USD,Intake_Hours,Registry_Check_Hours,Backup_Screening_Hours,Writing_QA_Hours,Followup_Hours,Total_Hours,Effective_Hourly_USD,Factual_Errors_Count,Refund_Or_Dispute,Monitoring_Interest,Referral_Generated,Key_Client_Feedback_And_Notes
-SAMPLE-01,Internal_Sample,2026-12-04,Internal,Export_Subsidiary_With_Linked_Plant,Drinkware,0,0,5,0.2,1.8,0.8,1.0,0.0,3.8,0,0,No,N/A,No,Example template row — replace with real 10-sample benchmark data
-SAMPLE-02,Internal_Sample,,Internal,Direct_Manufacturer,,,,,,0,0,0,0,0,0,0,0,No,N/A,No,
-SAMPLE-03,Internal_Sample,,Internal,Unlinked_Trading_Entity,,,,,,0,0,0,0,0,0,0,0,No,N/A,No,
-PILOT-01,Paid_Pilot,,CrossBorderOS_Organic,,,299,0,0,0,0,0,0,0,0,0,0,No,Pending,No,Log first real paid pilot here
-PILOT-02,Paid_Pilot,,Direct_Outreach,,,299,0,0,0,0,0,0,0,0,0,0,No,Pending,No,
-PILOT-03,Paid_Pilot,,Direct_Outreach,,,399,0,0,0,0,0,0,0,0,0,0,No,Pending,No,
+Record_ID,Stage,Date,Client_Source,Target_Entity_CN,Credit_Code,Supplier_Profile_Type,Product_Category,Quoted_Price_USD,Net_Revenue_USD,Data_API_Cost_USD,Intake_Hours,Registry_Check_Hours,Backup_Screening_Hours,Writing_QA_Hours,Followup_Hours,Total_Hours,Effective_Hourly_USD,Factual_Errors_Count,Refund_Or_Dispute,Monitoring_Interest,Referral_Generated,Key_Client_Feedback_And_Notes
+SAMPLE-01,Internal_Sample,2026-12-03,Internal_Benchmark,浙江嘉益保温科技股份有限公司,91330723762512117A,A_Direct_Manufacturer,Insulated_Drinkware,0,0,0,0,0,0,0,0,0,0,0,No,N/A,No,301004 OEM/ODM flagship; pending QCC/TYC timestamped screenshots
+SAMPLE-02,Internal_Sample,2026-12-03,Internal_Benchmark,浙江正特股份有限公司,91331082255225797Q,A_Direct_Manufacturer,Outdoor_Pergola_Shade,0,0,0,0,0,0,0,0,0,0,0,No,N/A,No,001238 explicit mfg + export scope; pending QCC/TYC screenshots
+SAMPLE-03,Internal_Sample,2026-12-03,Internal_Benchmark,广东新宝电器股份有限公司,91440000617653845D,A_Direct_Manufacturer_ChinaPlus1,Small_Kitchen_Appliances,0,0,0,0,0,0,0,0,0,0,0,No,N/A,No,002705 + Indonesia plants (China+1 benchmark); pending screenshots
+SAMPLE-04,Internal_Sample,2026-12-03,Internal_Benchmark,永艺家具股份有限公司,913300007284720788,A_Direct_Manufacturer_ChinaPlus1,Ergonomic_Office_Chairs,0,0,0,0,0,0,0,0,0,0,0,No,N/A,No,603600 name-change check + Vietnam/Romania plants; pending screenshots
+SAMPLE-05,Internal_Sample,2026-12-03,Internal_Benchmark,宁波家联科技股份有限公司,913302116913859571,A_Direct_Manufacturer_Licensed,Eco_Food_Packaging,0,0,0,0,0,0,0,0,0,0,0,No,N/A,No,Food-contact production license check case; pending screenshots
+SAMPLE-06,Internal_Sample,2026-12-03,Internal_Benchmark,宁波大叶园林设备股份有限公司,91330281784320546U,A_Direct_Manufacturer,Garden_Power_Tools,0,0,0,0,0,0,0,0,0,0,0,No,N/A,No,Explicit machinery mfg + export scope; pending UL/CE cert check
+SAMPLE-07,Internal_Sample,2026-12-03,Internal_Benchmark,杭州天元宠物用品股份有限公司,91330110749489434P,B_MultiEntity_Mfg_And_HK_Export,Pet_Supplies,0,0,0,0,0,0,0,0,0,0,0,No,N/A,No,301335 Huzhou plant + HK/US/KH/VN subsidiaries linkage case
+SAMPLE-08,Internal_Sample,2026-12-03,Internal_Benchmark,杭州哈尔斯实业有限公司,91330185056703397L,B_WhollyOwned_Export_Mfg_Sub,Drinkware,0,0,0,0,0,0,0,0,0,0,0,No,N/A,No,100% subsidiary of 002615 Haers; parent-subsidiary cert check case
+SAMPLE-09,Internal_Sample,2026-12-03,Internal_Benchmark,宁波凯越国际贸易有限公司,9133020675625430XP,C_Pure_Trading_Exporter,General_Merchandise,0,0,0,0,0,0,0,0,0,0,0,No,N/A,No,Large legitimate pure exporter (est 2003, 50M RMB, no mfg scope)
+SAMPLE-10,Internal_Sample,2026-12-03,Internal_Benchmark,宁波萌恒工贸有限公司,91330201717205214U,C_IndustryTrade_Name_Group_Entity,Garment_Accessories,0,0,0,0,0,0,0,0,0,0,0,No,N/A,No,Key insight: name includes 工贸 but entity scope is wholesale/mgmt; mfg in affiliates
+PILOT-01,Paid_Pilot,,CrossBorderOS_Organic,,,,,299,0,0,0,0,0,0,0,0,0,0,No,Pending,No,Log first real paid pilot here
+PILOT-02,Paid_Pilot,,Direct_Outreach,,,,,299,0,0,0,0,0,0,0,0,0,0,No,Pending,No,
+PILOT-03,Paid_Pilot,,Direct_Outreach,,,,,399,0,0,0,0,0,0,0,0,0,0,No,Pending,No,

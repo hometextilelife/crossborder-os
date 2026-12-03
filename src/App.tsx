@@ -38,9 +38,10 @@ export interface RouteMeta {
 
 export const ROUTE_META: Record<RoutePath, RouteMeta> = {
   '/': {
-    title: 'CrossBorderOS — AI Agent Skills, Notion Systems & Cross-Border Playbooks',
+    title:
+      'CrossBorderOS — Independent China Supplier Verification & Supply Chain Risk Monitoring',
     description:
-      'Free AI Agent blueprints, SKILL.md playbooks, Notion/ClickUp templates, and profit calculators built for Shopify, TikTok Shop, and Amazon global sellers.',
+      'Independent, 100% buyer-funded China supplier verification before you wire your deposit: official corporate registries, linked parent plants, 3-year judicial records & ongoing risk monitoring.',
     schemaType: 'WebSite',
   },
   '/blueprints/notion-ecom-radar-agent': {
@@ -257,7 +258,10 @@ export function getLocalizedMeta(route: RoutePath, locale: Locale): { title: str
   const suffix = ` | CrossBorderOS (${locale.toUpperCase()})`;
 
   if (route === '/') {
-    return { title: `CrossBorderOS — ${ui.home.pill}`, description: ui.home.heroSub };
+    return {
+      title: `CrossBorderOS — Independent China Supplier Verification${suffix}`,
+      description: base.description,
+    };
   }
   if (route.startsWith('/blueprints/')) {
     const slug = route.replace('/blueprints/', '') as keyof typeof BLUEPRINT_I18N;

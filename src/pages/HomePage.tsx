@@ -1,35 +1,27 @@
-import React, { useMemo, useState } from 'react';
+import React from 'react';
 import {
+  AlertTriangle,
   ArrowRight,
   ArrowUpRight,
-  BadgeCheck,
-  Bot,
+  BookOpen,
+  Building2,
   Calculator,
   CheckCircle2,
   ClipboardCheck,
   Clock,
-  Cpu,
-  Crown,
-  DollarSign,
-  ExternalLink,
+  Download,
   FileCode2,
-  Globe2,
-  Info,
+  FileSearch,
+  FileText,
+  FolderArchive,
+  GitBranch,
+  Languages,
+  Layers,
+  Lock,
   Scale,
-  Search,
-  ShieldAlert,
   ShieldCheck,
-  Sparkles,
-  Tag,
-  TrendingUp,
-  Wand2,
 } from 'lucide-react';
-import { BLUEPRINTS } from '../data/blueprints';
-import { COMPARISONS } from '../data/comparisons';
-import { AFFILIATE_LIST, type ToolCategory } from '../data/affiliates';
-import { NewsletterForm } from '../components/NewsletterForm';
-import { useI18n } from '../i18n/I18nContext';
-import { BLUEPRINT_I18N, COMPARISON_I18N } from '../i18n/content-i18n';
+import { GUIDES } from '../data/guides';
 import { trackEvent } from '../utils/analytics';
 import type { RoutePath } from '../components/Navbar';
 
@@ -37,139 +29,60 @@ interface HomePageProps {
   navigate: (path: RoutePath) => void;
 }
 
-const TOOL_ICON_STYLES: Record<string, { bg: string; fg: string; abbr: string }> = {
-  notion: { bg: '#262626', fg: '#ffffff', abbr: 'N' },
-  clickup: { bg: '#5b21b6', fg: '#ffffff', abbr: 'CU' },
-  monday: { bg: '#be123c', fg: '#ffffff', abbr: 'M' },
-  beehiiv: { bg: '#b45309', fg: '#ffffff', abbr: 'bh' },
-  make: { bg: '#6d28d9', fg: '#ffffff', abbr: 'Mk' },
-  n8n: { bg: '#c2410c', fg: '#ffffff', abbr: 'n8' },
-  gumloop: { bg: '#047857', fg: '#ffffff', abbr: 'GL' },
-  lindy: { bg: '#1d4ed8', fg: '#ffffff', abbr: 'Li' },
-  apify: { bg: '#0f766e', fg: '#ffffff', abbr: 'Ap' },
-  firecrawl: { bg: '#ea580c', fg: '#ffffff', abbr: 'FC' },
-  hostinger: { bg: '#4f46e5', fg: '#ffffff', abbr: 'H' },
-  elevenlabs: { bg: '#262626', fg: '#ffffff', abbr: 'XI' },
-  heygen: { bg: '#7c3aed', fg: '#ffffff', abbr: 'HG' },
-  pipiads: { bg: '#db2777', fg: '#ffffff', abbr: 'PP' },
-  shopify: { bg: '#15803d', fg: '#ffffff', abbr: 'Sh' },
-  adspower: { bg: '#2563eb', fg: '#ffffff', abbr: 'AP' },
-  multilogin: { bg: '#0e7490', fg: '#ffffff', abbr: 'ML' },
-  wise: { bg: '#166534', fg: '#9fe870', abbr: 'W' },
-  payoneer: { bg: '#ea580c', fg: '#ffffff', abbr: 'Py' },
-  helium10: { bg: '#0284c7', fg: '#ffffff', abbr: 'H10' },
-  junglescout: { bg: '#d97706', fg: '#ffffff', abbr: 'JS' },
-  kalodata: { bg: '#4338ca', fg: '#ffffff', abbr: 'KD' },
-  klaviyo: { bg: '#1e293b', fg: '#ffffff', abbr: 'Kl' },
-};
-
 export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
-  const { locale, t } = useI18n();
-  const [searchQuery, setSearchQuery] = useState('');
-  const [activeCategory, setActiveCategory] = useState<'all' | ToolCategory>('all');
-
-  const filteredTools = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    return AFFILIATE_LIST.filter((tool) => {
-      const catOk = activeCategory === 'all' || tool.category === activeCategory;
-      if (!catOk) return false;
-      if (!q) return true;
-      return (
-        tool.name.toLowerCase().includes(q) ||
-        tool.tagline.toLowerCase().includes(q) ||
-        tool.categoryLabel.toLowerCase().includes(q) ||
-        tool.recommendedFor.some((tag) => tag.toLowerCase().includes(q))
-      );
-    });
-  }, [searchQuery, activeCategory]);
-
-  const blueprintIcons = [
-    <Sparkles key="b1" className="w-4 h-4 text-primary" />,
-    <Globe2 key="b2" className="w-4 h-4 text-info" />,
-    <ShieldAlert key="b3" className="w-4 h-4 text-warning" />,
-  ];
-
-  const freeQuickTools: {
-    title: string;
-    desc: string;
-    route: RoutePath;
-    icon: React.ReactNode;
-    tag: string;
-  }[] = [
-    {
-      title: 'Pre-Wire Supplier Check',
-      desc: '8 checks before wiring a China deposit',
-      route: '/tools/supplier-risk-check',
-      icon: <ClipboardCheck className="w-4 h-4 text-trend-green" />,
-      tag: '60s Free',
-    },
-    {
-      title: 'ROAS & FX Calculators',
-      desc: 'Spot 3% bank FX fees & n8n vs Make costs',
-      route: '/tools/calculators',
-      icon: <Calculator className="w-4 h-4 text-primary" />,
-      tag: 'Margin',
-    },
-    {
-      title: 'SKILL.md Builder',
-      desc: 'Generate ecommerce AI agent prompts',
-      route: '/tools/skill-generator',
-      icon: <Wand2 className="w-4 h-4 text-info" />,
-      tag: 'AI Spec',
-    },
-    {
-      title: '30s Tech Stack Quiz',
-      desc: 'Match your store size to a 3-layer stack',
-      route: '/tools/stack-quiz',
-      icon: <Sparkles className="w-4 h-4 text-warning" />,
-      tag: 'Matcher',
-    },
-  ];
-
-  const visibleTools = filteredTools.slice(0, searchQuery || activeCategory !== 'all' ? 12 : 8);
+  const dueDiligenceGuides = GUIDES.filter((g) =>
+    [
+      'verify-chinese-supplier-before-wiring-deposit',
+      'alibaba-verified-supplier-limits-due-diligence',
+      'five-china-supplier-red-flags-before-deposit',
+    ].includes(g.slug)
+  );
 
   return (
     <div className="bg-background text-foreground">
-      {/* Subtle Top Announcement Strip */}
+      {/* Subtle Top Pilot Status Strip */}
       <div className="border-b border-border bg-card/60">
         <div className="max-w-[1120px] mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-secondary-foreground">
           <span className="inline-flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-success shrink-0" />
             <span>
-              <strong className="text-foreground font-medium">Pilot Open:</strong> Independent China
-              Supplier Verification ($299) &amp; free 60s Pre-Wire Risk Check.
+              <strong className="text-foreground font-medium">Pilot Cohort Open:</strong> Manual QA
+              cap of 5 China supplier dossiers/week · Verify-first billing.
             </span>
           </span>
           <button
             onClick={() => navigate('/supplier-verification')}
             className="h-6 px-2 rounded-sm border border-border bg-background hover:border-ring text-foreground text-[11px] font-medium inline-flex items-center gap-1 transition-colors cursor-pointer"
           >
-            Inspect Sample
+            Inspect Redacted Sample
             <ArrowUpRight className="w-3 h-3" />
           </button>
         </div>
       </div>
 
-      {/* Focused Editorial Hero over Subtle Square Grid Backdrop */}
+      {/* Focused Due-Diligence Editorial Hero */}
       <section className="relative overflow-hidden border-b border-border">
         <div className="absolute inset-0 hero-grid-bg pointer-events-none" />
-        <div className="relative max-w-[1120px] mx-auto px-4 sm:px-6 pt-14 pb-12 sm:pt-20 sm:pb-16 text-center">
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-sm bg-card border border-border text-secondary-foreground text-xs font-medium mb-6">
-            <Bot className="w-3.5 h-3.5 text-primary" />
-            <span>{t.home.pill}</span>
+        <div className="relative max-w-[1120px] mx-auto px-4 sm:px-6 pt-14 pb-14 sm:pt-20 sm:pb-18 text-center">
+          <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3 py-1 rounded-sm bg-card border border-border text-secondary-foreground text-xs font-medium mb-6">
+            <ShieldCheck className="w-3.5 h-3.5 text-trend-green" />
+            <span>Independent China Supplier Due Diligence</span>
+            <span className="text-muted-foreground">·</span>
+            <span className="text-primary">100% Buyer-Funded · Zero Factory Commissions</span>
           </div>
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-foreground tracking-[-0.025em] leading-[1.08] max-w-3xl mx-auto">
-            {t.home.h1Start}
-            <span className="text-primary">{t.home.h1Highlight}</span>
-            {t.home.h1End}
+            Verify Your Chinese Supplier{' '}
+            <span className="text-primary">Before You Wire Your Deposit.</span>
           </h1>
 
           <p className="mt-5 text-base md:text-lg text-secondary-foreground leading-relaxed max-w-2xl mx-auto font-normal">
-            {t.home.heroSub}
+            CrossBorderOS helps overseas DTC brands, Amazon FBA sellers, and SMB importers
+            independently verify official Chinese corporate registries, linked parent plants, and
+            3-year judicial records—then monitor ongoing supplier risk after you order.
           </p>
 
-          {/* Focused 2-Button Primary CTA Hierarchy (Zero Clutter) */}
+          {/* Focused 2-CTA Hierarchy */}
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <button
               onClick={() => {
@@ -179,460 +92,415 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
               className="h-10 px-5 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-sm font-medium inline-flex items-center gap-2 transition-opacity cursor-pointer btn-primary-peach"
             >
               <ShieldCheck className="w-4 h-4" />
-              Verify a China Supplier ($299 Pilot)
+              Request Pilot Verification ($299)
             </button>
             <button
-              onClick={() => navigate('/blueprints/notion-ecom-radar-agent')}
+              onClick={() => navigate('/tools/supplier-risk-check')}
               className="h-10 px-5 rounded-md border border-border bg-card hover:bg-accent hover:border-ring text-foreground text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer"
             >
-              <FileCode2 className="w-4 h-4 text-primary" />
-              {t.home.ctaPrimary}
+              <ClipboardCheck className="w-4 h-4 text-trend-green" />
+              Run Free 60s Risk Check
             </button>
           </div>
 
-          {/* Structured 4-Column Free Interactive Tools Strip (Replaces cluttered pills & overlapping floating toast) */}
-          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-left">
-            {freeQuickTools.map((item) => (
-              <button
-                key={item.route}
-                onClick={() => navigate(item.route)}
-                className="dir-card p-3.5 flex flex-col justify-between cursor-pointer group"
-              >
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <div className="w-7 h-7 rounded-md bg-secondary border border-border flex items-center justify-center shrink-0">
-                    {item.icon}
-                  </div>
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground group-hover:text-primary transition-colors">
-                    {item.tag} ↗
-                  </span>
-                </div>
-                <div>
-                  <div className="text-xs font-semibold text-foreground group-hover:text-primary transition-colors">
-                    {item.title}
-                  </div>
-                  <div className="text-[11px] text-muted-foreground mt-0.5 leading-snug">
-                    {item.desc}
-                  </div>
-                </div>
-              </button>
-            ))}
+          <div className="mt-4">
+            <a
+              href="/downloads/sample-supplier-verification-report-redacted.md"
+              download
+              data-placement="home-hero-sample-download"
+              className="text-xs text-muted-foreground hover:text-primary inline-flex items-center gap-1.5 transition-colors"
+            >
+              <Download className="w-3.5 h-3.5" />
+              Or download a complete redacted sample dossier (.md)
+            </a>
           </div>
 
-          {/* Bordered Ecosystem Logo Strip */}
-          <div className="mt-10 max-w-3xl mx-auto">
-            <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground mb-3">
-              Compatible with lean global ecommerce &amp; AI agent stacks
-            </p>
-            <div className="grid grid-cols-2 sm:grid-cols-5 border border-border rounded-lg overflow-hidden bg-card/60 divide-y sm:divide-y-0 sm:divide-x divide-border">
-              {['Notion', 'Make.com', 'n8n', 'Shopify', 'Wise'].map((brand) => (
-                <div
-                  key={brand}
-                  className="py-2.5 px-4 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors flex items-center justify-center"
-                >
-                  {brand}
+          {/* 4-Pillar Trust Bar */}
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-left">
+            <div className="dir-card p-3.5 flex items-start gap-2.5">
+              <Clock className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+              <div>
+                <div className="text-xs font-semibold text-foreground">48–72 Hour Delivery</div>
+                <div className="text-[11px] text-muted-foreground mt-0.5">
+                  Human-checked with timestamped registry proof
                 </div>
-              ))}
+              </div>
+            </div>
+            <div className="dir-card p-3.5 flex items-start gap-2.5">
+              <Scale className="w-4 h-4 text-info shrink-0 mt-0.5" />
+              <div>
+                <div className="text-xs font-semibold text-foreground">
+                  Strict Fact / Inference Split
+                </div>
+                <div className="text-[11px] text-muted-foreground mt-0.5">
+                  Confidence levels &amp; right-of-correction channel
+                </div>
+              </div>
+            </div>
+            <div className="dir-card p-3.5 flex items-start gap-2.5">
+              <Lock className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+              <div>
+                <div className="text-xs font-semibold text-foreground">Verify-First Billing</div>
+                <div className="text-[11px] text-muted-foreground mt-0.5">
+                  Pay only after we confirm registry traceability
+                </div>
+              </div>
+            </div>
+            <div className="dir-card p-3.5 flex items-start gap-2.5">
+              <ShieldCheck className="w-4 h-4 text-warning shrink-0 mt-0.5" />
+              <div>
+                <div className="text-xs font-semibold text-foreground">Cap: 5 Dossiers / Week</div>
+                <div className="text-[11px] text-muted-foreground mt-0.5">
+                  Strict manual QA prevents rushed misjudgments
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Main Content Container (Unified max-w-[1120px] matching Navbar & Footer) */}
+      {/* Main Content Container */}
       <div className="max-w-[1120px] mx-auto px-4 sm:px-6 py-14 space-y-16">
-        {/* SECTION 1: Independent Supplier Verification Spotlight Card */}
-        <section className="dir-card p-6 sm:p-8 border-ring">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            <div className="lg:col-span-8 space-y-3">
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-primary">
-                <ShieldCheck className="w-3.5 h-3.5" />
-                CrossBorderOS Verification · 100% Buyer-Funded Due Diligence
+        {/* SECTION 1: 3 REAL CHINESE ENTITY PATTERNS BUYERS MISS */}
+        <section>
+          <div className="mb-6 max-w-2xl">
+            <div className="text-xs font-medium text-primary uppercase tracking-wider mb-1">
+              Why Marketplace Badges Aren’t Enough
+            </div>
+            <h2 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight">
+              Three Real Supplier Structures Behind Identical English Profiles
+            </h2>
+            <p className="text-sm text-muted-foreground mt-1">
+              English trade names and paid marketplace badges hide critical differences in factory
+              ownership, asset backing, and contract recourse.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="dir-card p-5 space-y-2.5">
+              <div className="flex items-center justify-between">
+                <div className="w-8 h-8 rounded-md bg-secondary border border-border flex items-center justify-center">
+                  <Building2 className="w-4 h-4 text-trend-green" />
+                </div>
+                <span className="text-[10px] font-mono uppercase tracking-wider text-trend-green">
+                  Structure A
+                </span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight">
-                Wiring a Deposit to a New Chinese Supplier? Verify Corporate &amp; Factory Linkage
-                First.
-              </h2>
-              <p className="text-sm text-secondary-foreground leading-relaxed max-w-2xl">
-                Before committing $10,000+ to an unvisited factory, get an independent dossier built
-                from Chinese official registries—separating verified facts from analytical
-                inferences with zero factory commissions.
+              <h3 className="text-sm font-semibold text-foreground">Direct Operating Factory</h3>
+              <p className="text-xs text-secondary-foreground leading-relaxed">
+                Registered inside an industrial park with explicit manufacturing/processing scope,
+                production permits, disclosed staff scale, and matching onshore corporate bank
+                account.
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 text-xs text-foreground">
-                <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0" />
-                  <span>Linked parent plant check</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0" />
-                  <span>3-year court &amp; credit flags</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0" />
-                  <span>48–72h · Verify-first billing</span>
-                </div>
-              </div>
             </div>
 
-            <div className="lg:col-span-4 rounded-lg bg-background border border-border p-4 space-y-3">
-              <div className="flex items-baseline justify-between">
-                <span className="text-xs font-medium text-muted-foreground">Pilot Dossier</span>
-                <div className="flex items-baseline gap-1.5">
-                  <span className="text-2xl font-bold font-mono text-foreground">$299</span>
-                  <span className="text-xs text-muted-foreground line-through font-mono">$499</span>
+            <div className="dir-card p-5 space-y-2.5">
+              <div className="flex items-center justify-between">
+                <div className="w-8 h-8 rounded-md bg-secondary border border-border flex items-center justify-center">
+                  <GitBranch className="w-4 h-4 text-primary" />
                 </div>
+                <span className="text-[10px] font-mono uppercase tracking-wider text-primary">
+                  Structure B · Most Misread
+                </span>
               </div>
-              <button
-                onClick={() => {
-                  trackEvent('verification_cta_click', { placement: 'homepage-spotlight' });
-                  navigate('/supplier-verification');
-                }}
-                className="w-full h-9 px-4 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-opacity cursor-pointer btn-primary-peach"
-              >
-                Inspect Redacted Sample
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-              <button
-                onClick={() => navigate('/tools/supplier-risk-check')}
-                className="w-full h-9 px-4 rounded-md border border-border bg-card hover:border-ring text-foreground text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-              >
-                <ClipboardCheck className="w-3.5 h-3.5 text-trend-green" />
-                Run Free 60s Risk Check
-              </button>
+              <h3 className="text-sm font-semibold text-foreground">
+                Export Subsidiary + Linked Plant
+              </h3>
+              <p className="text-xs text-secondary-foreground leading-relaxed">
+                A 3–5 person export office invoices overseas buyers while common controlling
+                shareholders own the real manufacturing plant. Naive checks mislabel this as a fake
+                factory; shareholder linkage proves the truth.
+              </p>
+            </div>
+
+            <div className="dir-card p-5 space-y-2.5">
+              <div className="flex items-center justify-between">
+                <div className="w-8 h-8 rounded-md bg-secondary border border-border flex items-center justify-center">
+                  <AlertTriangle className="w-4 h-4 text-warning" />
+                </div>
+                <span className="text-[10px] font-mono uppercase tracking-wider text-warning">
+                  Structure C · Caution
+                </span>
+              </div>
+              <h3 className="text-sm font-semibold text-foreground">
+                Unlinked Trading Intermediary
+              </h3>
+              <p className="text-xs text-secondary-foreground leading-relaxed">
+                Office-suite registration, zero manufacturing scope, low/zero paid-in capital, and
+                no equity link to any plant—even when the name includes “Industry &amp; Trade”.
+                Requires extra contract &amp; bank safeguards.
+              </p>
             </div>
           </div>
         </section>
 
-        {/* SECTION 2: 3-Column Flagship AI Blueprint Directory Cards */}
+        {/* SECTION 2: 3-FILE EVIDENCE PACK */}
         <section>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
             <div>
-              <h2 className="text-lg sm:text-xl font-semibold text-foreground tracking-tight">
-                {t.home.bpSectionTitle}
+              <div className="text-xs font-medium text-primary uppercase tracking-wider mb-1">
+                Primary Evidence · Built to Beat AI Guesswork
+              </div>
+              <h2 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight">
+                Every Verification Delivers a 3-File Evidence Pack
               </h2>
-              <p className="text-sm text-muted-foreground mt-0.5">{t.home.bpSectionDesc}</p>
             </div>
             <button
-              onClick={() => navigate('/tools/skill-generator')}
-              className="text-xs font-medium text-muted-foreground hover:text-primary inline-flex items-center gap-1 transition-colors cursor-pointer self-start sm:self-auto"
+              onClick={() => navigate('/supplier-verification')}
+              className="text-xs font-medium text-primary hover:underline inline-flex items-center gap-1 cursor-pointer self-start sm:self-auto"
             >
-              {t.home.buildSkill}
+              <FileSearch className="w-3.5 h-3.5" />
+              Inspect interactive sample online
               <ArrowUpRight className="w-3.5 h-3.5" />
             </button>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {BLUEPRINTS.map((bp, idx) => {
-              const locBp = BLUEPRINT_I18N[bp.slug as keyof typeof BLUEPRINT_I18N]?.[locale];
-              return (
-                <div
-                  key={bp.slug}
-                  onClick={() => navigate(bp.route)}
-                  className="dir-card p-5 flex flex-col justify-between cursor-pointer group"
-                >
-                  <div>
-                    <div className="flex items-start justify-between gap-2 mb-3">
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <div className="w-8 h-8 rounded-md bg-secondary border border-border flex items-center justify-center shrink-0">
-                          {blueprintIcons[idx % 3]}
-                        </div>
-                        <div className="flex items-center gap-1.5 min-w-0">
-                          <h3 className="text-[15px] font-semibold text-foreground truncate group-hover:text-primary transition-colors">
-                            {locBp?.shortTitle ||
-                              (idx === 0
-                                ? 'Notion Product Radar'
-                                : idx === 1
-                                ? 'Global UGC Matrix'
-                                : 'Ops & FX Margin OS')}
-                          </h3>
-                          <BadgeCheck className="w-4 h-4 text-verified-gold shrink-0" />
-                        </div>
-                      </div>
-                      <span className="shrink-0 px-1.5 py-0.5 rounded-sm bg-border/60 text-secondary-foreground text-[11px] font-medium inline-flex items-center gap-1">
-                        <Cpu className="w-3 h-3" />
-                        AI
-                      </span>
-                    </div>
-
-                    <p className="text-[13px] text-secondary-foreground leading-relaxed line-clamp-2 mb-5">
-                      {locBp?.cardSummary || bp.subtitle}
-                    </p>
-                  </div>
-
-                  <div className="space-y-2 text-xs tabular-nums pt-1">
-                    <div className="flex items-center">
-                      <span className="text-muted-foreground inline-flex items-center gap-1.5">
-                        <Clock className="w-3.5 h-3.5 opacity-70" />
-                        {t.blueprintCommon.timeSaved}
-                      </span>
-                      <span className="meta-leader" />
-                      <span className="font-medium text-trend-green inline-flex items-center gap-1">
-                        <span className="text-[9px]">▲</span>
-                        {bp.timeSaved.replace(' saved', '')}
-                      </span>
-                    </div>
-                    <div className="flex items-center">
-                      <span className="text-muted-foreground inline-flex items-center gap-1.5">
-                        <DollarSign className="w-3.5 h-3.5 opacity-70" />
-                        {t.blueprintCommon.runningCost}
-                      </span>
-                      <span className="meta-leader" />
-                      <span className="font-medium text-foreground">{bp.estMonthlyCost}</span>
-                    </div>
-                    <div className="flex items-center">
-                      <span className="text-muted-foreground inline-flex items-center gap-1.5">
-                        <Info className="w-3.5 h-3.5 opacity-70" />
-                        Format
-                      </span>
-                      <span className="meta-leader" />
-                      <span className="font-medium text-foreground">n8n · Make · SKILL</span>
-                    </div>
-                  </div>
+            <div className="dir-card p-5 space-y-2.5">
+              <div className="flex items-center justify-between">
+                <div className="w-8 h-8 rounded-md bg-secondary border border-border flex items-center justify-center">
+                  <FileText className="w-4 h-4 text-primary" />
                 </div>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* SECTION 3: Search + Filters + 3-Column Tool Directory */}
-        <section>
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
-            <div>
-              <h2 className="text-lg sm:text-xl font-semibold text-foreground tracking-tight">
-                {t.home.stackTitle}
-              </h2>
-              <p className="text-sm text-muted-foreground mt-0.5">
-                {AFFILIATE_LIST.length} verified productivity, AI automation, and cross-border tools
-                with direct partner perks.
+                <span className="text-[10px] font-mono text-muted-foreground">01_Report.pdf</span>
+              </div>
+              <h3 className="text-sm font-semibold text-foreground">
+                3-Layer Verification Dossier
+              </h3>
+              <p className="text-xs text-secondary-foreground leading-relaxed">
+                Strictly separates Verified Facts, Analytical Inference (with confidence ratings),
+                Pre-Wire Checklist, and 2–3 publicly verifiable backup factories in the same
+                cluster.
               </p>
             </div>
-            <button
-              onClick={() => navigate('/stack')}
-              className="text-xs font-medium text-muted-foreground hover:text-primary inline-flex items-center gap-1 transition-colors cursor-pointer self-start sm:self-auto"
-            >
-              {t.home.viewAllTools} ({AFFILIATE_LIST.length})
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
 
-          {/* Search & Filter Bar */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 mb-5">
-            <div className="relative flex-1 max-w-md">
-              <Search className="w-3.5 h-3.5 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search tools (e.g. Make, Notion, Wise, AdsPower)..."
-                className="w-full h-9 pl-8 pr-3 rounded-md border border-border bg-card text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-ring"
-              />
+            <div className="dir-card p-5 space-y-2.5">
+              <div className="flex items-center justify-between">
+                <div className="w-8 h-8 rounded-md bg-secondary border border-border flex items-center justify-center">
+                  <FolderArchive className="w-4 h-4 text-trend-green" />
+                </div>
+                <span className="text-[10px] font-mono text-muted-foreground">
+                  02_Screenshots/
+                </span>
+              </div>
+              <h3 className="text-sm font-semibold text-foreground">Timestamped Official Proof</h3>
+              <p className="text-xs text-secondary-foreground leading-relaxed">
+                Original Chinese corporate registry captures, shareholder linkage graphs, and 3-year
+                judicial/enforcement search screenshots stamped with the exact query date.
+              </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-1.5">
-              {(
-                [
-                  { id: 'all', label: t.stack.allTools },
-                  { id: 'productivity', label: t.stack.catProd },
-                  { id: 'ai-automation', label: t.stack.catAi },
-                  { id: 'cross-border', label: t.stack.catCross },
-                ] as const
-              ).map((tab) => (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveCategory(tab.id)}
-                  className={`h-8 px-2.5 rounded-md text-xs font-medium border transition-colors cursor-pointer ${
-                    activeCategory === tab.id
-                      ? 'bg-accent border-ring text-foreground'
-                      : 'bg-background border-border text-muted-foreground hover:text-foreground hover:bg-card'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
+            <div className="dir-card p-5 space-y-2.5">
+              <div className="flex items-center justify-between">
+                <div className="w-8 h-8 rounded-md bg-secondary border border-border flex items-center justify-center">
+                  <Languages className="w-4 h-4 text-info" />
+                </div>
+                <span className="text-[10px] font-mono text-muted-foreground">03_Bilingual.md</span>
+              </div>
+              <h3 className="text-sm font-semibold text-foreground">
+                EN / CN Supplier Outreach Scripts
+              </h3>
+              <p className="text-xs text-secondary-foreground leading-relaxed">
+                3 copy-paste bilingual email &amp; WeChat scripts to request business licenses,
+                parent-plant confirmation chops, and a 10-minute uncut live factory video tour.
+              </p>
             </div>
-          </div>
-
-          {/* 3-Column Matte Directory Grid + Harmonized Pro Bundle Card */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {visibleTools.map((tool, index) => {
-              const iconStyle = TOOL_ICON_STYLES[tool.id] ?? {
-                bg: '#262626',
-                fg: '#e5e5e5',
-                abbr: tool.name.slice(0, 2).toUpperCase(),
-              };
-              const isAi = tool.category === 'ai-automation';
-
-              const cardNode = (
-                <a
-                  key={tool.id}
-                  href={tool.url}
-                  target="_blank"
-                  rel="noopener noreferrer sponsored"
-                  onClick={() =>
-                    trackEvent('affiliate_click', {
-                      tool_id: tool.id,
-                      placement: 'home-directory',
-                    })
-                  }
-                  className="dir-card p-5 flex flex-col justify-between group"
-                >
-                  <div>
-                    <div className="flex items-start justify-between gap-2 mb-3">
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <div
-                          className="w-8 h-8 rounded-md flex items-center justify-center text-xs font-bold shrink-0"
-                          style={{ backgroundColor: iconStyle.bg, color: iconStyle.fg }}
-                        >
-                          {iconStyle.abbr}
-                        </div>
-                        <div className="flex items-center gap-1.5 min-w-0">
-                          <h3 className="text-[16px] font-semibold text-foreground truncate group-hover:text-primary transition-colors">
-                            {tool.name}
-                          </h3>
-                          <BadgeCheck className="w-4 h-4 text-verified-gold shrink-0" />
-                        </div>
-                      </div>
-                      <span className="shrink-0 px-1.5 py-0.5 rounded-sm bg-border/60 text-secondary-foreground text-[11px] font-medium">
-                        {isAi ? 'AI' : tool.category === 'cross-border' ? 'Ecom' : 'Ops'}
-                      </span>
-                    </div>
-
-                    <p className="text-[13px] text-secondary-foreground leading-relaxed line-clamp-2 mb-5">
-                      {tool.tagline}
-                    </p>
-                  </div>
-
-                  <div className="space-y-2 text-xs tabular-nums">
-                    <div className="flex items-center">
-                      <span className="text-muted-foreground inline-flex items-center gap-1.5">
-                        <TrendingUp className="w-3.5 h-3.5 opacity-70" />
-                        Perk
-                      </span>
-                      <span className="meta-leader" />
-                      <span className="font-medium text-trend-green truncate max-w-[160px]">
-                        {tool.perkBadge}
-                      </span>
-                    </div>
-                    <div className="flex items-center">
-                      <span className="text-muted-foreground inline-flex items-center gap-1.5">
-                        <Tag className="w-3.5 h-3.5 opacity-70" />
-                        Category
-                      </span>
-                      <span className="meta-leader" />
-                      <span className="font-medium text-foreground inline-flex items-center gap-1">
-                        {tool.categoryLabel.split('&')[0].trim()}
-                        <ExternalLink className="w-3 h-3 opacity-60" />
-                      </span>
-                    </div>
-                  </div>
-                </a>
-              );
-
-              // Harmonized Featured Pro Bundle Card (Matte Peach palette, no jarring blue button)
-              if (index === 2 && !searchQuery && activeCategory === 'all') {
-                return (
-                  <React.Fragment key={`featured-slot-${tool.id}`}>
-                    <div className="dir-card p-5 border-ring flex flex-col justify-between relative">
-                      <span className="absolute top-3.5 right-4 text-[10px] font-mono uppercase tracking-wider text-primary">
-                        Pro Pack
-                      </span>
-                      <div>
-                        <div className="flex items-center gap-2.5 mb-3">
-                          <div className="w-8 h-8 rounded-md bg-secondary border border-ring text-primary flex items-center justify-center shrink-0">
-                            <Crown className="w-4 h-4" />
-                          </div>
-                          <h3 className="text-[16px] font-semibold text-foreground">
-                            CrossBorderOS Pro
-                          </h3>
-                        </div>
-                        <p className="text-[13px] text-secondary-foreground leading-relaxed mb-5">
-                          All 15+ production n8n &amp; Make workflows, 10 ecommerce SKILL.md packs,
-                          and full Notion + ClickUp OS in one $39 one-time download.
-                        </p>
-                      </div>
-                      <button
-                        onClick={() => navigate('/pro-bundle')}
-                        className="w-full h-9 rounded-md border border-ring bg-background hover:bg-accent hover:border-primary text-foreground text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-                      >
-                        Explore Pro Bundle ($39)
-                        <ArrowUpRight className="w-3.5 h-3.5 text-primary" />
-                      </button>
-                    </div>
-                    {cardNode}
-                  </React.Fragment>
-                );
-              }
-
-              return cardNode;
-            })}
           </div>
         </section>
 
-        {/* SECTION 4: Head-to-Head Comparisons Directory Grid */}
+        {/* SECTION 3: TWO-STAGE SERVICE PRICING */}
+        <section>
+          <div className="mb-6">
+            <h2 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight">
+              Start With One Supplier Verification. Add Monitoring Only After You Order.
+            </h2>
+            <p className="text-sm text-muted-foreground mt-1">
+              No long-term lock-in, no hidden sourcing markups. Verify first, pay only when entity
+              traceability is confirmed.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="dir-card p-6 border-ring flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span className="px-2 py-0.5 rounded-sm bg-accent border border-ring text-primary text-[11px] font-semibold">
+                    Step 1 · Pilot Cohort (Cap 5/wk)
+                  </span>
+                  <span className="text-xs font-mono text-muted-foreground">48–72h delivery</span>
+                </div>
+                <h3 className="text-lg font-semibold text-foreground mb-1">
+                  Single Supplier Verification Dossier
+                </h3>
+                <div className="flex items-baseline gap-2 mb-4">
+                  <span className="text-3xl font-bold font-mono text-foreground">$299</span>
+                  <span className="text-sm text-muted-foreground line-through font-mono">$499</span>
+                  <span className="text-xs text-muted-foreground">/ one-time per supplier</span>
+                </div>
+                <ul className="space-y-2 text-xs sm:text-sm text-secondary-foreground mb-6">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+                    <span>Official Chinese corporate, capital, scope &amp; parent-plant linkage</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+                    <span>3-year court, enforcement, abnormal-operations &amp; PI bank checks</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+                    <span>3-file Evidence Pack + 2–3 publicly verifiable backup factories</span>
+                  </li>
+                </ul>
+              </div>
+
+              <button
+                onClick={() => {
+                  trackEvent('verification_cta_click', { placement: 'home-pricing-pilot' });
+                  navigate('/supplier-verification');
+                }}
+                className="w-full h-10 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-opacity cursor-pointer btn-primary-peach"
+              >
+                Request Free Traceability Check
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="dir-card p-6 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span className="px-2 py-0.5 rounded-sm bg-secondary border border-border text-secondary-foreground text-[11px] font-medium">
+                    Step 2 · Post-Order Retention
+                  </span>
+                  <span className="text-xs font-mono text-muted-foreground">Cancel anytime</span>
+                </div>
+                <h3 className="text-lg font-semibold text-foreground mb-1">
+                  Ongoing Supply Chain Risk Monitoring
+                </h3>
+                <div className="flex items-baseline gap-2 mb-4">
+                  <span className="text-3xl font-bold font-mono text-foreground">$199</span>
+                  <span className="text-xs text-muted-foreground">
+                    – $499 / month (3 to 10 core suppliers)
+                  </span>
+                </div>
+                <ul className="space-y-2 text-xs sm:text-sm text-secondary-foreground mb-6">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                    <span>Monthly digest + prompt alerts on major legal-rep &amp; equity shifts</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                    <span>Continuous watch for new contract lawsuits, enforcements &amp; flags</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                    <span>Backup manufacturer refresh whenever a core factory shows distress</span>
+                  </li>
+                </ul>
+              </div>
+
+              <button
+                onClick={() => navigate('/supplier-verification')}
+                className="w-full h-10 rounded-md border border-border bg-background hover:bg-accent hover:border-ring text-foreground text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+              >
+                Learn How Monitoring Works
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 4: 3 CORE PRE-WIRE DUE-DILIGENCE GUIDES */}
         <section>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
             <div>
               <h2 className="text-lg sm:text-xl font-semibold text-foreground tracking-tight">
-                {t.home.compareTitle}
+                Pre-Wire China Sourcing Due-Diligence Guides
               </h2>
               <p className="text-sm text-muted-foreground mt-0.5">
-                Transparent unit-economics showdowns before you lock into a monthly SaaS plan.
+                Practical playbooks written for DTC founders and Amazon FBA buyers vetting new
+                factories.
               </p>
             </div>
             <button
-              onClick={() => navigate('/compare')}
+              onClick={() => navigate('/guides')}
               className="text-xs font-medium text-muted-foreground hover:text-primary inline-flex items-center gap-1 transition-colors cursor-pointer self-start sm:self-auto"
             >
-              {t.home.allComparisons}
+              All Guides ({GUIDES.length})
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {COMPARISONS.slice(0, 6).map((c) => {
-              const locCmp = COMPARISON_I18N[c.slug]?.[locale];
-              return (
-                <button
-                  key={c.slug}
-                  onClick={() => navigate(c.route)}
-                  className="dir-card p-4 text-left flex flex-col justify-between cursor-pointer group"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-2">
-                      <span className="px-1.5 py-0.5 rounded-sm bg-border/60 text-secondary-foreground text-[10px] font-medium">
-                        {c.badge}
-                      </span>
-                      <Scale className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary transition-colors" />
-                    </div>
-                    <h3 className="text-sm font-medium text-foreground leading-snug group-hover:text-primary transition-colors mb-3">
-                      {locCmp?.headline || c.headline}
-                    </h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {dueDiligenceGuides.map((g) => (
+              <button
+                key={g.slug}
+                onClick={() => navigate(g.route)}
+                className="dir-card p-5 text-left flex flex-col justify-between cursor-pointer group"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-2.5">
+                    <span className="px-2 py-0.5 rounded-sm bg-border/60 text-secondary-foreground text-[10px] font-medium">
+                      {g.badge}
+                    </span>
+                    <BookOpen className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary transition-colors" />
                   </div>
-                  <span className="text-xs text-muted-foreground group-hover:text-foreground inline-flex items-center gap-1">
-                    {t.home.readVerdict} <ArrowUpRight className="w-3 h-3" />
-                  </span>
-                </button>
-              );
-            })}
+                  <h3 className="text-sm font-semibold text-foreground leading-snug group-hover:text-primary transition-colors mb-2">
+                    {g.headline}
+                  </h3>
+                  <p className="text-xs text-secondary-foreground leading-relaxed line-clamp-3 mb-4">
+                    {g.subheadline}
+                  </p>
+                </div>
+                <span className="text-xs font-medium text-primary inline-flex items-center gap-1">
+                  Read Guide <ArrowUpRight className="w-3.5 h-3.5" />
+                </span>
+              </button>
+            ))}
           </div>
         </section>
 
-        {/* SECTION 5: Single Focused Newsletter Bar */}
-        <section id="newsletter-box" className="dir-card p-6 sm:p-8 text-center">
-          <div className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-primary mb-2">
-            {t.home.nlEyebrow}
+        {/* SECTION 5: LOW-KEY FREE SELLER RESOURCES BAR (Secondary Layer, Zero Narrative Conflict) */}
+        <section className="rounded-lg bg-card border border-border p-5 sm:p-6">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div className="text-xs font-semibold text-foreground mb-1">
+                Free Cross-Border Seller Resources
+              </div>
+              <p className="text-xs text-muted-foreground max-w-xl">
+                Alongside our independent verification service, we maintain free calculators,
+                workflow playbooks, and tool comparisons for global ecommerce operators.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                onClick={() => navigate('/tools/calculators')}
+                className="h-8 px-3 rounded-md border border-border bg-background hover:border-ring text-xs text-secondary-foreground hover:text-foreground inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <Calculator className="w-3.5 h-3.5 text-primary" />
+                ROAS &amp; FX Calc
+              </button>
+              <button
+                onClick={() => navigate('/blueprints/notion-ecom-radar-agent')}
+                className="h-8 px-3 rounded-md border border-border bg-background hover:border-ring text-xs text-secondary-foreground hover:text-foreground inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <FileCode2 className="w-3.5 h-3.5 text-info" />
+                AI Blueprints
+              </button>
+              <button
+                onClick={() => navigate('/compare')}
+                className="h-8 px-3 rounded-md border border-border bg-background hover:border-ring text-xs text-secondary-foreground hover:text-foreground inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <Scale className="w-3.5 h-3.5 text-trend-green" />
+                Comparisons
+              </button>
+              <button
+                onClick={() => navigate('/stack')}
+                className="h-8 px-3 rounded-md border border-border bg-background hover:border-ring text-xs text-secondary-foreground hover:text-foreground inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <Layers className="w-3.5 h-3.5 text-muted-foreground" />
+                Tech Stack
+              </button>
+            </div>
           </div>
-          <h2 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight mb-2">
-            {t.home.nlTitle}
-          </h2>
-          <p className="text-sm text-secondary-foreground max-w-xl mx-auto mb-6">
-            {t.home.nlDesc}
-          </p>
-          <NewsletterForm
-            source="homepage-footer"
-            placeholder={t.home.nlPlaceholder}
-            buttonText={t.home.nlButton}
-            successText={t.home.nlSuccess}
-          />
-          <p className="mt-3 text-[11px] text-muted-foreground">{t.home.nlNote}</p>
         </section>
       </div>
     </div>

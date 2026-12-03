@@ -5,7 +5,7 @@
 
 export const SITE_CONFIG = {
   name: 'CrossBorderOS',
-  tagline: 'AI Agent Skills, Notion Systems & Cross-Border Ecom Playbooks',
+  tagline: 'Independent China Supplier Verification & Ongoing Supply Chain Risk Monitoring',
   /** 上线后替换为你的正式域名（不带末尾斜杠） */
   siteUrl: import.meta.env.VITE_SITE_URL || 'https://crossborder-os.vercel.app',
   contactEmail: import.meta.env.VITE_CONTACT_EMAIL || 'hello@crossborder-os.vercel.app',
