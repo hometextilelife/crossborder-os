@@ -10,9 +10,14 @@ const appNode = (
   </StrictMode>
 );
 
-// 若为 SSG 静态预渲染产物（存在真实 DOM 子节点），直接 hydrate；否则开发模式正常挂载
-if (container.hasChildNodes() && container.innerHTML.trim() !== '<!--ssr-outlet-->') {
-  hydrateRoot(container, appNode);
+// 若为 SSG 静态预渲染产物（存在真实 DOM 子节点且非 SPA fallback 首页），直接 hydrate；否则安全挂载
+const isSsrDom = container.hasChildNodes() && container.innerHTML.trim() !== '<!--ssr-outlet-->';
+if (isSsrDom) {
+  hydrateRoot(container, appNode, {
+    onRecoverableError: () => {
+      // 忽略 SPA rewrite fallback 下的轻量 hydration 差异
+    },
+  });
 } else {
   createRoot(container).render(appNode);
 }

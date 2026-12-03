@@ -104,10 +104,8 @@ export function getSuppliersInCluster(clusterSlug: string): PublicSupplier[] {
   return PUBLIC_SUPPLIERS.filter((s) => s.industrial_cluster_slug === clusterSlug);
 }
 
-/** 预渲染优先级最高的 Top 80 实体（涵盖三洲/双洲认证、欧盟 EUDAMED 与光伏/消费电子代表厂） */
-export const TOP_PRERENDER_SUPPLIER_SLUGS: string[] = PUBLIC_SUPPLIERS.slice(0, 80).map(
-  (s) => s.slug
-);
+/** 全量预渲染所有已发布实体页，确保每个直达 URL 零 404 且完整输出静态 SEO HTML 与 JSON-LD */
+export const TOP_PRERENDER_SUPPLIER_SLUGS: string[] = PUBLIC_SUPPLIERS.map((s) => s.slug);
 
 export const VERTICAL_LABELS: Record<string, string> = {
   medical_beauty: 'Medical & Beauty',
