@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight, CheckCircle2, Clock, FileCheck2, Lock, Scale, ShieldCheck } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
 import { SITE_METRICS, SITE_PRICING } from '../config/metrics';
+import { CREEM_CONFIG } from '../config/checkout';
 import type { RoutePath } from '../components/Navbar';
 
 interface LegalPageProps {
@@ -27,11 +28,14 @@ export const RefundPolicyPage: React.FC<LegalPageProps> = ({ navigate }) => (
         Refund Policy &amp; 72-Hour Delivery Guarantee
       </h1>
       <p className="mt-3 text-sm sm:text-base text-secondary-foreground leading-relaxed">
-        Clear, no-fine-print refund rules protecting overseas buyers ordering SinoDossier 24-Hour
-        Certificate &amp; CNAS Lab Audits ({SITE_PRICING.certAuditLabel}), Full Factory Verification
-        Dossiers ({SITE_PRICING.fullDossierLabel}), 3-Supplier Shortlist Packs (
-        {SITE_PRICING.shortlistPackLabel}), and Ongoing Monitoring plans (
-        {SITE_PRICING.monitoringMonthlyLabel} or {SITE_PRICING.monitoringAnnualLabel}).
+        Clear, no-fine-print refund rules for SinoDossier digital compliance report packages —
+        Certificate &amp; CNAS Intelligence Packs ({SITE_PRICING.certAuditLabel}), Full Registry
+        Intelligence Packs ({SITE_PRICING.fullDossierLabel}), 3-Supplier Shortlist Report Bundles (
+        {SITE_PRICING.shortlistPackLabel}), and Compliance &amp; Cert Radar subscriptions (
+        {SITE_PRICING.monitoringMonthlyLabel} or {SITE_PRICING.monitoringAnnualLabel}). All payments
+        and refunds are processed by{' '}
+        <strong className="text-foreground">{CREEM_CONFIG.merchantOfRecordName}</strong> as
+        Merchant of Record.
       </p>
     </div>
 
@@ -39,33 +43,40 @@ export const RefundPolicyPage: React.FC<LegalPageProps> = ({ navigate }) => (
       <section>
         <h2 className="text-base font-semibold text-foreground mb-2 flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 text-trend-green" />
-          1. Verify-First Billing ($0 Upfront Until Traceability Confirmed)
+          1. 14-Day Refund Policy for Unconsumed Digital Report Credits &amp; Traceability Check
         </h2>
         <p>
-          You never pay blindly upfront. When you submit a Chinese supplier name, Alibaba/1688 URL,
-          or 18-digit USCC, our research desk first confirms within 2–4 business hours that a
-          traceable mainland legal entity exists in official Chinese registries. If we cannot locate
-          a traceable entity, we notify you and issue <strong className="text-foreground">$0</strong>{' '}
-          in charges.
+          Unused digital report credits purchased via checkout are eligible for a{' '}
+          <strong className="text-foreground">100% full refund within 14 calendar days</strong> of
+          purchase if report generation has not yet started. If you use our optional free pre-order
+          traceability check first and no matching Chinese registry record is retrievable, you pay{' '}
+          <strong className="text-foreground">$0</strong>.
         </p>
       </section>
 
       <section className="pt-5 border-t border-border">
         <h2 className="text-base font-semibold text-foreground mb-2 flex items-center gap-2">
           <Clock className="w-4 h-4 text-primary" />
-          2. 24-Hour / 72-Hour Delivery Guarantees — Or 100% Full Refund
+          2. 24-Hour / 72-Hour Digital Delivery Guarantee — Or 100% Full Refund
         </h2>
         <p>
-          For every <strong className="text-foreground">Certificate &amp; CNAS Lab Audit ({SITE_PRICING.certAuditLabel})</strong>,
-          delivery is guaranteed within <strong className="text-foreground">24 business hours</strong>{' '}
-          of payment confirmation (and 100% of the {SITE_PRICING.certAuditLabel} fee may be credited
-          toward a {SITE_PRICING.fullDossierLabel} Full Dossier on the same supplier within{' '}
+          For every{' '}
+          <strong className="text-foreground">
+            Certificate &amp; CNAS Intelligence Pack ({SITE_PRICING.certAuditLabel})
+          </strong>
+          , digital delivery is guaranteed within{' '}
+          <strong className="text-foreground">24 business hours</strong> of order confirmation (and
+          100% of the {SITE_PRICING.certAuditLabel} fee may be credited toward a{' '}
+          {SITE_PRICING.fullDossierLabel} Full Registry Intelligence Pack on the same entity within{' '}
           {SITE_PRICING.creditWindowDays} days). For every{' '}
-          <strong className="text-foreground">Full Factory Verification Dossier ({SITE_PRICING.fullDossierLabel})</strong>,
-          we deliver your complete 3-file Evidence Pack (PDF report, timestamped official screenshots,
-          and bilingual EN/CN scripts) within <strong className="text-foreground">48–72 hours</strong>
-          . If we miss the applicable delivery window after payment confirmation (excluding delays
-          caused by missing buyer documents requested at intake), you are entitled to a{' '}
+          <strong className="text-foreground">
+            Full Registry Intelligence Pack ({SITE_PRICING.fullDossierLabel})
+          </strong>
+          , we deliver your complete 3-file Digital Evidence Pack (PDF report, timestamped official
+          registry captures, and bilingual EN/CN verification templates) within{' '}
+          <strong className="text-foreground">48–72 hours</strong>. If we miss the applicable
+          delivery window after payment confirmation (excluding delays caused by missing entity IDs
+          requested at intake), you are entitled to a{' '}
           <strong className="text-foreground">100% full refund</strong> upon request.
         </p>
       </section>
@@ -85,14 +96,16 @@ export const RefundPolicyPage: React.FC<LegalPageProps> = ({ navigate }) => (
 
       <section className="pt-5 border-t border-border">
         <h2 className="text-base font-semibold text-foreground mb-2">
-          4. Ongoing Compliance &amp; Cert Radar Plans ({SITE_PRICING.monitoringMonthlyLabel} or{' '}
-          {SITE_PRICING.monitoringAnnualLabel})
+          4. Compliance &amp; Cert Radar Subscriptions ({SITE_PRICING.monitoringMonthlyLabel} or{' '}
+          {SITE_PRICING.monitoringAnnualLabel}) &amp; Support SLA
         </h2>
         <p>
-          Monthly monitoring plans ({SITE_PRICING.monitoringMonthlyLabel}) can be cancelled anytime
-          prior to the next billing cycle with zero cancellation penalties. Annual Compliance &amp;
-          Cert Radar plans ({SITE_PRICING.monitoringAnnualLabel}) are refundable in full within 14
-          days of purchase if no monitoring digest or alert has yet been delivered.
+          Monthly Radar subscriptions ({SITE_PRICING.monitoringMonthlyLabel}) can be cancelled
+          anytime prior to the next billing cycle via your customer billing portal or support email
+          with zero cancellation penalties. Annual Radar subscriptions (
+          {SITE_PRICING.monitoringAnnualLabel}) are refundable in full within{' '}
+          <strong className="text-foreground">14 days</strong> of purchase if no monitoring digest
+          or data export has yet been consumed.
         </p>
         <p className="mt-2">
           To request a refund or substitution, email{' '}
@@ -102,8 +115,11 @@ export const RefundPolicyPage: React.FC<LegalPageProps> = ({ navigate }) => (
           >
             {SITE_CONFIG.contactEmail}
           </a>{' '}
-          with your Reference ID (`SD-...`). Approved refunds are processed back to your original
-          payment method within 3–5 business days.
+          with your order receipt or Reference ID (`SD-...`). Our support desk responds within{' '}
+          <strong className="text-foreground">24–48 business hours</strong>. Approved refunds are
+          processed back to your original payment method via{' '}
+          <strong className="text-foreground">Creem (Merchant of Record)</strong> within 3–5
+          business days.
         </p>
       </section>
     </div>
@@ -191,14 +207,17 @@ export const PrivacyPolicyPage: React.FC<LegalPageProps> = ({ navigate }) => (
           4. Infrastructure Sub-Processors &amp; Data Handling
         </h2>
         <p>
-          To operate this website and securely route client inquiries, SinoDossier uses the
-          following infrastructure sub-processors: <strong className="text-foreground">Vercel Inc.</strong>{' '}
-          (web hosting, edge delivery, and privacy-friendly aggregate web analytics),{' '}
+          To operate this website, process global checkout securely, and deliver digital reports,
+          SinoDossier uses the following infrastructure sub-processors:{' '}
+          <strong className="text-foreground">Creem (creem.io)</strong> as our{' '}
+          <strong className="text-foreground">Merchant of Record (MoR)</strong> for payment
+          processing, global sales tax/VAT compliance, invoicing, and refund administration;{' '}
+          <strong className="text-foreground">Vercel Inc.</strong> (web hosting, edge delivery,
+          and privacy-friendly aggregate web analytics); and{' '}
           <strong className="text-foreground">Resend</strong> (transactional email delivery for
-          intake confirmations), and <strong className="text-foreground">Stripe / PayPal</strong>{' '}
-          (invoice payment processing when an order proceeds past free traceability confirmation).
-          Client-submitted PIs, certificates, and contracts are never shared with third-party data
-          brokers or used to train external AI models.
+          order confirmations and digital report links). Client-submitted PIs, certificates, and
+          contracts are never shared with third-party data brokers or used to train external AI
+          models.
         </p>
       </section>
 
@@ -257,36 +276,40 @@ export const TermsOfServicePage: React.FC<LegalPageProps> = ({ navigate }) => (
     <div className="dir-card p-6 sm:p-8 space-y-6 text-sm text-secondary-foreground leading-relaxed">
       <section>
         <h2 className="text-base font-semibold text-foreground mb-2">
-          1. Nature of Services (Commercial Research, Not Legal Advice or On-Site QC)
+          1. Nature of Digital Products (Standardized Intelligence Reports, Not Legal or Consulting Services)
         </h2>
         <p>
-          SinoDossier compiles independent commercial due-diligence dossiers from legally accessible
-          Chinese and overseas public registries plus client-supplied quotes. Our reports and
-          directory profiles provide decision-support intelligence and explicitly separate verified
-          facts from analytical inferences. They do <strong className="text-foreground">not</strong>{' '}
-          constitute legal representation, certified financial audits, lab compliance testing, or
-          physical on-site pre-shipment inspection (PSI/QC). Final purchasing and wire-transfer
-          decisions remain solely with the buyer.
+          SinoDossier provides standardized digital compliance intelligence products—including
+          downloadable registry verification report packages (PDF + timestamped evidence archives +
+          bilingual template bundles), public exporter index tools, and scheduled digital risk-alert
+          subscriptions compiled from legally accessible Chinese and overseas public registries. Our
+          digital reports explicitly separate verified public facts from analytical inferences. They
+          do <strong className="text-foreground">not</strong> constitute legal representation,
+          consulting or agency retainers, live advisory calls, certified financial audits, lab
+          testing, or physical on-site QC inspection. Final purchasing and wire-transfer decisions
+          remain solely with the buyer.
         </p>
       </section>
 
       <section className="pt-5 border-t border-border">
         <h2 className="text-base font-semibold text-foreground mb-2">
-          2. Billing, Turnaround &amp; Refunds
+          2. Merchant of Record Billing, Turnaround &amp; Refunds
         </h2>
         <p>
-          All verification engagements follow Verify-First billing: no payment is due until we
-          confirm official Chinese registry traceability. Commercial invoices/receipts are issued
-          for corporate bookkeeping upon payment via Stripe or PayPal. Standard turnaround is 24
-          business hours for Certificate Audits ({SITE_PRICING.certAuditLabel}), 48–72 hours for
-          Full Factory Dossiers ({SITE_PRICING.fullDossierLabel}), and 72–96 hours for 3-Supplier
-          Shortlist Packs ({SITE_PRICING.shortlistPackLabel}), covered by our{' '}
+          Checkout, global sales tax / VAT collection, and automated tax invoices are handled by{' '}
+          <strong className="text-foreground">Creem (creem.io)</strong> acting as our Merchant of
+          Record (MoR). Buyers may either purchase digital report packages / Radar subscriptions
+          directly via Creem Checkout or run an optional free 2–4h traceability pre-check first.
+          Standard digital delivery is 24 business hours for Certificate Intelligence Packs (
+          {SITE_PRICING.certAuditLabel}), 48–72 hours for Full Registry Intelligence Packs (
+          {SITE_PRICING.fullDossierLabel}), and 72–96 hours for 3-Supplier Shortlist Report Bundles (
+          {SITE_PRICING.shortlistPackLabel}), covered by our{' '}
           <a
             href="/refund"
             onClick={makeSpaLinkHandler(navigate, '/refund')}
             className="text-foreground hover:text-primary underline cursor-pointer"
           >
-            Refund Policy &amp; Delivery Guarantee
+            Refund Policy &amp; Digital Delivery Guarantee
           </a>
           .
         </p>
@@ -314,11 +337,11 @@ export const TermsOfServicePage: React.FC<LegalPageProps> = ({ navigate }) => (
           {SITE_METRICS.lastRegistrySyncDate}) reflect automated snapshots of official US openFDA
           (Reg + 510(k)), EU EUDAMED, and Brazil ANVISA/ANATEL public databases.{' '}
           <strong className="text-foreground">
-            Public directory pages are NOT manually audited dossiers
+            Public directory pages are NOT full registry intelligence report packs
           </strong>{' '}
-          and do not include mainland Chinese SAMR, CNAS, judicial auction, or tax-arrears review
-          unless a custom paid verification is ordered. Any supplier believing a listed public
-          record is outdated or inaccurate may submit official proof to{' '}
+          and do not include domestic Chinese SAMR, CNAS, judicial auction, or tax-arrears
+          extraction unless a standardized report package is ordered. Any supplier believing a
+          listed public record is outdated or inaccurate may submit official proof to{' '}
           <a
             href={`mailto:${SITE_CONFIG.correctionEmail}`}
             className="text-foreground hover:text-primary underline"

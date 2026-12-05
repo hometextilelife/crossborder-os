@@ -554,7 +554,7 @@ export const CertificateCheckPage: React.FC<CertificateCheckPageProps> = ({
                 One Amazon compliance suspension or EU customs hold routinely costs{' '}
                 <strong className="text-foreground">$15,000–$80,000</strong> in stranded inventory
                 and lost BSR. Before you approve production or wire your deposit, let our bilingual
-                analysts authenticate the lab, certificate number, and parent factory directly in
+                our verification pipeline authenticates the lab scope, certificate serial, and parent factory directly in
                 Chinese official systems.
               </p>
 

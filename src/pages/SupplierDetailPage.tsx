@@ -149,7 +149,7 @@ export const SupplierDetailPage: React.FC<SupplierDetailPageProps> = ({
             <strong className="text-foreground">Public Overseas Registry Snapshot</strong> (synced{' '}
             <span className="font-mono text-foreground">{SUPPLIER_DB_META.generatedAt}</span>) —
             Mainland Chinese SAMR, CNAS lab scope, judicial auctions, tax arrears &amp; HK PI
-            records have <strong className="text-foreground">not yet been manually audited</strong>.
+            records are <strong className="text-foreground">not included in this free public snapshot</strong>.
           </span>
           <a
             href="/about"

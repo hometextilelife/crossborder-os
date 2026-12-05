@@ -30,6 +30,7 @@ import {
   CERT_REGISTRY_META,
   searchCertRegistry,
 } from '../data/certRegistry';
+import { CREEM_CONFIG } from '../config/checkout';
 import { EvidenceShowcase } from '../components/EvidenceShowcase';
 import { VerificationMatrix } from '../components/VerificationMatrix';
 import { trackEvent } from '../utils/analytics';
@@ -800,7 +801,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                 step: '02',
                 sla: 'Primary Portals Only',
                 title: 'Official Extraction',
-                desc: 'Bilingual analysts pull timestamped proof directly from CNAS, SAMR/GSXT, ZXGKW, HK ICRIS, FDA, and EU portals.',
+                desc: 'Standardized extraction pipeline pulls timestamped proof directly from CNAS, SAMR/GSXT, ZXGKW, HK ICRIS, FDA, and EU portals.',
               },
               {
                 step: '03',
@@ -811,8 +812,8 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
               {
                 step: '04',
                 sla: '24h or 48–72h SLA',
-                title: 'Evidence Pack Delivery',
-                desc: 'Receive your PDF verdict, official screenshots folder, EN/CN supplier scripts, and expense-ready commercial invoice.',
+                title: 'Digital Pack Delivery',
+                desc: 'Download your standardized PDF report, timestamped captures archive, EN/CN template pack, and automated Creem tax invoice.',
               },
             ].map((item) => (
               <div
@@ -1068,9 +1069,8 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
             <div className="flex items-center gap-2">
               <CreditCard className="w-4 h-4 text-primary shrink-0" />
               <span>
-                <strong className="text-foreground">Corporate Billing:</strong> Credit Card, Stripe
-                Invoice &amp; PayPal · Includes{' '}
-                <strong className="text-foreground">Expense-Ready Commercial Invoice</strong>.
+                <strong className="text-foreground">Global Checkout &amp; Tax Invoicing:</strong>{' '}
+                {CREEM_CONFIG.billingBadge}.
               </span>
             </div>
             <a

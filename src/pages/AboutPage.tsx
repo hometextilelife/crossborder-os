@@ -3,7 +3,6 @@ import {
   ArrowRight,
   BadgeCheck,
   Building2,
-  Calendar,
   CheckCircle2,
   ClipboardCheck,
   Download,
@@ -254,11 +253,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-sm">
           <div className="rounded-lg border border-border bg-background/70 p-4 space-y-1.5">
-            <div className="text-[11px] font-mono text-primary">01 · RESEARCHED BY</div>
-            <div className="font-semibold text-foreground">Native CN Registry Analyst</div>
+            <div className="text-[11px] font-mono text-primary">01 · PRIMARY EXTRACTION</div>
+            <div className="font-semibold text-foreground">Official CN &amp; Global Registries</div>
             <p className="text-xs sm:text-[13px] text-secondary-foreground leading-relaxed">
-              Pulls primary SAMR/GSXT filings, shareholder trees, CNIPA patents, and 3-year court
-              enforcement lookups with exact timestamps.
+              Extracts primary SAMR/GSXT filings, shareholder trees, CNIPA patents, and 3-year court
+              enforcement records with exact UTC timestamps.
             </p>
           </div>
           <div className="rounded-lg border border-border bg-background/70 p-4 space-y-1.5">
@@ -389,28 +388,16 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
               featuring embedded official portal captures, source URLs, UTC capture timestamps, and
               SHA-256 exhibit hashes you can independently audit.
             </p>
-            {(OPERATOR_IDENTITY.bookingUrl || OPERATOR_IDENTITY.whatsappUrl) && (
+            {OPERATOR_IDENTITY.whatsappUrl && (
               <div className="pt-2 flex flex-wrap gap-2">
-                {OPERATOR_IDENTITY.bookingUrl && (
-                  <a
-                    href={OPERATOR_IDENTITY.bookingUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="h-7 px-2.5 rounded bg-primary text-primary-foreground text-[11px] font-medium inline-flex items-center gap-1"
-                  >
-                    <Calendar className="w-3 h-3" /> Book 15-Min Call
-                  </a>
-                )}
-                {OPERATOR_IDENTITY.whatsappUrl && (
-                  <a
-                    href={OPERATOR_IDENTITY.whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="h-7 px-2.5 rounded border border-border bg-card text-foreground text-[11px] font-medium inline-flex items-center gap-1"
-                  >
-                    <MessageSquare className="w-3 h-3 text-trend-green" /> WhatsApp Desk
-                  </a>
-                )}
+                <a
+                  href={OPERATOR_IDENTITY.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="h-7 px-2.5 rounded border border-border bg-card text-foreground text-[11px] font-medium inline-flex items-center gap-1"
+                >
+                  <MessageSquare className="w-3 h-3 text-trend-green" /> Support Desk
+                </a>
               </div>
             )}
           </div>

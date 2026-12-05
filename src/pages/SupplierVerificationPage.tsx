@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
 import { OPERATOR_IDENTITY } from '../config/identity';
+import { CREEM_CONFIG, getCreemCheckoutUrl } from '../config/checkout';
 import { VerificationMatrix } from '../components/VerificationMatrix';
 import { getAttributionContext, trackEvent } from '../utils/analytics';
 import type { RoutePath } from '../components/Navbar';
@@ -166,7 +167,7 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
               : ''
           }${
             addVideoWalkthrough
-              ? '[ADD-ON: 15-MIN LOOM VIDEO WALKTHROUGH / LIVE Q&A (+$49)]\n'
+              ? '[ADD-ON: STRUCTURED JSON + CSV REGISTRY DATA EXPORT PACK (+$29)]\n'
               : ''
           }${notes.trim()}`,
           source: 'supplier-verification-page',
@@ -908,22 +909,39 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                   </li>
                 </ul>
                 <div className="mb-4 px-2.5 py-1.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-[11px] text-trend-green font-medium">
-                  ✓ Credit 100% ($99) toward $299 Full Dossier within 7 days
+                  ✓ Credit 100% ($99) toward $299 Full Report Pack within 7 days
                 </div>
               </div>
 
-              <a
-                href="#request-pilot"
-                onClick={() => {
-                  setPlan('cert-audit');
-                  setPrimaryConcern('CE / FDA / FCC / UL / UN38.3 certificate & CNAS lab authenticity');
-                  trackEvent('verification_tier_select', { tier: 'cert-audit' });
-                }}
-                className="w-full h-10 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-opacity btn-primary-peach"
-              >
-                Request $99 Cert Audit
-                <ArrowRight className="w-4 h-4" />
-              </a>
+              <div className="space-y-1.5">
+                {getCreemCheckoutUrl('cert-audit') ? (
+                  <a
+                    href={getCreemCheckoutUrl('cert-audit')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackEvent('verification_tier_select', { tier: 'cert-audit' })}
+                    className="w-full h-10 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-opacity btn-primary-peach"
+                  >
+                    Buy $99 Cert Report Pack
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+                ) : (
+                  <a
+                    href="#request-pilot"
+                    onClick={() => {
+                      setPlan('cert-audit');
+                      setPrimaryConcern(
+                        'CE / FDA / FCC / UL / UN38.3 certificate & CNAS lab authenticity'
+                      );
+                      trackEvent('verification_tier_select', { tier: 'cert-audit' });
+                    }}
+                    className="w-full h-10 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-opacity btn-primary-peach"
+                  >
+                    Order $99 Cert Report Pack
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+                )}
+              </div>
             </div>
 
             {/* Tier 1: Single Verification */}
@@ -931,16 +949,16 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <span className="px-2 py-0.5 rounded-sm bg-secondary border border-border text-foreground text-[11px] font-mono font-semibold">
-                    TIER 02 · FULL DOSSIER
+                    TIER 02 · FULL REPORT PACK
                   </span>
                   <span className="text-xs text-muted-foreground font-mono">48–72h SLA</span>
                 </div>
                 <h3 className="text-base font-semibold text-foreground mb-1">
-                  Full Factory + Cert Dossier
+                  Full Registry Intelligence Pack
                 </h3>
                 <div className="flex items-baseline gap-2 mb-4">
                   <span className="text-3xl font-bold font-mono text-foreground">$299</span>
-                  <span className="text-xs text-muted-foreground">/ supplier · fixed fee</span>
+                  <span className="text-xs text-muted-foreground">/ report credit · fixed fee</span>
                 </div>
                 <ul className="space-y-2 text-xs text-secondary-foreground mb-6">
                   <li className="flex items-start gap-2">
@@ -961,27 +979,40 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                     <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
                     <span>
                       <strong>HK ICRIS Offshore PI Check:</strong> Director/owner cross-check +
-                      certificate red-flag audit
+                      certificate red-flag report
                     </span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
-                    <span>2–3 vetted backup factories + EN/CN WeChat &amp; video-audit scripts</span>
+                    <span>2–3 cluster alternative plant records + downloadable EN/CN template pack</span>
                   </li>
                 </ul>
               </div>
 
-              <a
-                href="#request-pilot"
-                onClick={() => {
-                  setPlan('pilot-single');
-                  trackEvent('verification_tier_select', { tier: 'pilot-single' });
-                }}
-                className="w-full h-10 rounded-md border border-ring bg-accent hover:bg-primary hover:text-primary-foreground text-foreground text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
-              >
-                Request $299 Full Dossier
-                <ArrowRight className="w-4 h-4" />
-              </a>
+              {getCreemCheckoutUrl('pilot-single') ? (
+                <a
+                  href={getCreemCheckoutUrl('pilot-single')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent('verification_tier_select', { tier: 'pilot-single' })}
+                  className="w-full h-10 rounded-md border border-ring bg-accent hover:bg-primary hover:text-primary-foreground text-foreground text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
+                >
+                  Buy $299 Full Report Pack
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              ) : (
+                <a
+                  href="#request-pilot"
+                  onClick={() => {
+                    setPlan('pilot-single');
+                    trackEvent('verification_tier_select', { tier: 'pilot-single' });
+                  }}
+                  className="w-full h-10 rounded-md border border-ring bg-accent hover:bg-primary hover:text-primary-foreground text-foreground text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
+                >
+                  Order $299 Full Report Pack
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              )}
             </div>
 
             {/* Tier 2: 3-Supplier Shortlist Comparison Pack ($699) */}
@@ -989,52 +1020,65 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <span className="px-2 py-0.5 rounded-sm bg-secondary border border-border text-trend-green text-[11px] font-mono font-semibold">
-                    TIER 03 · 3-FACTORY PACK
+                    TIER 03 · 3-REPORT BUNDLE
                   </span>
                   <span className="text-xs text-muted-foreground font-mono">72–96h SLA</span>
                 </div>
                 <h3 className="text-base font-semibold text-foreground mb-1">
-                  3-Supplier Shortlist Pack
+                  3-Supplier Shortlist Bundle
                 </h3>
                 <div className="flex items-baseline gap-2 mb-4">
                   <span className="text-3xl font-bold font-mono text-foreground">$699</span>
-                  <span className="text-xs text-muted-foreground">/ 3 factories ($233 each)</span>
+                  <span className="text-xs text-muted-foreground">/ 3 report credits ($233 each)</span>
                 </div>
                 <ul className="space-y-2 text-xs text-secondary-foreground mb-6">
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
-                    <span>3 complete Factory + Cert + PI Verification Dossiers</span>
+                    <span>3 complete Registry + Cert + PI Digital Intelligence Packs</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
                     <span>
-                      Head-to-head matrix with{' '}
+                      Side-by-side comparison matrix with{' '}
                       <strong className="text-foreground">Go / Conditional / Walk Away</strong>{' '}
-                      ranking
+                      scoring
                     </span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
-                    <span>PI beneficiary &amp; compliance check across all 3 candidates</span>
+                    <span>PI beneficiary &amp; compliance cross-check across all 3 candidates</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
-                    <span>Free replacement slot if any candidate is untraceable</span>
+                    <span>Free replacement credit if any candidate is untraceable</span>
                   </li>
                 </ul>
               </div>
 
-              <a
-                href="#request-pilot"
-                onClick={() => {
-                  setPlan('shortlist-3');
-                  trackEvent('verification_tier_select', { tier: 'shortlist-3' });
-                }}
-                className="w-full h-10 rounded-md border border-emerald-500/50 bg-emerald-500/10 hover:bg-emerald-500/20 text-foreground text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
-              >
-                Request $699 3-Pack
-                <ArrowRight className="w-4 h-4" />
-              </a>
+              {getCreemCheckoutUrl('shortlist-3') ? (
+                <a
+                  href={getCreemCheckoutUrl('shortlist-3')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent('verification_tier_select', { tier: 'shortlist-3' })}
+                  className="w-full h-10 rounded-md border border-emerald-500/50 bg-emerald-500/10 hover:bg-emerald-500/20 text-foreground text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
+                >
+                  Buy $699 3-Report Bundle
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              ) : (
+                <a
+                  href="#request-pilot"
+                  onClick={() => {
+                    setPlan('shortlist-3');
+                    trackEvent('verification_tier_select', { tier: 'shortlist-3' });
+                  }}
+                  className="w-full h-10 rounded-md border border-emerald-500/50 bg-emerald-500/10 hover:bg-emerald-500/20 text-foreground text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
+                >
+                  Order $699 3-Report Bundle
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              )}
             </div>
 
             {/* Tier 3: Ongoing SKU Compliance & Cert Radar ($49/mo or $299/yr) */}
@@ -1042,9 +1086,9 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <span className="px-2 py-0.5 rounded-sm bg-secondary border border-border text-secondary-foreground text-[11px] font-mono font-semibold">
-                    TIER 04 · MONITORING
+                    TIER 04 · SAAS RADAR
                   </span>
-                  <span className="text-xs text-muted-foreground font-mono">1–3 Plants</span>
+                  <span className="text-xs text-muted-foreground font-mono">1–3 Entities</span>
                 </div>
                 <h3 className="text-base font-semibold text-foreground mb-1">
                   Compliance &amp; Cert Radar
@@ -1056,36 +1100,49 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                 <ul className="space-y-2 text-xs text-secondary-foreground mb-6">
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
-                    <span>Alerts on cert expiry/revocation, legal-rep shifts &amp; lawsuits</span>
+                    <span>Scheduled alerts on cert expiry, legal-rep shifts, judicial auctions &amp; tax status</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
-                    <span>Quarterly pre-reorder health snapshot before seasonal POs</span>
+                    <span>Quarterly structured PDF &amp; CSV health snapshots before seasonal POs</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
-                    <span>Enterprise 5–15 factory &amp; MCP API access ($199–$499/mo)</span>
+                    <span>Multi-entity portfolio &amp; MCP API data feeds ($199–$499/mo)</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <AlertCircle className="w-3.5 h-3.5 text-muted-foreground shrink-0 mt-0.5" />
                     <span className="text-muted-foreground">
-                      Best-effort public registry &amp; compliance monitoring
+                      Cancel anytime · 14-day refund on unused annual plans
                     </span>
                   </li>
                 </ul>
               </div>
 
-              <a
-                href="#request-pilot"
-                onClick={() => {
-                  setPlan('annual-watch');
-                  trackEvent('verification_tier_select', { tier: 'annual-watch' });
-                }}
-                className="w-full h-10 rounded-md border border-border bg-background hover:bg-accent hover:border-ring text-foreground text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
-              >
-                Start Radar ($49/mo)
-                <ArrowRight className="w-4 h-4" />
-              </a>
+              {getCreemCheckoutUrl('annual-watch') ? (
+                <a
+                  href={getCreemCheckoutUrl('annual-watch')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent('verification_tier_select', { tier: 'annual-watch' })}
+                  className="w-full h-10 rounded-md border border-border bg-background hover:bg-accent hover:border-ring text-foreground text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
+                >
+                  Subscribe Radar ($49/mo)
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              ) : (
+                <a
+                  href="#request-pilot"
+                  onClick={() => {
+                    setPlan('annual-watch');
+                    trackEvent('verification_tier_select', { tier: 'annual-watch' });
+                  }}
+                  className="w-full h-10 rounded-md border border-border bg-background hover:bg-accent hover:border-ring text-foreground text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
+                >
+                  Subscribe Radar ($49/mo)
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              )}
             </div>
           </div>
 
@@ -1105,24 +1162,28 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
             />
           </div>
 
-          {/* Corporate Billing, Commercial Invoice & 72-Hour Refund Guarantee */}
+          {/* Merchant of Record Billing, Automated Tax Invoice & Refund Guarantee */}
           <div className="mt-4 dir-card p-4 sm:px-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs text-secondary-foreground">
             <div className="flex items-start sm:items-center gap-2">
               <CreditCard className="w-4 h-4 text-primary shrink-0 mt-0.5 sm:mt-0" />
               <span>
-                <strong className="text-foreground">Corporate Billing:</strong> Corporate Card,
-                Stripe Invoice &amp; PayPal · Includes{' '}
-                <strong className="text-foreground">Expense-Ready Commercial Invoice</strong>.
+                <strong className="text-foreground">Global Checkout &amp; Tax Invoicing:</strong>{' '}
+                {CREEM_CONFIG.billingBadge}.
               </span>
             </div>
-            <button
-              type="button"
-              onClick={() => navigate('/refund')}
+            <a
+              href="/refund"
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                  e.preventDefault();
+                  navigate('/refund');
+                }
+              }}
               className="inline-flex items-center gap-1.5 text-trend-green hover:underline font-medium shrink-0 cursor-pointer text-left"
             >
               <ShieldCheck className="w-4 h-4 shrink-0" />
-              <span>72-Hour Delivery or 100% Full Refund Policy →</span>
-            </button>
+              <span>14-Day Credit Refund &amp; Delivery SLA Guarantee →</span>
+            </a>
           </div>
         </section>
 
@@ -1156,8 +1217,8 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                 </span>
                 <span>
                   <strong className="text-foreground">Free traceability check (2–4 hrs):</strong> We
-                  confirm the legal entity exists in official records and send your Stripe Invoice
-                  only if verifiable.
+                  confirm the legal entity exists in official records and send your Creem Checkout
+                  link (Merchant of Record) only if verifiable.
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
@@ -1245,8 +1306,9 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                   Enter your email and supplier or certificate ID. We run a free 2–4h Chinese
                   registry traceability check first.{' '}
                   <span className="text-foreground">
-                    PI files, Mutual NDA &amp; Stripe/PayPal payment happen in Step 2 only after
-                    traceability is confirmed.
+                    Creem Checkout (Merchant of Record · global VAT/tax invoice), optional Mutual
+                    NDA &amp; digital report delivery happen in Step 2 only after traceability is
+                    confirmed.
                   </span>
                 </div>
                 {submitError && (
@@ -1344,8 +1406,8 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                     className="w-full px-3.5 py-2.5 flex items-center justify-between text-xs font-medium text-secondary-foreground hover:text-foreground cursor-pointer"
                   >
                     <span>
-                      + Add optional details (Alibaba URL, order size, 12h Rush / 15-min Video
-                      add-ons, Mutual NDA)
+                      + Add optional details (Alibaba URL, order size, Rush 12h / JSON-CSV Data
+                      Export add-ons, Mutual NDA)
                     </span>
                     <ChevronDown
                       className={`w-4 h-4 shrink-0 transition-transform ${
@@ -1454,9 +1516,10 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                           />
                           <span>
                             <strong className="text-foreground">
-                              15-Min Analyst Loom Video / Live Q&amp;A (+$49):
+                              Structured JSON + CSV Data Export Pack (+$29):
                             </strong>{' '}
-                            Walk through raw registry captures &amp; lab findings directly.
+                            Machine-readable entity, equity, certificate &amp; risk fields formatted
+                            for Notion, Airtable, or internal ERP import.
                           </span>
                         </label>
                         <label className="flex items-start gap-2 text-xs text-secondary-foreground cursor-pointer">

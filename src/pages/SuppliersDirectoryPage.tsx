@@ -108,7 +108,7 @@ export const SuppliersDirectoryPage: React.FC<SuppliersDirectoryPageProps> = ({
           <div className="max-w-3xl">
             <div className="inline-flex flex-wrap items-center gap-2 px-2.5 py-1 rounded-sm bg-card border border-border text-xs text-secondary-foreground mb-4">
               <Database className="w-3.5 h-3.5 text-primary" />
-              <span>601 Public Registry Snapshots (from 4,685-Entity Index) · Not Yet Manually Audited</span>
+              <span>601 Public Registry Snapshots (from 4,685-Entity Index) · Overseas Records Only</span>
               <span className="text-muted-foreground">·</span>
               <span className="text-trend-green">Synced {SUPPLIER_DB_META.generatedAt}</span>
             </div>
@@ -122,7 +122,7 @@ export const SuppliersDirectoryPage: React.FC<SuppliersDirectoryPageProps> = ({
             <p className="mt-4 text-sm sm:text-base text-secondary-foreground leading-relaxed">
               {isEs
                 ? 'Explora fabricantes chinos en registros oficiales de EE. UU. (openFDA), Unión Europea (EUDAMED) y Brasil (ANVISA + ANATEL electrónica y solar). Verifica el registro empresarial chino real antes de transferir tu depósito.'
-                : 'Search Chinese medical, beauty-tech, smart electronics, IoT, and solar inverter manufacturers registered across US openFDA, European Commission EUDAMED, and Brazil ANVISA/ANATEL public databases—then order a $299 human-verified domestic Chinese registry dossier before wiring a deposit.'}
+                : 'Search Chinese medical, beauty-tech, smart electronics, IoT, and solar inverter manufacturers registered across US openFDA, European Commission EUDAMED, and Brazil ANVISA/ANATEL public databases—then order a $299 standardized Chinese domestic registry intelligence pack before wiring a deposit.'}
             </p>
 
             <div className="mt-5 flex flex-wrap items-center gap-2.5">
