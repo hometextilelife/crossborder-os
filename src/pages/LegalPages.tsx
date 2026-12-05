@@ -186,15 +186,37 @@ export const PrivacyPolicyPage: React.FC<LegalPageProps> = ({ navigate }) => (
         Privacy Policy &amp; Client Confidentiality
       </h1>
       <p className="mt-3 text-sm sm:text-base text-secondary-foreground leading-relaxed">
-        Effective Date: 2026 · Applies to all visitors and due-diligence clients of{' '}
-        <span className="font-mono text-foreground">www.sinodossier.com</span>.
+        Effective Date: December 5, 2026 · Applies to all visitors and B2B digital product buyers
+        of <span className="font-mono text-foreground">www.sinodossier.com</span>.
       </p>
     </div>
 
     <div className="dir-card p-6 sm:p-8 space-y-6 text-sm text-secondary-foreground leading-relaxed">
       <section>
         <h2 className="text-base font-semibold text-foreground mb-2">
-          1. Strict Buyer Non-Disclosure (Never Contacted Without Consent)
+          1. Data We Collect, Purpose &amp; Legal Basis
+        </h2>
+        <p>
+          We collect only the minimum data required to operate SinoDossier and deliver digital
+          compliance products: (a){' '}
+          <strong className="text-foreground">voluntary order &amp; lookup inputs</strong> (work
+          email, target Chinese supplier names, 18-digit USCC codes, certificate/lab IDs, and
+          optional commercial documents such as Proforma Invoices); (b){' '}
+          <strong className="text-foreground">payment &amp; tax records</strong> processed by our
+          Merchant of Record, <strong className="text-foreground">Creem (creem.io)</strong> (order
+          ID, plan, billing country, tax invoice metadata—SinoDossier never sees or stores raw
+          credit card numbers); and (c){' '}
+          <strong className="text-foreground">basic technical logs</strong> (IP address for
+          anti-abuse rate limiting, browser type, and aggregate page views via Vercel). We process
+          this data strictly on the legal basis of contract fulfillment, legal/tax compliance, and
+          legitimate security interests—and we{' '}
+          <strong className="text-foreground">never sell or rent</strong> user or client data.
+        </p>
+      </section>
+
+      <section className="pt-5 border-t border-border">
+        <h2 className="text-base font-semibold text-foreground mb-2">
+          2. Strict Buyer Non-Disclosure (Never Contacted Without Consent)
         </h2>
         <p>
           Your company name, email, product category, order size, Proforma Invoices (PIs), and
@@ -207,69 +229,102 @@ export const PrivacyPolicyPage: React.FC<LegalPageProps> = ({ navigate }) => (
 
       <section className="pt-5 border-t border-border">
         <h2 className="text-base font-semibold text-foreground mb-2">
-          2. Optional Mutual NDA &amp; 30-Day Automatic Document Deletion
+          3. Optional Mutual NDA &amp; Stratified Data Retention Schedule
         </h2>
         <p>
           Upon request (via the intake checkbox or email), SinoDossier executes a standard Mutual
           Non-Disclosure Agreement before you transmit sensitive quotes or PIs. All client-submitted
-          commercial files are automatically and permanently deleted{' '}
-          <strong className="text-foreground">30 days after dossier delivery</strong>—or immediately
-          upon written request to{' '}
+          commercial files (PIs, supplier licenses, and PDFs) are automatically and permanently
+          deleted <strong className="text-foreground">30 days after report delivery</strong>—or
+          immediately upon written request to{' '}
           <a
             href={`mailto:${SITE_CONFIG.contactEmail}`}
             className="text-foreground hover:text-primary underline"
           >
             {SITE_CONFIG.contactEmail}
           </a>
-          .
+          . Basic order metadata, support correspondence, and billing references are retained for up
+          to <strong className="text-foreground">24 months</strong> solely for accounting,
+          statutory tax record-keeping, and dispute/refund resolution, after which they are deleted
+          or anonymized.
         </p>
       </section>
 
       <section className="pt-5 border-t border-border">
         <h2 className="text-base font-semibold text-foreground mb-2">
-          3. Local-First Free Tools (Zero Server Storage)
+          4. Cookies &amp; Privacy-Friendly Analytics
+        </h2>
+        <p>
+          SinoDossier uses privacy-friendly aggregate web analytics provided by{' '}
+          <strong className="text-foreground">Vercel Analytics</strong> to measure site reliability
+          and feature usage. We do <strong className="text-foreground">not</strong> deploy
+          third-party advertising trackers, behavioral ad networks, or cross-site retargeting
+          cookies. Core site tools and checkout remain fully usable even if cookies are disabled in
+          your browser.
+        </p>
+      </section>
+
+      <section className="pt-5 border-t border-border">
+        <h2 className="text-base font-semibold text-foreground mb-2">
+          5. Local-First Free Tools (Zero Server Storage)
         </h2>
         <p>
           Our free interactive utilities—the 18-Digit USCC Business License Decoder, PI Beneficiary
           Alignment Quick Check, and 60-Second Pre-Wire Risk Self-Check—execute 100% locally inside
           your browser. Inputs typed into these tools are not transmitted to or stored on
-          SinoDossier servers unless you explicitly submit a verification intake form.
+          SinoDossier servers unless you explicitly submit an order or traceability form.
         </p>
       </section>
 
       <section className="pt-5 border-t border-border">
         <h2 className="text-base font-semibold text-foreground mb-2">
-          4. Infrastructure Sub-Processors &amp; Data Handling
+          6. Infrastructure Sub-Processors &amp; International Data Transfers
         </h2>
         <p>
           To operate this website, process global checkout securely, and deliver digital reports,
-          SinoDossier uses the following infrastructure sub-processors:{' '}
+          SinoDossier uses the following sub-processors:{' '}
           <strong className="text-foreground">Creem (creem.io)</strong> as our{' '}
           <strong className="text-foreground">Merchant of Record (MoR)</strong> for payment
           processing, global sales tax/VAT compliance, invoicing, and refund administration;{' '}
           <strong className="text-foreground">Vercel Inc.</strong> (web hosting, edge delivery,
           and privacy-friendly aggregate web analytics); and{' '}
           <strong className="text-foreground">Resend</strong> (transactional email delivery for
-          order confirmations and digital report links). Client-submitted PIs, certificates, and
-          contracts are never shared with third-party data brokers or used to train external AI
-          models.
+          order confirmations and digital report links). Because buyers and infrastructure providers
+          operate globally, data may be processed in the United States, the European Union, or other
+          jurisdictions where our sub-processors maintain servers, subject to appropriate
+          contractual safeguards (including Standard Contractual Clauses where applicable).
         </p>
       </section>
 
       <section className="pt-5 border-t border-border">
         <h2 className="text-base font-semibold text-foreground mb-2">
-          5. Data Rights &amp; Contact
+          7. Technical &amp; Organizational Security Measures
         </h2>
         <p>
-          You may request access, export, or immediate deletion of your inquiry metadata at any time
-          by emailing{' '}
+          We protect website traffic and client files using industry-standard technical and
+          organizational safeguards, including enforced HTTPS/TLS encryption in transit, Strict
+          Transport Security (HSTS), Content Security Policy (CSP) headers, API origin validation
+          and rate limiting, strict role-limited access to submitted commercial files, and
+          automated 30-day purging of client documents.
+        </p>
+      </section>
+
+      <section className="pt-5 border-t border-border">
+        <h2 className="text-base font-semibold text-foreground mb-2">
+          8. Your Data Rights, Operator &amp; Contact
+        </h2>
+        <p>
+          You may request access, correction, portable export, or deletion of your personal data or
+          inquiry metadata at any time by emailing{' '}
           <a
             href={`mailto:${SITE_CONFIG.contactEmail}`}
             className="text-foreground hover:text-primary underline"
           >
             {SITE_CONFIG.contactEmail}
           </a>
-          . <strong className="text-foreground">Operator:</strong> SinoDossier (Independent B2B
+          ; we respond to all privacy and data-rights requests within{' '}
+          <strong className="text-foreground">30 calendar days</strong>.{' '}
+          <strong className="text-foreground">Operator:</strong> SinoDossier (Independent B2B
           Compliance Intelligence Platform, Jiangsu, China). SinoDossier processes exclusively B2B
           corporate registry records and never sells personal background checks or consumer
           people-search data. See also our{' '}
@@ -306,8 +361,9 @@ export const TermsOfServicePage: React.FC<LegalPageProps> = ({ navigate }) => (
         Terms of Service
       </h1>
       <p className="mt-3 text-sm sm:text-base text-secondary-foreground leading-relaxed">
-        Effective Date: 2026 · Governing commercial due-diligence reports, public exporter records,
-        and risk monitoring provided by SinoDossier.
+        Effective Date: December 5, 2026 · Governing standardized B2B digital compliance report
+        packages, public exporter index tools, and Compliance &amp; Cert Radar subscriptions
+        provided by SinoDossier.
       </p>
     </div>
 
@@ -425,18 +481,52 @@ export const TermsOfServicePage: React.FC<LegalPageProps> = ({ navigate }) => (
 
       <section className="pt-5 border-t border-border">
         <h2 className="text-base font-semibold text-foreground mb-2">
-          5. Limitation of Liability &amp; Commercial Dispute Resolution
+          5. No Physical Goods (100% Digital Delivery) &amp; Support Response SLA
+        </h2>
+        <p>
+          All SinoDossier products are{' '}
+          <strong className="text-foreground">100% digital compliance intelligence products</strong>{' '}
+          (downloadable PDF reports, timestamped registry capture archives, EN/CN template packs,
+          and scheduled digital monitoring digests). No physical goods are manufactured, shipped, or
+          sold. For order, delivery, refund, or subscription questions, contact{' '}
+          <a
+            href={`mailto:${SITE_CONFIG.contactEmail}`}
+            className="text-foreground hover:text-primary underline"
+          >
+            {SITE_CONFIG.contactEmail}
+          </a>
+          ; our support desk responds within{' '}
+          <strong className="text-foreground">24–48 business hours</strong> (always within 3
+          business days).
+        </p>
+      </section>
+
+      <section className="pt-5 border-t border-border">
+        <h2 className="text-base font-semibold text-foreground mb-2">
+          6. Limitation of Liability &amp; Commercial Dispute Resolution
         </h2>
         <p>
           Because public registries, court dockets, and supplier ownership structures can change
           after the timestamp of retrieval, SinoDossier verifies records as of the exact UTC capture
           timestamp stated in each report and cannot guarantee future supplier solvency, product
           quality, or customs clearance outcomes. To the maximum extent permitted by applicable law,
-          SinoDossier’s aggregate liability arising out of any single dossier or monitoring
-          engagement is limited to the fees actually paid by the client for that specific
-          engagement. Any commercial dispute not resolved through good-faith written negotiation
-          within 15 business days will be governed by the laws and commercial arbitration venue
-          specified in the applicable client invoice or executed Mutual NDA.
+          SinoDossier’s aggregate liability arising out of any single digital report pack or
+          subscription period is limited to the fees actually paid by the buyer for that specific
+          order. Any commercial dispute not resolved through good-faith written negotiation within
+          15 business days will be governed by the laws and commercial arbitration venue specified
+          in the applicable transaction terms or executed Mutual NDA.
+        </p>
+      </section>
+
+      <section className="pt-5 border-t border-border">
+        <h2 className="text-base font-semibold text-foreground mb-2">
+          7. Changes to These Terms
+        </h2>
+        <p>
+          We may update these Terms of Service from time to time to reflect product updates,
+          regulatory changes, or Merchant of Record requirements. Material revisions will be posted
+          on this page with an updated effective date; continued use of SinoDossier after an update
+          constitutes acceptance of the revised Terms.
         </p>
       </section>
     </div>
