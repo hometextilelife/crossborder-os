@@ -53,7 +53,7 @@ const RISK_QUESTIONS: RiskQuestion[] = [
     flagExplanation:
       'Without the official Chinese entity name and credit code, you cannot confirm active registration, manufacturing scope, or active court enforcement.',
     actionStep:
-      'Request a clear scan of the Chinese Business License (营业执照) and verify the 18-digit credit code before paying any deposit.',
+      'Request a clear scan of the Chinese Business License and verify the 18-digit credit code before paying any deposit.',
   },
   {
     id: 'trading_vs_mfg',
@@ -129,7 +129,7 @@ const RISK_QUESTIONS: RiskQuestion[] = [
     question:
       'Have you checked China’s public court, enforcement, and abnormal-operations registries for the last 3 years?',
     helper:
-      'Active judgment-debtor flags (失信被执行人) or repeated supplier/buyer contract lawsuits indicate severe cash-flow stress.',
+      'Active dishonest judgment-debtor flags or repeated supplier/buyer contract lawsuits indicate severe cash-flow stress.',
     safeLabel: 'Checked & clean record',
     unsureLabel: 'Not checked yet',
     flagLabel: 'Found disputes / abnormal flags',

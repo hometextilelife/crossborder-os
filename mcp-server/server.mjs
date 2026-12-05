@@ -65,7 +65,7 @@ function decodeUscc(raw) {
     entityType = 'Incorporated Enterprise (Co., Ltd. / LLC)';
     exportRisk = 'normal';
   } else if (prefix === '92') {
-    entityType = 'Sole Proprietorship (个体工商户 — High Caution for $10k+ OEM Export)';
+    entityType = 'Sole Proprietorship (High Caution for $10k+ OEM Export)';
     exportRisk = 'high';
   }
   return {

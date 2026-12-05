@@ -104,7 +104,8 @@ export const CertificateCheckPage: React.FC<CertificateCheckPageProps> = ({
               <span className="text-muted-foreground">·</span>
               <span className="text-trend-green">
                 {CERT_REGISTRY_META.totalEntities.toLocaleString()} Entities ·{' '}
-                {CERT_REGISTRY_META.totalRegistrations.toLocaleString()} Official Filings Indexed
+                {CERT_REGISTRY_META.totalRegistrations.toLocaleString()} Official Filings ·
+                Snapshot {CERT_REGISTRY_META.generatedAt}
               </span>
             </div>
 

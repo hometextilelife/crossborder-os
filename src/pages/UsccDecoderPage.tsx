@@ -133,12 +133,12 @@ function decodeUscc(rawInput: string) {
     entityNote =
       'Standard corporate entity eligible to hold export rights and corporate USD accounts. Still verify whether its business scope includes manufacturing or trading only.';
   } else if (deptCode === '9' && typeCode === '2') {
-    entityType = 'Individual Business / Sole Proprietorship (个体工商户)';
+    entityType = 'Individual Business / Sole Proprietorship';
     entityRisk = 'high';
     entityNote =
       'High-caution signal for $10k+ export deposits: sole proprietorships typically lack independent export licenses, have minimal asset recourse, and often route wires through personal or unrelated third-party accounts.';
   } else if (deptCode === '9' && typeCode === '3') {
-    entityType = 'Farmers’ Professional Cooperative (农民专业合作社)';
+    entityType = 'Farmers’ Professional Cooperative';
     entityRisk = 'caution';
     entityNote = 'Agricultural cooperative entity—unusual for industrial/consumer goods OEM export.';
   }
@@ -261,10 +261,9 @@ export const UsccDecoderPage: React.FC<UsccDecoderPageProps> = ({
           <span className="text-primary">PI Beneficiary Check</span>
         </h1>
         <p className="text-sm sm:text-base text-secondary-foreground leading-relaxed">
-          Paste the 18-digit Unified Social Credit Code (统一社会信用代码) from your supplier’s
-          Chinese business license to validate its mathematical checksum, legal entity type
-          (Corporation vs. Sole Proprietorship), and registered industrial cluster—100% locally in
-          your browser.
+          Paste the 18-digit Unified Social Credit Code (USCC) from your supplier’s Chinese
+          business license to validate its mathematical checksum, legal entity type (Corporation vs.
+          Sole Proprietorship), and registered industrial cluster—100% locally in your browser.
         </p>
       </section>
 
@@ -273,7 +272,7 @@ export const UsccDecoderPage: React.FC<UsccDecoderPageProps> = ({
         <div className="lg:col-span-7 dir-card p-6 space-y-5">
           <div>
             <label className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
-              Enter 18-Digit Chinese USCC (统一社会信用代码)
+              Enter 18-Digit Chinese USCC (Unified Social Credit Code)
             </label>
             <input
               type="text"
@@ -325,7 +324,7 @@ export const UsccDecoderPage: React.FC<UsccDecoderPageProps> = ({
                   </div>
                   <p className="text-secondary-foreground leading-relaxed">
                     {decoded.lengthValid && decoded.charsValid && decoded.checksumValid
-                      ? 'This 18-digit code passes official modulo-31 checksum validation. Checksum validity proves structural authenticity—not active operating status, paid-in capital, or factory ownership.'
+                      ? 'This 18-digit code passes official modulo-31 checksum validation. Important: a valid checksum proves format compliance only—it does NOT confirm active SAMR legal standing or rule out dissolved/revoked companies, zero paid-in capital, or trading brokers.'
                       : 'Double-check the business license scan for OCR typos or forged numbers before wiring any deposit.'}
                   </p>
                 </div>

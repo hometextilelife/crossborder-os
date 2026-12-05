@@ -89,7 +89,7 @@ export function verifyUsccChecksum(raw: string): {
   let isSoleProp = false;
   if (prefix === '91') entityKind = 'Incorporated Enterprise (Co., Ltd. / LLC)';
   else if (prefix === '92') {
-    entityKind = 'Individual Sole Proprietorship (个体工商户 — High Caution for Export OEM)';
+    entityKind = 'Individual Sole Proprietorship (High Caution for Export OEM)';
     isSoleProp = true;
   } else if (prefix === '93') {
     entityKind = 'Agricultural Cooperative';

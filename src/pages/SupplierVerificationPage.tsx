@@ -475,13 +475,13 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                       <tbody className="divide-y divide-border text-xs">
                         <tr>
                           <td className="py-2.5 px-3.5 font-medium text-foreground">
-                            Entity Name (CN)
+                            Registered Legal Entity
                           </td>
                           <td className="py-2.5 px-3.5 text-secondary-foreground">
-                            宁波[已脱敏]进出口有限公司 (Est. 2021)
+                            Ningbo [REDACTED] Imp &amp; Exp Co., Ltd. (Est. 2021)
                           </td>
                           <td className="py-2.5 px-3.5 text-foreground font-medium">
-                            永康市[已脱敏]金属制品有限公司 (Est. 2016)
+                            Yongkang [REDACTED] Metal Products Co., Ltd. (Est. 2016)
                           </td>
                         </tr>
                         <tr>

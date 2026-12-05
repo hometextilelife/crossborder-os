@@ -108,9 +108,9 @@ export const SuppliersDirectoryPage: React.FC<SuppliersDirectoryPageProps> = ({
           <div className="max-w-3xl">
             <div className="inline-flex flex-wrap items-center gap-2 px-2.5 py-1 rounded-sm bg-card border border-border text-xs text-secondary-foreground mb-4">
               <Database className="w-3.5 h-3.5 text-primary" />
-              <span>US FDA · EU EUDAMED · Brazil ANVISA &amp; ANATEL Open Registries</span>
+              <span>US FDA (Reg + 510(k)) · EU EUDAMED · Brazil ANVISA &amp; ANATEL Open Registries</span>
               <span className="text-muted-foreground">·</span>
-              <span className="text-trend-green">Updated {SUPPLIER_DB_META.generatedAt}</span>
+              <span className="text-trend-green">Registry Snapshot {SUPPLIER_DB_META.generatedAt}</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] leading-[1.1] text-foreground">
