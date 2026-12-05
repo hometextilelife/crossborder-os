@@ -1,6 +1,62 @@
 import crypto from 'node:crypto';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MAX_BODY_BYTES = 16 * 1024;
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+const RATE_MAX_REQUESTS = 5;
+const rateLimiterStore = new Map();
+
+function getClientIp(req) {
+  const xff = req.headers['x-forwarded-for'];
+  if (typeof xff === 'string' && xff.trim()) {
+    return xff.split(',')[0].trim();
+  }
+  const realIp = req.headers['x-real-ip'];
+  if (typeof realIp === 'string' && realIp.trim()) {
+    return realIp.trim();
+  }
+  return req.socket?.remoteAddress || 'unknown';
+}
+
+function checkRateLimit(ip) {
+  const now = Date.now();
+  // 防内存无限增长：定期清理过期条目
+  if (rateLimiterStore.size > 2000) {
+    for (const [k, v] of rateLimiterStore.entries()) {
+      if (v.resetAt <= now) rateLimiterStore.delete(k);
+    }
+  }
+  let entry = rateLimiterStore.get(ip);
+  if (!entry || entry.resetAt <= now) {
+    entry = { count: 0, resetAt: now + RATE_WINDOW_MS };
+    rateLimiterStore.set(ip, entry);
+  }
+  if (entry.count >= RATE_MAX_REQUESTS) {
+    return false;
+  }
+  entry.count += 1;
+  return true;
+}
+
+function isOriginAllowed(req) {
+  const origin = req.headers.origin;
+  if (!origin) return true;
+  try {
+    const parsedOrigin = new URL(origin);
+    const reqHost = String(req.headers.host || '').split(':')[0].toLowerCase();
+    const originHost = parsedOrigin.hostname.toLowerCase();
+    return (
+      originHost === reqHost ||
+      originHost === 'sinodossier.com' ||
+      originHost.endsWith('.sinodossier.com') ||
+      originHost === 'crossborder-os.vercel.app' ||
+      originHost === 'localhost' ||
+      originHost === '127.0.0.1'
+    );
+  } catch {
+    return false;
+  }
+}
 
 function sanitize(value, maxLen = 1200) {
   if (typeof value !== 'string') return '';
@@ -32,13 +88,32 @@ function getConfiguredChannels() {
 }
 
 async function parseJsonBody(req) {
+  const contentLength = Number(req.headers['content-length'] || 0);
+  if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
+    const err = new Error('PAYLOAD_TOO_LARGE');
+    err.statusCode = 413;
+    throw err;
+  }
   if (req.body && typeof req.body === 'object') return req.body;
   if (typeof req.body === 'string' && req.body.trim()) {
+    if (Buffer.byteLength(req.body, 'utf8') > MAX_BODY_BYTES) {
+      const err = new Error('PAYLOAD_TOO_LARGE');
+      err.statusCode = 413;
+      throw err;
+    }
     return JSON.parse(req.body);
   }
   const chunks = [];
+  let totalBytes = 0;
   for await (const chunk of req) {
-    chunks.push(typeof chunk === 'string' ? Buffer.from(chunk) : chunk);
+    const buf = typeof chunk === 'string' ? Buffer.from(chunk) : chunk;
+    totalBytes += buf.length;
+    if (totalBytes > MAX_BODY_BYTES) {
+      const err = new Error('PAYLOAD_TOO_LARGE');
+      err.statusCode = 413;
+      throw err;
+    }
+    chunks.push(buf);
   }
   const raw = Buffer.concat(chunks).toString('utf8').trim();
   return raw ? JSON.parse(raw) : {};
@@ -203,12 +278,19 @@ export default async function handler(req, res) {
     return res.status(200).json({
       ok: true,
       service: 'sinodossier-inquiry-api',
-      configuredChannels: getConfiguredChannels(),
     });
   }
 
   if (req.method !== 'POST') {
     return res.status(405).json({ ok: false, error: 'Method not allowed' });
+  }
+
+  if (!isOriginAllowed(req)) {
+    return res.status(403).json({ ok: false, error: 'Forbidden origin.' });
+  }
+
+  if (!checkRateLimit(getClientIp(req))) {
+    return res.status(429).json({ ok: false, error: 'Too many inquiries. Please wait a few minutes.' });
   }
 
   try {
@@ -271,6 +353,9 @@ export default async function handler(req, res) {
       deliveredChannels,
     });
   } catch (err) {
+    if (err && err.statusCode === 413) {
+      return res.status(413).json({ ok: false, error: 'Payload too large.' });
+    }
     console.error('[SINODOSSIER_INQUIRY_ERROR]', err);
     return res.status(400).json({ ok: false, error: 'Invalid request payload.' });
   }
