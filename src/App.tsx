@@ -46,10 +46,9 @@ export interface RouteMeta {
 
 export const ROUTE_META: Record<string, RouteMeta> = {
   '/': {
-    title:
-      'SinoDossier — China Certificate Verification (CE/FDA/FCC) & Factory Due Diligence',
+    title: 'Chinese Supplier Due Diligence — Verify First | SinoDossier',
     description:
-      '100% buyer-funded China certificate authenticity audits ($99 · 24h) and factory penetration dossiers ($299) before you wire or ship: CNAS/CMA lab scope, parent plants, PI beneficiaries & 3-year judicial records.',
+      'Independent, buyer-paid Chinese factory verification. Trace trading shells to real factories with Structure A/B/C ownership checks. Zero factory commissions.',
     schemaType: 'WebSite',
   },
   '/blueprints/notion-ecom-radar-agent': {
@@ -272,9 +271,9 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   },
   '/suppliers': {
     title:
-      '601 Public Chinese Exporter Profiles (US FDA, EU EUDAMED & Brazil ANVISA/ANATEL) | SinoDossier',
+      'Verified China Exporters & Factories (FDA / EUDAMED / ANVISA) | SinoDossier',
     description:
-      'Browse 601 public Chinese exporter snapshots (drawn from our 4,685-entity / 8,623-filing cross-border index)—then order manual mainland SAMR, CNAS, judicial auction & HK PI verification before wiring.',
+      'Browse 601+ China manufacturers with public FDA, EUDAMED, ANVISA & ANATEL records (4,685-entity index). Order an independent 3-piece due diligence dossier with Verify-First billing.',
     schemaType: 'WebSite',
   },
   '/pro-bundle': {
@@ -334,13 +333,13 @@ export function getBaseRouteMeta(route: RoutePath): RouteMeta {
       const topIds = (supplier.compliance_badges || [])
         .map((b) => b.reg_id)
         .filter(Boolean)
-        .slice(0, 2);
-      const idSnippet = topIds.length > 0 ? ` (IDs: ${topIds.join(', ')})` : '';
+        .slice(0, 1);
+      const primaryCat = supplier.primary_categories?.[0];
+      const catSnippet = primaryCat ? ` (${primaryCat})` : '';
+      const idSnippet = topIds.length > 0 ? ` [${topIds[0]}]` : '';
       return {
-        title: `${supplier.canonical_name_en} — Factory Verification & ${regPhrase} Check | SinoDossier`,
-        description: `Verify ${supplier.canonical_name_en}${
-          supplier.city ? ` (${supplier.city}, China)` : ''
-        } across ${regPhrase} public filings${idSnippet}. Check factory vs. trading signals, CNAS lab scope, mainland SAMR equity, judicial auctions & HK PI alignment before wiring.`,
+        title: `${supplier.canonical_name_en}: Factory Check & ${regPhrase} Record | SinoDossier`,
+        description: `Check ${supplier.canonical_name_en}'s verified ${regPhrase} filing${catSnippet}${idSnippet}. Confirm whether you're dealing with a real manufacturer or trading shell before wiring a deposit.`,
         schemaType: 'Organization',
       };
     }
@@ -350,8 +349,8 @@ export function getBaseRouteMeta(route: RoutePath): RouteMeta {
     const cluster = getClusterBySlug(slug);
     if (cluster) {
       return {
-        title: `${cluster.name} — Public China Suppliers (${cluster.count}) | SinoDossier`,
-        description: `Browse ${cluster.count} publicly registered Chinese exporters in ${cluster.name} across US FDA and Brazil ANVISA open registries.`,
+        title: `Verified China ${cluster.name} Factories (${cluster.count}) | SinoDossier`,
+        description: `Browse ${cluster.count}+ China ${cluster.name} manufacturers with public FDA, EUDAMED & ANVISA records. Order an independent 3-piece due diligence dossier with Verify-First billing.`,
       };
     }
   }

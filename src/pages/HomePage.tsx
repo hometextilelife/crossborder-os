@@ -147,18 +147,17 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
           </div>
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-foreground tracking-[-0.025em] leading-[1.08] max-w-3xl mx-auto">
-            Confirm If Your Chinese CE, FDA, FCC, UL or UN38.3 Report Is Real{' '}
-            <span className="text-primary">in 24 Hours.</span>
+            Verify the Real Factory{' '}
+            <span className="text-primary">Before You Wire Your Deposit.</span>
           </h1>
 
           <p className="mt-4 text-base md:text-lg text-secondary-foreground leading-relaxed max-w-2xl mx-auto font-normal">
             <strong className="text-foreground font-semibold">
-              Before you ship to Amazon FBA or wire your deposit:
+              Independent Chinese supplier due diligence—100% buyer-paid, zero factory commissions.
             </strong>{' '}
-            verify CNAS lab accreditation &amp; report serial authenticity ($99 / 24h), or run full
-            factory ownership, Hong Kong PI beneficiary, judicial auction &amp; tax-arrears
-            penetration ($299 / 48–72h).{' '}
-            <span className="text-foreground">$0 upfront until traceability is confirmed.</span>
+            We trace trading subsidiaries back to parent factories (Structure A/B/C), audit CNAS,
+            CE, FDA &amp; UL certificates ($99 / 24h), and deliver a 3-piece evidence dossier ($299).{' '}
+            <span className="text-foreground">Pay only after we confirm your supplier is checkable.</span>
           </p>
 
           {/* INSTANT CROSS-REGISTRY LOOKUP HOOK (4,685 Entities + 8,623 Official Filings) */}
@@ -359,7 +358,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
             </div>
           </div>
 
-          {/* Focused Primary Action Row: $99 Cert Audit Lead + $299 Full Dossier + Sample PDF */}
+          {/* Focused Primary Action Row: Verify-First Lead + $299 Full Dossier + Sample PDF */}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <button
               onClick={() =>
@@ -368,7 +367,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
               className="h-10 px-5 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-sm font-medium inline-flex items-center gap-2 transition-opacity cursor-pointer btn-primary-peach"
             >
               <FileBadge2 className="w-4 h-4" />
-              Order 24h Certificate Audit ($99)
+              Start Verify-First Check
             </button>
             <button
               onClick={() =>
@@ -389,6 +388,9 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
               5-Page Sample PDF (Live Capture)
             </a>
           </div>
+          <p className="mt-2.5 text-xs text-muted-foreground">
+            Pay only after we confirm your supplier is checkable. Zero upfront risk.
+          </p>
 
           {/* 4-Pillar Trust Bar */}
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-left">

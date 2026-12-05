@@ -88,6 +88,15 @@ export const SupplierDetailPage: React.FC<SupplierDetailPageProps> = ({
   }
 
   const notice = PATTERN_NOTICE[supplier.name_pattern] || PATTERN_NOTICE.mixed;
+  const bodyLabels = Array.from(
+    new Set(
+      (supplier.compliance_badges || []).map((b) =>
+        b.body === 'FDA_510K' ? 'FDA 510(k)' : b.body
+      )
+    )
+  ).slice(0, 3);
+  const regPhrase =
+    bodyLabels.length > 0 ? bodyLabels.join(' / ') : supplier.target_markets.join(' / ');
   const localizedSummary =
     (locale === 'es' ? supplier.ai_summary?.es : undefined) || supplier.ai_summary?.en;
   const peers = supplier.industrial_cluster_slug
@@ -184,7 +193,7 @@ export const SupplierDetailPage: React.FC<SupplierDetailPageProps> = ({
           </div>
 
           <h1 className="mt-4 text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
-            {supplier.canonical_name_en}
+            {supplier.canonical_name_en} — {regPhrase} Compliance Profile &amp; Factory Verification
           </h1>
 
           {supplier.aliases.length > 1 && (
@@ -347,12 +356,12 @@ export const SupplierDetailPage: React.FC<SupplierDetailPageProps> = ({
           </div>
 
           <h2 className="mt-4 text-xl sm:text-2xl font-semibold text-foreground">
-            2. What Overseas Public Registries Cannot Show (Verify Before Wiring Deposit)
+            Planning to order from {supplier.canonical_name_en}?
           </h2>
           <p className="mt-2 text-sm text-secondary-foreground leading-relaxed">
-            US FDA and Brazil ANVISA records do not verify Chinese domestic shareholding, paid-in
-            capital, or active court enforcement. Order an independent 3-file Evidence Pack for{' '}
-            <strong className="text-foreground">{supplier.canonical_name_en}</strong>:
+            Public {regPhrase} records prove registration—not who controls the bank account or
+            production line. Get our independent 3-piece verification dossier (ownership trace,
+            entity cross-check, and compliance audit) before sending a 30% deposit.
           </p>
 
           <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
@@ -376,18 +385,18 @@ export const SupplierDetailPage: React.FC<SupplierDetailPageProps> = ({
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <button
-              onClick={() => handleVerifyClick('profile-cert99-cta', 'cert-audit')}
+              onClick={() => handleVerifyClick('profile-full299-cta', 'pilot-single')}
               className="h-11 px-5 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-sm font-semibold inline-flex items-center gap-2 btn-primary-peach cursor-pointer"
             >
-              <FileBadge2 className="w-4 h-4" />
-              Audit Certificate &amp; CNAS Lab ($99 · 24h)
+              <ShieldCheck className="w-4 h-4" />
+              Order Full Dossier — Verify First →
             </button>
             <button
-              onClick={() => handleVerifyClick('profile-full299-cta', 'pilot-single')}
+              onClick={() => handleVerifyClick('profile-cert99-cta', 'cert-audit')}
               className="h-11 px-5 rounded-md border border-ring bg-accent hover:bg-primary hover:text-primary-foreground text-sm font-semibold text-foreground inline-flex items-center gap-2 transition-colors cursor-pointer"
             >
-              <ShieldCheck className="w-4 h-4 text-trend-green" />
-              Full Factory + PI + Court Dossier ($299)
+              <FileBadge2 className="w-4 h-4 text-primary" />
+              Audit Certificate &amp; CNAS Lab ($99 · 24h)
             </button>
             <button
               onClick={() => navigate('/tools/cert-check')}
