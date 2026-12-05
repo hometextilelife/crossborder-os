@@ -3,6 +3,7 @@ import { Clock, Lock, Mail, ShieldCheck } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
 import { SITE_METRICS } from '../config/metrics';
 import { OPERATOR_IDENTITY } from '../config/identity';
+import { CREEM_CONFIG } from '../config/checkout';
 import { BrandLogo } from './BrandLogo';
 import type { RoutePath } from './Navbar';
 
@@ -193,6 +194,16 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
               </li>
               <li>
                 <a
+                  href={CREEM_CONFIG.customerPortalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary hover:underline font-medium transition-colors text-left"
+                >
+                  Manage Subscription
+                </a>
+              </li>
+              <li>
+                <a
                   href={OPERATOR_IDENTITY.standardNdaPdfPath}
                   download
                   className="hover:text-foreground transition-colors text-left"
@@ -221,16 +232,17 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
               100% Buyer-Funded · Zero Factory Commissions
             </span>
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-card border border-border text-[11px] text-secondary-foreground">
-              Primary Official Registries Only · Zero Resold SaaS Exports
+              B2B Corporate Registries Only · Zero Personal Background Checks
             </span>
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-card border border-border text-[11px] text-secondary-foreground">
-              Expense-Ready Commercial Invoice
+              Automated Tax Receipt by Creem (Merchant of Record)
             </span>
           </div>
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pt-1">
             <p>
-              © {new Date().getFullYear()} SinoDossier. Independent commercial due-diligence
-              research referencing public government registries — not legal advice or on-site QC.
+              © {new Date().getFullYear()} SinoDossier (Operated from Jiangsu, China). B2B
+              commercial compliance intelligence referencing public corporate registries — not legal
+              advice, consulting, or personal background checks.
             </p>
             <p className="sm:text-right shrink-0">
               Supplier record corrections:{' '}

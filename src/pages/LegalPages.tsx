@@ -96,30 +96,44 @@ export const RefundPolicyPage: React.FC<LegalPageProps> = ({ navigate }) => (
 
       <section className="pt-5 border-t border-border">
         <h2 className="text-base font-semibold text-foreground mb-2">
-          4. Compliance &amp; Cert Radar Subscriptions ({SITE_PRICING.monitoringMonthlyLabel} or{' '}
-          {SITE_PRICING.monitoringAnnualLabel}) &amp; Support SLA
+          4. Self-Serve Subscription Cancellation ({SITE_PRICING.monitoringMonthlyLabel} /{' '}
+          {SITE_PRICING.monitoringAnnualLabel}), 60-Day MoR Policy &amp; Support SLA
         </h2>
         <p>
-          Monthly Radar subscriptions ({SITE_PRICING.monitoringMonthlyLabel}) can be cancelled
-          anytime prior to the next billing cycle via your customer billing portal or support email
-          with zero cancellation penalties. Annual Radar subscriptions (
+          Monthly and annual Compliance &amp; Cert Radar subscriptions can be managed or cancelled
+          with one click anytime via our self-serve{' '}
+          <a
+            href={CREEM_CONFIG.customerPortalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary font-medium underline hover:opacity-90"
+          >
+            Creem Customer Portal
+          </a>{' '}
+          (zero cancellation penalties, no email required). Annual Radar subscriptions (
           {SITE_PRICING.monitoringAnnualLabel}) are refundable in full within{' '}
           <strong className="text-foreground">14 days</strong> of purchase if no monitoring digest
           or data export has yet been consumed.
         </p>
         <p className="mt-2">
-          To request a refund or substitution, email{' '}
+          All checkout receipts, tax invoices, and refunds are issued directly by{' '}
+          <strong className="text-foreground">Creem (Merchant of Record)</strong>; SinoDossier does
+          not issue separate duplicate invoices for Creem-processed transactions. In accordance with
+          Creem’s Merchant of Record policies, Creem also retains discretion to issue refunds within{' '}
+          <strong className="text-foreground">60 days of purchase</strong> to resolve disputes or
+          prevent chargebacks.
+        </p>
+        <p className="mt-2">
+          To request a refund or substitution directly from our desk, email{' '}
           <a
             href={`mailto:${SITE_CONFIG.contactEmail}`}
             className="text-foreground hover:text-primary underline"
           >
             {SITE_CONFIG.contactEmail}
           </a>{' '}
-          with your order receipt or Reference ID (`SD-...`). Our support desk responds within{' '}
-          <strong className="text-foreground">24–48 business hours</strong>. Approved refunds are
-          processed back to your original payment method via{' '}
-          <strong className="text-foreground">Creem (Merchant of Record)</strong> within 3–5
-          business days.
+          with your Creem order receipt or Reference ID (`SD-...`). Our support desk responds within{' '}
+          <strong className="text-foreground">24–48 business hours</strong>, and approved refunds
+          are processed back to your original payment method via Creem within 3–5 business days.
         </p>
       </section>
     </div>
@@ -234,7 +248,10 @@ export const PrivacyPolicyPage: React.FC<LegalPageProps> = ({ navigate }) => (
           >
             {SITE_CONFIG.contactEmail}
           </a>
-          . See also our{' '}
+          . <strong className="text-foreground">Operator:</strong> SinoDossier (Independent B2B
+          Compliance Intelligence Platform, Jiangsu, China). SinoDossier processes exclusively B2B
+          corporate registry records and never sells personal background checks or consumer
+          people-search data. See also our{' '}
           <a
             href="/terms"
             onClick={makeSpaLinkHandler(navigate, '/terms')}
@@ -276,31 +293,45 @@ export const TermsOfServicePage: React.FC<LegalPageProps> = ({ navigate }) => (
     <div className="dir-card p-6 sm:p-8 space-y-6 text-sm text-secondary-foreground leading-relaxed">
       <section>
         <h2 className="text-base font-semibold text-foreground mb-2">
-          1. Nature of Digital Products (Standardized Intelligence Reports, Not Legal or Consulting Services)
+          1. Nature of Digital Products (B2B Corporate Registry Intelligence Only — No Consulting or Personal Background Checks)
         </h2>
         <p>
-          SinoDossier provides standardized digital compliance intelligence products—including
-          downloadable registry verification report packages (PDF + timestamped evidence archives +
-          bilingual template bundles), public exporter index tools, and scheduled digital risk-alert
-          subscriptions compiled from legally accessible Chinese and overseas public registries. Our
-          digital reports explicitly separate verified public facts from analytical inferences. They
-          do <strong className="text-foreground">not</strong> constitute legal representation,
-          consulting or agency retainers, live advisory calls, certified financial audits, lab
-          testing, or physical on-site QC inspection. Final purchasing and wire-transfer decisions
-          remain solely with the buyer.
+          SinoDossier (operated from Jiangsu, China) provides standardized B2B digital compliance
+          intelligence products—including downloadable corporate registry report packages (PDF +
+          timestamped public evidence archives + bilingual template bundles), public exporter index
+          tools, and scheduled digital risk-alert subscriptions compiled strictly from legally
+          accessible business-entity registries (SAMR/GSXT, US openFDA, EU EUDAMED, ANVISA/ANATEL,
+          and CNAS laboratory databases).{' '}
+          <strong className="text-foreground">
+            SinoDossier covers commercial business entities only and never provides people-search,
+            personal background checks, or consumer credit data.
+          </strong>{' '}
+          Our digital products do <strong className="text-foreground">not</strong> constitute legal
+          representation, consulting or agency retainers, live advisory calls, certified financial
+          audits, lab testing, or physical on-site QC inspection. Final purchasing and wire-transfer
+          decisions remain solely with the buyer.
         </p>
       </section>
 
       <section className="pt-5 border-t border-border">
         <h2 className="text-base font-semibold text-foreground mb-2">
-          2. Merchant of Record Billing, Turnaround &amp; Refunds
+          2. Merchant of Record Billing, Self-Serve Cancellation &amp; Refunds
         </h2>
         <p>
-          Checkout, global sales tax / VAT collection, and automated tax invoices are handled by{' '}
+          Checkout, global sales tax / VAT collection, and automated tax-compliant receipts/invoices
+          are issued exclusively by{' '}
           <strong className="text-foreground">Creem (creem.io)</strong> acting as our Merchant of
-          Record (MoR). Buyers may either purchase digital report packages / Radar subscriptions
-          directly via Creem Checkout or run an optional free 2–4h traceability pre-check first.
-          Standard digital delivery is 24 business hours for Certificate Intelligence Packs (
+          Record (MoR); SinoDossier does not issue separate duplicate invoices for Creem-processed
+          orders. Subscriptions can be managed or cancelled with one click anytime via the{' '}
+          <a
+            href={CREEM_CONFIG.customerPortalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary underline hover:opacity-90"
+          >
+            Creem Customer Portal
+          </a>
+          . Standard digital delivery is 24 business hours for Certificate Intelligence Packs (
           {SITE_PRICING.certAuditLabel}), 48–72 hours for Full Registry Intelligence Packs (
           {SITE_PRICING.fullDossierLabel}), and 72–96 hours for 3-Supplier Shortlist Report Bundles (
           {SITE_PRICING.shortlistPackLabel}), covered by our{' '}
@@ -310,8 +341,8 @@ export const TermsOfServicePage: React.FC<LegalPageProps> = ({ navigate }) => (
             className="text-foreground hover:text-primary underline cursor-pointer"
           >
             Refund Policy &amp; Digital Delivery Guarantee
-          </a>
-          .
+          </a>{' '}
+          (including Creem’s 60-day dispute/chargeback refund discretion).
         </p>
       </section>
 

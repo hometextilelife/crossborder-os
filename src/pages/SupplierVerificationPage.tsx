@@ -1141,6 +1141,14 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                 >
                   Or subscribe Annual ($299/yr — Save $289) →
                 </a>
+                <a
+                  href={CREEM_CONFIG.customerPortalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block w-full text-center text-[10.5px] text-muted-foreground hover:text-foreground underline"
+                >
+                  Self-serve cancel anytime via Creem Customer Portal
+                </a>
               </div>
             </div>
           </div>

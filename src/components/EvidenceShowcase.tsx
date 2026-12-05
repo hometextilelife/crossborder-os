@@ -593,7 +593,7 @@ export const EvidenceShowcase: React.FC<EvidenceShowcaseProps> = ({
                   fontWeight="700"
                   fontFamily="ui-monospace, monospace"
                 >
-                  CONTROLLING NATURAL PERSON SHAREHOLDER (UBO)
+                  COMMON CONTROLLING EQUITY HOLDER (CORPORATE LINKAGE)
                 </text>
                 <text
                   x="320"

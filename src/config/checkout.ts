@@ -9,7 +9,9 @@ export const CREEM_CONFIG = {
   merchantOfRecordName: 'Creem',
   merchantOfRecordUrl: 'https://www.creem.io',
   storeUrl: 'https://www.creem.io/stores/sinodossier',
-  billingBadge: 'Creem (Merchant of Record) · Cards, Apple Pay & Automated VAT/Tax Invoice',
+  customerPortalUrl: 'https://www.creem.io/portal/login',
+  billingBadge:
+    'Processed by Creem (Merchant of Record) · Automated Tax Receipt & Invoice Issued by Creem',
   checkoutUrls: {
     'cert-audit':
       import.meta.env.VITE_CREEM_CHECKOUT_CERT99 ||
