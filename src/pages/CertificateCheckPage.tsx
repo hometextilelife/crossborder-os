@@ -5,6 +5,7 @@ import {
   Building2,
   CheckCircle2,
   Clock,
+  ExternalLink,
   FileBadge2,
   FileSearch,
   Globe2,
@@ -19,9 +20,11 @@ import {
   CERT_RED_FLAGS,
   CERT_REGISTRY_META,
   CERT_STANDARDS,
+  CPSC_RECALLS_META,
   detectIdentifier,
   scoreCertificateRisk,
   searchCertRegistry,
+  searchCpscRecalls,
   type CertStandardId,
 } from '../data/certRegistry';
 import { trackEvent } from '../utils/analytics';
@@ -41,8 +44,8 @@ const SAMPLE_QUERIES = [
   { label: 'FDA 510(k) K263868', value: 'K263868' },
   { label: 'FDA #3006787036', value: '3006787036' },
   { label: 'EUDAMED CN-MF-000022768', value: 'CN-MF-000022768' },
-  { label: 'Mindray (Shenzhen)', value: 'Mindray' },
   { label: 'CNAS Lab L1234', value: 'CNAS L1234' },
+  { label: 'CPSC Recall: Battery', value: 'battery' },
 ];
 
 export const CertificateCheckPage: React.FC<CertificateCheckPageProps> = ({
@@ -56,6 +59,7 @@ export const CertificateCheckPage: React.FC<CertificateCheckPageProps> = ({
   const trimmed = query.trim();
   const detection = useMemo(() => detectIdentifier(trimmed), [trimmed]);
   const matches = useMemo(() => searchCertRegistry(trimmed, 8), [trimmed]);
+  const cpscMatches = useMemo(() => searchCpscRecalls(trimmed, 5), [trimmed]);
   const riskResult = useMemo(() => scoreCertificateRisk(selectedFlags), [selectedFlags]);
 
   const detectionKind = detection?.kind || 'keyword';
@@ -224,7 +228,83 @@ export const CertificateCheckPage: React.FC<CertificateCheckPageProps> = ({
                     <strong className="text-foreground">Verification Next Step:</strong>{' '}
                     {detection.officialCheckTip}
                   </p>
+                  {detection.officialPortalUrl && (
+                    <div className="mt-2.5 pt-2.5 border-t border-border flex flex-wrap items-center gap-3 text-[11px]">
+                      <a
+                        href={detection.officialPortalUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
+                      >
+                        <ExternalLink className="w-3 h-3" />
+                        {detection.officialPortalLabel || 'Open Official Government Portal'}
+                      </a>
+                      <a
+                        href="https://ec.europa.eu/safety-gate-alerts/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-secondary-foreground hover:text-primary hover:underline"
+                      >
+                        <ExternalLink className="w-3 h-3" />
+                        EU Safety Gate Recall Portal
+                      </a>
+                    </div>
+                  )}
                 </div>
+
+                {/* Live U.S. CPSC China-Origin Recall Alerts */}
+                {cpscMatches.length > 0 && (
+                  <div className="dir-card p-4 border-warning/40 bg-warning/5 space-y-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <span className="font-semibold text-foreground flex items-center gap-1.5">
+                        <ShieldAlert className="w-3.5 h-3.5 text-warning" />
+                        U.S. CPSC Official China-Origin Recall Alerts ({cpscMatches.length} matched ·
+                        2024–2026)
+                      </span>
+                      <a
+                        href="https://www.cpsc.gov/Recalls"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[11px] text-primary hover:underline inline-flex items-center gap-1"
+                      >
+                        CPSC Official Portal <ExternalLink className="w-3 h-3" />
+                      </a>
+                    </div>
+                    <div className="space-y-2">
+                      {cpscMatches.map((r) => (
+                        <div
+                          key={r.id}
+                          className="p-3 rounded-lg bg-background border border-border flex flex-col sm:flex-row sm:items-start justify-between gap-2.5"
+                        >
+                          <div className="min-w-0 flex-1 space-y-1">
+                            <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-muted-foreground">
+                              <span className="px-1.5 py-0.5 rounded bg-card border border-border text-warning font-semibold">
+                                CPSC #{r.id}
+                              </span>
+                              <span>{r.d}</span>
+                              {r.f && <span className="truncate">· {r.f}</span>}
+                            </div>
+                            <div className="text-xs font-semibold text-foreground leading-snug">
+                              {r.t}
+                            </div>
+                            <p className="text-[11px] text-secondary-foreground leading-relaxed">
+                              <strong className="text-foreground">Hazard:</strong> {r.h}
+                            </p>
+                          </div>
+                          <a
+                            href={r.u}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="h-8 px-3 rounded border border-border bg-card hover:border-ring text-[11px] font-medium text-foreground inline-flex items-center gap-1 shrink-0"
+                          >
+                            Official Notice
+                            <ExternalLink className="w-3 h-3 text-primary" />
+                          </a>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
                 {/* Cross-Registry Entity Matches */}
                 {matches.length > 0 ? (
@@ -379,8 +459,10 @@ export const CertificateCheckPage: React.FC<CertificateCheckPageProps> = ({
               <div className="text-[11px] text-muted-foreground">BR ANVISA &amp; ANATEL</div>
             </div>
             <div className="p-3 rounded-lg bg-card/80 border border-border col-span-2 sm:col-span-1">
-              <div className="font-mono text-base font-bold text-primary">CNAS + SAMR</div>
-              <div className="text-[11px] text-muted-foreground">24h Human Audit</div>
+              <div className="font-mono text-base font-bold text-warning">
+                {CPSC_RECALLS_META.indexedCount.toLocaleString()}
+              </div>
+              <div className="text-[11px] text-muted-foreground">US CPSC CN Recalls</div>
             </div>
           </div>
 

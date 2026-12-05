@@ -118,6 +118,15 @@ def main() -> None:
             if st in RAW_STATUS_BLOCKLIST or st.startswith("SESE "):
                 idx_raw_status += 1
 
+    # 3.5 检查 U.S. CPSC 中国原产召回库链接与完整性
+    cpsc_path = ROOT / "src/data/cpsc-recalls-cn.json"
+    if cpsc_path.exists():
+        cpsc = json.loads(cpsc_path.read_text(encoding="utf-8"))
+        cpsc_recs = cpsc.get("records") or []
+        bad_cpsc_urls = [r.get("u") for r in cpsc_recs if not str(r.get("u", "")).startswith("https://www.cpsc.gov/")]
+        if bad_cpsc_urls:
+            errors.append(f"CPSC 召回库发现 {len(bad_cpsc_urls)} 条非 cpsc.gov 外链")
+
     if brand_collisions:
         errors.append(f"发现 {len(brand_collisions)} 处跨品牌误合并: {brand_collisions[:5]}")
     if bad_reg_ids:

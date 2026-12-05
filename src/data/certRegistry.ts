@@ -1,4 +1,58 @@
 import rawIndex from './cert-registry-index.json';
+import rawCpscRecalls from './cpsc-recalls-cn.json';
+
+export interface CpscRecallRecord {
+  /** Official CPSC Recall Number */
+  id: string;
+  /** Recall Date YYYY-MM-DD */
+  d: string;
+  /** Official CPSC Recall Title */
+  t: string;
+  /** Recalled Product Name */
+  p: string;
+  /** Manufacturer / Importer / Distributor */
+  f: string;
+  /** Hazard Description */
+  h: string;
+  /** Official cpsc.gov URL */
+  u: string;
+}
+
+export const CPSC_RECALLS_META = {
+  source: rawCpscRecalls.source,
+  generatedAt: rawCpscRecalls.generated_at,
+  totalCnRecalls2024Plus: rawCpscRecalls.total_cn_recalls_2024_plus,
+  indexedCount: rawCpscRecalls.indexed_count,
+};
+
+export const CPSC_RECALL_RECORDS: CpscRecallRecord[] =
+  rawCpscRecalls.records as CpscRecallRecord[];
+
+/** 在美国消费品安全委员会（CPSC）2024–2026 中国原产官方召回库中实时检索 */
+export function searchCpscRecalls(query: string, limit = 5): CpscRecallRecord[] {
+  const q = query.trim().toLowerCase();
+  if (q.length < 3) return [];
+  const tokens = q.split(/\s+/).filter((tok) => tok.length >= 2);
+  if (!tokens.length) return [];
+
+  const scored: Array<{ score: number; rec: CpscRecallRecord }> = [];
+  for (const rec of CPSC_RECALL_RECORDS) {
+    if (rec.id.toLowerCase() === q) {
+      scored.push({ score: 100, rec });
+      continue;
+    }
+    const hay = `${rec.t} ${rec.p} ${rec.f} ${rec.h}`.toLowerCase();
+    let matched = 0;
+    for (const tok of tokens) {
+      if (hay.includes(tok)) matched += 1;
+    }
+    if (matched === tokens.length) {
+      scored.push({ score: 10 + matched, rec });
+    }
+  }
+  scored.sort((a, b) => b.score - a.score || b.rec.d.localeCompare(a.rec.d));
+  return scored.slice(0, limit).map((s) => s.rec);
+}
 
 export type BadgeTuple = [string, string, string, string, string];
 
@@ -62,6 +116,8 @@ export interface IdentifierDetection {
   validFormat: boolean;
   summary: string;
   officialCheckTip: string;
+  officialPortalUrl?: string;
+  officialPortalLabel?: string;
 }
 
 /** 校验中国 18 位统一社会信用代码（GB 32100-2015） */
@@ -117,6 +173,8 @@ export function detectIdentifier(rawInput: string): IdentifierDetection | null {
         : 'Checksum mismatch — possible typo or doctored Chinese business license.',
       officialCheckTip:
         'Cross-verify legal name, paid-in capital, manufacturing scope & linked parent factory in China SAMR/GSXT.',
+      officialPortalUrl: 'https://www.gsxt.gov.cn/',
+      officialPortalLabel: 'China SAMR / GSXT Portal',
     };
   }
 
@@ -132,6 +190,8 @@ export function detectIdentifier(rawInput: string): IdentifierDetection | null {
         : 'Valid EU EUDAMED SRN pattern. Confirm actor role (MF = Manufacturer, AR = Authorized Rep).',
       officialCheckTip:
         'Verify exact legal manufacturer name & active status in EU SANTE EUDAMED and match against your Proforma Invoice issuer.',
+      officialPortalUrl: 'https://ec.europa.eu/tools/eudamed/#/screen/search-eo',
+      officialPortalLabel: 'EU Commission EUDAMED Search',
     };
   }
 
@@ -146,6 +206,8 @@ export function detectIdentifier(rawInput: string): IdentifierDetection | null {
         'Valid US FDA 510(k) clearance format. Common Amazon FBA trap: trading brokers forward another Chinese factory’s genuine K-number without OEM authorization.',
       officialCheckTip:
         'Cross-check exact 510(k) holder, cleared device name & decision date against openFDA and your contracting factory’s Chinese SAMR entity.',
+      officialPortalUrl: `https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=${compact}`,
+      officialPortalLabel: `Open Official FDA 510(k) Record (${compact})`,
     };
   }
 
@@ -160,6 +222,8 @@ export function detectIdentifier(rawInput: string): IdentifierDetection | null {
       summary: `Recognized CNAS Lab code format (${cnasMatch[1]}). Note: A valid lab code alone does NOT prove the test report is genuine or covers your specific EN/IEC/UL standard.`,
       officialCheckTip:
         'Must verify on las.cnas.org.cn that this lab’s active accreditation scope covers the exact standard cited on your test report, and authenticate the report serial number directly with the lab.',
+      officialPortalUrl: 'https://las.cnas.org.cn/LAS_FQ/publish/externalQueryL1.jsp',
+      officialPortalLabel: 'CNAS Official Lab Directory (las.cnas.org.cn)',
     };
   }
 
@@ -174,6 +238,8 @@ export function detectIdentifier(rawInput: string): IdentifierDetection | null {
         'Numeric regulatory ID detected. Remember: FDA does NOT issue decorative “FDA Certificates” — only public establishment registrations, 510(k) clearances, or listing records.',
       officialCheckTip:
         'Confirm that the registered owner/operator matches your contracting Chinese factory — not an unrelated upstream OEM whose FDA number was borrowed.',
+      officialPortalUrl: 'https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRL/rl.cfm',
+      officialPortalLabel: 'US FDA Establishment Registration Search',
     };
   }
 
@@ -188,6 +254,9 @@ export function detectIdentifier(rawInput: string): IdentifierDetection | null {
       summary: `4-digit EU Notified Body pattern (${nbMatch[1]}). Many fake Chinese CE certificates are issued by non-NB agencies or agencies not designated for MDR/LVD/EMC/Toy directives.`,
       officialCheckTip:
         'Check the European Commission NANDO database to confirm this 4-digit NB is legally authorized for your exact EU directive/regulation.',
+      officialPortalUrl:
+        'https://webgate.ec.europa.eu/single-market-compliance-space/#/notified-bodies',
+      officialPortalLabel: 'EU Commission NANDO Database',
     };
   }
 
@@ -202,6 +271,8 @@ export function detectIdentifier(rawInput: string): IdentifierDetection | null {
         'Matches FCC Grantee + Product Code structure. Common Amazon FBA trap: factory sends an FCC ID registered to a different model or another brand’s Bluetooth/Wi-Fi module.',
       officialCheckTip:
         'Cross-check grantee company, internal photos, and grant date in the FCC OET EAS database against the exact PCB/model you are ordering.',
+      officialPortalUrl: 'https://apps.fcc.gov/oetcf/eas/reports/GenericSearch.cfm',
+      officialPortalLabel: 'US FCC OET EAS Official Search',
     };
   }
 
