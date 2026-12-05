@@ -88,24 +88,30 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
 
   return (
     <div className="bg-background text-foreground">
-      {/* Subtle Top Pilot Status Strip */}
-      <div className="border-b border-border bg-card/60">
-        <div className="max-w-[1120px] mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-secondary-foreground">
-          <span className="inline-flex items-center gap-1.5">
+      {/* Institutional Desk Status Bar */}
+      <div className="border-b border-border bg-card/70">
+        <div className="max-w-[1120px] mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[11px] text-secondary-foreground">
+          <span className="inline-flex items-center gap-2 font-mono tracking-tight">
             <span className="w-1.5 h-1.5 rounded-full bg-success shrink-0" />
-            <span>
-              <strong className="text-foreground font-medium">Anti-Suspension &amp; Pre-Wire Radar:</strong>{' '}
-              24h CE/FDA/FCC Certificate Audit ($99) · Full Factory Penetration Dossier ($299) · Verify-first billing.
+            <strong className="text-foreground font-semibold">COMPLIANCE DESK ACTIVE</strong>
+            <span className="text-muted-foreground hidden sm:inline">·</span>
+            <span className="hidden sm:inline">
+              24h Certificate Audits · 48–72h Full Factory Dossiers · Verify-First Billing
             </span>
           </span>
-          <a
-            href="/downloads/SinoDossier-Sample-Verification-Dossier-Redacted.pdf"
-            download
-            className="h-6 px-2 rounded-sm border border-border bg-background hover:border-ring text-foreground text-[11px] font-medium inline-flex items-center gap-1 transition-colors"
-          >
-            Download 4-Page Sample PDF
-            <ArrowUpRight className="w-3 h-3" />
-          </a>
+          <div className="flex items-center gap-3">
+            <span className="hidden md:inline text-muted-foreground">
+              Mutual NDA · 30-Day Document Purge
+            </span>
+            <a
+              href="/downloads/SinoDossier-Sample-Verification-Dossier-Redacted.pdf"
+              download
+              className="text-foreground hover:text-primary font-medium inline-flex items-center gap-1 transition-colors"
+            >
+              Sample Dossier (PDF)
+              <ArrowUpRight className="w-3 h-3" />
+            </a>
+          </div>
         </div>
       </div>
 
@@ -366,9 +372,9 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
             <div className="dir-card p-3.5 flex items-start gap-2.5">
               <Clock className="w-4 h-4 text-primary shrink-0 mt-0.5" />
               <div>
-                <div className="text-xs font-semibold text-foreground">48–72 Hour Delivery</div>
+                <div className="text-xs font-semibold text-foreground">24h Cert · 48–72h Full</div>
                 <div className="text-[11px] text-muted-foreground mt-0.5">
-                  Human-checked with timestamped registry proof
+                  Timestamped official government portal captures
                 </div>
               </div>
             </div>
@@ -388,7 +394,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
               <div>
                 <div className="text-xs font-semibold text-foreground">Verify-First Billing</div>
                 <div className="text-[11px] text-muted-foreground mt-0.5">
-                  Pay only after we confirm registry traceability
+                  $0 upfront until entity traceability is confirmed
                 </div>
               </div>
             </div>
@@ -396,12 +402,46 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
               <Receipt className="w-4 h-4 text-warning shrink-0 mt-0.5" />
               <div>
                 <div className="text-xs font-semibold text-foreground">
-                  Expense-Ready Invoice
+                  Mutual NDA &amp; Tax Invoice
                 </div>
                 <div className="text-[11px] text-muted-foreground mt-0.5">
-                  Corporate card / Stripe / PayPal commercial receipt
+                  30-day file auto-purge · expense-ready receipt
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* OFFICIAL PRIMARY SOURCES REFERENCED BAR (Institutional Authority Strip) */}
+      <section className="border-b border-border bg-card/50">
+        <div className="max-w-[1120px] mx-auto px-4 sm:px-6 py-4">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground shrink-0">
+              Primary Official Registries Referenced
+            </div>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-mono text-secondary-foreground">
+              <span className="px-2 py-0.5 rounded-sm border border-border bg-background/70">
+                CHINA SAMR / GSXT
+              </span>
+              <span className="px-2 py-0.5 rounded-sm border border-border bg-background/70">
+                CNAS (ISO 17025)
+              </span>
+              <span className="px-2 py-0.5 rounded-sm border border-border bg-background/70">
+                ZXGKW COURTS
+              </span>
+              <span className="px-2 py-0.5 rounded-sm border border-border bg-background/70">
+                HK ICRIS
+              </span>
+              <span className="px-2 py-0.5 rounded-sm border border-border bg-background/70">
+                US FDA &amp; 510(k)
+              </span>
+              <span className="px-2 py-0.5 rounded-sm border border-border bg-background/70">
+                EU EUDAMED &amp; NANDO
+              </span>
+              <span className="px-2 py-0.5 rounded-sm border border-border bg-background/70">
+                BR ANVISA &amp; ANATEL
+              </span>
             </div>
           </div>
         </div>
@@ -413,12 +453,12 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
         <EvidenceShowcase navigate={navigate} />
 
         {/* SECTION 1.5: FAKE CERTIFICATE & AMAZON ANTI-SUSPENSION RADAR SPOTLIGHT */}
-        <section className="dir-card p-6 sm:p-8 border-primary/40 bg-gradient-to-br from-card via-card to-primary/10">
+        <section className="dir-card p-6 sm:p-8 border-border">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             <div className="lg:col-span-7 space-y-3">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-primary/15 border border-primary/35 text-primary text-[11px] font-semibold">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-secondary border border-border text-primary text-[11px] font-mono font-semibold uppercase tracking-wide">
                 <FileBadge2 className="w-3.5 h-3.5" />
-                NEW · Amazon FBA, EU GPSR &amp; Customs Anti-Suspension Radar ($99 · 24h)
+                Certificate Authenticity &amp; CNAS Lab Audit · 24h Turnaround
               </div>
               <h2 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight">
                 Stop Amazon Delistings &amp; Customs Holds Caused by Fake Chinese CE, FDA, FCC &amp;
@@ -489,12 +529,12 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
         </section>
 
         {/* SECTION 2: PRE-WIRE PI & BENEFICIARY BANK ALIGNMENT SPOTLIGHT */}
-        <section className="dir-card p-6 sm:p-8 border-rose-500/30 bg-gradient-to-br from-card via-card to-rose-950/15">
+        <section className="dir-card p-6 sm:p-8 border-border">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             <div className="lg:col-span-7 space-y-3">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-rose-500/15 border border-rose-500/35 text-rose-300 text-[11px] font-semibold">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-secondary border border-border text-rose-400 text-[11px] font-mono font-semibold uppercase tracking-wide">
                 <Landmark className="w-3.5 h-3.5" />
-                Highlighted in Every Dossier · Pre-Wire PI &amp; Beneficiary Alignment Check
+                Pre-Wire PI &amp; Offshore Beneficiary Alignment Check
               </div>
               <h2 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight">
                 Stop the #1 Wire Fraud Trap: Mainland Factory on the Quote, Unrelated Offshore
@@ -710,35 +750,94 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
           </div>
         </section>
 
-        {/* SECTION 5: FOUR-TIER SERVICE PRICING ($99 Cert Audit / $299 Full Dossier / $699 3-Pack / $49/mo Compliance Watch) */}
+        {/* SECTION 4.5: INSTITUTIONAL 4-STEP CHAIN OF CUSTODY WORKFLOW */}
+        <section className="dir-card p-6 sm:p-8">
+          <div className="max-w-2xl mb-6">
+            <div className="text-xs font-mono uppercase tracking-wider text-primary mb-1">
+              Standardized Chain of Custody
+            </div>
+            <h2 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight">
+              How Our Verification Desk Processes Your Case
+            </h2>
+            <p className="text-sm text-secondary-foreground mt-1">
+              Every engagement follows a strict 4-stage audit protocol with optional Mutual NDA and
+              automatic 30-day deletion of client-supplied files.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              {
+                step: '01',
+                sla: '2–4 Hours · $0 Upfront',
+                title: 'Traceability Gate',
+                desc: 'We confirm the Chinese entity or certificate is verifiable in primary official systems before issuing any invoice.',
+              },
+              {
+                step: '02',
+                sla: 'Primary Portals Only',
+                title: 'Official Extraction',
+                desc: 'Bilingual analysts pull timestamped proof directly from CNAS, SAMR/GSXT, ZXGKW, HK ICRIS, FDA, and EU portals.',
+              },
+              {
+                step: '03',
+                sla: 'Fact vs. Inference QA',
+                title: 'Dual-Check Review',
+                desc: 'Every number, equity link, and standard scope is audited against raw captures—separating hard facts from risk inference.',
+              },
+              {
+                step: '04',
+                sla: '24h or 48–72h SLA',
+                title: 'Evidence Pack Delivery',
+                desc: 'Receive your PDF verdict, official screenshots folder, EN/CN supplier scripts, and expense-ready commercial invoice.',
+              },
+            ].map((item) => (
+              <div
+                key={item.step}
+                className="p-4 rounded-lg border border-border bg-background/70 space-y-2"
+              >
+                <div className="flex items-center justify-between text-[11px] font-mono">
+                  <span className="text-primary font-bold">STEP {item.step}</span>
+                  <span className="text-muted-foreground">{item.sla}</span>
+                </div>
+                <div className="text-sm font-semibold text-foreground">{item.title}</div>
+                <p className="text-xs text-secondary-foreground leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* SECTION 5: FIXED INSTITUTIONAL FEE SCHEDULE ($99 / $299 / $699 / $49/mo) */}
         <section>
           <div className="mb-6">
+            <div className="text-xs font-mono uppercase tracking-wider text-primary mb-1">
+              Fixed Institutional Fee Schedule
+            </div>
             <h2 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight">
-              Start With a $99 24-Hour Certificate Audit — Or Full Pre-Wire Factory Penetration
+              Transparent Per-Case Fees — Zero Factory Commissions
             </h2>
             <p className="text-sm text-muted-foreground mt-1">
-              Every deliverable gives an explicit <strong>Go / Conditional / Walk Away</strong>{' '}
-              verdict. Verify traceability first—pay only after we confirm official Chinese records.
+              Every engagement delivers an explicit <strong>Go / Conditional / Walk Away</strong>{' '}
+              verdict. Verify-first billing: $0 upfront until official Chinese traceability is
+              confirmed.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
-            {/* Tier 0 (Fast Entry): $99 24h Certificate & CNAS Lab Audit */}
-            <div className="dir-card p-5 border-primary/70 bg-gradient-to-b from-primary/5 to-card flex flex-col justify-between">
+            {/* Tier 0: $99 24h Certificate & CNAS Lab Audit */}
+            <div className="dir-card p-5 border-ring flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="px-2 py-0.5 rounded-sm bg-primary/15 border border-primary/40 text-primary text-[11px] font-semibold">
-                    Fast Entry · Anti-Suspension
+                  <span className="px-2 py-0.5 rounded-sm bg-secondary border border-border text-primary text-[11px] font-mono font-semibold">
+                    TIER 01 · CERT AUDIT
                   </span>
-                  <span className="text-xs font-mono text-muted-foreground">24h</span>
+                  <span className="text-xs font-mono text-muted-foreground">24h SLA</span>
                 </div>
                 <h3 className="text-base font-semibold text-foreground mb-1">
                   Certificate &amp; CNAS Lab Audit
                 </h3>
                 <div className="flex items-baseline gap-2 mb-4">
                   <span className="text-3xl font-bold font-mono text-foreground">$99</span>
-                  <span className="text-sm text-muted-foreground line-through font-mono">$149</span>
-                  <span className="text-xs text-muted-foreground">/ report</span>
+                  <span className="text-xs text-muted-foreground">/ report · fixed fee</span>
                 </div>
                 <ul className="space-y-2 text-xs text-secondary-foreground mb-4">
                   <li className="flex items-start gap-2">
@@ -773,27 +872,26 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                 onClick={() => handleVerifyWithName('', 'home-pricing-cert99', 'cert-audit')}
                 className="w-full h-10 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-opacity cursor-pointer btn-primary-peach"
               >
-                Order 24h Cert Audit ($99)
+                Order Cert Audit ($99)
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
 
             {/* Tier 1: Full Factory + PI + Cert Dossier ($299) */}
-            <div className="dir-card p-5 border-ring flex flex-col justify-between">
+            <div className="dir-card p-5 border-border flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="px-2 py-0.5 rounded-sm bg-accent border border-ring text-primary text-[11px] font-semibold">
-                    Most Popular · Pre-Wire
+                  <span className="px-2 py-0.5 rounded-sm bg-secondary border border-border text-foreground text-[11px] font-mono font-semibold">
+                    TIER 02 · FULL DOSSIER
                   </span>
-                  <span className="text-xs font-mono text-muted-foreground">48–72h</span>
+                  <span className="text-xs font-mono text-muted-foreground">48–72h SLA</span>
                 </div>
                 <h3 className="text-base font-semibold text-foreground mb-1">
                   Full Factory + Cert Dossier
                 </h3>
                 <div className="flex items-baseline gap-2 mb-4">
                   <span className="text-3xl font-bold font-mono text-foreground">$299</span>
-                  <span className="text-sm text-muted-foreground line-through font-mono">$499</span>
-                  <span className="text-xs text-muted-foreground">/ supplier</span>
+                  <span className="text-xs text-muted-foreground">/ supplier · fixed fee</span>
                 </div>
                 <ul className="space-y-2 text-xs text-secondary-foreground mb-6">
                   <li className="flex items-start gap-2">
@@ -824,27 +922,26 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                 onClick={() => handleVerifyWithName('', 'home-pricing-pilot299', 'pilot-single')}
                 className="w-full h-10 rounded-md border border-ring bg-accent hover:bg-primary hover:text-primary-foreground text-foreground text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
-                Full Pre-Wire Dossier ($299)
+                Order Full Dossier ($299)
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
 
             {/* Tier 2: 3-Supplier Shortlist Comparison Pack ($699) */}
-            <div className="dir-card p-5 border-emerald-500/40 flex flex-col justify-between">
+            <div className="dir-card p-5 border-border flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="px-2 py-0.5 rounded-sm bg-emerald-500/15 border border-emerald-500/35 text-trend-green text-[11px] font-semibold">
-                    Save $198 · 3 Quotes
+                  <span className="px-2 py-0.5 rounded-sm bg-secondary border border-border text-trend-green text-[11px] font-mono font-semibold">
+                    TIER 03 · 3-FACTORY PACK
                   </span>
-                  <span className="text-xs font-mono text-muted-foreground">72–96h</span>
+                  <span className="text-xs font-mono text-muted-foreground">72–96h SLA</span>
                 </div>
                 <h3 className="text-base font-semibold text-foreground mb-1">
                   3-Supplier Shortlist Pack
                 </h3>
                 <div className="flex items-baseline gap-2 mb-4">
                   <span className="text-3xl font-bold font-mono text-foreground">$699</span>
-                  <span className="text-sm text-muted-foreground line-through font-mono">$897</span>
-                  <span className="text-xs text-muted-foreground">/ 3 factories</span>
+                  <span className="text-xs text-muted-foreground">/ 3 suppliers ($233 each)</span>
                 </div>
                 <ul className="space-y-2 text-xs text-secondary-foreground mb-6">
                   <li className="flex items-start gap-2">
@@ -864,19 +961,19 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
 
               <button
                 onClick={() => handleVerifyWithName('', 'home-pricing-shortlist3', 'shortlist-3')}
-                className="w-full h-10 rounded-md border border-emerald-500/50 bg-emerald-500/10 hover:bg-emerald-500/20 text-foreground text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                className="w-full h-10 rounded-md border border-border bg-background hover:bg-accent hover:border-ring text-foreground text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
-                Compare 3 Suppliers ($699)
+                Order 3-Factory Pack ($699)
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
 
             {/* Tier 3: Ongoing Compliance Radar ($49/mo or $299/yr) */}
-            <div className="dir-card p-5 flex flex-col justify-between">
+            <div className="dir-card p-5 border-border flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="px-2 py-0.5 rounded-sm bg-secondary border border-border text-secondary-foreground text-[11px] font-medium">
-                    Active SKU Protection
+                  <span className="px-2 py-0.5 rounded-sm bg-secondary border border-border text-secondary-foreground text-[11px] font-mono font-semibold">
+                    TIER 04 · MONITORING
                   </span>
                   <span className="text-xs font-mono text-muted-foreground">Ongoing</span>
                 </div>

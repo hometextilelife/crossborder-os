@@ -244,8 +244,8 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
               <div className="p-3 rounded-md bg-card/80 border border-border flex items-start gap-2">
                 <Clock className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-semibold text-foreground">48–72 Hour Delivery</div>
-                  <div className="text-muted-foreground">Human-verified screenshots</div>
+                  <div className="font-semibold text-foreground">24h Cert · 48–72h Full</div>
+                  <div className="text-muted-foreground">Official government portal captures</div>
                 </div>
               </div>
               <div className="p-3 rounded-md bg-card/80 border border-border flex items-start gap-2">
@@ -259,14 +259,14 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                 <Lock className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
                 <div>
                   <div className="font-semibold text-foreground">Verify-First Billing</div>
-                  <div className="text-muted-foreground">Pay only after traceability check</div>
+                  <div className="text-muted-foreground">$0 upfront until entity is traced</div>
                 </div>
               </div>
               <div className="p-3 rounded-md bg-card/80 border border-border flex items-start gap-2">
                 <ShieldCheck className="w-4 h-4 text-warning shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-semibold text-foreground">Cap: 5 Dossiers / Week</div>
-                  <div className="text-muted-foreground">Manual QA protects accuracy</div>
+                  <div className="font-semibold text-foreground">Mutual NDA &amp; Tax Invoice</div>
+                  <div className="text-muted-foreground">30-day automatic document purge</div>
                 </div>
               </div>
             </div>
@@ -817,36 +817,38 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
           </div>
         </section>
 
-        {/* SECTION 3: SIMPLE 4-TIER PRICING */}
+        {/* SECTION 3: FIXED INSTITUTIONAL FEE SCHEDULE */}
         <section>
           <div className="mb-6">
+            <div className="text-xs font-mono uppercase tracking-wider text-primary mb-1">
+              Fixed Institutional Fee Schedule
+            </div>
             <h2 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight">
-              Transparent Tiered Pricing — From $99 Certificate Audit to Ongoing Radar
+              Transparent Per-Case Fees — From $99 Certificate Audit to Ongoing Radar
             </h2>
             <p className="text-sm text-muted-foreground mt-1">
-              Start fast with a 24-hour $99 Certificate &amp; CNAS Lab Audit before shipping to
-              Amazon/EU, or order a $299 Full Factory + PI + Certificate Dossier before wiring
+              Start with a 24-hour $99 Certificate &amp; CNAS Lab Audit before shipping to
+              Amazon/EU, or commission a $299 Full Factory + PI + Certificate Dossier before wiring
               deposits.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
             {/* Tier 0: $99 24h Certificate & CNAS Lab Audit */}
-            <div className="dir-card p-5 border-primary/70 bg-gradient-to-b from-primary/5 to-card flex flex-col justify-between">
+            <div className="dir-card p-5 border-ring flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="px-2 py-0.5 rounded-sm bg-primary/15 border border-primary/40 text-primary text-[11px] font-semibold">
-                    Fast Entry · Anti-Suspension
+                  <span className="px-2 py-0.5 rounded-sm bg-secondary border border-border text-primary text-[11px] font-mono font-semibold">
+                    TIER 01 · CERT AUDIT
                   </span>
-                  <span className="text-xs text-muted-foreground font-mono">24h</span>
+                  <span className="text-xs text-muted-foreground font-mono">24h SLA</span>
                 </div>
                 <h3 className="text-base font-semibold text-foreground mb-1">
                   Certificate &amp; CNAS Lab Audit
                 </h3>
                 <div className="flex items-baseline gap-2 mb-4">
                   <span className="text-3xl font-bold font-mono text-foreground">$99</span>
-                  <span className="text-sm text-muted-foreground line-through font-mono">$149</span>
-                  <span className="text-xs text-muted-foreground">/ report</span>
+                  <span className="text-xs text-muted-foreground">/ report · fixed fee</span>
                 </div>
                 <ul className="space-y-2 text-xs text-secondary-foreground mb-4">
                   <li className="flex items-start gap-2">
@@ -896,21 +898,20 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
             </div>
 
             {/* Tier 1: Single Verification */}
-            <div className="dir-card p-5 border-ring flex flex-col justify-between">
+            <div className="dir-card p-5 border-border flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="px-2 py-0.5 rounded-sm bg-accent border border-ring text-primary text-[11px] font-semibold">
-                    Most Popular · Pre-Wire
+                  <span className="px-2 py-0.5 rounded-sm bg-secondary border border-border text-foreground text-[11px] font-mono font-semibold">
+                    TIER 02 · FULL DOSSIER
                   </span>
-                  <span className="text-xs text-muted-foreground font-mono">48–72h</span>
+                  <span className="text-xs text-muted-foreground font-mono">48–72h SLA</span>
                 </div>
                 <h3 className="text-base font-semibold text-foreground mb-1">
                   Full Factory + Cert Dossier
                 </h3>
                 <div className="flex items-baseline gap-2 mb-4">
                   <span className="text-3xl font-bold font-mono text-foreground">$299</span>
-                  <span className="text-sm text-muted-foreground line-through font-mono">$499</span>
-                  <span className="text-xs text-muted-foreground">/ supplier</span>
+                  <span className="text-xs text-muted-foreground">/ supplier · fixed fee</span>
                 </div>
                 <ul className="space-y-2 text-xs text-secondary-foreground mb-6">
                   <li className="flex items-start gap-2">
@@ -955,21 +956,20 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
             </div>
 
             {/* Tier 2: 3-Supplier Shortlist Comparison Pack ($699) */}
-            <div className="dir-card p-5 border-emerald-500/40 flex flex-col justify-between">
+            <div className="dir-card p-5 border-border flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="px-2 py-0.5 rounded-sm bg-emerald-500/15 border border-emerald-500/35 text-trend-green text-[11px] font-semibold">
-                    Save $198 · 3 Quotes
+                  <span className="px-2 py-0.5 rounded-sm bg-secondary border border-border text-trend-green text-[11px] font-mono font-semibold">
+                    TIER 03 · 3-FACTORY PACK
                   </span>
-                  <span className="text-xs text-muted-foreground font-mono">72–96h</span>
+                  <span className="text-xs text-muted-foreground font-mono">72–96h SLA</span>
                 </div>
                 <h3 className="text-base font-semibold text-foreground mb-1">
                   3-Supplier Shortlist Pack
                 </h3>
                 <div className="flex items-baseline gap-2 mb-4">
                   <span className="text-3xl font-bold font-mono text-foreground">$699</span>
-                  <span className="text-sm text-muted-foreground line-through font-mono">$897</span>
-                  <span className="text-xs text-muted-foreground">/ 3 factories</span>
+                  <span className="text-xs text-muted-foreground">/ 3 factories ($233 each)</span>
                 </div>
                 <ul className="space-y-2 text-xs text-secondary-foreground mb-6">
                   <li className="flex items-start gap-2">
@@ -1009,11 +1009,11 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
             </div>
 
             {/* Tier 3: Ongoing SKU Compliance & Cert Radar ($49/mo or $299/yr) */}
-            <div className="dir-card p-5 flex flex-col justify-between">
+            <div className="dir-card p-5 border-border flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="px-2 py-0.5 rounded-sm bg-secondary border border-border text-secondary-foreground text-[11px] font-medium">
-                    Active SKU Retention
+                  <span className="px-2 py-0.5 rounded-sm bg-secondary border border-border text-secondary-foreground text-[11px] font-mono font-semibold">
+                    TIER 04 · MONITORING
                   </span>
                   <span className="text-xs text-muted-foreground font-mono">1–3 Plants</span>
                 </div>
@@ -1100,15 +1100,15 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
         {/* SECTION 4: VERIFY-FIRST PILOT INTAKE FORM */}
         <section id="request-pilot" className="scroll-mt-20 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div className="lg:col-span-5 space-y-4">
-            <div className="inline-flex items-center gap-1.5 text-xs font-medium text-primary">
-              <ShieldAlert className="w-3.5 h-3.5" /> Verify-First Intake · Zero Upfront Risk
+            <div className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-primary">
+              <ShieldAlert className="w-3.5 h-3.5" /> Verify-First Case Intake · $0 Upfront
             </div>
             <h2 className="text-2xl font-semibold text-foreground tracking-tight">
-              Submit Your Target Supplier for Feasibility Check
+              Submit Supplier or Certificate for Free Traceability Check
             </h2>
             <p className="text-sm text-secondary-foreground leading-relaxed">
-              Do not pay upfront before we confirm your supplier is traceable in Chinese public
-              registries. Here is how our 3-step pilot flow works:
+              Do not pay upfront before we confirm your supplier or lab report is traceable in
+              official Chinese registries. Here is our standardized 3-step desk intake:
             </p>
 
             <ol className="space-y-3 text-xs sm:text-sm text-secondary-foreground">

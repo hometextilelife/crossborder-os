@@ -46,7 +46,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
     },
     {
       title: '4. Verify-First Billing Discipline',
-      desc: 'Before sending a Stripe invoice for our $299 Pilot Dossier, we first confirm the supplier entity is traceable in official Chinese records. If we cannot locate a traceable entity, you are not billed.',
+      desc: 'Before issuing an invoice for a $99 Certificate Audit or $299 Full Factory Dossier, we first confirm the supplier or lab reference is traceable in official Chinese records. If untraceable, you are not billed.',
     },
     {
       title: '5. Clear Commercial Scope Boundaries',
@@ -54,25 +54,25 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
     },
     {
       title: '6. Open Supplier Right-of-Correction',
-      desc: 'Both our public exporter directory (550+ entities) and private verification methodology maintain a dedicated right-of-correction channel so suppliers can submit official updates at any time.',
+      desc: 'Both our 4,685-entity cross-border compliance index and private verification dossiers maintain a dedicated right-of-correction channel so suppliers can submit official updates at any time.',
     },
   ];
 
   const dataLayers = [
     {
-      label: 'Public Export Compliance Layer (Free Directory)',
+      label: 'Public Export & Certificate Compliance Layer (Free Tools)',
       detail:
-        'Merged and deduplicated public records from US openFDA, EU EUDAMED, and Brazil ANVISA & ANATEL across 550+ active Chinese manufacturers and exporters.',
+        '4,685 deduplicated Chinese entities and 8,623 official registration/clearance filings merged from US openFDA (Reg + 510(k)), EU EUDAMED, and Brazil ANVISA & ANATEL open portals.',
     },
     {
-      label: 'Chinese Domestic Registry & Ownership Layer ($299 Dossier)',
+      label: '24-Hour Certificate & CNAS Lab Authenticity Layer ($99 Audit)',
       detail:
-        'Unified Social Credit Code (USCC), registered vs. paid-in capital, business scope (manufacturing vs. trading), shareholder/parent-plant penetration, and 3-year civil & enforcement records.',
+        'China CNAS/CMA laboratory accreditation scope (Lxxxx standard annex check), direct lab portal & Mandarin anti-Photoshop report serial verification, US/EU registry cross-check, and SAMR holder alignment.',
     },
     {
-      label: 'Post-Order Risk Monitoring Layer ($199–$499/mo)',
+      label: 'Full Factory Penetration, HK PI & Judicial Layer ($299 Dossier · $49/mo Radar)',
       detail:
-        'Ongoing alerts for legal representative or equity changes, newly filed contract litigation, enforcement/dishonest-debtor flags, and backup factory refreshes across 3–10 core suppliers.',
+        'SAMR/GSXT paid-in capital, headcount, statutory scope, Structure A/B/C parent-plant penetration, Hong Kong ICRIS offshore PI beneficiary checks, 3-year ZXGKW/Wenshu court screening, and ongoing compliance alerts.',
     },
   ];
 
@@ -155,7 +155,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
             className="h-9 px-4 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs font-medium inline-flex items-center gap-1.5 transition-opacity cursor-pointer btn-primary-peach"
           >
             <FileSearch className="w-3.5 h-3.5" />
-            Request Pilot Verification ($299)
+            Order Cert Audit ($99) or Full Dossier ($299)
           </button>
           <button
             onClick={() => navigate('/suppliers')}
