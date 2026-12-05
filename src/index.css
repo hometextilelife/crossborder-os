@@ -23,29 +23,29 @@
   --color-ad-blue: #3080ff;
 }
 
-/* Light theme tokens (reference site :root) */
+/* Institutional editorial light theme (default — audit-firm precision) */
 :root {
   color-scheme: light;
   --bg-background: #ffffff;
-  --bg-foreground: #1f1f1f;
-  --bg-card: #fafafa;
-  --bg-card-foreground: #1f1f1f;
+  --bg-foreground: #0f172a;
+  --bg-card: #f8fafc;
+  --bg-card-foreground: #0f172a;
   --bg-popover: #ffffff;
-  --bg-border: #e0e0e0;
-  --bg-ring: #d4d4d4;
-  --bg-primary: #a64626;
-  --bg-primary-foreground: #fafafa;
-  --bg-secondary: #f5f5f5;
-  --bg-secondary-foreground: #4c4c4c;
-  --bg-muted: #f5f5f5;
-  --bg-muted-foreground: #737373;
-  --bg-accent: #f0f0f0;
-  --bg-accent-foreground: #1f1f1f;
-  --bg-success: #0a7e3a;
-  --bg-success-text: #007834;
-  --bg-warning: #ad590a;
-  --bg-info: #0077e9;
-  --grid-line: rgba(0, 0, 0, 0.055);
+  --bg-border: #e2e8f0;
+  --bg-ring: #94a3b8;
+  --bg-primary: #1b365d;
+  --bg-primary-foreground: #ffffff;
+  --bg-secondary: #f1f5f9;
+  --bg-secondary-foreground: #334155;
+  --bg-muted: #f1f5f9;
+  --bg-muted-foreground: #64748b;
+  --bg-accent: #eef2f6;
+  --bg-accent-foreground: #0f172a;
+  --bg-success: #047857;
+  --bg-success-text: #047857;
+  --bg-warning: #b45309;
+  --bg-info: #1d4ed8;
+  --grid-line: rgba(15, 23, 42, 0.045);
 }
 
 /* Default matte dark theme tokens (exact reference site .dark) */
@@ -83,7 +83,7 @@
   body {
     background-color: var(--bg-background);
     color: var(--bg-foreground);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
+    font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -298,6 +298,15 @@
 
 .dark pre {
   background-color: #0a0a0a !important;
+}
+
+/* Light-mode semantic status colors (institutional high-contrast) */
+.text-trend-green {
+  color: #047857;
+}
+
+.text-verified-gold {
+  color: #b45309;
 }
 
 /* Preserve explicit blue CTA and green status inside dark mode */

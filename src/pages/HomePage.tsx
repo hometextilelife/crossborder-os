@@ -133,73 +133,73 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
         </div>
       </div>
 
-      {/* Focused Hero: Lead With 24h Certificate & CNAS Lab Verification ($99) */}
-      <section className="relative overflow-hidden border-b border-border">
-        <div className="absolute inset-0 hero-grid-bg pointer-events-none" />
-        <div className="relative max-w-[1120px] mx-auto px-4 sm:px-6 pt-12 pb-14 sm:pt-18 sm:pb-16 text-center">
-          <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3 py-1 rounded-sm bg-card border border-border text-secondary-foreground text-xs font-medium mb-5">
-            <ShieldCheck className="w-3.5 h-3.5 text-trend-green" />
-            <span className="text-foreground font-semibold">
-              24-Hour China Certificate &amp; CNAS Lab Audit ($99)
-            </span>
-            <span className="text-muted-foreground">·</span>
-            <span className="text-primary">100% Buyer-Funded · Zero Factory Commissions</span>
-          </div>
+      {/* Institutional Left-Aligned 2-Column Hero (Audit-Firm Editorial Layout) */}
+      <section className="relative overflow-hidden border-b border-border bg-background">
+        <div className="relative max-w-[1120px] mx-auto px-4 sm:px-6 pt-10 pb-12 sm:pt-14 sm:pb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            {/* Left 7 cols: Value Prop + Live Lookup + Primary CTA */}
+            <div className="lg:col-span-7 text-left">
+              <div className="inline-flex flex-wrap items-center gap-2 px-2.5 py-1 rounded-sm bg-secondary border border-border text-secondary-foreground text-[11px] font-mono uppercase tracking-wider mb-5">
+                <ShieldCheck className="w-3.5 h-3.5 text-trend-green" />
+                <span className="text-foreground font-semibold">100% Buyer-Funded</span>
+                <span className="text-muted-foreground">·</span>
+                <span>Zero Factory Commissions</span>
+                <span className="text-muted-foreground">·</span>
+                <span>Verify-First Billing</span>
+              </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-foreground tracking-[-0.025em] leading-[1.08] max-w-3xl mx-auto">
-            Verify the Real Factory{' '}
-            <span className="text-primary">Before You Wire Your Deposit.</span>
-          </h1>
+              <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-foreground tracking-[-0.025em] leading-[1.1]">
+                Verify the Real Factory{' '}
+                <span className="text-primary">Before You Wire Your Deposit.</span>
+              </h1>
 
-          <p className="mt-4 text-base md:text-lg text-secondary-foreground leading-relaxed max-w-2xl mx-auto font-normal">
-            <strong className="text-foreground font-semibold">
-              Independent Chinese supplier due diligence—100% buyer-paid, zero factory commissions.
-            </strong>{' '}
-            We trace trading subsidiaries back to parent factories (Structure A/B/C), audit CNAS,
-            CE, FDA &amp; UL certificates ($99 / 24h), and deliver a 3-piece evidence dossier ($299).{' '}
-            <span className="text-foreground">Pay only after we confirm your supplier is checkable.</span>
-          </p>
+              <p className="mt-4 text-sm sm:text-base text-secondary-foreground leading-relaxed max-w-2xl">
+                Independent Chinese supplier due diligence and certificate verification. We trace
+                trading subsidiaries back to parent factories (Structure A/B/C), verify CNAS, CE,
+                FDA &amp; UL reports at the issuing lab ($99 / 24h), and deliver a timestamped
+                3-piece evidence dossier ($299 / 48–72h).
+              </p>
 
-          {/* INSTANT CROSS-REGISTRY LOOKUP HOOK (4,685 Entities + 8,623 Official Filings) */}
-          <div className="mt-7 max-w-2xl mx-auto text-left">
-            <div className="rounded-xl border border-ring/80 bg-card/95 p-2 shadow-xl">
-              <div className="flex items-center gap-2">
-                <div className="relative flex-1 flex items-center">
-                  <Search className="w-4 h-4 text-primary ml-3 shrink-0" />
-                  <input
-                    type="text"
-                    value={lookupQuery}
-                    onChange={(e) => setLookupQuery(e.target.value)}
-                    placeholder="Type supplier name, FDA #, EUDAMED SRN, or city — e.g. 3006787036, Mindray..."
-                    aria-label="Search Chinese supplier and certificate public records"
-                    className="w-full h-11 px-3 bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
-                  />
-                  {lookupQuery && (
+              {/* INSTANT CROSS-REGISTRY LOOKUP HOOK */}
+              <div className="mt-6 max-w-2xl text-left">
+                <div className="rounded-lg border border-ring/80 bg-card p-1.5 shadow-sm">
+                  <div className="flex items-center gap-2">
+                    <div className="relative flex-1 flex items-center">
+                      <Search className="w-4 h-4 text-primary ml-3 shrink-0" />
+                      <input
+                        type="text"
+                        value={lookupQuery}
+                        onChange={(e) => setLookupQuery(e.target.value)}
+                        placeholder="Supplier name, FDA 510(k) #, EUDAMED SRN, or city — e.g. K263868, Mindray..."
+                        aria-label="Search Chinese supplier and certificate public records"
+                        className="w-full h-10 px-3 bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+                      />
+                      {lookupQuery && (
+                        <button
+                          type="button"
+                          onClick={() => setLookupQuery('')}
+                          aria-label="Clear search"
+                          className="p-1.5 mr-1 text-muted-foreground hover:text-foreground cursor-pointer"
+                        >
+                          <X className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+                    </div>
                     <button
                       type="button"
-                      onClick={() => setLookupQuery('')}
-                      aria-label="Clear search"
-                      className="p-1.5 mr-1 text-muted-foreground hover:text-foreground cursor-pointer"
+                      onClick={() => {
+                        if (trimmedQuery) {
+                          handleVerifyWithName(trimmedQuery, 'hero-lookup-primary-btn', 'cert-audit');
+                        } else {
+                          navigate('/tools/cert-check');
+                        }
+                      }}
+                      className="h-9 px-4 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition-opacity cursor-pointer shrink-0 btn-primary-peach"
                     >
-                      <X className="w-3.5 h-3.5" />
+                      {trimmedQuery ? 'Audit Cert ($99)' : 'Free Lookup'}
+                      <ArrowRight className="w-3.5 h-3.5" />
                     </button>
-                  )}
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (trimmedQuery) {
-                      handleVerifyWithName(trimmedQuery, 'hero-lookup-primary-btn', 'cert-audit');
-                    } else {
-                      navigate('/tools/cert-check');
-                    }
-                  }}
-                  className="h-10 px-4 rounded-lg bg-primary hover:opacity-90 text-primary-foreground text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition-opacity cursor-pointer shrink-0 btn-primary-peach"
-                >
-                  {trimmedQuery ? 'Audit Cert ($99)' : 'Free Cert Check'}
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
+                  </div>
 
               {/* Instant Live Results Panel */}
               {trimmedQuery && (
@@ -358,39 +358,108 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
             </div>
           </div>
 
-          {/* Focused Primary Action Row: Verify-First Lead + $299 Full Dossier + Sample PDF */}
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            <button
-              onClick={() =>
-                handleVerifyWithName(trimmedQuery, 'hero-primary-cert-audit-99', 'cert-audit')
-              }
-              className="h-10 px-5 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-sm font-medium inline-flex items-center gap-2 transition-opacity cursor-pointer btn-primary-peach"
+              {/* Focused Primary Action Row */}
+              <div className="mt-5 flex flex-wrap items-center gap-3">
+                <button
+                  onClick={() =>
+                    handleVerifyWithName(trimmedQuery, 'hero-primary-cert-audit-99', 'cert-audit')
+                  }
+                  className="h-10 px-5 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-sm font-medium inline-flex items-center gap-2 transition-opacity cursor-pointer btn-primary-peach"
+                >
+                  <FileBadge2 className="w-4 h-4" />
+                  Start Verify-First Check
+                </button>
+                <button
+                  onClick={() =>
+                    handleVerifyWithName(trimmedQuery, 'hero-secondary-full-299', 'pilot-single')
+                  }
+                  className="h-10 px-5 rounded-md border border-border bg-card hover:bg-accent hover:border-ring text-foreground text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer"
+                >
+                  <ShieldCheck className="w-4 h-4 text-trend-green" />
+                  Full Factory + PI Dossier ($299)
+                </button>
+              </div>
+              <p className="mt-2.5 text-xs text-muted-foreground">
+                One supplier name, PI, or certificate number is enough to start. Pay only after we
+                confirm your supplier is checkable.
+              </p>
+            </div>
+
+            {/* Right 5 cols: 4-Row Institutional Audit Spec Card (Answer-First) */}
+            <aside
+              aria-label="Verification scope and fee specification"
+              className="lg:col-span-5 rounded-lg border border-border bg-card p-5 text-left"
             >
-              <FileBadge2 className="w-4 h-4" />
-              Start Verify-First Check
-            </button>
-            <button
-              onClick={() =>
-                handleVerifyWithName(trimmedQuery, 'hero-secondary-full-299', 'pilot-single')
-              }
-              className="h-10 px-5 rounded-md border border-border bg-card hover:bg-accent hover:border-ring text-foreground text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer"
-            >
-              <ShieldCheck className="w-4 h-4 text-trend-green" />
-              Full Factory + PI Dossier ($299)
-            </button>
-            <a
-              href="/downloads/SinoDossier-Sample-Verification-Dossier-Redacted.pdf"
-              download
-              data-placement="home-hero-sample-download"
-              className="h-10 px-4 rounded-md border border-border bg-background hover:bg-card hover:border-ring text-secondary-foreground hover:text-foreground text-xs sm:text-sm font-medium inline-flex items-center gap-2 transition-colors"
-            >
-              <Download className="w-4 h-4 text-primary" />
-              5-Page Sample PDF (Live Capture)
-            </a>
+              <div className="flex items-center justify-between border-b border-border pb-3">
+                <span className="text-[11px] font-mono uppercase tracking-wider font-semibold text-foreground">
+                  Audit Specification
+                </span>
+                <span className="text-[11px] font-mono text-trend-green font-medium">
+                  Fixed-Fee · B2B
+                </span>
+              </div>
+
+              <dl className="mt-3 divide-y divide-border text-xs">
+                <div className="py-2.5 grid grid-cols-12 gap-2">
+                  <dt className="col-span-4 font-mono text-[11px] uppercase tracking-wide text-muted-foreground">
+                    What you get
+                  </dt>
+                  <dd className="col-span-8 text-foreground leading-relaxed">
+                    3-piece evidence dossier: PDF audit report, timestamped official portal captures
+                    (with SHA-256 hashes), and EN/CN verification scripts.
+                  </dd>
+                </div>
+                <div className="py-2.5 grid grid-cols-12 gap-2">
+                  <dt className="col-span-4 font-mono text-[11px] uppercase tracking-wide text-muted-foreground">
+                    Turnaround
+                  </dt>
+                  <dd className="col-span-8 text-foreground leading-relaxed">
+                    <strong>24h</strong> Certificate &amp; CNAS Lab Audit ·{' '}
+                    <strong>48–72h</strong> Full Factory, Court &amp; HK PI Dossier.
+                  </dd>
+                </div>
+                <div className="py-2.5 grid grid-cols-12 gap-2">
+                  <dt className="col-span-4 font-mono text-[11px] uppercase tracking-wide text-muted-foreground">
+                    Fixed Fee
+                  </dt>
+                  <dd className="col-span-8 text-foreground leading-relaxed">
+                    <strong>$99</strong> Cert Audit (100% credited toward <strong>$299</strong> Full
+                    Dossier within 7 days) · <strong>$49/mo</strong> Radar monitoring.
+                  </dd>
+                </div>
+                <div className="py-2.5 grid grid-cols-12 gap-2">
+                  <dt className="col-span-4 font-mono text-[11px] uppercase tracking-wide text-muted-foreground">
+                    Guarantee
+                  </dt>
+                  <dd className="col-span-8 text-foreground leading-relaxed">
+                    $0 upfront until traceability is confirmed · Mutual NDA · 30-day file purge ·
+                    Free re-check or full refund if factual scope or SLA is missed.
+                  </dd>
+                </div>
+              </dl>
+
+              <div className="mt-3.5 pt-3.5 border-t border-border flex flex-wrap items-center gap-2">
+                <a
+                  href="/downloads/SinoDossier-Sample-Verification-Dossier-Redacted.pdf"
+                  download
+                  data-placement="home-hero-sample-download"
+                  className="h-8 px-3 rounded-md border border-border bg-background hover:bg-accent text-foreground text-[11px] font-medium inline-flex items-center gap-1.5 transition-colors"
+                >
+                  <Download className="w-3.5 h-3.5 text-primary" />
+                  5-Page Sample Dossier (PDF)
+                </a>
+                <a
+                  href="/downloads/SinoDossier-Scope-and-Fee-Sheet.pdf"
+                  download
+                  data-placement="home-hero-scope-sheet-download"
+                  className="h-8 px-3 rounded-md border border-border bg-background hover:bg-accent text-foreground text-[11px] font-medium inline-flex items-center gap-1.5 transition-colors"
+                >
+                  <FileText className="w-3.5 h-3.5 text-primary" />
+                  1-Page Scope &amp; Fee Sheet (PDF)
+                </a>
+              </div>
+            </aside>
           </div>
-          <p className="mt-2.5 text-xs text-muted-foreground">
-            Pay only after we confirm your supplier is checkable. Zero upfront risk.
-          </p>
 
           {/* 4-Pillar Trust Bar */}
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-left">
@@ -1121,6 +1190,89 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                 handleVerifyWithName('', placement, selectedPlan)
               }
             />
+          </div>
+
+          {/* Institutional Scope Boundaries: What Can Be Verified Remotely vs. What Cannot */}
+          <div className="mt-6 rounded-lg border border-border bg-card p-5 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-border">
+              <div>
+                <div className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+                  Scope Transparency · Zero Overclaiming
+                </div>
+                <h3 className="mt-1 text-base font-semibold text-foreground">
+                  What Can Be Verified Remotely — And What Requires On-Site Inspection
+                </h3>
+              </div>
+              <a
+                href="/downloads/SinoDossier-Scope-and-Fee-Sheet.pdf"
+                download
+                data-placement="home-scope-boundaries-pdf"
+                className="h-8 px-3 rounded-md border border-border bg-background hover:bg-accent text-foreground text-xs font-medium inline-flex items-center gap-1.5 transition-colors"
+              >
+                <FileText className="w-3.5 h-3.5 text-primary" />
+                Download 1-Page Scope &amp; Fee Sheet (PDF)
+              </a>
+            </div>
+            <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              <div className="rounded-md border border-border bg-background p-4">
+                <div className="font-mono text-[11px] uppercase tracking-wider font-semibold text-trend-green mb-2.5">
+                  Verified From Primary Official Records (Included)
+                </div>
+                <ul className="space-y-2 text-secondary-foreground leading-relaxed">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
+                    <span>
+                      Mainland Chinese SAMR / GSXT entity registration, 18-digit USCC, paid-in
+                      capital, business scope, and equity link between trading subsidiary &amp;
+                      parent factory (Structure A/B/C).
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
+                    <span>
+                      CNAS / CMA lab accreditation scope, certificate serial authenticity, US FDA
+                      510(k) / EU EUDAMED / ANVISA / ANATEL filing match, and Hong Kong ICRIS PI
+                      beneficiary alignment.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
+                    <span>
+                      3-year mainland civil judgments, active court enforcement orders, judicial
+                      plant auctions, and public tax-arrears notices.
+                    </span>
+                  </li>
+                </ul>
+              </div>
+              <div className="rounded-md border border-border bg-background p-4">
+                <div className="font-mono text-[11px] uppercase tracking-wider font-semibold text-warning mb-2.5">
+                  Outside Remote Desk Scope (Explicitly Excluded)
+                </div>
+                <ul className="space-y-2 text-secondary-foreground leading-relaxed">
+                  <li className="flex items-start gap-2">
+                    <AlertTriangle className="w-3.5 h-3.5 text-warning shrink-0 mt-0.5" />
+                    <span>
+                      Physical production-line walkthroughs, inline QC sampling (AQL), or pre-shipment
+                      carton inspection (requires an on-site QC inspector).
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <AlertTriangle className="w-3.5 h-3.5 text-warning shrink-0 mt-0.5" />
+                    <span>
+                      Non-public bank balances, confidential tax returns, or personal background
+                      checks on individuals (strictly B2B commercial entities only).
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <AlertTriangle className="w-3.5 h-3.5 text-warning shrink-0 mt-0.5" />
+                    <span>
+                      Legal representation or product-liability underwriting—SinoDossier issues
+                      evidence-backed commercial due-diligence records for buyer risk decisions.
+                    </span>
+                  </li>
+                </ul>
+              </div>
+            </div>
           </div>
 
           {/* Merchant of Record Billing, Buyer Terms & Refund Guarantee */}

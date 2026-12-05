@@ -1,13 +1,13 @@
 {
   "generated_at": "2026-12-05",
-  "total_entities": 4685,
-  "total_registrations": 8623,
+  "total_entities": 4874,
+  "total_registrations": 8609,
   "published_profiles": 601,
   "bodies": {
     "FDA_510K": 1200,
     "EUDAMED": 1737,
-    "ANATEL": 3727,
     "ANVISA": 1200,
-    "FDA": 759
+    "FDA": 745,
+    "ANATEL": 3727
   }
 }

@@ -104,7 +104,11 @@ def match_industrial_cluster(
                     cluster["name_en"],
                 )
 
-    return (city_hint.title() if city_hint else None, None, None, None)
+    if city_hint:
+        cleaned = re.split(r"[,/|]", city_hint)[0].strip()
+        if cleaned and cleaned.upper() not in ("CHINA", "CN", "PRC", "N/A", "NONE"):
+            return (cleaned.title(), None, None, None)
+    return (None, None, None, None)
 
 
 def _merge_unique(existing: List[str], additions: List[str], max_items: int = 20) -> List[str]:
@@ -148,11 +152,15 @@ def _bucket_keys(norm_key: str) -> List[str]:
 
 def merge_cross_market_records(
     records: List[RawSupplierRecord],
-    fuzzy_threshold: float = 93.0,
+    fuzzy_threshold: float = 100.0,
 ) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
-    """将美/欧/南美多源原始记录去噪、标准化并归并为统一实体列表。"""
+    """将美/欧/南美多源原始记录去噪、标准化并归并为统一实体列表。
+
+    合规零误差原则：严禁基于字符串相似度把不同字号的中国公司合并到同一实体
+    （例如 SHENZHEN GSD TECHNOLOGY vs SHENZHEN YKD TECHNOLOGY 相似度高达 93%+）。
+    仅在 normalize_company_name() 精确一致时归并，彻底杜绝跨公司证书张冠李戴。
+    """
     entities_by_key: Dict[str, Dict[str, Any]] = {}
-    buckets: Dict[str, List[str]] = {}
     stats = {
         "input_records": len(records),
         "filtered_freight_noise": 0,
@@ -177,28 +185,9 @@ def merge_cross_market_records(
         if norm_key in entities_by_key:
             target_key = norm_key
             stats["exact_merged"] += 1
-        else:
-            # 仅在命中的前缀分桶内做跨洲拼写模糊归并（兼顾精度与万级吞吐）
-            candidate_keys = set()
-            for bk in _bucket_keys(norm_key):
-                for ek in buckets.get(bk, ()):
-                    candidate_keys.add(ek)
-
-            for existing_key in candidate_keys:
-                if abs(len(existing_key) - len(norm_key)) > 6:
-                    continue
-                existing_ent = entities_by_key[existing_key]
-                if existing_ent["city"] and city and existing_ent["city"] != city:
-                    continue
-                if _similarity(existing_key, norm_key) >= fuzzy_threshold:
-                    target_key = existing_key
-                    stats["fuzzy_merged"] += 1
-                    break
 
         if target_key is None:
             slug = make_slug(rec.raw_name)
-            for bk in _bucket_keys(norm_key):
-                buckets.setdefault(bk, []).append(norm_key)
             entities_by_key[norm_key] = {
                 "slug": slug,
                 "canonical_name_en": rec.raw_name.strip(),

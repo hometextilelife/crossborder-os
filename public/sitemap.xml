@@ -127,13 +127,13 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/clusters/suzhou-wuxi-changzhou-medtech-cluster</loc>
+    <loc>https://www.sinodossier.com/clusters/hangzhou-shaoxing-diagnostics-cluster</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/clusters/hangzhou-shaoxing-diagnostics-cluster</loc>
+    <loc>https://www.sinodossier.com/clusters/suzhou-wuxi-changzhou-medtech-cluster</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -169,7 +169,7 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/clusters/foshan-shunde-appliances-cluster</loc>
+    <loc>https://www.sinodossier.com/clusters/xiamen-fujian-electronics-sanitary-cluster</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -181,13 +181,7 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/clusters/xiamen-fujian-electronics-sanitary-cluster</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-gsd-technology-co-ltd</loc>
+    <loc>https://www.sinodossier.com/clusters/foshan-shunde-appliances-cluster</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -271,12 +265,6 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-tph-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://www.sinodossier.com/suppliers/guangzhou-wondfo-biotech-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -284,12 +272,6 @@
   </url>
   <url>
     <loc>https://www.sinodossier.com/suppliers/honsun-nantong-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/hangzhou-fushan-medical-appliance-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -307,37 +289,13 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/guangzhou-fuzelong-hygiene-material-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://www.sinodossier.com/suppliers/hangzhou-biotest-biotech-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/huizhou-foryou-medical-devices-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/zhejiang-kindly-medical-device-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://www.sinodossier.com/suppliers/siemens-shanghai-medical-equipment-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-qinyi-electronic-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -379,19 +337,7 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/xiantao-rayxin-medical-products-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://www.sinodossier.com/suppliers/zhejiang-gongdong-medical-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-soga-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -421,12 +367,6 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/vitaimed-instrument-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://www.sinodossier.com/suppliers/resvent-medical-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -440,12 +380,6 @@
   </url>
   <url>
     <loc>https://www.sinodossier.com/suppliers/innovita-tangshan-biological-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/zhejiang-haisheng-medical-device-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -523,19 +457,7 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-aoj-medical-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://www.sinodossier.com/suppliers/zhejiang-chuangxiang-medical-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/beijing-fule-science-and-technology-development-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -565,25 +487,7 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/shanghai-alwings-medical-instrument-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-moni-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://www.sinodossier.com/suppliers/shenzhen-dongdixin-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-coreray-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -601,13 +505,13 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-creative-industry-co-ltd</loc>
+    <loc>https://www.sinodossier.com/suppliers/shenzhen-osto-medical-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-changkun-technology-co-ltd</loc>
+    <loc>https://www.sinodossier.com/suppliers/shenzhen-creative-industry-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -626,12 +530,6 @@
   </url>
   <url>
     <loc>https://www.sinodossier.com/suppliers/foshan-shunkangda-medical-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/zhejiang-geyi-medical-instrument-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -661,13 +559,13 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/wuyi-aichi-industry-and-trade-co-ltd</loc>
+    <loc>https://www.sinodossier.com/suppliers/shenzhen-jumper-medical-equipment-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-jumper-medical-equipment-co-ltd</loc>
+    <loc>https://www.sinodossier.com/suppliers/wuyi-aichi-industry-and-trade-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -703,12 +601,6 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/shanghai-bangbang-robotics-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://www.sinodossier.com/suppliers/ezisurg-medical-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -721,19 +613,25 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://www.sinodossier.com/suppliers/shenzhen-tph-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.sinodossier.com/suppliers/shenzhen-new-industries-biomedical-engineering-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-root-innovation-technology-co-ltd</loc>
+    <loc>https://www.sinodossier.com/suppliers/shenzhen-ulike-smart-electronics-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-ulike-smart-electronics-co-ltd</loc>
+    <loc>https://www.sinodossier.com/suppliers/shenzhen-root-innovation-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -763,13 +661,19 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://www.sinodossier.com/suppliers/anhui-hongyu-wuzhou-medical-manufacturer-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.sinodossier.com/suppliers/tianjin-huahong-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/anhui-hongyu-wuzhou-medical-manufacturer-co-ltd</loc>
+    <loc>https://www.sinodossier.com/suppliers/hangzhou-fushan-medical-appliances-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -782,12 +686,6 @@
   </url>
   <url>
     <loc>https://www.sinodossier.com/suppliers/dirui-industrial-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-urion-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -817,37 +715,13 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-jianchao-intelligent-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://www.sinodossier.com/suppliers/xinhua-surgical-instrument-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/jiangsu-kangbao-medical-equipment-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-yuxinyuan-electronic-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-rainbow-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/jiangxi-hongda-medical-equipment-group-ltd</loc>
+    <loc>https://www.sinodossier.com/suppliers/shanghai-anqing-medical-instrument-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -859,13 +733,19 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/ningbo-greetmed-medical-instruments-co-ltd</loc>
+    <loc>https://www.sinodossier.com/suppliers/guangzhou-fuzelong-hygiene-material-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-eyco-technology-co-ltd</loc>
+    <loc>https://www.sinodossier.com/suppliers/jiangsu-kangbao-medical-equipment-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/ningbo-greetmed-medical-instruments-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -884,6 +764,12 @@
   </url>
   <url>
     <loc>https://www.sinodossier.com/suppliers/huaian-tianda-medical-instruments-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/huizhou-foryou-medical-devices-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -913,7 +799,7 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/dongguan-boyuan-intelligent-technology-co-ltd</loc>
+    <loc>https://www.sinodossier.com/suppliers/shenzhen-coreray-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -943,31 +829,19 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://www.sinodossier.com/suppliers/zhejiang-kindly-medical-devices-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.sinodossier.com/suppliers/autobio-diagnostics-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-imdk-medical-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://www.sinodossier.com/suppliers/xiamen-biotime-biotechnology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-mlay-intelligent-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/better-medical-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -986,6 +860,12 @@
   </url>
   <url>
     <loc>https://www.sinodossier.com/suppliers/suzhou-zenith-vascular-scitech-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/jiangxi-hongda-medical-equipment-group-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -1057,25 +937,19 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://www.sinodossier.com/suppliers/shenzhen-imdk-medical-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.sinodossier.com/suppliers/hebei-junlaole-medical-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/hunan-ventmed-medical-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://www.sinodossier.com/suppliers/shenzhen-yhlo-biotech-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-redy-med-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -1093,19 +967,25 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-thondar-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://www.sinodossier.com/suppliers/ningbo-hanyue-medical-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://www.sinodossier.com/suppliers/jinhua-jingdi-medical-supplies-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.sinodossier.com/suppliers/hebei-keylaser-sci-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/zhuhai-meihua-medical-technology-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -1135,7 +1015,31 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://www.sinodossier.com/suppliers/jiangsu-vedkang-medical-science-and-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/dragon-crown-medical-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.sinodossier.com/suppliers/dk-medical-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/xiantao-rayxin-medical-products-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/vansun-medical-equipment-fujian-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -1147,79 +1051,7 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/ningbo-tianyi-medical-appliance-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/suzhou-medical-appliance-factory</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/anhui-longway-medical-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/guangdong-eda-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/changzhou-sifary-medical-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/hangzhou-hawk-optical-electronic-instruments-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/jinhua-jingdi-medical-supplies-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/guangzhou-t-k-medical-instrument-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-bigtide-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-dreamcan-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/jiangsu-grit-medical-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/jiangsu-vedkang-medical-science-and-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/dragon-crown-medical-co-ltd</loc>
+    <loc>https://www.sinodossier.com/suppliers/jiangxi-sanxin-medtec-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -1237,19 +1069,31 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://www.sinodossier.com/suppliers/ningbo-tianyi-medical-appliance-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/suzhou-medical-appliance-factory</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/zhejiang-geyi-medical-instrument-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/changzhou-sifary-medical-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.sinodossier.com/suppliers/iray-group</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/dongguan-aobo-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/nantong-egensbiotechnology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -1327,12 +1171,6 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-best-electronics-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://www.sinodossier.com/suppliers/zhejiang-yikang-medical-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -1363,19 +1201,7 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/foshan-care-medical-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://www.sinodossier.com/suppliers/shenzhen-xiangtong-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-chuanghong-zhilian-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -1393,7 +1219,7 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/dongguan-laiguang-electronic-technology-co-ltd</loc>
+    <loc>https://www.sinodossier.com/suppliers/hangzhou-hawk-optical-electronic-instruments-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -1423,19 +1249,7 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-wesee-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://www.sinodossier.com/suppliers/netop-industrial-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-yipincheng-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -1448,6 +1262,12 @@
   </url>
   <url>
     <loc>https://www.sinodossier.com/suppliers/finess-healthcare-group-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/shenzhen-redy-med-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -1501,12 +1321,6 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/suzhou-repusi-electronics-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://www.sinodossier.com/suppliers/guangdong-baihe-medical-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -1519,13 +1333,19 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-alex-technology-co-ltd</loc>
+    <loc>https://www.sinodossier.com/suppliers/wuxi-wemade-healthcare-products-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/wuxi-wemade-healthcare-products-co-ltd</loc>
+    <loc>https://www.sinodossier.com/suppliers/nanning-sixtant-biotechnology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/shenzhen-soga-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -1579,12 +1399,6 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/zhuhai-pusen-medical-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://www.sinodossier.com/suppliers/shenzhen-enmind-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -1609,7 +1423,7 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-browiner-technology-co-ltd</loc>
+    <loc>https://www.sinodossier.com/suppliers/shenzhen-ykd-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -1622,12 +1436,6 @@
   </url>
   <url>
     <loc>https://www.sinodossier.com/suppliers/bioteke-corp-wuxi-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/xuzhou-yongkang-electronic-science-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -1663,12 +1471,6 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-zuowei-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://www.sinodossier.com/suppliers/hunan-vsmile-biotechnology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -1676,12 +1478,6 @@
   </url>
   <url>
     <loc>https://www.sinodossier.com/suppliers/xuzhou-heabens-medical-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/ningbo-caremed-medical-products-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -1753,6 +1549,12 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://www.sinodossier.com/suppliers/shenzhen-semlamp-intelligent-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.sinodossier.com/suppliers/kam-yuen-plastic-products-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -1765,13 +1567,13 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/wuxi-ea-medical-instruments-technologies-ltd</loc>
+    <loc>https://www.sinodossier.com/suppliers/foshan-care-medical-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/shanghai-samedical-and-plastic-instruments-co-ltd</loc>
+    <loc>https://www.sinodossier.com/suppliers/wuxi-ea-medical-instruments-technologies-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -1784,6 +1586,120 @@
   </url>
   <url>
     <loc>https://www.sinodossier.com/suppliers/ningbo-youhuan-automation-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/bain-medical-equipment-guangzhou-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/lifemotion-medical-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/zhejiang-yigao-medical-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/longfian-scitech-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/leo-medical-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/shanghai-waylong-intelligent-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/shanghai-berry-electronic-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/zhuhai-wesee-meditech-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/guilin-refine-medical-instrument-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/ningbo-runyes-medical-instrument-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/shandong-guyue-healthcare-appliance-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/guangzhou-aimooe-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/nanjing-perlove-medical-equipment-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/ivylaser-beijing-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/xiamen-compower-medical-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/beijing-adss-development-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/sterivic-medical-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/shanghai-bangbang-robotics-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/shanghai-personage-hygiene-products-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -1862,12 +1778,6 @@
   </url>
   <url>
     <loc>https://www.sinodossier.com/suppliers/guangdong-meicen-medical-equipment-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-huiren-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -1999,30 +1909,6 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/lifemotion-medical-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/zhejiang-yigao-medical-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/leo-medical-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shanghai-waylong-intelligent-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://www.sinodossier.com/suppliers/wuxi-nest-biotechnology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -2059,12 +1945,6 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/guangzhou-aimooe-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://www.sinodossier.com/suppliers/suzhou-letai-medical-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -2090,12 +1970,6 @@
   </url>
   <url>
     <loc>https://www.sinodossier.com/suppliers/zhejiang-shininglion-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shanghai-personage-hygiene-products-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -2215,6 +2089,18 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://www.sinodossier.com/suppliers/shanghai-k-and-g-international-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/sandstone-medical-suzhou-inc</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.sinodossier.com/suppliers/hangzhou-gspmed-medical-appliances-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -2227,37 +2113,7 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/bain-medical-equipment-guangzhou-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shanghai-berry-electronic-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/ningbo-runyes-medical-instrument-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://www.sinodossier.com/suppliers/jiangsu-changmei-medtech-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-bway-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/xiamen-compower-medical-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -2270,6 +2126,12 @@
   </url>
   <url>
     <loc>https://www.sinodossier.com/suppliers/foshan-feiyang-medical-equipment-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/zhejiang-haisheng-medical-device-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -2300,18 +2162,6 @@
   </url>
   <url>
     <loc>https://www.sinodossier.com/suppliers/zhejiang-j-and-j-mobility-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/sandstone-medical-suzhou-inc</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/yangzhou-comper-industry-and-trading-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -2563,6 +2413,12 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://www.sinodossier.com/suppliers/shenzhen-roborock-innovation-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.sinodossier.com/suppliers/phenix-new-energy-huizhou-corp-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -2623,6 +2479,12 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://www.sinodossier.com/suppliers/shenzhen-mindray-biomedical-eletronics-co</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.sinodossier.com/suppliers/shenzhen-kaiyan-medical-equipment-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -2641,7 +2503,7 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-rf-technology-co-ltd</loc>
+    <loc>https://www.sinodossier.com/suppliers/shenzhen-aoj-medical-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -2666,6 +2528,12 @@
   </url>
   <url>
     <loc>https://www.sinodossier.com/suppliers/wuxi-hisky-medical-technologies-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/shenzhen-rf-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -2701,49 +2569,19 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://www.sinodossier.com/suppliers/intradin-shanghai-machinery-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.sinodossier.com/suppliers/boen-healthcare-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/dongguan-dongju-electronic-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/dongguan-at-electronics-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://www.sinodossier.com/suppliers/amsino-medical-kunshan-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-do-intelligent-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-marvo-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-hidin-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/dongguan-zhuopai-electronic-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -2762,24 +2600,6 @@
   </url>
   <url>
     <loc>https://www.sinodossier.com/suppliers/shanghai-joy-crown-industry-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/dongguan-xinmai-electronic-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/dongguan-lingchao-electronic-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-jiahang-electronic-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -2809,24 +2629,6 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/dongguan-hele-electronics-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-longdi-electronic-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/dongguan-quandingcheng-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://www.sinodossier.com/suppliers/zimmer-shanghai-medical-international-trading-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -2839,25 +2641,13 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://www.sinodossier.com/suppliers/shenzhen-jianchao-intelligent-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.sinodossier.com/suppliers/lx-precision-shanghai-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-ezreal-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-yale-eletronics-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/dongguan-chuangyi-electronic-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -2869,31 +2659,13 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/dongguan-ai-er-pu-electronic-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://www.sinodossier.com/suppliers/quectel-wireless-solutions-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-c-data-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/dongguan-citysing-e-electronics-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/guangzhou-shikun-electronics-co-ltd</loc>
+    <loc>https://www.sinodossier.com/suppliers/dongguan-huien-electronic-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -2917,97 +2689,7 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-xuanni-century-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-good-she-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-quality-of-life-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-towo-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-bilian-electronic-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/dongguan-geku-acoustics-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/enping-meigao-electronic-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-okore-electronics-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://www.sinodossier.com/suppliers/huizhou-jiemeisi-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/gd-midea-air-conditionig-equipment-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/guangzhou-huisheng-electronic-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-brands-world-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-aithinker-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-kingwear-technology-development-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-welldy-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-chongxin-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -3031,36 +2713,6 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/dongguan-jing-shun-yuan-electronic-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-zest-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-feyree-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/dongguan-yaosheng-electronic-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/meizhou-votops-electronics-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://www.sinodossier.com/suppliers/foryou-multimedia-electronics-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -3073,37 +2725,19 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/dongguan-sunwe-electronic-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://www.sinodossier.com/suppliers/shanghai-sunmi-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-jingjia-technology-co-ltd</loc>
+    <loc>https://www.sinodossier.com/suppliers/shenzhen-welldy-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-detran-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/dongguan-dexinlong-electronic-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/dongguan-meier-electronics-co-ltd</loc>
+    <loc>https://www.sinodossier.com/suppliers/shenzhen-urion-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -3157,61 +2791,7 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-jinhewang-electronics-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/dongguan-harmony-electronic-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://www.sinodossier.com/suppliers/shenzhen-xinyicheng-acoustic-electronics-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/dongguan-zuoqi-electronics-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/guangzhou-lightsource-electronics-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-kalilai-electronics-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-duo-leshen-electronics-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-yunji-intelligent-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-lsspower-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-kula-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -3223,49 +2803,19 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-huaying-communication-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/dongguan-zhuodun-electronics-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-rapoo-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-lavid-technology-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/bcs-automotive-interface-solutions-suzhou-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://www.sinodossier.com/suppliers/jiangsu-toppower-automotive-electronics-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/shenzhen-hoozo-electronics-co-ltd</loc>
+    <loc>https://www.sinodossier.com/suppliers/zhuhai-jieli-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/zhuhai-jieli-technology-co-ltd</loc>
+    <loc>https://www.sinodossier.com/suppliers/hangzhou-realy-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -3313,6 +2863,30 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://www.sinodossier.com/suppliers/depuy-synthes-suzhou-medical-devices-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/paragon-medical-device-changzhou-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/fimilla-shanghai-maternity-and-baby-articles-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/amphenol-medical-technologies-dongguan-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.sinodossier.com/suppliers/hospital-and-homecare-import-and-export-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -3320,6 +2894,12 @@
   </url>
   <url>
     <loc>https://www.sinodossier.com/suppliers/guangzhou-belief-battery-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/dongguan-at-electronics-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -3343,6 +2923,12 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://www.sinodossier.com/suppliers/shenzhen-jinhewang-electronics-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.sinodossier.com/suppliers/zhongshan-dongsheng-longzhen-electronics-factory</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -3361,13 +2947,43 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://www.sinodossier.com/suppliers/dongguan-jing-shun-yuan-electronic-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.sinodossier.com/suppliers/dongguan-yuyang-innovation-technology-co</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://www.sinodossier.com/suppliers/shenzhen-ezreal-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/shenzhen-yale-eletronics-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/dongguan-zhuopai-electronic-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.sinodossier.com/suppliers/dongguan-xiangzhiqing-electronic-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/dongguan-chuangyi-electronic-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -3385,6 +3001,12 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://www.sinodossier.com/suppliers/dongguan-litu-electronic-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.sinodossier.com/suppliers/guangzhou-wesdar-electronic-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -3392,6 +3014,12 @@
   </url>
   <url>
     <loc>https://www.sinodossier.com/suppliers/xiaomi-communications-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/dongguan-hele-electronics-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -3451,6 +3079,12 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://www.sinodossier.com/suppliers/shenzhen-tenda-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.sinodossier.com/suppliers/shenzhen-sigewei-electronic-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -3469,7 +3103,19 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://www.sinodossier.com/suppliers/shenzhen-longdi-electronic-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.sinodossier.com/suppliers/yealink-network-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/dongguan-ai-er-pu-electronic-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -3488,6 +3134,12 @@
   </url>
   <url>
     <loc>https://www.sinodossier.com/suppliers/zhejiang-jortan-electronics-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/shenzhen-do-intelligent-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -3535,6 +3187,12 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://www.sinodossier.com/suppliers/dongguan-xinmai-electronic-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.sinodossier.com/suppliers/hexinchuang-electronic-technology-shenzhen-co</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -3571,6 +3229,12 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://www.sinodossier.com/suppliers/dongguan-harmony-electronic-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.sinodossier.com/suppliers/dongguan-arun-industrial-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -3602,6 +3266,12 @@
   </url>
   <url>
     <loc>https://www.sinodossier.com/suppliers/shenzhen-general-techology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/shenzhen-c-data-technology-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -3649,6 +3319,264 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://www.sinodossier.com/suppliers/guangzhou-jiyin-power-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/huizhou-weilong-intelligent-manufacturing-technolo</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/zhongshan-shangpin-electronics-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/shenzhen-flyee-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/shenzhen-sarepo-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/dongguan-citysing-e-electronics-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/shenzhen-chima-technologies-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/fanvil-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/hexing-electrical-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/eastking-technology-company-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/dongguan-aierpu-electronic-tecnology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/xiamen-milesight-iot-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/shenzhen-shengpai-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/shenzhen-blue-family-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/shenzhen-commlite-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/dongguan-ganna-electronic-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/haze-battery-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/shanghai-esurvey-gnss-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/shenzhen-smart-care-technology-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/ningde-amperex-technology-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/caltta-technologies-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/fujian-newland-payment-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/dongguan-leer-electronics-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/vivo-mobile-communication-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/yiwu-rongyi-import-and-export-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/shenzhen-kexuejia-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/guangzhou-shikun-electronics-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/dongguan-veken-battery-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/tecno-mobile-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/shantou-shenghai-eletronic-company-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/honor-device-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/hefei-invispower-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/shenzhen-hidin-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/mercusys-technologies-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/lenovo-beijing-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/shenzhen-marvo-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/zhuhai-hengmao-electronic-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/uranyx-industries-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/pax-computer-technology-shenzhen-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/shenzhen-keshunda-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/guangzhou-v-solution-telecommunication-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/jiangsu-bioperfectus-technologies-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/hangzhou-dalton-biosciences-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.sinodossier.com/suppliers/ningbo-ningyuan-import-and-export-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -3656,12 +3584,6 @@
   </url>
   <url>
     <loc>https://www.sinodossier.com/suppliers/taizhou-city-k-and-w-international-trade-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/yiwu-rongyi-import-and-export-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -3715,13 +3637,85 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/yiwu-lihang-import-and-export-co-ltd</loc>
+    <loc>https://www.sinodossier.com/suppliers/yiwu-yuantai-import-and-export-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/yiwu-yuantai-import-and-export-co-ltd</loc>
+    <loc>https://www.sinodossier.com/suppliers/guangzhou-kangrun-biotech-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/suzhou-hengrui-hongyuan-medical-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/shenzhen-youyi-bioscience-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/hangzhou-elit-biotech-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/shanghai-bele-medical-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/guangzhou-shijing-medical-software-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/suzhou-acumen-biomedical-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/xiamen-probtain-medical-technology-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/ningbo-foyomed-medical-instruments-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/changzhou-hualian-health-dressing-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/shanghai-microport-ep-medtech-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/shenzhen-tisenc-medical-devices-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/curatia-medical-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -3733,19 +3727,7 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.sinodossier.com/suppliers/cook-china-medical-trading-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://www.sinodossier.com/suppliers/jcmed-tianjin-import-and-export-co-ltd</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.sinodossier.com/suppliers/ningbo-kingworth-global-import-and-export-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -3788,6 +3770,24 @@
   </url>
   <url>
     <loc>https://www.sinodossier.com/suppliers/shanghai-neo-medical-import-and-export-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/wenzhou-zengtai-industry-and-trade-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/quanzhou-agree-import-and-export-trading-co-ltd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.sinodossier.com/suppliers/wenzhou-aipeike-trade-co-ltd</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>

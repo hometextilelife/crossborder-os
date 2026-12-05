@@ -114,7 +114,13 @@ def fetch_us_openfda_510k(
         specialty = str(item.get("advisory_committee_description") or "").strip()
 
         cats = [c for c in [device_name, specialty, "US FDA 510(k) Cleared Device"] if c][:5]
-        status_label = f"{decision_code or 'Cleared'} ({decision_date[:4]})" if decision_date else (decision_code or decision_desc)
+        year_part = f" ({decision_date[:4]})" if len(decision_date) >= 4 else ""
+        if decision_code.startswith("SE"):
+            status_label = f"Cleared · SE{year_part}"
+        elif decision_code:
+            status_label = f"{decision_code}{year_part}"
+        else:
+            status_label = f"Cleared{year_part}"
 
         records.append(
             RawSupplierRecord(

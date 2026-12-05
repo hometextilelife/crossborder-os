@@ -58,9 +58,12 @@ def parse_anvisa_csv_text(csv_text: str, limit: int = 500) -> List[RawSupplierRe
             continue
 
         reg_id = clean_row.get("NUMERO_REGISTRO_CADASTRO", "") or clean_row.get("NUMERO_PROCESSO", "")
+        if not reg_id or not any(ch.isdigit() for ch in reg_id):
+            continue
         product_tech = clean_row.get("NOME_TECNICO", "") or clean_row.get("NOME_COMERCIAL", "")
         risk_class = clean_row.get("CLASSE_RISCO", "")
-        status = clean_row.get("SITUACAO_REGISTRO", "") or "PUBLIC_RECORD"
+        raw_status = clean_row.get("SITUACAO_REGISTRO", "").strip()
+        status = raw_status if raw_status and raw_status.upper() != "PUBLIC_RECORD" else "Listed · ANVISA"
 
         cats = [c for c in [product_tech, f"ANVISA Class {risk_class}" if risk_class else ""] if c]
 
@@ -75,7 +78,7 @@ def parse_anvisa_csv_text(csv_text: str, limit: int = 500) -> List[RawSupplierRe
                 compliance_badge={
                     "region": "BR",
                     "body": "ANVISA",
-                    "reg_id": reg_id or "LISTED",
+                    "reg_id": reg_id,
                     "status": status,
                     "role": "Legal Manufacturer (Fabricante)",
                     "source_url": "https://consultas.anvisa.gov.br/#/saude/",

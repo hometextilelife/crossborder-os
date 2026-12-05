@@ -444,7 +444,7 @@ export function App({ initialPath }: AppProps = {}) {
   const parsedInitial = parseLocaleFromPath(initialRaw);
 
   const [locale, setLocaleState] = useState<Locale>(parsedInitial.locale);
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const [theme, setTheme] = useState<'dark' | 'light'>('light');
   const [searchOpen, setSearchOpen] = useState(false);
   const [prefillSupplier, setPrefillSupplier] = useState<string>('');
   const [prefillPlan, setPrefillPlan] = useState<VerificationPlanId | undefined>(undefined);
@@ -460,7 +460,7 @@ export function App({ initialPath }: AppProps = {}) {
         document.documentElement.style.colorScheme = next;
       }
       try {
-        window.localStorage.setItem('crossborderos_theme', next);
+        window.localStorage.setItem('sinodossier_theme', next);
       } catch {
         // ignore
       }
@@ -471,17 +471,17 @@ export function App({ initialPath }: AppProps = {}) {
   useEffect(() => {
     if (typeof window === 'undefined') return;
     try {
-      const saved = window.localStorage.getItem('crossborderos_theme');
+      const saved = window.localStorage.getItem('sinodossier_theme');
       if (saved === 'light' || saved === 'dark') {
         setTheme(saved);
         document.documentElement.classList.toggle('dark', saved === 'dark');
         document.documentElement.style.colorScheme = saved;
       } else {
-        document.documentElement.classList.add('dark');
-        document.documentElement.style.colorScheme = 'dark';
+        document.documentElement.classList.remove('dark');
+        document.documentElement.style.colorScheme = 'light';
       }
     } catch {
-      document.documentElement.classList.add('dark');
+      document.documentElement.classList.remove('dark');
     }
   }, []);
 
@@ -580,6 +580,27 @@ export function App({ initialPath }: AppProps = {}) {
     document.documentElement.lang = locale;
     document.title = meta.title;
     setMetaTag('name', 'description', meta.description);
+
+    const isLegacyNonCore =
+      !currentRoute ||
+      activePath.startsWith('/blueprints/') ||
+      activePath === '/compare' ||
+      activePath.startsWith('/compare/') ||
+      activePath === '/tools/calculators' ||
+      activePath === '/tools/skill-generator' ||
+      activePath === '/tools/stack-quiz' ||
+      activePath === '/stack' ||
+      activePath === '/pro-bundle' ||
+      [
+        '/guides/self-host-n8n-hostinger-vps',
+        '/guides/notion-to-shopify-make-automation',
+        '/guides/save-shopify-amazon-fx-fees-wise',
+        '/guides/best-ai-agents-for-shopify',
+        '/guides/best-antidetect-browsers-tiktok-shop',
+        '/guides/best-notion-clickup-templates-ecommerce',
+      ].includes(activePath);
+    setMetaTag('name', 'robots', isLegacyNonCore ? 'noindex, nofollow' : 'index, follow');
+
     setMetaTag('property', 'og:title', meta.title);
     setMetaTag('property', 'og:description', meta.description);
 

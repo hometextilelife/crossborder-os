@@ -92,7 +92,16 @@ def fetch_us_openfda(
             continue
 
         reg_number = str(reg.get("registration_number") or reg.get("fei_number") or "").strip()
-        status_code = str(reg.get("status_code") or "active")
+        # 严格过滤尚未分配正式数字注册号的待审记录（避免写入 "REGISTERED" 占位符）
+        if not reg_number or not any(ch.isdigit() for ch in reg_number):
+            continue
+        raw_status = str(reg.get("status_code") or "1").strip().lower()
+        if raw_status == "1" or raw_status == "active":
+            status_label = "Active (FDA)"
+        elif raw_status == "5":
+            status_label = "Pending (FDA)"
+        else:
+            status_label = "Registered (FDA)"
         est_types = item.get("establishment_type") or []
         role_str = ", ".join(est_types) if isinstance(est_types, list) else str(est_types)
 
@@ -121,8 +130,8 @@ def fetch_us_openfda(
                 compliance_badge={
                     "region": "US",
                     "body": "FDA",
-                    "reg_id": reg_number or "REGISTERED",
-                    "status": status_code,
+                    "reg_id": reg_number,
+                    "status": status_label,
                     "role": role_str or "Registered Establishment",
                     "source_url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRL/rl.cfm",
                 },
