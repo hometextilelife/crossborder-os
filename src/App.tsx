@@ -19,6 +19,11 @@ import {
   SUPPLIER_VERIFICATION_FAQS,
   type VerificationPlanId,
 } from './pages/SupplierVerificationPage';
+import {
+  ServiceLandingPage,
+  SERVICE_LANDING_SPECS,
+  type ServiceSlug,
+} from './pages/ServiceLandingPage';
 import { SuppliersDirectoryPage } from './pages/SuppliersDirectoryPage';
 import { SupplierDetailPage } from './pages/SupplierDetailPage';
 import { ClusterDetailPage } from './pages/ClusterDetailPage';
@@ -268,6 +273,24 @@ export const ROUTE_META: Record<string, RouteMeta> = {
       '100% buyer-funded China compliance radar: 24h CE/FDA/FCC/CNAS certificate authenticity audit ($99), full factory penetration + PI bank dossier ($299), 3-supplier pack ($699), and ongoing compliance monitoring ($49/mo).',
     schemaType: 'FAQPage',
     faqs: SUPPLIER_VERIFICATION_FAQS,
+  },
+  '/services/china-certificate-verification': {
+    title: SERVICE_LANDING_SPECS['china-certificate-verification'].seoTitle,
+    description: SERVICE_LANDING_SPECS['china-certificate-verification'].seoDescription,
+    schemaType: 'FAQPage',
+    faqs: SERVICE_LANDING_SPECS['china-certificate-verification'].faqs,
+  },
+  '/services/hong-kong-company-verification': {
+    title: SERVICE_LANDING_SPECS['hong-kong-company-verification'].seoTitle,
+    description: SERVICE_LANDING_SPECS['hong-kong-company-verification'].seoDescription,
+    schemaType: 'FAQPage',
+    faqs: SERVICE_LANDING_SPECS['hong-kong-company-verification'].faqs,
+  },
+  '/services/pre-payment-due-diligence': {
+    title: SERVICE_LANDING_SPECS['pre-payment-due-diligence'].seoTitle,
+    description: SERVICE_LANDING_SPECS['pre-payment-due-diligence'].seoDescription,
+    schemaType: 'FAQPage',
+    faqs: SERVICE_LANDING_SPECS['pre-payment-due-diligence'].faqs,
   },
   '/suppliers': {
     title:
@@ -660,6 +683,11 @@ export function App({ initialPath }: AppProps = {}) {
       ? currentRoute.replace('/clusters/', '')
       : undefined;
 
+  const serviceSlug =
+    currentRoute && currentRoute.startsWith('/services/')
+      ? (currentRoute.replace('/services/', '') as ServiceSlug)
+      : undefined;
+
   const ui = TRANSLATIONS[locale];
 
   return (
@@ -711,6 +739,13 @@ export function App({ initialPath }: AppProps = {}) {
               navigate={navigate}
               prefillSupplier={prefillSupplier}
               prefillPlan={prefillPlan}
+            />
+          )}
+          {serviceSlug && SERVICE_LANDING_SPECS[serviceSlug] && (
+            <ServiceLandingPage
+              slug={serviceSlug}
+              navigate={navigate}
+              onVerifySupplier={handleVerifySupplier}
             />
           )}
           {currentRoute === '/suppliers' && (

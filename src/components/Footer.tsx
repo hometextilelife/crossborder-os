@@ -77,6 +77,33 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
               </li>
               <li>
                 <a
+                  href="/services/china-certificate-verification"
+                  onClick={handleLinkClick('/services/china-certificate-verification')}
+                  className="hover:text-foreground transition-colors cursor-pointer text-left"
+                >
+                  24h Certificate Verification ($99)
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/services/hong-kong-company-verification"
+                  onClick={handleLinkClick('/services/hong-kong-company-verification')}
+                  className="hover:text-foreground transition-colors cursor-pointer text-left"
+                >
+                  Hong Kong Company &amp; PI Check
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/services/pre-payment-due-diligence"
+                  onClick={handleLinkClick('/services/pre-payment-due-diligence')}
+                  className="hover:text-foreground transition-colors cursor-pointer text-left"
+                >
+                  Pre-Payment Due Diligence ($299)
+                </a>
+              </li>
+              <li>
+                <a
                   href="/tools/cert-check"
                   onClick={handleLinkClick('/tools/cert-check')}
                   className="hover:text-foreground transition-colors cursor-pointer text-left"

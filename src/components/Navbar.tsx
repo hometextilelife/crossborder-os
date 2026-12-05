@@ -52,6 +52,9 @@ export type RoutePath =
   | '/tools/uscc-decoder'
   | '/tools/cert-check'
   | '/supplier-verification'
+  | '/services/china-certificate-verification'
+  | '/services/hong-kong-company-verification'
+  | '/services/pre-payment-due-diligence'
   | '/suppliers'
   | `/suppliers/${string}`
   | `/clusters/${string}`

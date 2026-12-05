@@ -19,6 +19,9 @@ export { ALL_ROUTES };
 export const PUBLIC_SEO_CORE_ROUTES: RoutePath[] = [
   '/',
   '/supplier-verification',
+  '/services/china-certificate-verification',
+  '/services/hong-kong-company-verification',
+  '/services/pre-payment-due-diligence',
   '/suppliers',
   '/tools/supplier-risk-check',
   '/tools/uscc-decoder',
