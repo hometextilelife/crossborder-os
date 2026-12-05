@@ -322,13 +322,25 @@ export function getBaseRouteMeta(route: RoutePath): RouteMeta {
     const slug = route.replace('/suppliers/', '');
     const supplier = getSupplierBySlug(slug);
     if (supplier) {
+      const bodyLabels = Array.from(
+        new Set(
+          (supplier.compliance_badges || []).map((b) =>
+            b.body === 'FDA_510K' ? 'FDA 510(k)' : b.body
+          )
+        )
+      ).slice(0, 3);
+      const regPhrase =
+        bodyLabels.length > 0 ? bodyLabels.join(' / ') : supplier.target_markets.join(' / ');
+      const topIds = (supplier.compliance_badges || [])
+        .map((b) => b.reg_id)
+        .filter(Boolean)
+        .slice(0, 2);
+      const idSnippet = topIds.length > 0 ? ` (IDs: ${topIds.join(', ')})` : '';
       return {
-        title: `${supplier.canonical_name_en} — China Supplier Public Records & Verification | SinoDossier`,
-        description: `Inspect official ${supplier.target_markets.join(
-          ' & '
-        )} public compliance records for ${supplier.canonical_name_en}${
+        title: `${supplier.canonical_name_en} — Factory Verification & ${regPhrase} Check | SinoDossier`,
+        description: `Verify ${supplier.canonical_name_en}${
           supplier.city ? ` (${supplier.city}, China)` : ''
-        }. Check naming structure signals and verify Chinese domestic registries before wiring your deposit.`,
+        } across ${regPhrase} public filings${idSnippet}. Check factory vs. trading signals, CNAS lab scope, mainland SAMR equity, judicial auctions & HK PI alignment before wiring.`,
         schemaType: 'Organization',
       };
     }
