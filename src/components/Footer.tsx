@@ -1,6 +1,7 @@
 import React from 'react';
 import { Clock, Lock, Mail, ShieldCheck } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
+import { SITE_METRICS } from '../config/metrics';
 import { BrandLogo } from './BrandLogo';
 import type { RoutePath } from './Navbar';
 
@@ -10,6 +11,12 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({ navigate }) => {
+  const handleLinkClick = (path: RoutePath) => (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    navigate(path);
+  };
+
   return (
     <footer className="bg-background text-muted-foreground border-t border-border mt-20">
       <div className="max-w-[1120px] mx-auto px-4 sm:px-6 py-12">
@@ -58,44 +65,49 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
             </h4>
             <ul className="space-y-2.5 text-xs sm:text-sm">
               <li>
-                <button
-                  onClick={() => navigate('/supplier-verification')}
+                <a
+                  href="/supplier-verification"
+                  onClick={handleLinkClick('/supplier-verification')}
                   className="text-primary hover:underline font-medium transition-colors cursor-pointer text-left"
                 >
                   Certificate &amp; Factory Audits
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => navigate('/tools/cert-check')}
+                <a
+                  href="/tools/cert-check"
+                  onClick={handleLinkClick('/tools/cert-check')}
                   className="hover:text-foreground transition-colors cursor-pointer text-left"
                 >
-                  CE / FDA / 510(k) Cert Check
-                </button>
+                  CE / FDA / 510(k) Cert Check ({SITE_METRICS.totalEntitiesFormatted} Entities)
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => navigate('/suppliers')}
+                <a
+                  href="/suppliers"
+                  onClick={handleLinkClick('/suppliers')}
                   className="hover:text-foreground transition-colors cursor-pointer text-left"
                 >
-                  Public Exporter Directory (600+)
-                </button>
+                  Public Exporter Directory ({SITE_METRICS.publishedProfilesFormatted})
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => navigate('/tools/uscc-decoder')}
+                <a
+                  href="/tools/uscc-decoder"
+                  onClick={handleLinkClick('/tools/uscc-decoder')}
                   className="hover:text-foreground transition-colors cursor-pointer text-left"
                 >
                   18-Digit USCC License Decoder
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => navigate('/tools/supplier-risk-check')}
+                <a
+                  href="/tools/supplier-risk-check"
+                  onClick={handleLinkClick('/tools/supplier-risk-check')}
                   className="hover:text-foreground transition-colors cursor-pointer text-left"
                 >
                   Pre-Wire Risk Self-Check
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -107,20 +119,22 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
             </h4>
             <ul className="space-y-2.5 text-xs sm:text-sm">
               <li>
-                <button
-                  onClick={() => navigate('/guides')}
+                <a
+                  href="/guides"
+                  onClick={handleLinkClick('/guides')}
                   className="hover:text-foreground transition-colors cursor-pointer text-left"
                 >
                   Due-Diligence Guides
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => navigate('/about')}
+                <a
+                  href="/about"
+                  onClick={handleLinkClick('/about')}
                   className="hover:text-foreground transition-colors cursor-pointer text-left"
                 >
                   Methodology &amp; Charter
-                </button>
+                </a>
               </li>
               <li>
                 <a
@@ -150,36 +164,40 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
             </h4>
             <ul className="space-y-2.5 text-xs sm:text-sm">
               <li>
-                <button
-                  onClick={() => navigate('/refund')}
+                <a
+                  href="/refund"
+                  onClick={handleLinkClick('/refund')}
                   className="text-trend-green hover:underline font-medium transition-colors cursor-pointer text-left"
                 >
                   Delivery &amp; Refund SLA
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => navigate('/privacy')}
+                <a
+                  href="/privacy"
+                  onClick={handleLinkClick('/privacy')}
                   className="hover:text-foreground transition-colors cursor-pointer text-left"
                 >
                   Privacy &amp; NDA Policy
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => navigate('/terms')}
+                <a
+                  href="/terms"
+                  onClick={handleLinkClick('/terms')}
                   className="hover:text-foreground transition-colors cursor-pointer text-left"
                 >
                   Terms of Service
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => navigate('/disclosure')}
+                <a
+                  href="/disclosure"
+                  onClick={handleLinkClick('/disclosure')}
                   className="hover:text-foreground transition-colors cursor-pointer text-left"
                 >
                   Independence Charter
-                </button>
+                </a>
               </li>
             </ul>
           </div>

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
@@ -57,6 +57,20 @@ export const CertificateCheckPage: React.FC<CertificateCheckPageProps> = ({
   const detection = useMemo(() => detectIdentifier(trimmed), [trimmed]);
   const matches = useMemo(() => searchCertRegistry(trimmed, 8), [trimmed]);
   const riskResult = useMemo(() => scoreCertificateRisk(selectedFlags), [selectedFlags]);
+
+  const detectionKind = detection?.kind || 'keyword';
+  useEffect(() => {
+    if (trimmed.length < 3) return;
+    const timer = window.setTimeout(() => {
+      trackEvent('cert_check_search', {
+        placement: 'cert-check-page',
+        input_type: detectionKind,
+        hit_count: matches.length,
+        has_result: matches.length > 0,
+      });
+    }, 800);
+    return () => window.clearTimeout(timer);
+  }, [trimmed, detectionKind, matches.length]);
 
   const currentStandardObj =
     CERT_STANDARDS.find((s) => s.id === activeStandard) || CERT_STANDARDS[0];
@@ -253,13 +267,22 @@ export const CertificateCheckPage: React.FC<CertificateCheckPageProps> = ({
 
                           <div className="flex items-center gap-1.5 shrink-0">
                             {rec.s && (
-                              <button
-                                type="button"
-                                onClick={() => navigate(`/suppliers/${rec.s}` as RoutePath)}
-                                className="h-8 px-2.5 rounded border border-border bg-card hover:border-ring text-[11px] text-foreground cursor-pointer"
+                              <a
+                                href={`/suppliers/${rec.s}`}
+                                onClick={(e) => {
+                                  trackEvent('cert_check_profile_click', {
+                                    supplier_slug: rec.s || '',
+                                    placement: 'cert-check-page',
+                                  });
+                                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                                    e.preventDefault();
+                                    navigate(`/suppliers/${rec.s}` as RoutePath);
+                                  }
+                                }}
+                                className="h-8 px-2.5 rounded border border-border bg-card hover:border-ring text-[11px] text-foreground inline-flex items-center cursor-pointer"
                               >
                                 Public File
-                              </button>
+                              </a>
                             )}
                             <button
                               type="button"

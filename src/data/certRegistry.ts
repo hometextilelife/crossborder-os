@@ -216,7 +216,7 @@ export function detectIdentifier(rawInput: string): IdentifierDetection | null {
   };
 }
 
-/** 在全部 1,787 家跨国监管实体与 2,206 条注册号中实时检索 */
+/** 在全部跨国监管实体与官方注册号索引中实时检索 */
 export function searchCertRegistry(query: string, limit = 12): CertRegistryRecord[] {
   const q = query.trim().toLowerCase();
   if (!q) return [];
@@ -280,7 +280,7 @@ export const CERT_STANDARDS: {
     markets: 'EU / EEA',
     amazonRisk: 'Amazon EU listing removal & EU Customs detention',
     commonScam:
-      '“Certificate of Compliance” issued by a private Shenzhen testing shop (non-Notified Body) with fake gold seal, missing EN standards or outdated directives.',
+      'Generic 1-page broker “Certificate of Compliance” with a decorative seal—missing underlying accredited EN test reports, a proper manufacturer DoC, or (for regulated directives/modules requiring one) a valid 4-digit EU Notified Body designation.',
   },
   {
     id: 'FDA',
@@ -288,7 +288,7 @@ export const CERT_STANDARDS: {
     markets: 'United States',
     amazonRisk: 'US Customs / FDA import hold & Amazon compliance block',
     commonScam:
-      'Decorative PDF “FDA Certificate” issued by a US registration agent (FDA never issues certificates) or borrowing an unrelated Dongguan OEM’s registration number.',
+      'Decorative agent PDF labeled “FDA Certificate of Registration” (FDA does not issue registration certificates—verify public Establishment Registration, Listing, or 510(k)/PMA clearance records instead) or borrowing an unrelated OEM’s registration number.',
   },
   {
     id: 'FCC',
@@ -363,7 +363,7 @@ export const CERT_RED_FLAGS: CertRedFlagItem[] = [
     weight: 28,
     applicableTo: ['CE', 'FDA', 'EU_GPSR'],
     explanation:
-      'US FDA never issues certificates (only registration/listing numbers). For EU CE, a 1-page broker certificate without accredited EN test reports & DoC is routinely rejected by Amazon EU.',
+      'For Establishment Registration, the US FDA does not issue a “Certificate of Registration”—verify official Establishment Registration, Listing, or 510(k)/PMA clearance numbers in openFDA (distinct from separate export CFGs). For EU CE, depending on directive/risk class, a 1-page broker PDF without supporting EN test reports, a valid manufacturer DoC, or a required Notified Body check is frequently rejected in Amazon EU compliance reviews.',
   },
   {
     id: 'no_cnas_qr',
@@ -371,7 +371,7 @@ export const CERT_RED_FLAGS: CertRedFlagItem[] = [
     weight: 25,
     applicableTo: ['CE', 'UL_ETL', 'CPC_TOYS', 'FOOD_LFGB', 'ROHS_REACH', 'UN38_3', 'FCC'],
     explanation:
-      'Amazon requires test reports from ISO 17025 / CNAS (and CPSC-accepted for kids toys) accredited labs whose active scope actually covers the exact standard. Unaccredited Shenzhen mills sell $150 “rubber-stamp” PDFs.',
+      'Depending on product category, applicable regulatory pathway, and current marketplace policy (e.g., CPSC-accepted ISO 17025 labs for US children’s products or accredited safety labs for electrical/battery SKUs), Amazon frequently requires test reports from ISO 17025 / CNAS-accredited labs whose active scope covers the exact cited standard. Unaccredited mills sell $150 “rubber-stamp” PDFs that fail audit.',
   },
   {
     id: 'old_or_edited_pdf',

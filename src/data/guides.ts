@@ -620,7 +620,7 @@ docker compose pull && docker compose up -d`,
       },
       {
         heading: '2. Start With Public Overseas Registries — Then Penetrate Mainland China',
-        body: 'SinoDossier maintains 550+ publicly registered Chinese exporters across US openFDA, EU EUDAMED, and Brazil ANVISA/ANATEL as a free starting point. However, overseas filings never disclose mainland capital, active court freezes, or China NMPA Class II manufacturing permits.',
+        body: 'SinoDossier publishes 601 public Chinese exporter profiles (from our 4,685-entity / 8,623-filing cross-border index spanning US openFDA, EU EUDAMED, and Brazil ANVISA/ANATEL) as a free starting snapshot. However, public overseas filings are not manually audited and never disclose mainland capital, judicial asset auctions, tax arrears, or China NMPA Class II manufacturing permits.',
         bullets: [
           'Step 1 (Free): Look up the claimed factory name in our Public Exporter Directory (/suppliers) to see whether it holds active single- or multi-region overseas filings.',
           'Step 2 (Domestic SAMR & NMPA): Verify the Chinese legal entity’s manufacturing scope, paid-in capital, social-security headcount, and valid China NMPA medical/industrial permits.',
@@ -637,7 +637,7 @@ docker compose pull && docker compose up -d`,
       },
     ],
     relatedBlueprintRoute: '/suppliers',
-    relatedBlueprintLabel: 'Search 550+ Regulated Chinese Exporters (US FDA · EU EUDAMED · BR)',
+    relatedBlueprintLabel: 'Search 601 Public Chinese Exporter Profiles (US FDA · EU EUDAMED · BR)',
     faqs: [
       {
         q: 'Does appearing in US openFDA or EU EUDAMED mean a Chinese factory is safe to pay?',
@@ -697,7 +697,7 @@ docker compose pull && docker compose up -d`,
     faqs: [
       {
         q: 'Should I use ImportYeti and SinoDossier together?',
-        a: 'Yes—many buyers use ImportYeti or our 550+ Public Exporter Directory to shortlist 3 candidate factories, then order our $699 3-Supplier Shortlist Comparison Pack to verify mainland ownership, court status, and PI bank alignment before wiring.',
+        a: 'Yes—many buyers use ImportYeti or our 601-profile Public Exporter Directory (and 4,685-entity Cert Check) to shortlist 3 candidate factories, then order our $699 3-Supplier Shortlist Comparison Pack to verify mainland ownership, court status, and PI bank alignment before wiring.',
       },
       {
         q: 'What if I need to compare 3 competing quotes from Alibaba before choosing one factory?',
@@ -717,27 +717,27 @@ docker compose pull && docker compose up -d`,
     subheadline:
       'Why Photoshopped CE certificates, borrowed FDA numbers, and unaccredited CNAS labs trigger Amazon delistings & EU GPSR customs holds—and the exact 5 official checks to verify them.',
     readTime: '7 min read',
-    updatedAt: 'Updated 2026',
-    tldr: 'A fancy PDF with a red stamp or gold seal proves nothing to Amazon Compliance, US CBP, or EU Customs. Before wiring a deposit or shipping inventory, verify four things: (1) the certificate applicant matches your contracting Chinese entity in SAMR/GSXT, (2) the testing lab holds an active CNAS (Lxxxx) / ISO 17025 accreditation covering your exact EN/UL/IEC/UN38.3 standard, (3) any FDA, FCC ID, or EUDAMED number belongs to that factory rather than an unrelated OEM, and (4) EU GPSR / US Responsible Party records align.',
+    updatedAt: 'Verified Dec 2026',
+    tldr: 'A fancy PDF with a red stamp or gold seal is never sufficient proof on its own for Amazon Compliance, US CBP, or EU Customs. Depending on product category, applicable regulatory pathway, and current marketplace policy, verify four things before shipping: (1) the test-report/filing applicant matches your contracting Chinese entity in SAMR/GSXT, (2) the testing lab holds an active CNAS (Lxxxx) / ISO 17025 accreditation covering your exact EN/UL/IEC/UN38.3 standard when third-party lab evidence is required, (3) any FDA Establishment Registration, 510(k), FCC ID, or EUDAMED record belongs to that factory rather than an unrelated OEM, and (4) EU GPSR / US Responsible Party records align.',
     featuredToolIds: [],
     sections: [
       {
-        heading: '1. The Four Fake-Certificate Patterns Getting Amazon Sellers Suspended in 2026',
-        body: 'In electronics, beauty devices, toys, chargers, lithium batteries (UN38.3), and kitchenware, most compliance suspensions do not come from zero paperwork—they come from fake or borrowed PDFs forwarded by Chinese factories or trading arms.',
+        heading: '1. The Four Certificate Red Flags Triggering Marketplace Audits in 2026',
+        body: 'In electronics, beauty devices, toys, chargers, lithium batteries (UN38.3), and kitchenware, most compliance rejections do not come from zero paperwork—they come from altered, expired, or borrowed PDFs forwarded by factories or trading arms.',
         bullets: [
-          'Decorative “FDA Certificates”: The US FDA never issues certificates. If a supplier emails a gold-bordered “FDA Certificate of Registration” from a private agent without a matching public FDA Establishment Registration / 510(k) record, treat it as unverified.',
-          'Non-Notified Body CE “Certificates of Compliance”: Private Shenzhen test brokers sell $150 one-page CE certificates that lack a valid 4-digit EU Notified Body designation (or underlying accredited EN test reports). Amazon EU routinely rejects them.',
-          'Unaccredited or Out-of-Scope CNAS Labs: Even if a lab has a real CNAS Lxxxx number, its accreditation may have expired—or may only cover basic EMC testing while your Amazon category demands UL 62368-1, EN 71, or UN38.3.',
-          'Borrowed OEM Certificates & Origin Laundering: A trading company forwards an upstream Dongguan factory’s genuine report—or claims “Made in Vietnam/Malaysia” for tariff avoidance while the test report traces back to a mainland Chinese plant.',
+          'Decorative “FDA Registration Certificates”: For standard medical device or food-facility Establishment Registration, the US FDA does not issue a “Certificate of Registration” (distinct from official 510(k)/PMA clearance letters or export CFGs). If a supplier emails a gold-bordered agent PDF without a verifiable public openFDA Establishment Registration, Listing, or 510(k) record, treat it as unverified.',
+          'One-Page Broker CE PDFs Without Supporting Technical Files: While many lower-risk EU product categories allow a manufacturer’s EU Declaration of Conformity (DoC) without a Notified Body, higher-risk directives/modules require an EU NANDO-designated Notified Body—and across most categories, a $150 generic 1-page broker PDF lacking underlying accredited EN test reports and valid DoC documentation is routinely rejected in Amazon EU compliance reviews.',
+          'Expired or Out-of-Scope Lab Accreditations: Depending on the product category and marketplace policy (for example, CPSC-accepted ISO 17025 labs for US children’s products or accredited safety labs for electrical/battery SKUs), even a real CNAS Lxxxx lab may have an expired accreditation or lack active scope for the exact UL / EN / UN38.3 standard cited on the report.',
+          'Borrowed OEM Reports & Origin Mismatches: A trading company forwards an upstream Dongguan factory’s genuine report—or claims “Made in Vietnam/Malaysia” for tariff avoidance while the test report traces back to a mainland Chinese plant.',
         ],
       },
       {
         heading: '2. The 5-Minute Reality Check Every Importer Can Run Today',
-        body: 'You do not need to pay $5,000 for a full SGS re-test just to filter out fraudulent paperwork before placing a PO. Start with five primary checks:',
+        body: 'You do not need to pay $5,000 for a full SGS re-test just to screen out invalid paperwork before placing a PO. Start with four primary-source checks (last regulatory workflow review: Dec 2026):',
         bullets: [
-          'Step 1 — Cross-Check Overseas Public Registries: Search the supplier name, FDA Establishment #, or EU EUDAMED SRN in our 1,787-entity Certificate Reality Check (/tools/cert-check) and official OpenFDA / FCC EAS / NANDO portals.',
+          'Step 1 — Cross-Check Overseas Public Registries: Search the supplier name, FDA Establishment #, FDA 510(k) K-number, or EU EUDAMED SRN in our 4,685-entity / 8,623-filing Certificate Reality Check (/tools/cert-check) and official openFDA / FCC EAS / EU NANDO portals.',
           'Step 2 — Verify the Lab’s CNAS / ISO 17025 Scope: Look for the CNAS Lxxxx code on the test report and check China’s official CNAS portal (las.cnas.org.cn) to confirm both active status and exact standard coverage.',
-          'Step 3 — Authenticate the Report Serial Number Directly With the Lab: Fake PDFs frequently recycle real lab templates with Photoshopped applicant names, dates, or model numbers. Call or query the lab’s Chinese verification portal with the report ID.',
+          'Step 3 — Authenticate the Report Serial Number Directly With the Lab: Altered PDFs frequently recycle real lab templates with edited applicant names, dates, or model numbers. Query the issuing lab’s official Chinese verification portal or contact desk with the report ID.',
           'Step 4 — Match Applicant Name Against Chinese SAMR Equity & PI Beneficiary: Verify the legal manufacturer in Chinese SAMR/GSXT and confirm whether your Proforma Invoice issuer is the same entity or a shareholder-linked export subsidiary.',
         ],
       },
@@ -751,7 +751,7 @@ docker compose pull && docker compose up -d`,
       },
     ],
     relatedBlueprintRoute: '/tools/cert-check',
-    relatedBlueprintLabel: 'Run Free China CE / FDA / FCC Certificate Reality Check (1,787+ Filings)',
+    relatedBlueprintLabel: 'Run Free China CE / FDA / 510(k) / FCC Cert Check (4,685 Entities · 8,623 Filings)',
     faqs: [
       {
         q: 'Can ChatGPT tell me if my Chinese supplier’s CE or UL test report PDF is fake?',

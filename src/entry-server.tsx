@@ -2,6 +2,8 @@ import React from 'react';
 import { renderToString } from 'react-dom/server';
 import App, { ALL_ROUTES, getBaseRouteMeta, getLocalizedMeta } from './App';
 import { SITE_CONFIG } from './config/site';
+import { SITE_METRICS } from './config/metrics';
+import { GUIDES } from './data/guides';
 import { localizePath } from './i18n/I18nContext';
 import { type Locale } from './i18n/translations';
 import {
@@ -57,7 +59,7 @@ export function getAllPrerenderTargets(): PrerenderTarget[] {
     targets.push({ baseRoute: route, locale: 'en', urlPath: route });
   }
 
-  // 3. 英文全量预渲染 550+ 公开中国出口商档案页
+  // 3. 英文全量预渲染 601 家公开中国出口商档案页
   for (const slug of TOP_PRERENDER_SUPPLIER_SLUGS) {
     const route = `/suppliers/${slug}` as RoutePath;
     targets.push({ baseRoute: route, locale: 'en', urlPath: route });
@@ -78,35 +80,100 @@ export function renderLocalizedRoute(baseRoute: RoutePath, locale: Locale) {
   const hreflangs = [{ lang: 'en', href: fullUrl }];
   const defaultHref = fullUrl;
 
-  let jsonLd: Record<string, unknown> = {
-    '@context': 'https://schema.org',
+  const orgNode = {
+    '@type': 'Organization',
+    '@id': `${SITE_CONFIG.siteUrl}/#organization`,
+    name: SITE_CONFIG.name,
+    url: SITE_CONFIG.siteUrl,
+    logo: `${SITE_CONFIG.siteUrl}/favicon.svg`,
+    email: SITE_CONFIG.contactEmail,
+    description:
+      'Independent, 100% buyer-funded China certificate verification and supplier due-diligence research service.',
+  };
+
+  const breadcrumbItems: Array<{ '@type': string; position: number; name: string; item: string }> = [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: SITE_CONFIG.siteUrl,
+    },
+  ];
+  if (baseRoute !== '/') {
+    if (baseRoute.startsWith('/suppliers/')) {
+      breadcrumbItems.push({
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Public Exporter Directory',
+        item: `${SITE_CONFIG.siteUrl}/suppliers`,
+      });
+    } else if (baseRoute.startsWith('/guides/')) {
+      breadcrumbItems.push({
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Due-Diligence Guides',
+        item: `${SITE_CONFIG.siteUrl}/guides`,
+      });
+    } else if (baseRoute.startsWith('/tools/')) {
+      breadcrumbItems.push({
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Free Verification Tools',
+        item: `${SITE_CONFIG.siteUrl}/tools/cert-check`,
+      });
+    }
+    breadcrumbItems.push({
+      '@type': 'ListItem',
+      position: breadcrumbItems.length + 1,
+      name: locMeta.title.replace(/\s*\|\s*SinoDossier$/, ''),
+      item: fullUrl,
+    });
+  }
+
+  const breadcrumbNode = {
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbItems,
+  };
+
+  let primaryNode: Record<string, unknown> = {
     '@type': 'WebPage',
     inLanguage: locale,
     name: locMeta.title,
     description: locMeta.description,
     url: fullUrl,
+    dateModified: SITE_METRICS.lastRegistrySyncDate,
   };
 
-  if (baseMeta.schemaType === 'WebSite') {
-    jsonLd = {
-      '@context': 'https://schema.org',
+  if (baseRoute.startsWith('/guides/')) {
+    const guideSlug = baseRoute.replace('/guides/', '');
+    const guide = GUIDES.find((g) => g.slug === guideSlug);
+    primaryNode = {
+      '@type': 'Article',
+      inLanguage: locale,
+      headline: guide?.headline || locMeta.title,
+      description: locMeta.description,
+      url: fullUrl,
+      dateModified: SITE_METRICS.regulatoryLastReviewed,
+      author: {
+        '@type': 'Organization',
+        name: 'SinoDossier Due-Diligence Research Desk',
+        url: `${SITE_CONFIG.siteUrl}/about`,
+      },
+      publisher: { '@id': `${SITE_CONFIG.siteUrl}/#organization` },
+      mainEntityOfPage: fullUrl,
+    };
+  } else if (baseMeta.schemaType === 'WebSite') {
+    primaryNode = {
       '@type': 'WebSite',
       inLanguage: locale,
       name: SITE_CONFIG.name,
       alternateName: 'SinoDossier China Supplier Verification',
       description: locMeta.description,
       url: fullUrl,
-      publisher: {
-        '@type': 'Organization',
-        name: SITE_CONFIG.name,
-        url: SITE_CONFIG.siteUrl,
-        logo: `${SITE_CONFIG.siteUrl}/favicon.svg`,
-        email: SITE_CONFIG.contactEmail,
-      },
+      publisher: { '@id': `${SITE_CONFIG.siteUrl}/#organization` },
     };
   } else if (baseMeta.schemaType === 'FAQPage' && baseMeta.faqs && baseMeta.faqs.length > 0) {
-    jsonLd = {
-      '@context': 'https://schema.org',
+    primaryNode = {
       '@type': 'FAQPage',
       inLanguage: locale,
       mainEntity: baseMeta.faqs.map((f) => ({
@@ -122,8 +189,7 @@ export function renderLocalizedRoute(baseRoute: RoutePath, locale: Locale) {
     const slug = baseRoute.replace('/suppliers/', '');
     const supplier = getSupplierBySlug(slug);
     if (supplier) {
-      jsonLd = {
-        '@context': 'https://schema.org',
+      primaryNode = {
         '@type': 'Organization',
         name: supplier.canonical_name_en,
         alternateName: supplier.aliases,
@@ -138,8 +204,7 @@ export function renderLocalizedRoute(baseRoute: RoutePath, locale: Locale) {
       };
     }
   } else if (baseMeta.schemaType === 'SoftwareApplication') {
-    jsonLd = {
-      '@context': 'https://schema.org',
+    primaryNode = {
       '@type': 'SoftwareApplication',
       inLanguage: locale,
       name: locMeta.title,
@@ -154,6 +219,11 @@ export function renderLocalizedRoute(baseRoute: RoutePath, locale: Locale) {
       url: fullUrl,
     };
   }
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [orgNode, breadcrumbNode, primaryNode],
+  };
 
   return {
     html,

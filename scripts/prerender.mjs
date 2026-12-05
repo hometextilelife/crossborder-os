@@ -83,13 +83,23 @@ async function run() {
     });
   }
 
-  // 自动生成包含全部 5 语种 56 条 URL 的 sitemap.xml（同步写入 dist/ 与 public/）
+  let lastModDate = new Date().toISOString().slice(0, 10);
+  try {
+    const metricsRaw = JSON.parse(
+      fs.readFileSync(path.join(root, 'src', 'config', 'registry-metrics.json'), 'utf8')
+    );
+    if (metricsRaw.generated_at) lastModDate = String(metricsRaw.generated_at);
+  } catch {
+    // fallback to current UTC date
+  }
+
+  // 自动生成包含全部预渲染 URL（含 lastmod）的 sitemap.xml（同步写入 dist/ 与 public/）
   const sitemapXml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ...sitemapEntries.map(
       (e) =>
-        `  <url>\n    <loc>${escapeAttr(e.loc)}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>${e.priority}</priority>\n  </url>`
+        `  <url>\n    <loc>${escapeAttr(e.loc)}</loc>\n    <lastmod>${escapeAttr(lastModDate)}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${e.priority}</priority>\n  </url>`
     ),
     '</urlset>',
     '',

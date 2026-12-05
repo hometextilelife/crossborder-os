@@ -26,7 +26,7 @@ import {
 } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
 import { VerificationMatrix } from '../components/VerificationMatrix';
-import { trackEvent } from '../utils/analytics';
+import { getAttributionContext, trackEvent } from '../utils/analytics';
 import type { RoutePath } from '../components/Navbar';
 
 export type VerificationPlanId =
@@ -87,6 +87,8 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
   const [addRush, setAddRush] = useState(false);
   const [addVideoWalkthrough, setAddVideoWalkthrough] = useState(false);
   const [requestNda, setRequestNda] = useState(false);
+  const [showOptionalDetails, setShowOptionalDetails] = useState(false);
+  const [formStarted, setFormStarted] = useState(false);
   const [agreedTerms, setAgreedTerms] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -126,6 +128,12 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
     }
   }, [prefillSupplier, prefillPlan]);
 
+  const handleFormStart = () => {
+    if (formStarted) return;
+    setFormStarted(true);
+    trackEvent('inquiry_form_start', { plan });
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!workEmail.trim() || !supplierName.trim() || !agreedTerms) return;
@@ -133,6 +141,11 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
     setSubmitting(true);
     setSubmitError('');
     const endpoint = SITE_CONFIG.verificationEndpoint || '/api/inquiry';
+    const attribution = getAttributionContext();
+    const utmLine =
+      attribution.utm_source || attribution.referrer_host
+        ? `[ATTRIBUTION: source=${attribution.utm_source || 'direct'} medium=${attribution.utm_medium || '-'} campaign=${attribution.utm_campaign || '-'} ref=${attribution.referrer_host || '-'}]\n`
+        : '';
     try {
       const res = await fetch(endpoint, {
         method: 'POST',
@@ -146,7 +159,7 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
           certReference: certReference.trim(),
           orderRange,
           primaryConcern,
-          notes: `${requestNda ? '[MUTUAL NDA REQUESTED BEFORE SHARING PI]\n' : ''}${
+          notes: `${utmLine}${requestNda ? '[MUTUAL NDA REQUESTED BEFORE SHARING PI]\n' : ''}${
             addRush
               ? '[ADD-ON: PRIORITY RUSH SLA (+$50 for 12h Cert / +$100 for 24h Full)]\n'
               : ''
@@ -1218,7 +1231,16 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form onSubmit={handleSubmit} onFocus={handleFormStart} className="space-y-4">
+                <div className="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2.5 text-xs text-secondary-foreground">
+                  <strong className="text-foreground">Step 1 of 2 (Free · 30 seconds):</strong>{' '}
+                  Enter your email and supplier or certificate ID. We run a free 2–4h Chinese
+                  registry traceability check first.{' '}
+                  <span className="text-foreground">
+                    PI files, Mutual NDA &amp; Stripe/PayPal payment happen in Step 2 only after
+                    traceability is confirmed.
+                  </span>
+                </div>
                 {submitError && (
                   <div className="p-3 rounded-md border border-rose-500/40 bg-rose-500/10 text-xs text-rose-300 flex items-start justify-between gap-3">
                     <span>{submitError}</span>
@@ -1276,7 +1298,7 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-xs font-medium text-foreground mb-1.5">
-                      Target Supplier Name (EN or CN) *
+                      Target Supplier Name (EN/CN) or 18-Digit USCC *
                     </label>
                     <input
                       type="text"
@@ -1290,155 +1312,176 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
 
                   <div>
                     <label className="block text-xs font-medium text-foreground mb-1.5">
-                      Alibaba / 1688 / Website URL
+                      Certificate # / Lab Code or PI Note (Optional)
                     </label>
                     <input
-                      type="url"
-                      value={supplierUrl}
-                      onChange={(e) => setSupplierUrl(e.target.value)}
-                      placeholder="https://..."
+                      type="text"
+                      value={certReference}
+                      onChange={(e) => setCertReference(e.target.value)}
+                      placeholder="e.g., CNAS L1234, FDA #3006787036, CE/UN38.3"
                       className="w-full h-9 px-3 rounded-md border border-border bg-background text-xs sm:text-sm text-foreground"
                     />
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-xs font-medium text-foreground mb-1.5">
-                      Estimated Order Exposure
-                    </label>
-                    <select
-                      value={orderRange}
-                      onChange={(e) => setOrderRange(e.target.value)}
-                      className="w-full h-9 px-3 rounded-md border border-border bg-background text-xs sm:text-sm text-foreground"
-                    >
-                      <option value="< $10k USD">&lt; $10k USD</option>
-                      <option value="$10k – $30k USD">$10k – $30k USD</option>
-                      <option value="$30k – $100k USD">$30k – $100k USD</option>
-                      <option value="$100k+ USD">$100k+ USD</option>
-                    </select>
-                  </div>
+                {/* Collapsible Step-2 Optional Details (keeps first impression lightweight) */}
+                <div className="rounded-md border border-border bg-background/50">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const next = !showOptionalDetails;
+                      setShowOptionalDetails(next);
+                      if (next) trackEvent('inquiry_optional_expand', { plan });
+                    }}
+                    className="w-full px-3.5 py-2.5 flex items-center justify-between text-xs font-medium text-secondary-foreground hover:text-foreground cursor-pointer"
+                  >
+                    <span>
+                      + Add optional details (Alibaba URL, order size, 12h Rush / 15-min Video
+                      add-ons, Mutual NDA)
+                    </span>
+                    <ChevronDown
+                      className={`w-4 h-4 shrink-0 transition-transform ${
+                        showOptionalDetails ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
 
-                  <div>
-                    <label className="block text-xs font-medium text-foreground mb-1.5">
-                      Primary Verification Goal
-                    </label>
-                    <select
-                      value={primaryConcern}
-                      onChange={(e) => setPrimaryConcern(e.target.value)}
-                      className="w-full h-9 px-3 rounded-md border border-border bg-background text-xs sm:text-sm text-foreground"
-                    >
-                      <option value="CE / FDA / FCC / UL / UN38.3 certificate & CNAS lab authenticity">
-                        CE / FDA / FCC / UL / UN38.3 certificate &amp; CNAS lab authenticity
-                      </option>
-                      <option value="Factory vs. trading company">
-                        Factory vs. trading company
-                      </option>
-                      <option value="PI bank beneficiary / HK offshore mismatch">
-                        PI bank beneficiary / HK offshore mismatch
-                      </option>
-                      <option value="EU GPSR / origin transshipment compliance">
-                        EU GPSR / origin transshipment compliance
-                      </option>
-                      <option value="Verify before wiring deposit">
-                        Verify before wiring deposit
-                      </option>
-                      <option value="Lawsuits & abnormal status">
-                        Lawsuits &amp; abnormal status
-                      </option>
-                    </select>
-                  </div>
+                  {showOptionalDetails && (
+                    <div className="px-3.5 pb-4 pt-2 border-t border-border space-y-3.5">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                          <label className="block text-xs font-medium text-foreground mb-1.5">
+                            Alibaba / 1688 / Website URL
+                          </label>
+                          <input
+                            type="url"
+                            value={supplierUrl}
+                            onChange={(e) => setSupplierUrl(e.target.value)}
+                            placeholder="https://..."
+                            className="w-full h-9 px-3 rounded-md border border-border bg-background text-xs sm:text-sm text-foreground"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-xs font-medium text-foreground mb-1.5">
+                            Estimated Order Exposure
+                          </label>
+                          <select
+                            value={orderRange}
+                            onChange={(e) => setOrderRange(e.target.value)}
+                            className="w-full h-9 px-3 rounded-md border border-border bg-background text-xs sm:text-sm text-foreground"
+                          >
+                            <option value="< $10k USD">&lt; $10k USD</option>
+                            <option value="$10k – $30k USD">$10k – $30k USD</option>
+                            <option value="$30k – $100k USD">$30k – $100k USD</option>
+                            <option value="$100k+ USD">$100k+ USD</option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-medium text-foreground mb-1.5">
+                          Primary Verification Goal
+                        </label>
+                        <select
+                          value={primaryConcern}
+                          onChange={(e) => setPrimaryConcern(e.target.value)}
+                          className="w-full h-9 px-3 rounded-md border border-border bg-background text-xs sm:text-sm text-foreground"
+                        >
+                          <option value="CE / FDA / FCC / UL / UN38.3 certificate & CNAS lab authenticity">
+                            CE / FDA / FCC / UL / UN38.3 certificate &amp; CNAS lab authenticity
+                          </option>
+                          <option value="Factory vs. trading company">
+                            Factory vs. trading company
+                          </option>
+                          <option value="PI bank beneficiary / HK offshore mismatch">
+                            PI bank beneficiary / HK offshore mismatch
+                          </option>
+                          <option value="Judicial auctions & tax arrears">
+                            Judicial auctions &amp; tax arrears
+                          </option>
+                          <option value="EU GPSR / origin transshipment compliance">
+                            EU GPSR / origin transshipment compliance
+                          </option>
+                          <option value="Verify before wiring deposit">
+                            Verify before wiring deposit
+                          </option>
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-medium text-foreground mb-1.5">
+                          Additional Notes (Optional)
+                        </label>
+                        <textarea
+                          rows={2}
+                          value={notes}
+                          onChange={(e) => setNotes(e.target.value)}
+                          placeholder="Product category, HK beneficiary name, or urgent deadline..."
+                          className="w-full p-2.5 rounded-md border border-border bg-background text-xs sm:text-sm text-foreground resize-none focus:outline-none focus:border-ring"
+                        />
+                      </div>
+
+                      <div className="p-3 rounded-md border border-border bg-card/60 space-y-2">
+                        <div className="text-[11px] font-mono uppercase tracking-wider text-primary font-semibold">
+                          Optional Priority Add-Ons (Billed Only in Step 2)
+                        </div>
+                        <label className="flex items-start gap-2 text-xs text-secondary-foreground cursor-pointer">
+                          <input
+                            type="checkbox"
+                            checked={addRush}
+                            onChange={(e) => setAddRush(e.target.checked)}
+                            className="mt-0.5"
+                          />
+                          <span>
+                            <strong className="text-foreground">Priority Rush Turnaround:</strong>{' '}
+                            12h delivery for Cert Audit (+$50) or 24h for Full Dossier (+$100).
+                          </span>
+                        </label>
+                        <label className="flex items-start gap-2 text-xs text-secondary-foreground cursor-pointer">
+                          <input
+                            type="checkbox"
+                            checked={addVideoWalkthrough}
+                            onChange={(e) => setAddVideoWalkthrough(e.target.checked)}
+                            className="mt-0.5"
+                          />
+                          <span>
+                            <strong className="text-foreground">
+                              15-Min Analyst Loom Video / Live Q&amp;A (+$49):
+                            </strong>{' '}
+                            Walk through raw registry captures &amp; lab findings directly.
+                          </span>
+                        </label>
+                        <label className="flex items-start gap-2 text-xs text-secondary-foreground cursor-pointer">
+                          <input
+                            type="checkbox"
+                            checked={requestNda}
+                            onChange={(e) => setRequestNda(e.target.checked)}
+                            className="mt-0.5"
+                          />
+                          <span>
+                            <strong className="text-foreground">Optional Mutual NDA:</strong> Send
+                            standard Mutual NDA in Step 2 before I attach PI/quotes.
+                          </span>
+                        </label>
+                      </div>
+                    </div>
+                  )}
                 </div>
 
-                <div>
-                  <label className="block text-xs font-medium text-foreground mb-1.5">
-                    Certificate Type / Report # / CNAS Lab Code (Optional)
-                  </label>
+                <label className="flex items-start gap-2 text-xs text-muted-foreground cursor-pointer">
                   <input
-                    type="text"
-                    value={certReference}
-                    onChange={(e) => setCertReference(e.target.value)}
-                    placeholder="e.g., CE LVD report #SZ-2026-8812, CNAS L1234, FDA #3006787036, or UN38.3"
-                    className="w-full h-9 px-3 rounded-md border border-border bg-background text-xs sm:text-sm text-foreground"
+                    type="checkbox"
+                    checked={agreedTerms}
+                    onChange={(e) => setAgreedTerms(e.target.checked)}
+                    required
+                    className="mt-0.5"
                   />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium text-foreground mb-1.5">
-                    Additional Context (Product category, bank beneficiary name, or questions)
-                  </label>
-                  <textarea
-                    rows={3}
-                    value={notes}
-                    onChange={(e) => setNotes(e.target.value)}
-                    placeholder="Optional: Mention if they sent a Proforma Invoice (PI), business license, or HK bank account details."
-                    className="w-full p-3 rounded-md border border-border bg-background text-xs sm:text-sm text-foreground resize-none focus:outline-none focus:border-ring"
-                  />
-                </div>
-
-                <div className="p-3.5 rounded-md border border-border bg-background/60 space-y-2">
-                  <div className="text-[11px] font-mono uppercase tracking-wider text-primary font-semibold">
-                    Optional High-Priority Add-Ons (Billed Only After Traceability Check)
-                  </div>
-                  <label className="flex items-start gap-2 text-xs text-secondary-foreground cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={addRush}
-                      onChange={(e) => setAddRush(e.target.checked)}
-                      className="mt-0.5"
-                    />
-                    <span>
-                      <strong className="text-foreground">Priority Rush Turnaround:</strong> 12h
-                      delivery for Cert Audit (+$50) or 24h delivery for Full Factory Dossier (+$100)
-                      — for urgent wire or shipment cutoffs.
-                    </span>
-                  </label>
-                  <label className="flex items-start gap-2 text-xs text-secondary-foreground cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={addVideoWalkthrough}
-                      onChange={(e) => setAddVideoWalkthrough(e.target.checked)}
-                      className="mt-0.5"
-                    />
-                    <span>
-                      <strong className="text-foreground">
-                        15-Min Analyst Loom Video or Live Q&amp;A (+$49):
-                      </strong>{' '}
-                      Walk through raw Chinese registry captures, lab call findings &amp; negotiation
-                      leverage directly with your assigned analyst.
-                    </span>
-                  </label>
-                </div>
-
-                <div className="space-y-2.5">
-                  <label className="flex items-start gap-2 text-xs text-secondary-foreground cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={requestNda}
-                      onChange={(e) => setRequestNda(e.target.checked)}
-                      className="mt-0.5"
-                    />
-                    <span>
-                      <strong className="text-foreground">Optional Mutual NDA:</strong> Please send
-                      your signed standard Mutual NDA before I share our Proforma Invoice or quotes.
-                    </span>
-                  </label>
-
-                  <label className="flex items-start gap-2 text-xs text-muted-foreground cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={agreedTerms}
-                      onChange={(e) => setAgreedTerms(e.target.checked)}
-                      required
-                      className="mt-0.5"
-                    />
-                    <span>
-                      I understand this report provides public-record commercial due-diligence
-                      reference (not legal advice or physical QC), and that no payment is charged
-                      until traceability is confirmed.
-                    </span>
-                  </label>
-                </div>
+                  <span>
+                    I understand this report provides public-record commercial due-diligence
+                    reference (not legal advice or physical QC), and that $0 is charged until
+                    traceability is confirmed.
+                  </span>
+                </label>
 
                 <div className="flex flex-wrap items-center gap-2.5 pt-1">
                   <button

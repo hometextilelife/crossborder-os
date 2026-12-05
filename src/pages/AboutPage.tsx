@@ -13,6 +13,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
+import { SITE_METRICS, SITE_PRICING } from '../config/metrics';
 import { trackEvent } from '../utils/analytics';
 import type { RoutePath } from '../components/Navbar';
 
@@ -54,25 +55,24 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
     },
     {
       title: '6. Open Supplier Right-of-Correction',
-      desc: 'Both our 4,685-entity cross-border compliance index and private verification dossiers maintain a dedicated right-of-correction channel so suppliers can submit official updates at any time.',
+      desc: `Both our ${SITE_METRICS.totalEntitiesFormatted}-entity cross-border compliance index (${SITE_METRICS.publishedProfilesFormatted} published public profiles) and private verification dossiers maintain a dedicated right-of-correction channel so suppliers can submit official updates at any time.`,
     },
   ];
 
   const dataLayers = [
     {
-      label: 'Public Export & Certificate Compliance Layer (Free Tools)',
-      detail:
-        '4,685 deduplicated Chinese entities and 8,623 official registration/clearance filings merged from US openFDA (Reg + 510(k)), EU EUDAMED, and Brazil ANVISA & ANATEL open portals.',
+      label: 'Public Export & Certificate Compliance Layer (Free Tools · Snapshot Only)',
+      detail: `${SITE_METRICS.totalEntitiesFormatted} deduplicated Chinese entities and ${SITE_METRICS.totalFilingsFormatted} official registration/clearance filings merged from US openFDA (Reg + 510(k)), EU EUDAMED, and Brazil ANVISA & ANATEL open portals (${SITE_METRICS.publishedProfilesFormatted} public exporter profiles; synced ${SITE_METRICS.lastRegistrySyncDate}).`,
     },
     {
-      label: '24-Hour Certificate & CNAS Lab Authenticity Layer ($99 Audit)',
+      label: `24-Hour Certificate & CNAS Lab Authenticity Layer (${SITE_PRICING.certAuditLabel} Audit)`,
       detail:
         'China CNAS/CMA laboratory accreditation scope (Lxxxx standard annex check), direct lab portal & Mandarin anti-Photoshop report serial verification, US/EU registry cross-check, and SAMR holder alignment.',
     },
     {
-      label: 'Full Factory Penetration, HK PI & Judicial Layer ($299 Dossier · $49/mo Radar)',
+      label: `Full Factory Penetration, HK PI & Judicial Layer (${SITE_PRICING.fullDossierLabel} Dossier · ${SITE_PRICING.monitoringMonthlyLabel} Radar)`,
       detail:
-        'SAMR/GSXT paid-in capital, headcount, statutory scope, Structure A/B/C parent-plant penetration, Hong Kong ICRIS offshore PI beneficiary checks, 3-year ZXGKW/Wenshu court screening, and ongoing compliance alerts.',
+        'SAMR/GSXT paid-in capital, headcount, statutory scope, Structure A/B/C parent-plant penetration, Hong Kong ICRIS offshore PI beneficiary checks, 3-year ZXGKW/Wenshu court screening, judicial asset auctions, tax arrears checks, and ongoing compliance alerts.',
     },
   ];
 
@@ -157,13 +157,19 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
             <FileSearch className="w-3.5 h-3.5" />
             Order Cert Audit ($99) or Full Dossier ($299)
           </button>
-          <button
-            onClick={() => navigate('/suppliers')}
+          <a
+            href="/suppliers"
+            onClick={(e) => {
+              if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                e.preventDefault();
+                navigate('/suppliers');
+              }
+            }}
             className="h-9 px-4 rounded-md border border-border bg-card hover:bg-accent hover:border-ring text-foreground text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <Building2 className="w-3.5 h-3.5 text-primary" />
-            Browse 550+ Public Directory
-          </button>
+            Browse {SITE_METRICS.publishedProfilesFormatted} Public Profiles
+          </a>
           <button
             onClick={() => navigate('/tools/supplier-risk-check')}
             className="h-9 px-4 rounded-md border border-border bg-card hover:bg-accent hover:border-ring text-foreground text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"

@@ -5,6 +5,10 @@
       "source": "/(.*)",
       "headers": [
         {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
           "key": "X-Content-Type-Options",
           "value": "nosniff"
         },
@@ -19,6 +23,10 @@
         {
           "key": "Permissions-Policy",
           "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://va.vercel-scripts.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://vitals.vercel-insights.com https://va.vercel-scripts.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
         }
       ]
     }
@@ -62,126 +70,6 @@
     {
       "source": "/ja/:path*",
       "destination": "/:path*",
-      "permanent": false
-    },
-    {
-      "source": "/go/notion",
-      "destination": "https://www.notion.so/",
-      "permanent": false
-    },
-    {
-      "source": "/go/clickup",
-      "destination": "https://clickup.com/",
-      "permanent": false
-    },
-    {
-      "source": "/go/monday",
-      "destination": "https://monday.com/",
-      "permanent": false
-    },
-    {
-      "source": "/go/beehiiv",
-      "destination": "https://www.beehiiv.com/",
-      "permanent": false
-    },
-    {
-      "source": "/go/make",
-      "destination": "https://www.make.com/",
-      "permanent": false
-    },
-    {
-      "source": "/go/n8n",
-      "destination": "https://n8n.io/",
-      "permanent": false
-    },
-    {
-      "source": "/go/gumloop",
-      "destination": "https://www.gumloop.com/",
-      "permanent": false
-    },
-    {
-      "source": "/go/lindy",
-      "destination": "https://www.lindy.ai/",
-      "permanent": false
-    },
-    {
-      "source": "/go/apify",
-      "destination": "https://apify.com/",
-      "permanent": false
-    },
-    {
-      "source": "/go/firecrawl",
-      "destination": "https://www.firecrawl.dev/",
-      "permanent": false
-    },
-    {
-      "source": "/go/hostinger",
-      "destination": "https://www.hostinger.com/vps/n8n-hosting",
-      "permanent": false
-    },
-    {
-      "source": "/go/elevenlabs",
-      "destination": "https://elevenlabs.io/",
-      "permanent": false
-    },
-    {
-      "source": "/go/heygen",
-      "destination": "https://www.heygen.com/",
-      "permanent": false
-    },
-    {
-      "source": "/go/pipiads",
-      "destination": "https://www.pipiads.com/",
-      "permanent": false
-    },
-    {
-      "source": "/go/shopify",
-      "destination": "https://www.shopify.com/",
-      "permanent": false
-    },
-    {
-      "source": "/go/adspower",
-      "destination": "https://www.adspower.com/",
-      "permanent": false
-    },
-    {
-      "source": "/go/multilogin",
-      "destination": "https://multilogin.com/",
-      "permanent": false
-    },
-    {
-      "source": "/go/wise",
-      "destination": "https://wise.com/us/business/",
-      "permanent": false
-    },
-    {
-      "source": "/go/payoneer",
-      "destination": "https://www.payoneer.com/",
-      "permanent": false
-    },
-    {
-      "source": "/go/helium10",
-      "destination": "https://www.helium10.com/",
-      "permanent": false
-    },
-    {
-      "source": "/go/junglescout",
-      "destination": "https://www.junglescout.com/",
-      "permanent": false
-    },
-    {
-      "source": "/go/kalodata",
-      "destination": "https://www.kalodata.com/",
-      "permanent": false
-    },
-    {
-      "source": "/go/klaviyo",
-      "destination": "https://www.klaviyo.com/",
-      "permanent": false
-    },
-    {
-      "source": "/go/pro-bundle",
-      "destination": "https://www.sinodossier.com/supplier-verification",
       "permanent": false
     }
   ],

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
@@ -73,6 +73,24 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
     return searchCertRegistry(trimmedQuery, 5);
   }, [trimmedQuery]);
 
+  useEffect(() => {
+    if (trimmedQuery.length < 3) return;
+    const timer = window.setTimeout(() => {
+      trackEvent('cert_check_search', {
+        placement: 'home-hero-lookup',
+        hit_count: lookupMatches.length,
+        has_result: lookupMatches.length > 0,
+      });
+    }, 800);
+    return () => window.clearTimeout(timer);
+  }, [trimmedQuery, lookupMatches.length]);
+
+  const handleLinkClick = (path: RoutePath) => (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    navigate(path);
+  };
+
   const handleVerifyWithName = (
     name: string,
     placement: string,
@@ -115,33 +133,35 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
         </div>
       </div>
 
-      {/* Focused Due-Diligence Editorial Hero + Instant 550+ Supplier Lookup Hook */}
+      {/* Focused Hero: Lead With 24h Certificate & CNAS Lab Verification ($99) */}
       <section className="relative overflow-hidden border-b border-border">
         <div className="absolute inset-0 hero-grid-bg pointer-events-none" />
         <div className="relative max-w-[1120px] mx-auto px-4 sm:px-6 pt-12 pb-14 sm:pt-18 sm:pb-16 text-center">
           <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3 py-1 rounded-sm bg-card border border-border text-secondary-foreground text-xs font-medium mb-5">
             <ShieldCheck className="w-3.5 h-3.5 text-trend-green" />
             <span className="text-foreground font-semibold">
-              China Certificate Authenticity + Factory Penetration Radar
+              24-Hour China Certificate &amp; CNAS Lab Audit ($99)
             </span>
             <span className="text-muted-foreground">·</span>
             <span className="text-primary">100% Buyer-Funded · Zero Factory Commissions</span>
           </div>
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-foreground tracking-[-0.025em] leading-[1.08] max-w-3xl mx-auto">
-            Verify Chinese Certificates &amp; Factories{' '}
-            <span className="text-primary">Before You Wire or Ship.</span>
+            Confirm If Your Chinese CE, FDA, FCC, UL or UN38.3 Report Is Real{' '}
+            <span className="text-primary">in 24 Hours.</span>
           </h1>
 
           <p className="mt-4 text-base md:text-lg text-secondary-foreground leading-relaxed max-w-2xl mx-auto font-normal">
             <strong className="text-foreground font-semibold">
-              Stop Amazon delistings, customs holds, and wire fraud before they happen.
+              Before you ship to Amazon FBA or wire your deposit:
             </strong>{' '}
-            SinoDossier cross-verifies CE / FDA / FCC / UL / UN38.3 test reports (CNAS &amp; CNCA
-            lab scope), parent factories, PI bank beneficiaries, and 3-year judicial records.
+            verify CNAS lab accreditation &amp; report serial authenticity ($99 / 24h), or run full
+            factory ownership, Hong Kong PI beneficiary, judicial auction &amp; tax-arrears
+            penetration ($299 / 48–72h).{' '}
+            <span className="text-foreground">$0 upfront until traceability is confirmed.</span>
           </p>
 
-          {/* INSTANT CROSS-REGISTRY LOOKUP HOOK (1,787 Entities + 2,206 Official Reg IDs) */}
+          {/* INSTANT CROSS-REGISTRY LOOKUP HOOK (4,685 Entities + 8,623 Official Filings) */}
           <div className="mt-7 max-w-2xl mx-auto text-left">
             <div className="rounded-xl border border-ring/80 bg-card/95 p-2 shadow-xl">
               <div className="flex items-center gap-2">
@@ -222,13 +242,19 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                           </div>
                           <div className="flex items-center gap-1.5 shrink-0">
                             {s.s && (
-                              <button
-                                type="button"
-                                onClick={() => navigate(`/suppliers/${s.s}` as RoutePath)}
-                                className="h-7 px-2.5 rounded border border-border bg-card hover:border-ring text-[11px] text-foreground cursor-pointer"
+                              <a
+                                href={`/suppliers/${s.s}`}
+                                onClick={(e) => {
+                                  trackEvent('cert_check_profile_click', {
+                                    supplier_slug: s.s || '',
+                                    placement: 'home-hero-lookup',
+                                  });
+                                  handleLinkClick(`/suppliers/${s.s}` as RoutePath)(e);
+                                }}
+                                className="h-7 px-2.5 rounded border border-border bg-card hover:border-ring text-[11px] text-foreground inline-flex items-center cursor-pointer"
                               >
                                 Public File
-                              </button>
+                              </a>
                             )}
                             <button
                               type="button"
@@ -334,27 +360,25 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
             </div>
           </div>
 
-          {/* Focused Primary Action Row */}
+          {/* Focused Primary Action Row: $99 Cert Audit Lead + $299 Full Dossier + Sample PDF */}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <button
-              onClick={() => {
-                trackEvent('verification_cta_click', { placement: 'hero-primary-cert-check' });
-                navigate('/tools/cert-check');
-              }}
+              onClick={() =>
+                handleVerifyWithName(trimmedQuery, 'hero-primary-cert-audit-99', 'cert-audit')
+              }
               className="h-10 px-5 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-sm font-medium inline-flex items-center gap-2 transition-opacity cursor-pointer btn-primary-peach"
             >
               <FileBadge2 className="w-4 h-4" />
-              Free CE / FDA / FCC Cert Reality Check
+              Order 24h Certificate Audit ($99)
             </button>
             <button
-              onClick={() => {
-                trackEvent('verification_cta_click', { placement: 'hero-secondary-verify' });
-                navigate('/supplier-verification');
-              }}
+              onClick={() =>
+                handleVerifyWithName(trimmedQuery, 'hero-secondary-full-299', 'pilot-single')
+              }
               className="h-10 px-5 rounded-md border border-border bg-card hover:bg-accent hover:border-ring text-foreground text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer"
             >
               <ShieldCheck className="w-4 h-4 text-trend-green" />
-              Order Audit ($99 Cert · $299 Full)
+              Full Factory + PI Dossier ($299)
             </button>
             <a
               href="/downloads/SinoDossier-Sample-Verification-Dossier-Redacted.pdf"
@@ -1049,18 +1073,18 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                 <strong className="text-foreground">Expense-Ready Commercial Invoice</strong>.
               </span>
             </div>
-            <button
-              type="button"
-              onClick={() => navigate('/refund')}
+            <a
+              href="/refund"
+              onClick={handleLinkClick('/refund')}
               className="inline-flex items-center gap-1.5 text-trend-green hover:underline font-medium shrink-0 cursor-pointer text-left"
             >
               <ShieldCheck className="w-4 h-4 shrink-0" />
-              <span>72-Hour Delivery or 100% Full Refund Guarantee →</span>
-            </button>
+              <span>24h / 72-Hour Delivery or 100% Full Refund Guarantee →</span>
+            </a>
           </div>
         </section>
 
-        {/* SECTION 6: PRE-WIRE DUE-DILIGENCE GUIDES (7 HIGH-INTENT PLAYBOOKS) */}
+        {/* SECTION 6: PRE-WIRE DUE-DILIGENCE GUIDES (8 HIGH-INTENT PLAYBOOKS) */}
         <section>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
             <div>
@@ -1072,20 +1096,22 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                 factories.
               </p>
             </div>
-            <button
-              onClick={() => navigate('/guides')}
+            <a
+              href="/guides"
+              onClick={handleLinkClick('/guides')}
               className="text-xs font-medium text-primary hover:underline inline-flex items-center gap-1 transition-colors cursor-pointer self-start sm:self-auto"
             >
               All Due-Diligence Guides ({allDueDiligenceGuides.length})
               <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+            </a>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {featuredGuides.map((g) => (
-              <button
+              <a
                 key={g.slug}
-                onClick={() => navigate(g.route)}
+                href={g.route}
+                onClick={handleLinkClick(g.route)}
                 className="dir-card p-5 text-left flex flex-col justify-between cursor-pointer group"
               >
                 <div>
@@ -1105,7 +1131,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                 <span className="text-xs font-medium text-primary inline-flex items-center gap-1">
                   Read Guide <ArrowUpRight className="w-3.5 h-3.5" />
                 </span>
-              </button>
+              </a>
             ))}
           </div>
         </section>

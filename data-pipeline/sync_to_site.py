@@ -325,6 +325,20 @@ def run_sync(args: argparse.Namespace) -> None:
         encoding="utf-8",
     )
 
+    # 同步刷新轻量口径文件 src/config/registry-metrics.json，确保全站数字零冲突
+    metrics_path = ROOT_DIR / "src" / "config" / "registry-metrics.json"
+    metrics_payload = {
+        "generated_at": cert_index_payload["generated_at"],
+        "total_entities": cert_index_payload["total_entities"],
+        "total_registrations": cert_index_payload["total_registrations"],
+        "published_profiles": cert_index_payload["published_profiles"],
+        "bodies": cert_index_payload["bodies"],
+    }
+    metrics_path.write_text(
+        json.dumps(metrics_payload, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
     cert_size_kb = cert_index_path.stat().st_size / 1024
     print("\n=== 5源跨洲公开供应商 & 全量证书索引同步完成 ===")
     print(

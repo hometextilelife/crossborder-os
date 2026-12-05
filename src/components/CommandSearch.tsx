@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { GUIDES } from '../data/guides';
 import { PUBLIC_SUPPLIERS } from '../data/suppliers';
+import { SITE_METRICS } from '../config/metrics';
 import type { RoutePath } from './Navbar';
 
 interface CommandSearchProps {
@@ -114,7 +115,7 @@ export const CommandSearch: React.FC<CommandSearchProps> = ({
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search 600+ exporters, FDA/EUDAMED reg IDs, city (Shenzhen, Ningbo) or guide..."
+            placeholder={`Search ${SITE_METRICS.publishedProfilesFormatted} public profiles, FDA/EUDAMED reg IDs, city (Shenzhen, Ningbo) or guide...`}
             className="flex-1 bg-transparent border-none text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
           />
           <button
@@ -153,7 +154,7 @@ export const CommandSearch: React.FC<CommandSearchProps> = ({
                   className="p-2.5 rounded-md bg-card hover:bg-accent border border-border text-left cursor-pointer"
                 >
                   <Building2 className="w-3.5 h-3.5 text-info mb-1" />
-                  <div className="text-xs font-medium text-foreground">600+ Directory</div>
+                  <div className="text-xs font-medium text-foreground">{SITE_METRICS.publishedProfilesFormatted} Public Profiles</div>
                 </button>
                 <button
                   onClick={() => goInternal('/tools/supplier-risk-check')}

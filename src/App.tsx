@@ -258,7 +258,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     schemaType: 'SoftwareApplication',
   },
   '/tools/cert-check': {
-    title: 'Free China CE / FDA / 510(k) / FCC Certificate Reality Check (4,600+ Entities) | SinoDossier',
+    title: 'Free China CE / FDA / 510(k) / FCC Certificate Reality Check (4,685 Entities) | SinoDossier',
     description:
       'Cross-check Chinese supplier names, US FDA 510(k) K-numbers, FDA Establishment IDs, EU EUDAMED SRNs, 18-digit USCCs, and CNAS lab codes against 4,685 entities & 8,623 official filings before Amazon FBA shipment.',
     schemaType: 'SoftwareApplication',
@@ -272,9 +272,9 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   },
   '/suppliers': {
     title:
-      '550+ Chinese Exporters With US FDA, EU EUDAMED & Brazil ANVISA/ANATEL Public Registrations | SinoDossier',
+      '601 Public Chinese Exporter Profiles (US FDA, EU EUDAMED & Brazil ANVISA/ANATEL) | SinoDossier',
     description:
-      'Search 550+ Chinese exporters with US openFDA, EU EUDAMED, and Brazil ANVISA/ANATEL public registrations—then verify mainland corporate ownership & judicial records before wiring.',
+      'Browse 601 public Chinese exporter snapshots (drawn from our 4,685-entity / 8,623-filing cross-border index)—then order manual mainland SAMR, CNAS, judicial auction & HK PI verification before wiring.',
     schemaType: 'WebSite',
   },
   '/pro-bundle': {

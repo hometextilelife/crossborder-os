@@ -18,6 +18,7 @@ import {
   getSuppliersInCluster,
   MARKET_LABELS,
   MARKET_SHORT,
+  SUPPLIER_DB_META,
   type PublicSupplier,
 } from '../data/suppliers';
 import { useI18n } from '../i18n/I18nContext';
@@ -109,12 +110,14 @@ export const SupplierDetailPage: React.FC<SupplierDetailPageProps> = ({
     <div className="bg-background text-foreground">
       <div className="max-w-[1040px] mx-auto px-4 sm:px-6 py-10">
         {/* BREADCRUMB */}
-        <nav className="mb-6 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+        <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
           <a
             href="/suppliers"
             onClick={(e) => {
-              e.preventDefault();
-              navigate('/suppliers');
+              if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                e.preventDefault();
+                navigate('/suppliers');
+              }
             }}
             className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
           >
@@ -139,6 +142,28 @@ export const SupplierDetailPage: React.FC<SupplierDetailPageProps> = ({
           ) : null}
           <span className="text-foreground font-medium truncate">{supplier.canonical_name_en}</span>
         </nav>
+
+        {/* PUBLIC SNAPSHOT VS HUMAN AUDIT BOUNDARY BANNER */}
+        <div className="mb-4 rounded-lg border border-border bg-secondary/40 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-secondary-foreground">
+          <span>
+            <strong className="text-foreground">Public Overseas Registry Snapshot</strong> (synced{' '}
+            <span className="font-mono text-foreground">{SUPPLIER_DB_META.generatedAt}</span>) —
+            Mainland Chinese SAMR, CNAS lab scope, judicial auctions, tax arrears &amp; HK PI
+            records have <strong className="text-foreground">not yet been manually audited</strong>.
+          </span>
+          <a
+            href="/about"
+            onClick={(e) => {
+              if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                e.preventDefault();
+                navigate('/about');
+              }
+            }}
+            className="text-primary hover:underline shrink-0"
+          >
+            Correction / Methodology
+          </a>
+        </div>
 
         {/* 1. HEADER CARD */}
         <section className="rounded-xl border border-border bg-card p-6 sm:p-8">

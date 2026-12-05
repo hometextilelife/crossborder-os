@@ -89,7 +89,7 @@ export const VerificationMatrix: React.FC<VerificationMatrixProps> = ({ onSelect
         </div>
         <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-emerald-500/15 border border-emerald-500/30 text-trend-green text-[11px] font-medium self-start sm:self-auto shrink-0">
           <ShieldCheck className="w-3.5 h-3.5" />
-          100% Government Primary-Source Proof
+          Primary-Source Registry Evidence
         </span>
       </div>
 

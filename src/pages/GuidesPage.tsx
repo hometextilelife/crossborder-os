@@ -12,6 +12,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { GUIDES, type GuideArticle } from '../data/guides';
+import { SITE_METRICS, SITE_PRICING } from '../config/metrics';
 import { AFFILIATE_TOOLS } from '../data/affiliates';
 import { trackEvent } from '../utils/analytics';
 import { useI18n } from '../i18n/I18nContext';
@@ -39,6 +40,12 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({ slug, navigate }) => {
 
   const dueDiligenceGuides = GUIDES.filter((g) => DUE_DILIGENCE_GUIDE_SLUGS.has(g.slug));
 
+  const handleLinkClick = (path: RoutePath) => (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    navigate(path);
+  };
+
   const article: GuideArticle | undefined = slug
     ? GUIDES.find((g) => g.slug === slug)
     : undefined;
@@ -64,9 +71,10 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({ slug, navigate }) => {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {dueDiligenceGuides.map((g) => (
-            <button
+            <a
               key={g.slug}
-              onClick={() => navigate(g.route)}
+              href={g.route}
+              onClick={handleLinkClick(g.route)}
               className="dir-card p-5 text-left flex flex-col justify-between cursor-pointer group"
             >
               <div>
@@ -88,27 +96,29 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({ slug, navigate }) => {
               <span className="text-xs font-medium text-primary inline-flex items-center gap-1">
                 Read Full Guide <ArrowUpRight className="w-3.5 h-3.5" />
               </span>
-            </button>
+            </a>
           ))}
         </div>
 
         <div className="mt-10 dir-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="text-sm font-semibold text-foreground">
-              Need an independent dossier on a specific Chinese supplier?
+              Need primary-source verification on a Chinese certificate or factory?
             </div>
             <p className="text-xs text-secondary-foreground mt-1">
-              Submit your supplier name for a free 2–4 hour Chinese registry traceability check
-              before paying $299.
+              Start with a free 2–4 hour registry traceability check before paying{' '}
+              {SITE_PRICING.certAuditLabel} (24h Cert Audit) or {SITE_PRICING.fullDossierLabel}{' '}
+              (Full Factory Dossier).
             </p>
           </div>
-          <button
-            onClick={() => navigate('/supplier-verification')}
+          <a
+            href="/supplier-verification"
+            onClick={handleLinkClick('/supplier-verification')}
             className="h-9 px-4 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs font-medium inline-flex items-center gap-1.5 transition-opacity cursor-pointer shrink-0 btn-primary-peach"
           >
-            Request Pilot Verification ($299)
+            Start Free Traceability Check
             <ArrowRight className="w-3.5 h-3.5" />
-          </button>
+          </a>
         </div>
       </div>
     );
@@ -122,25 +132,30 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({ slug, navigate }) => {
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
-      <button
-        onClick={() => navigate('/guides')}
+      <a
+        href="/guides"
+        onClick={handleLinkClick('/guides')}
         className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground mb-5 cursor-pointer"
       >
         <ArrowLeft className="w-3.5 h-3.5" /> All Due-Diligence Guides ({dueDiligenceGuides.length})
-      </button>
+      </a>
 
-      {/* Independent Research Note */}
+      {/* Independent Research Note & E-E-A-T Verification Metadata */}
       <div className="mb-8 rounded-lg bg-card border border-border px-4 py-3 flex items-start gap-2.5 text-xs text-secondary-foreground">
         <Info className="w-4 h-4 text-primary shrink-0 mt-0.5" />
         <p>
-          <strong className="text-foreground">100% Buyer-Funded Research:</strong> SinoDossier
-          accepts zero factory commissions or supplier listing fees. Read our{' '}
-          <button
-            onClick={() => navigate('/disclosure')}
+          <strong className="text-foreground">Editorial &amp; Compliance Review:</strong> Compiled
+          by the SinoDossier Due-Diligence Research Desk (100% buyer-funded, zero factory
+          commissions). Last regulatory check:{' '}
+          <span className="font-mono text-foreground">{SITE_METRICS.regulatoryLastReviewed}</span>.
+          Regulatory pathways vary by product class and marketplace policy—read our{' '}
+          <a
+            href="/disclosure"
+            onClick={handleLinkClick('/disclosure')}
             className="underline text-foreground hover:text-primary cursor-pointer"
           >
-            Independence &amp; Disclosure Charter
-          </button>
+            Independence &amp; Scope Charter
+          </a>
           .
         </p>
       </div>
@@ -254,13 +269,14 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({ slug, navigate }) => {
             Need primary Chinese registry proof before wiring your deposit?
           </div>
         </div>
-        <button
-          onClick={() => navigate(article.relatedBlueprintRoute)}
+        <a
+          href={article.relatedBlueprintRoute}
+          onClick={handleLinkClick(article.relatedBlueprintRoute)}
           className="h-9 px-4 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer shrink-0 btn-primary-peach"
         >
           {article.relatedBlueprintLabel}
           <ArrowRight className="w-3.5 h-3.5" />
-        </button>
+        </a>
       </div>
 
       {/* FAQs */}
@@ -302,10 +318,11 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({ slug, navigate }) => {
         <h3 className="text-base font-semibold text-foreground mb-4">More Guides &amp; Roundups</h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {moreGuides.map((g) => (
-            <button
+            <a
               key={g.slug}
-              onClick={() => navigate(g.route)}
-              className="dir-card p-4 text-left cursor-pointer group"
+              href={g.route}
+              onClick={handleLinkClick(g.route)}
+              className="dir-card p-4 text-left cursor-pointer group block"
             >
               <div className="text-[11px] font-medium text-primary mb-1">{g.badge}</div>
               <div className="text-sm font-medium text-foreground group-hover:text-primary transition-colors mb-2">
@@ -314,7 +331,7 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({ slug, navigate }) => {
               <span className="text-xs text-muted-foreground inline-flex items-center gap-1">
                 Read <ArrowUpRight className="w-3 h-3" />
               </span>
-            </button>
+            </a>
           ))}
         </div>
       </section>

@@ -1,11 +1,20 @@
 import React from 'react';
 import { ArrowRight, CheckCircle2, Clock, FileCheck2, Lock, Scale, ShieldCheck } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
+import { SITE_METRICS, SITE_PRICING } from '../config/metrics';
 import type { RoutePath } from '../components/Navbar';
 
 interface LegalPageProps {
   navigate: (path: RoutePath) => void;
 }
+
+const makeSpaLinkHandler =
+  (navigate: (path: RoutePath) => void, path: RoutePath) =>
+  (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    navigate(path);
+  };
 
 export const RefundPolicyPage: React.FC<LegalPageProps> = ({ navigate }) => (
   <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12 space-y-6">
@@ -18,8 +27,11 @@ export const RefundPolicyPage: React.FC<LegalPageProps> = ({ navigate }) => (
         Refund Policy &amp; 72-Hour Delivery Guarantee
       </h1>
       <p className="mt-3 text-sm sm:text-base text-secondary-foreground leading-relaxed">
-        Clear, no-fine-print refund rules protecting overseas buyers ordering SinoDossier Single
-        Verification Dossiers ($299), 3-Supplier Shortlist Packs ($699), and Monitoring plans.
+        Clear, no-fine-print refund rules protecting overseas buyers ordering SinoDossier 24-Hour
+        Certificate &amp; CNAS Lab Audits ({SITE_PRICING.certAuditLabel}), Full Factory Verification
+        Dossiers ({SITE_PRICING.fullDossierLabel}), 3-Supplier Shortlist Packs (
+        {SITE_PRICING.shortlistPackLabel}), and Ongoing Monitoring plans (
+        {SITE_PRICING.monitoringMonthlyLabel} or {SITE_PRICING.monitoringAnnualLabel}).
       </p>
     </div>
 
@@ -41,13 +53,18 @@ export const RefundPolicyPage: React.FC<LegalPageProps> = ({ navigate }) => (
       <section className="pt-5 border-t border-border">
         <h2 className="text-base font-semibold text-foreground mb-2 flex items-center gap-2">
           <Clock className="w-4 h-4 text-primary" />
-          2. 72-Hour Delivery Guarantee — Or 100% Full Refund
+          2. 24-Hour / 72-Hour Delivery Guarantees — Or 100% Full Refund
         </h2>
         <p>
-          For every Single Verification Dossier ($299), once your Stripe/PayPal invoice is paid, we
-          deliver your complete 3-file Evidence Pack (PDF report, timestamped official screenshots,
+          For every <strong className="text-foreground">Certificate &amp; CNAS Lab Audit ({SITE_PRICING.certAuditLabel})</strong>,
+          delivery is guaranteed within <strong className="text-foreground">24 business hours</strong>{' '}
+          of payment confirmation (and 100% of the {SITE_PRICING.certAuditLabel} fee may be credited
+          toward a {SITE_PRICING.fullDossierLabel} Full Dossier on the same supplier within{' '}
+          {SITE_PRICING.creditWindowDays} days). For every{' '}
+          <strong className="text-foreground">Full Factory Verification Dossier ({SITE_PRICING.fullDossierLabel})</strong>,
+          we deliver your complete 3-file Evidence Pack (PDF report, timestamped official screenshots,
           and bilingual EN/CN scripts) within <strong className="text-foreground">48–72 hours</strong>
-          . If we miss the 72-hour delivery window after payment confirmation (excluding delays
+          . If we miss the applicable delivery window after payment confirmation (excluding delays
           caused by missing buyer documents requested at intake), you are entitled to a{' '}
           <strong className="text-foreground">100% full refund</strong> upon request.
         </p>
@@ -68,12 +85,14 @@ export const RefundPolicyPage: React.FC<LegalPageProps> = ({ navigate }) => (
 
       <section className="pt-5 border-t border-border">
         <h2 className="text-base font-semibold text-foreground mb-2">
-          4. Ongoing Watch &amp; Monitoring Plans ($249/yr or $199–$499/mo)
+          4. Ongoing Compliance &amp; Cert Radar Plans ({SITE_PRICING.monitoringMonthlyLabel} or{' '}
+          {SITE_PRICING.monitoringAnnualLabel})
         </h2>
         <p>
-          Monthly monitoring plans can be cancelled anytime prior to the next billing cycle with
-          zero cancellation penalties. Annual Core-Supplier Watch ($249/yr) is refundable in full
-          within 14 days of purchase if no quarterly alert digest has yet been delivered.
+          Monthly monitoring plans ({SITE_PRICING.monitoringMonthlyLabel}) can be cancelled anytime
+          prior to the next billing cycle with zero cancellation penalties. Annual Compliance &amp;
+          Cert Radar plans ({SITE_PRICING.monitoringAnnualLabel}) are refundable in full within 14
+          days of purchase if no monitoring digest or alert has yet been delivered.
         </p>
         <p className="mt-2">
           To request a refund or substitution, email{' '}
@@ -93,13 +112,14 @@ export const RefundPolicyPage: React.FC<LegalPageProps> = ({ navigate }) => (
       <div className="text-sm text-foreground font-medium">
         Ready to check your Chinese supplier with zero upfront risk?
       </div>
-      <button
-        onClick={() => navigate('/supplier-verification')}
+      <a
+        href="/supplier-verification"
+        onClick={makeSpaLinkHandler(navigate, '/supplier-verification')}
         className="h-9 px-4 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer shrink-0 btn-primary-peach"
       >
         Check Supplier Traceability — Free
         <ArrowRight className="w-3.5 h-3.5" />
-      </button>
+      </a>
     </div>
   </div>
 );
@@ -168,7 +188,23 @@ export const PrivacyPolicyPage: React.FC<LegalPageProps> = ({ navigate }) => (
 
       <section className="pt-5 border-t border-border">
         <h2 className="text-base font-semibold text-foreground mb-2">
-          4. Data Rights &amp; Contact
+          4. Infrastructure Sub-Processors &amp; Data Handling
+        </h2>
+        <p>
+          To operate this website and securely route client inquiries, SinoDossier uses the
+          following infrastructure sub-processors: <strong className="text-foreground">Vercel Inc.</strong>{' '}
+          (web hosting, edge delivery, and privacy-friendly aggregate web analytics),{' '}
+          <strong className="text-foreground">Resend</strong> (transactional email delivery for
+          intake confirmations), and <strong className="text-foreground">Stripe / PayPal</strong>{' '}
+          (invoice payment processing when an order proceeds past free traceability confirmation).
+          Client-submitted PIs, certificates, and contracts are never shared with third-party data
+          brokers or used to train external AI models.
+        </p>
+      </section>
+
+      <section className="pt-5 border-t border-border">
+        <h2 className="text-base font-semibold text-foreground mb-2">
+          5. Data Rights &amp; Contact
         </h2>
         <p>
           You may request access, export, or immediate deletion of your inquiry metadata at any time
@@ -180,19 +216,21 @@ export const PrivacyPolicyPage: React.FC<LegalPageProps> = ({ navigate }) => (
             {SITE_CONFIG.contactEmail}
           </a>
           . See also our{' '}
-          <button
-            onClick={() => navigate('/terms')}
+          <a
+            href="/terms"
+            onClick={makeSpaLinkHandler(navigate, '/terms')}
             className="text-foreground hover:text-primary underline cursor-pointer"
           >
             Terms of Service
-          </button>{' '}
+          </a>{' '}
           and{' '}
-          <button
-            onClick={() => navigate('/refund')}
+          <a
+            href="/refund"
+            onClick={makeSpaLinkHandler(navigate, '/refund')}
             className="text-foreground hover:text-primary underline cursor-pointer"
           >
             Refund Policy
-          </button>
+          </a>
           .
         </p>
       </section>
@@ -239,14 +277,17 @@ export const TermsOfServicePage: React.FC<LegalPageProps> = ({ navigate }) => (
         <p>
           All verification engagements follow Verify-First billing: no payment is due until we
           confirm official Chinese registry traceability. Commercial invoices/receipts are issued
-          for corporate bookkeeping upon payment via Stripe or PayPal. Standard single-supplier
-          turnaround is 48–72 hours (72–96 hours for 3-Supplier Shortlist Packs), covered by our{' '}
-          <button
-            onClick={() => navigate('/refund')}
+          for corporate bookkeeping upon payment via Stripe or PayPal. Standard turnaround is 24
+          business hours for Certificate Audits ({SITE_PRICING.certAuditLabel}), 48–72 hours for
+          Full Factory Dossiers ({SITE_PRICING.fullDossierLabel}), and 72–96 hours for 3-Supplier
+          Shortlist Packs ({SITE_PRICING.shortlistPackLabel}), covered by our{' '}
+          <a
+            href="/refund"
+            onClick={makeSpaLinkHandler(navigate, '/refund')}
             className="text-foreground hover:text-primary underline cursor-pointer"
           >
-            Refund Policy &amp; 72-Hour Delivery Guarantee
-          </button>
+            Refund Policy &amp; Delivery Guarantee
+          </a>
           .
         </p>
       </section>
@@ -264,14 +305,20 @@ export const TermsOfServicePage: React.FC<LegalPageProps> = ({ navigate }) => (
 
       <section className="pt-5 border-t border-border">
         <h2 className="text-base font-semibold text-foreground mb-2">
-          4. Public Directory Accuracy &amp; 48-Hour Supplier Correction SLA
+          4. Public Directory Scope &amp; 48-Hour Supplier Correction SLA
         </h2>
         <p>
-          Our 550+ public exporter directory reflects snapshots of official US openFDA, EU EUDAMED,
-          and Brazil ANVISA/ANATEL open databases and explicitly notes that mainland Chinese
-          registries have not yet been manually reviewed unless a custom dossier is ordered. Any
-          supplier believing a listed public record is outdated or inaccurate may submit official
-          proof to{' '}
+          Our {SITE_METRICS.publishedProfilesFormatted} published public exporter profiles (drawn
+          from our {SITE_METRICS.totalEntitiesFormatted}-entity /{' '}
+          {SITE_METRICS.totalFilingsFormatted}-filing cross-border index, last synced{' '}
+          {SITE_METRICS.lastRegistrySyncDate}) reflect automated snapshots of official US openFDA
+          (Reg + 510(k)), EU EUDAMED, and Brazil ANVISA/ANATEL public databases.{' '}
+          <strong className="text-foreground">
+            Public directory pages are NOT manually audited dossiers
+          </strong>{' '}
+          and do not include mainland Chinese SAMR, CNAS, judicial auction, or tax-arrears review
+          unless a custom paid verification is ordered. Any supplier believing a listed public
+          record is outdated or inaccurate may submit official proof to{' '}
           <a
             href={`mailto:${SITE_CONFIG.correctionEmail}`}
             className="text-foreground hover:text-primary underline"
@@ -279,6 +326,23 @@ export const TermsOfServicePage: React.FC<LegalPageProps> = ({ navigate }) => (
             {SITE_CONFIG.correctionEmail}
           </a>{' '}
           for review within 48 business hours.
+        </p>
+      </section>
+
+      <section className="pt-5 border-t border-border">
+        <h2 className="text-base font-semibold text-foreground mb-2">
+          5. Limitation of Liability &amp; Commercial Dispute Resolution
+        </h2>
+        <p>
+          Because public registries, court dockets, and supplier ownership structures can change
+          after the timestamp of retrieval, SinoDossier verifies records as of the exact UTC capture
+          timestamp stated in each report and cannot guarantee future supplier solvency, product
+          quality, or customs clearance outcomes. To the maximum extent permitted by applicable law,
+          SinoDossier’s aggregate liability arising out of any single dossier or monitoring
+          engagement is limited to the fees actually paid by the client for that specific
+          engagement. Any commercial dispute not resolved through good-faith written negotiation
+          within 15 business days will be governed by the laws and commercial arbitration venue
+          specified in the applicable client invoice or executed Mutual NDA.
         </p>
       </section>
     </div>
