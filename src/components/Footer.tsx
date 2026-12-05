@@ -2,6 +2,7 @@ import React from 'react';
 import { Clock, Lock, Mail, ShieldCheck } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
 import { SITE_METRICS } from '../config/metrics';
+import { OPERATOR_IDENTITY } from '../config/identity';
 import { BrandLogo } from './BrandLogo';
 import type { RoutePath } from './Navbar';
 
@@ -188,6 +189,15 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
                   className="hover:text-foreground transition-colors cursor-pointer text-left"
                 >
                   Terms of Service
+                </a>
+              </li>
+              <li>
+                <a
+                  href={OPERATOR_IDENTITY.standardNdaPdfPath}
+                  download
+                  className="hover:text-foreground transition-colors text-left"
+                >
+                  Standard Mutual NDA (PDF)
                 </a>
               </li>
               <li>

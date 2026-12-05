@@ -3,17 +3,22 @@ import {
   ArrowRight,
   BadgeCheck,
   Building2,
+  Calendar,
   CheckCircle2,
   ClipboardCheck,
+  Download,
+  ExternalLink,
   FileSearch,
   Lock,
   Mail,
+  MessageSquare,
   Scale,
   Send,
   ShieldCheck,
 } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
 import { SITE_METRICS, SITE_PRICING } from '../config/metrics';
+import { HAS_PUBLIC_OPERATOR_ENTITY, OPERATOR_IDENTITY } from '../config/identity';
 import { trackEvent } from '../utils/analytics';
 import type { RoutePath } from '../components/Navbar';
 
@@ -280,6 +285,134 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
               <span className="font-mono text-foreground">{SITE_CONFIG.correctionEmail}</span>{' '}
               receives formal review within 48 business hours.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* How to Verify SinoDossier Before Sending Any PI or Payment */}
+      <section id="verify-us" className="dir-card p-6 sm:p-8 space-y-5 border-ring/60">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div className="text-xs font-medium text-trend-green uppercase tracking-wider mb-1">
+              Buyer Trust Protocol · Verify Us First
+            </div>
+            <h2 className="text-xl font-semibold text-foreground">
+              How to Verify SinoDossier Before Sharing Commercial Files
+            </h2>
+          </div>
+          <a
+            href={OPERATOR_IDENTITY.standardNdaPdfPath}
+            download
+            className="h-9 px-4 rounded-md border border-border bg-background hover:border-ring text-foreground text-xs font-medium inline-flex items-center gap-1.5 shrink-0 transition-colors"
+          >
+            <Download className="w-3.5 h-3.5 text-primary" />
+            Download Standard Mutual NDA (PDF)
+          </a>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div className="rounded-lg border border-border bg-background/70 p-4 space-y-2">
+            <div className="font-mono text-[11px] text-primary uppercase">
+              01 · Contracting Entity &amp; NDA
+            </div>
+            {HAS_PUBLIC_OPERATOR_ENTITY ? (
+              <div className="space-y-1 text-secondary-foreground leading-relaxed">
+                <div className="text-foreground font-semibold">
+                  {OPERATOR_IDENTITY.legalEntityName}
+                </div>
+                <div>Jurisdiction / Desk: {OPERATOR_IDENTITY.jurisdictionCity}</div>
+                {OPERATOR_IDENTITY.registrationNumber && (
+                  <div className="font-mono text-[11px]">
+                    Reg #: {OPERATOR_IDENTITY.registrationNumber}
+                  </div>
+                )}
+                {OPERATOR_IDENTITY.founderName && (
+                  <div className="pt-1">
+                    Lead:{' '}
+                    {OPERATOR_IDENTITY.founderLinkedIn ? (
+                      <a
+                        href={OPERATOR_IDENTITY.founderLinkedIn}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-primary hover:underline inline-flex items-center gap-1"
+                      >
+                        {OPERATOR_IDENTITY.founderName}
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    ) : (
+                      <span className="text-foreground">{OPERATOR_IDENTITY.founderName}</span>
+                    )}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <p className="text-secondary-foreground leading-relaxed">
+                Inspect our{' '}
+                <a
+                  href={OPERATOR_IDENTITY.standardNdaPdfPath}
+                  download
+                  className="text-foreground underline hover:text-primary"
+                >
+                  Standard Mutual NDA (PDF)
+                </a>{' '}
+                in advance. Full contracting entity details and countersigned NDA are issued in Step
+                2 <strong className="text-foreground">before</strong> you share any Proforma Invoice
+                or remit payment.
+              </p>
+            )}
+          </div>
+
+          <div className="rounded-lg border border-border bg-background/70 p-4 space-y-2">
+            <div className="font-mono text-[11px] text-trend-green uppercase">
+              02 · $0 Upfront Traceability Proof
+            </div>
+            <p className="text-secondary-foreground leading-relaxed">
+              Test us with zero financial risk: submit only a public supplier name or certificate
+              code in Step 1. We confirm official Chinese registry traceability in 2–4 business
+              hours first—you never pay blindly or upload sensitive PIs upfront.
+            </p>
+          </div>
+
+          <div className="rounded-lg border border-border bg-background/70 p-4 space-y-2">
+            <div className="font-mono text-[11px] text-info uppercase">
+              03 · Verifiable Primary-Source Samples
+            </div>
+            <p className="text-secondary-foreground leading-relaxed">
+              Inspect our{' '}
+              <a
+                href="/downloads/SinoDossier-Sample-Verification-Dossier-Redacted.pdf"
+                download
+                className="text-foreground underline hover:text-primary"
+              >
+                Redacted Sample Dossier PDF
+              </a>{' '}
+              featuring embedded official portal captures, source URLs, UTC capture timestamps, and
+              SHA-256 exhibit hashes you can independently audit.
+            </p>
+            {(OPERATOR_IDENTITY.bookingUrl || OPERATOR_IDENTITY.whatsappUrl) && (
+              <div className="pt-2 flex flex-wrap gap-2">
+                {OPERATOR_IDENTITY.bookingUrl && (
+                  <a
+                    href={OPERATOR_IDENTITY.bookingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="h-7 px-2.5 rounded bg-primary text-primary-foreground text-[11px] font-medium inline-flex items-center gap-1"
+                  >
+                    <Calendar className="w-3 h-3" /> Book 15-Min Call
+                  </a>
+                )}
+                {OPERATOR_IDENTITY.whatsappUrl && (
+                  <a
+                    href={OPERATOR_IDENTITY.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="h-7 px-2.5 rounded border border-border bg-card text-foreground text-[11px] font-medium inline-flex items-center gap-1"
+                  >
+                    <MessageSquare className="w-3 h-3 text-trend-green" /> WhatsApp Desk
+                  </a>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </section>

@@ -25,6 +25,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
+import { OPERATOR_IDENTITY } from '../config/identity';
 import { VerificationMatrix } from '../components/VerificationMatrix';
 import { getAttributionContext, trackEvent } from '../utils/analytics';
 import type { RoutePath } from '../components/Navbar';
@@ -1181,8 +1182,15 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
               </p>
               <ul className="space-y-1 text-[11px] text-secondary-foreground pt-1 border-t border-border/70">
                 <li>
-                  • <strong className="text-foreground">Optional Mutual NDA:</strong> Standard
-                  mutual NDA signed before you share quotes or POs upon request.
+                  • <strong className="text-foreground">Standard Mutual NDA:</strong>{' '}
+                  <a
+                    href={OPERATOR_IDENTITY.standardNdaPdfPath}
+                    download
+                    className="text-primary underline hover:opacity-90"
+                  >
+                    Download Standard Mutual NDA (PDF)
+                  </a>{' '}
+                  — countersigned before you share quotes or PIs.
                 </li>
                 <li>
                   • <strong className="text-foreground">30-Day Auto-Deletion:</strong> All

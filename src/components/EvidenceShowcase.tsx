@@ -219,7 +219,7 @@ export const EvidenceShowcase: React.FC<EvidenceShowcaseProps> = ({
             className="h-9 px-3.5 rounded-md border border-border bg-card hover:border-ring text-xs font-medium text-foreground inline-flex items-center gap-1.5 transition-colors"
           >
             <Download className="w-3.5 h-3.5 text-primary" />
-            4-Page Sample PDF
+            5-Page Sample PDF (Live Capture)
           </a>
           <button
             onClick={() => navigate('/supplier-verification')}

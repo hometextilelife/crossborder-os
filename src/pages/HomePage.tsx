@@ -387,7 +387,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
               className="h-10 px-4 rounded-md border border-border bg-background hover:bg-card hover:border-ring text-secondary-foreground hover:text-foreground text-xs sm:text-sm font-medium inline-flex items-center gap-2 transition-colors"
             >
               <Download className="w-4 h-4 text-primary" />
-              4-Page Sample PDF
+              5-Page Sample PDF (Live Capture)
             </a>
           </div>
 

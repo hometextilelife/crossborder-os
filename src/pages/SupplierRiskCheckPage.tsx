@@ -627,7 +627,7 @@ export const SupplierRiskCheckPage: React.FC<SupplierRiskCheckPageProps> = ({
                 className="w-full h-9 px-4 rounded-md border border-border bg-background hover:border-ring text-foreground text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
               >
                 <Download className="w-3.5 h-3.5 text-primary" />
-                Download 4-Page Redacted Sample (PDF)
+                Download 5-Page Redacted Sample (PDF)
               </a>
             </div>
           </div>
