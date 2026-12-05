@@ -1119,7 +1119,7 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                 </ul>
               </div>
 
-              {getCreemCheckoutUrl('annual-watch') ? (
+              <div className="space-y-1.5">
                 <a
                   href={getCreemCheckoutUrl('annual-watch')}
                   target="_blank"
@@ -1130,19 +1130,18 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                   Subscribe Radar ($49/mo)
                   <ArrowRight className="w-4 h-4" />
                 </a>
-              ) : (
                 <a
-                  href="#request-pilot"
-                  onClick={() => {
-                    setPlan('annual-watch');
-                    trackEvent('verification_tier_select', { tier: 'annual-watch' });
-                  }}
-                  className="w-full h-10 rounded-md border border-border bg-background hover:bg-accent hover:border-ring text-foreground text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
+                  href={CREEM_CONFIG.annualRadarCheckoutUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent('verification_tier_select', { tier: 'pilot-plus-monitoring' })
+                  }
+                  className="block w-full text-center text-[11px] text-primary hover:underline"
                 >
-                  Subscribe Radar ($49/mo)
-                  <ArrowRight className="w-4 h-4" />
+                  Or subscribe Annual ($299/yr — Save $289) →
                 </a>
-              )}
+              </div>
             </div>
           </div>
 

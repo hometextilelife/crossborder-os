@@ -30,7 +30,7 @@ import {
   CERT_REGISTRY_META,
   searchCertRegistry,
 } from '../data/certRegistry';
-import { CREEM_CONFIG } from '../config/checkout';
+import { CREEM_CONFIG, getCreemCheckoutUrl } from '../config/checkout';
 import { EvidenceShowcase } from '../components/EvidenceShowcase';
 import { VerificationMatrix } from '../components/VerificationMatrix';
 import { trackEvent } from '../utils/analytics';
@@ -893,30 +893,47 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                 </div>
               </div>
 
-              <button
-                onClick={() => handleVerifyWithName('', 'home-pricing-cert99', 'cert-audit')}
-                className="w-full h-10 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-opacity cursor-pointer btn-primary-peach"
-              >
-                Order Cert Audit ($99)
-                <ArrowRight className="w-4 h-4" />
-              </button>
+              <div className="space-y-1.5">
+                <a
+                  href={getCreemCheckoutUrl('cert-audit')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent('verification_cta_click', {
+                      placement: 'home-pricing-cert99-creem',
+                      plan: 'cert-audit',
+                    })
+                  }
+                  className="w-full h-10 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-opacity btn-primary-peach"
+                >
+                  Buy $99 Cert Report Pack
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => handleVerifyWithName('', 'home-pricing-cert99-free', 'cert-audit')}
+                  className="w-full text-center text-[11px] text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                >
+                  Or run free 2–4h traceability check first →
+                </button>
+              </div>
             </div>
 
-            {/* Tier 1: Full Factory + PI + Cert Dossier ($299) */}
+            {/* Tier 1: Full Registry Intelligence Pack ($299) */}
             <div className="dir-card p-5 border-border flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <span className="px-2 py-0.5 rounded-sm bg-secondary border border-border text-foreground text-[11px] font-mono font-semibold">
-                    TIER 02 · FULL DOSSIER
+                    TIER 02 · FULL REPORT PACK
                   </span>
                   <span className="text-xs font-mono text-muted-foreground">48–72h SLA</span>
                 </div>
                 <h3 className="text-base font-semibold text-foreground mb-1">
-                  Full Factory + Cert Dossier
+                  Full Registry Intelligence Pack
                 </h3>
                 <div className="flex items-baseline gap-2 mb-4">
                   <span className="text-3xl font-bold font-mono text-foreground">$299</span>
-                  <span className="text-xs text-muted-foreground">/ supplier · fixed fee</span>
+                  <span className="text-xs text-muted-foreground">/ report credit · fixed fee</span>
                 </div>
                 <ul className="space-y-2 text-xs text-secondary-foreground mb-6">
                   <li className="flex items-start gap-2">
@@ -936,61 +953,99 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
                     <span>
-                      <strong>Cert Screen + Leverage:</strong> Red-flag audit, 2–3 vetted backup
-                      plants &amp; EN/CN WeChat scripts
+                      <strong>Cert Screen + Templates:</strong> Red-flag report, 2–3 cluster backup
+                      plant records &amp; EN/CN template bundle
                     </span>
                   </li>
                 </ul>
               </div>
 
-              <button
-                onClick={() => handleVerifyWithName('', 'home-pricing-pilot299', 'pilot-single')}
-                className="w-full h-10 rounded-md border border-ring bg-accent hover:bg-primary hover:text-primary-foreground text-foreground text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-              >
-                Order Full Dossier ($299)
-                <ArrowRight className="w-4 h-4" />
-              </button>
+              <div className="space-y-1.5">
+                <a
+                  href={getCreemCheckoutUrl('pilot-single')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent('verification_cta_click', {
+                      placement: 'home-pricing-dossier299-creem',
+                      plan: 'pilot-single',
+                    })
+                  }
+                  className="w-full h-10 rounded-md border border-ring bg-accent hover:bg-primary hover:text-primary-foreground text-foreground text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
+                >
+                  Buy $299 Full Report Pack
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() =>
+                    handleVerifyWithName('', 'home-pricing-pilot299-free', 'pilot-single')
+                  }
+                  className="w-full text-center text-[11px] text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                >
+                  Or run free 2–4h traceability check first →
+                </button>
+              </div>
             </div>
 
-            {/* Tier 2: 3-Supplier Shortlist Comparison Pack ($699) */}
+            {/* Tier 2: 3-Supplier Shortlist Report Bundle ($699) */}
             <div className="dir-card p-5 border-border flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <span className="px-2 py-0.5 rounded-sm bg-secondary border border-border text-trend-green text-[11px] font-mono font-semibold">
-                    TIER 03 · 3-FACTORY PACK
+                    TIER 03 · 3-REPORT BUNDLE
                   </span>
                   <span className="text-xs font-mono text-muted-foreground">72–96h SLA</span>
                 </div>
                 <h3 className="text-base font-semibold text-foreground mb-1">
-                  3-Supplier Shortlist Pack
+                  3-Supplier Shortlist Bundle
                 </h3>
                 <div className="flex items-baseline gap-2 mb-4">
                   <span className="text-3xl font-bold font-mono text-foreground">$699</span>
-                  <span className="text-xs text-muted-foreground">/ 3 suppliers ($233 each)</span>
+                  <span className="text-xs text-muted-foreground">/ 3 credits ($233 each)</span>
                 </div>
                 <ul className="space-y-2 text-xs text-secondary-foreground mb-6">
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
-                    <span>3 complete Factory + Certificate + PI Verification Dossiers</span>
+                    <span>3 complete Registry + Certificate + PI Digital Report Packs</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
-                    <span>Head-to-head ranking matrix to pick your safest supplier</span>
+                    <span>Head-to-head Go / Conditional / Walk Away scoring matrix</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
-                    <span>Free replacement slot if any candidate is untraceable in China</span>
+                    <span>Free replacement credit if any candidate is untraceable in China</span>
                   </li>
                 </ul>
               </div>
 
-              <button
-                onClick={() => handleVerifyWithName('', 'home-pricing-shortlist3', 'shortlist-3')}
-                className="w-full h-10 rounded-md border border-border bg-background hover:bg-accent hover:border-ring text-foreground text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-              >
-                Order 3-Factory Pack ($699)
-                <ArrowRight className="w-4 h-4" />
-              </button>
+              <div className="space-y-1.5">
+                <a
+                  href={getCreemCheckoutUrl('shortlist-3')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent('verification_cta_click', {
+                      placement: 'home-pricing-shortlist699-creem',
+                      plan: 'shortlist-3',
+                    })
+                  }
+                  className="w-full h-10 rounded-md border border-border bg-background hover:bg-accent hover:border-ring text-foreground text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
+                >
+                  Buy $699 3-Report Bundle
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() =>
+                    handleVerifyWithName('', 'home-pricing-shortlist3-free', 'shortlist-3')
+                  }
+                  className="w-full text-center text-[11px] text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                >
+                  Or run free 2–4h traceability check first →
+                </button>
+              </div>
             </div>
 
             {/* Tier 3: Ongoing Compliance Radar ($49/mo or $299/yr) */}
@@ -998,7 +1053,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <span className="px-2 py-0.5 rounded-sm bg-secondary border border-border text-secondary-foreground text-[11px] font-mono font-semibold">
-                    TIER 04 · MONITORING
+                    TIER 04 · SAAS RADAR
                   </span>
                   <span className="text-xs font-mono text-muted-foreground">Ongoing</span>
                 </div>
@@ -1012,26 +1067,50 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                 <ul className="space-y-2 text-xs text-secondary-foreground mb-4">
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
-                    <span>Alerts on certificate expiry/revocation, lawsuits &amp; equity pledges</span>
+                    <span>Scheduled alerts on cert expiry, lawsuits, judicial auctions &amp; tax status</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
-                    <span>Quarterly pre-reorder health snapshot across up to 3 core factories</span>
+                    <span>Quarterly structured PDF &amp; CSV snapshots across 1–3 tracked entities</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
-                    <span>Enterprise 5–15 factory watch ($199–$499/mo)</span>
+                    <span>Cancel anytime · 14-day refund on unused annual plans</span>
                   </li>
                 </ul>
               </div>
 
-              <button
-                onClick={() => handleVerifyWithName('', 'home-pricing-watch', 'annual-watch')}
-                className="w-full h-10 rounded-md border border-border bg-background hover:bg-accent hover:border-ring text-foreground text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-              >
-                Activate Radar ($49/mo)
-                <ArrowRight className="w-4 h-4" />
-              </button>
+              <div className="space-y-1.5">
+                <a
+                  href={getCreemCheckoutUrl('annual-watch')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent('verification_cta_click', {
+                      placement: 'home-pricing-radar49-creem',
+                      plan: 'annual-watch',
+                    })
+                  }
+                  className="w-full h-10 rounded-md border border-border bg-background hover:bg-accent hover:border-ring text-foreground text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
+                >
+                  Subscribe Radar ($49/mo)
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+                <a
+                  href={CREEM_CONFIG.annualRadarCheckoutUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent('verification_cta_click', {
+                      placement: 'home-pricing-radar299-creem',
+                      plan: 'annual-watch',
+                    })
+                  }
+                  className="block w-full text-center text-[11px] text-primary hover:underline"
+                >
+                  Or subscribe Annual ($299/yr — Save $289) →
+                </a>
+              </div>
             </div>
           </div>
 
