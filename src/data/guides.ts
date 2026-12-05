@@ -705,4 +705,62 @@ docker compose pull && docker compose up -d`,
       },
     ],
   },
+  {
+    slug: 'spot-fake-chinese-ce-fda-fcc-test-report',
+    route: '/guides/spot-fake-chinese-ce-fda-fcc-test-report',
+    kind: 'how-to',
+    badge: 'Amazon FBA & EU GPSR · Anti-Suspension',
+    seoTitle:
+      'How to Spot a Fake Chinese CE, FDA, or FCC Test Report Before Shipping (2026 Playbook)',
+    headline:
+      'How to Spot a Fake Chinese CE, FDA, or FCC Test Report in 5 Minutes (Before Amazon Suspends Your Listing)',
+    subheadline:
+      'Why Photoshopped CE certificates, borrowed FDA numbers, and unaccredited CNAS labs trigger Amazon delistings & EU GPSR customs holds—and the exact 5 official checks to verify them.',
+    readTime: '7 min read',
+    updatedAt: 'Updated 2026',
+    tldr: 'A fancy PDF with a red stamp or gold seal proves nothing to Amazon Compliance, US CBP, or EU Customs. Before wiring a deposit or shipping inventory, verify four things: (1) the certificate applicant matches your contracting Chinese entity in SAMR/GSXT, (2) the testing lab holds an active CNAS (Lxxxx) / ISO 17025 accreditation covering your exact EN/UL/IEC/UN38.3 standard, (3) any FDA, FCC ID, or EUDAMED number belongs to that factory rather than an unrelated OEM, and (4) EU GPSR / US Responsible Party records align.',
+    featuredToolIds: [],
+    sections: [
+      {
+        heading: '1. The Four Fake-Certificate Patterns Getting Amazon Sellers Suspended in 2026',
+        body: 'In electronics, beauty devices, toys, chargers, lithium batteries (UN38.3), and kitchenware, most compliance suspensions do not come from zero paperwork—they come from fake or borrowed PDFs forwarded by Chinese factories or trading arms.',
+        bullets: [
+          'Decorative “FDA Certificates”: The US FDA never issues certificates. If a supplier emails a gold-bordered “FDA Certificate of Registration” from a private agent without a matching public FDA Establishment Registration / 510(k) record, treat it as unverified.',
+          'Non-Notified Body CE “Certificates of Compliance”: Private Shenzhen test brokers sell $150 one-page CE certificates that lack a valid 4-digit EU Notified Body designation (or underlying accredited EN test reports). Amazon EU routinely rejects them.',
+          'Unaccredited or Out-of-Scope CNAS Labs: Even if a lab has a real CNAS Lxxxx number, its accreditation may have expired—or may only cover basic EMC testing while your Amazon category demands UL 62368-1, EN 71, or UN38.3.',
+          'Borrowed OEM Certificates & Origin Laundering: A trading company forwards an upstream Dongguan factory’s genuine report—or claims “Made in Vietnam/Malaysia” for tariff avoidance while the test report traces back to a mainland Chinese plant.',
+        ],
+      },
+      {
+        heading: '2. The 5-Minute Reality Check Every Importer Can Run Today',
+        body: 'You do not need to pay $5,000 for a full SGS re-test just to filter out fraudulent paperwork before placing a PO. Start with five primary checks:',
+        bullets: [
+          'Step 1 — Cross-Check Overseas Public Registries: Search the supplier name, FDA Establishment #, or EU EUDAMED SRN in our 1,787-entity Certificate Reality Check (/tools/cert-check) and official OpenFDA / FCC EAS / NANDO portals.',
+          'Step 2 — Verify the Lab’s CNAS / ISO 17025 Scope: Look for the CNAS Lxxxx code on the test report and check China’s official CNAS portal (las.cnas.org.cn) to confirm both active status and exact standard coverage.',
+          'Step 3 — Authenticate the Report Serial Number Directly With the Lab: Fake PDFs frequently recycle real lab templates with Photoshopped applicant names, dates, or model numbers. Call or query the lab’s Chinese verification portal with the report ID.',
+          'Step 4 — Match Applicant Name Against Chinese SAMR Equity & PI Beneficiary: Verify the legal manufacturer in Chinese SAMR/GSXT and confirm whether your Proforma Invoice issuer is the same entity or a shareholder-linked export subsidiary.',
+        ],
+      },
+      {
+        heading: '3. $99 24-Hour Lab & Certificate Audit vs. $299 Full Factory Dossier',
+        body: 'Because CNAS, CNCA, and SAMR portals are Chinese-language systems that English AI tools cannot reliably query, SinoDossier offers two buyer-funded pre-shipment tiers:',
+        bullets: [
+          '24-Hour Certificate Authenticity & CNAS Lab Audit ($99): Ideal when you already have a CE, FDA, FCC, UL, RoHS, or UN38.3 PDF and need a fast, timestamped authenticity verdict + lab scope check + SAMR holder match before shipping.',
+          'Full Factory Penetration + PI + Certificate Dossier ($299): Recommended before wiring $10k–$200k+ deposits—combines certificate screening with parent-plant equity penetration, HK bank beneficiary alignment, 3-year court screening, and 2–3 verified backup plants.',
+        ],
+      },
+    ],
+    relatedBlueprintRoute: '/tools/cert-check',
+    relatedBlueprintLabel: 'Run Free China CE / FDA / FCC Certificate Reality Check (1,787+ Filings)',
+    faqs: [
+      {
+        q: 'Can ChatGPT tell me if my Chinese supplier’s CE or UL test report PDF is fake?',
+        a: 'No. General AI models can spot obvious spelling errors, but they cannot query China’s CNAS lab accreditation database, authenticate a report serial number directly with the issuing Shenzhen/Guangzhou lab, or trace mainland SAMR equity ownership.',
+      },
+      {
+        q: 'How fast is the $99 Certificate & CNAS Lab Audit?',
+        a: 'We confirm traceability free first ($0 upfront), then deliver your timestamped Lab & Certificate Authenticity Report within 24 business hours.',
+      },
+    ],
+  },
 ];

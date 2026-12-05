@@ -53,7 +53,8 @@ export type AnalyticsEventName =
   | 'supplier_risk_checklist_copy'
   | 'supplier_risk_to_verification_click'
   | 'supplier_profile_verify_click'
-  | 'directory_export_cta_click';
+  | 'directory_export_cta_click'
+  | 'cert_check_cta_click';
 
 let lastEventKey = '';
 let lastEventTime = 0;

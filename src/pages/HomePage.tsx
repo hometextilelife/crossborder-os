@@ -7,8 +7,10 @@ import {
   Building2,
   CheckCircle2,
   Clock,
+  Cpu,
   CreditCard,
   Download,
+  FileBadge2,
   FileSearch,
   FileText,
   FolderArchive,
@@ -24,23 +26,28 @@ import {
   X,
 } from 'lucide-react';
 import { GUIDES } from '../data/guides';
-import { PUBLIC_SUPPLIERS, SUPPLIER_DB_META } from '../data/suppliers';
+import {
+  CERT_REGISTRY_META,
+  searchCertRegistry,
+} from '../data/certRegistry';
 import { EvidenceShowcase } from '../components/EvidenceShowcase';
 import { trackEvent } from '../utils/analytics';
 import type { RoutePath } from '../components/Navbar';
+import type { VerificationPlanId } from './SupplierVerificationPage';
 
 interface HomePageProps {
   navigate: (path: RoutePath) => void;
-  onVerifySupplier?: (supplierName: string) => void;
+  onVerifySupplier?: (supplierName: string, plan?: VerificationPlanId) => void;
 }
 
-const SAMPLE_SEARCH_CHIPS = ['Huawei', 'Shenzhen', 'Ningbo', 'Solar', 'Medical'];
+const SAMPLE_SEARCH_CHIPS = ['3006787036', 'CN-MF-000022768', 'Mindray', 'Shenzhen', 'Solar'];
 
 export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }) => {
   const [lookupQuery, setLookupQuery] = useState('');
 
   const allDueDiligenceGuides = GUIDES.filter((g) =>
     [
+      'spot-fake-chinese-ce-fda-fcc-test-report',
       'verify-chinese-supplier-before-wiring-deposit',
       'alibaba-verified-supplier-limits-due-diligence',
       'five-china-supplier-red-flags-before-deposit',
@@ -52,9 +59,9 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
   );
   const featuredGuides = allDueDiligenceGuides.filter((g) =>
     [
+      'spot-fake-chinese-ce-fda-fcc-test-report',
       'verify-hong-kong-bank-account-china-proforma-invoice',
       'china-trading-company-vs-factory-how-to-tell',
-      'verify-shenzhen-electronics-medical-oem-factory',
     ].includes(g.slug)
   );
 
@@ -62,22 +69,17 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
 
   const lookupMatches = useMemo(() => {
     if (!trimmedQuery) return [];
-    const q = trimmedQuery.toLowerCase();
-    return PUBLIC_SUPPLIERS.filter(
-      (s) =>
-        s.canonical_name_en.toLowerCase().includes(q) ||
-        (s.city && s.city.toLowerCase().includes(q)) ||
-        (s.province && s.province.toLowerCase().includes(q)) ||
-        s.core_vertical.toLowerCase().includes(q) ||
-        s.primary_categories.some((c) => c.toLowerCase().includes(q)) ||
-        s.aliases.some((a) => a.toLowerCase().includes(q))
-    ).slice(0, 5);
+    return searchCertRegistry(trimmedQuery, 5);
   }, [trimmedQuery]);
 
-  const handleVerifyWithName = (name: string, placement: string) => {
-    trackEvent('verification_cta_click', { placement });
+  const handleVerifyWithName = (
+    name: string,
+    placement: string,
+    plan?: VerificationPlanId
+  ) => {
+    trackEvent('verification_cta_click', { placement, plan: plan || 'default' });
     if (onVerifySupplier) {
-      onVerifySupplier(name);
+      onVerifySupplier(name, plan);
     } else {
       navigate('/supplier-verification');
     }
@@ -91,8 +93,8 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
           <span className="inline-flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-success shrink-0" />
             <span>
-              <strong className="text-foreground font-medium">Pilot Cohort Open:</strong> Manual QA
-              cap of 5 China supplier dossiers/week · Verify-first billing.
+              <strong className="text-foreground font-medium">Anti-Suspension &amp; Pre-Wire Radar:</strong>{' '}
+              24h CE/FDA/FCC Certificate Audit ($99) · Full Factory Penetration Dossier ($299) · Verify-first billing.
             </span>
           </span>
           <a
@@ -113,26 +115,26 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
           <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3 py-1 rounded-sm bg-card border border-border text-secondary-foreground text-xs font-medium mb-5">
             <ShieldCheck className="w-3.5 h-3.5 text-trend-green" />
             <span className="text-foreground font-semibold">
-              China Supplier Entity Intelligence Before Payment
+              China Certificate Authenticity + Factory Penetration Radar
             </span>
             <span className="text-muted-foreground">·</span>
             <span className="text-primary">100% Buyer-Funded · Zero Factory Commissions</span>
           </div>
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-foreground tracking-[-0.025em] leading-[1.08] max-w-3xl mx-auto">
-            Verify Your Chinese Supplier{' '}
-            <span className="text-primary">Before You Wire Your Deposit.</span>
+            Verify Chinese Certificates &amp; Factories{' '}
+            <span className="text-primary">Before You Wire or Ship.</span>
           </h1>
 
           <p className="mt-4 text-base md:text-lg text-secondary-foreground leading-relaxed max-w-2xl mx-auto font-normal">
             <strong className="text-foreground font-semibold">
-              We don’t just flag trading companies—we trace parent factories.
+              Stop Amazon delistings, customs holds, and wire fraud before they happen.
             </strong>{' '}
-            SinoDossier verifies Chinese corporate registries, linked manufacturing plants, PI bank
-            beneficiaries, and 3-year judicial records before you wire $10k–$200k+.
+            SinoDossier cross-verifies CE / FDA / FCC / UL / UN38.3 test reports (CNAS &amp; CNCA
+            lab scope), parent factories, PI bank beneficiaries, and 3-year judicial records.
           </p>
 
-          {/* INSTANT SUPPLIER LOOKUP HOOK (550+ Public Exporters + Unmatched Verify-First Fallback) */}
+          {/* INSTANT CROSS-REGISTRY LOOKUP HOOK (1,787 Entities + 2,206 Official Reg IDs) */}
           <div className="mt-7 max-w-2xl mx-auto text-left">
             <div className="rounded-xl border border-ring/80 bg-card/95 p-2 shadow-xl">
               <div className="flex items-center gap-2">
@@ -142,8 +144,8 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                     type="text"
                     value={lookupQuery}
                     onChange={(e) => setLookupQuery(e.target.value)}
-                    placeholder="Type a Chinese supplier name (EN/Pinyin) or city — e.g. Huawei, Shenzhen, Ningbo..."
-                    aria-label="Search Chinese supplier public records"
+                    placeholder="Type supplier name, FDA #, EUDAMED SRN, or city — e.g. 3006787036, Mindray..."
+                    aria-label="Search Chinese supplier and certificate public records"
                     className="w-full h-11 px-3 bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
                   />
                   {lookupQuery && (
@@ -161,14 +163,14 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                   type="button"
                   onClick={() => {
                     if (trimmedQuery) {
-                      handleVerifyWithName(trimmedQuery, 'hero-lookup-primary-btn');
+                      handleVerifyWithName(trimmedQuery, 'hero-lookup-primary-btn', 'cert-audit');
                     } else {
-                      navigate('/suppliers');
+                      navigate('/tools/cert-check');
                     }
                   }}
                   className="h-10 px-4 rounded-lg bg-primary hover:opacity-90 text-primary-foreground text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition-opacity cursor-pointer shrink-0 btn-primary-peach"
                 >
-                  {trimmedQuery ? 'Verify This Entity' : `Browse ${SUPPLIER_DB_META.publishedCount}+`}
+                  {trimmedQuery ? 'Audit Cert ($99)' : 'Free Cert Check'}
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
@@ -180,64 +182,68 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                     <div className="space-y-1.5">
                       <div className="px-2 flex items-center justify-between text-[11px] text-muted-foreground">
                         <span>
-                          Instant matches in public US FDA / EU EUDAMED / Brazil ANVISA &amp; ANATEL
-                          filings:
+                          Matched across {CERT_REGISTRY_META.totalEntities.toLocaleString()} entities
+                          ({CERT_REGISTRY_META.totalRegistrations.toLocaleString()} US/EU/BR filings):
                         </span>
                         <button
                           type="button"
-                          onClick={() => navigate('/suppliers')}
+                          onClick={() => navigate('/tools/cert-check')}
                           className="text-primary hover:underline cursor-pointer"
                         >
-                          Open full directory →
+                          Open Cert Reality Check →
                         </button>
                       </div>
-                      {lookupMatches.map((s) => (
+                      {lookupMatches.map((s, idx) => (
                         <div
-                          key={s.slug}
+                          key={`${s.n}-${idx}`}
                           className="p-2.5 rounded-lg bg-background/80 border border-border hover:border-ring flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition-colors"
                         >
-                          <button
-                            type="button"
-                            onClick={() => navigate(`/suppliers/${s.slug}` as RoutePath)}
-                            className="text-left min-w-0 flex-1 cursor-pointer group"
-                          >
-                            <div className="text-xs font-semibold text-foreground group-hover:text-primary truncate">
-                              {s.canonical_name_en}
+                          <div className="text-left min-w-0 flex-1">
+                            <div className="text-xs font-semibold text-foreground truncate">
+                              {s.n}
                             </div>
                             <div className="text-[11px] text-muted-foreground mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                              <span>{s.city ? `${s.city}, China` : 'China'}</span>
+                              <span>{s.c ? `${s.c}, China` : 'China'}</span>
                               <span>·</span>
-                              <span className="text-trend-green">
-                                {s.compliance_badges
-                                  .map((b) => b.body)
+                              <span className="text-trend-green font-mono text-[10.5px]">
+                                {s.b
+                                  .map((b) => `${b[1]} ${b[2]}`)
                                   .slice(0, 2)
-                                  .join(' + ')}
-                              </span>
-                              <span>·</span>
-                              <span className="capitalize">
-                                {s.name_pattern.replace('_', ' ')}
+                                  .join(' · ')}
                               </span>
                             </div>
-                          </button>
+                          </div>
                           <div className="flex items-center gap-1.5 shrink-0">
+                            {s.s && (
+                              <button
+                                type="button"
+                                onClick={() => navigate(`/suppliers/${s.s}` as RoutePath)}
+                                className="h-7 px-2.5 rounded border border-border bg-card hover:border-ring text-[11px] text-foreground cursor-pointer"
+                              >
+                                Public File
+                              </button>
+                            )}
                             <button
                               type="button"
-                              onClick={() => navigate(`/suppliers/${s.slug}` as RoutePath)}
-                              className="h-7 px-2.5 rounded border border-border bg-card hover:border-ring text-[11px] text-foreground cursor-pointer"
+                              onClick={() =>
+                                handleVerifyWithName(s.n, 'hero-lookup-match-cert99', 'cert-audit')
+                              }
+                              className="h-7 px-2.5 rounded bg-primary text-primary-foreground text-[11px] font-medium cursor-pointer btn-primary-peach"
                             >
-                              Public File
+                              Cert Audit ($99)
                             </button>
                             <button
                               type="button"
                               onClick={() =>
                                 handleVerifyWithName(
-                                  s.canonical_name_en,
-                                  'hero-lookup-match-verify'
+                                  s.n,
+                                  'hero-lookup-match-verify299',
+                                  'pilot-single'
                                 )
                               }
-                              className="h-7 px-2.5 rounded bg-primary text-primary-foreground text-[11px] font-medium cursor-pointer btn-primary-peach"
+                              className="h-7 px-2.5 rounded border border-emerald-500/40 bg-emerald-500/10 text-foreground text-[11px] font-medium cursor-pointer"
                             >
-                              Deep-Verify ($299)
+                              Full ($299)
                             </button>
                           </div>
                         </div>
@@ -248,31 +254,50 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                       <div className="flex items-start justify-between gap-2">
                         <div>
                           <div className="text-xs font-semibold text-foreground">
-                            No US/EU/BR medical or electronics filing found for &ldquo;
+                            No US/EU/BR public registry filing found for &ldquo;
                             <span className="text-primary">{trimmedQuery}</span>&rdquo;
                           </div>
                           <p className="text-[11px] text-secondary-foreground mt-1 leading-relaxed">
-                            Most Chinese OEM factories (apparel, drinkware, home goods, hardware,
-                            packaging) only register in China’s domestic SAMR/GSXT corporate
-                            registries—not overseas FDA/ANATEL lists. Submit this name for a{' '}
+                            Most CE, FCC, UL, RoHS, and UN38.3 certificates—and Chinese OEM
+                            factories—only appear in China’s domestic CNAS/CNCA lab portals and
+                            SAMR/GSXT registries. Submit for a{' '}
                             <strong className="text-foreground">
-                              free 2–4 hr Chinese registry traceability check ($0 upfront)
-                            </strong>
-                            .
+                              free traceability check ($0 upfront)
+                            </strong>{' '}
+                            before ordering a 24h $99 Cert Audit or $299 Full Dossier.
                           </p>
                         </div>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          handleVerifyWithName(trimmedQuery, 'hero-lookup-unmatched-verify')
-                        }
-                        className="h-8 px-3.5 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer btn-primary-peach"
-                      >
-                        <ShieldCheck className="w-3.5 h-3.5" />
-                        Run Free Traceability Check for &ldquo;{trimmedQuery}&rdquo;
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </button>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            handleVerifyWithName(
+                              trimmedQuery,
+                              'hero-lookup-unmatched-cert99',
+                              'cert-audit'
+                            )
+                          }
+                          className="h-8 px-3.5 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer btn-primary-peach"
+                        >
+                          <FileBadge2 className="w-3.5 h-3.5" />
+                          24h Cert &amp; CNAS Lab Audit ($99)
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            handleVerifyWithName(
+                              trimmedQuery,
+                              'hero-lookup-unmatched-verify299',
+                              'pilot-single'
+                            )
+                          }
+                          className="h-8 px-3.5 rounded-md border border-border bg-card hover:border-ring text-foreground text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
+                        >
+                          <ShieldCheck className="w-3.5 h-3.5 text-trend-green" />
+                          Full Factory Dossier ($299)
+                        </button>
+                      </div>
                     </div>
                   )}
                 </div>
@@ -288,39 +313,50 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                     key={chip}
                     type="button"
                     onClick={() => setLookupQuery(chip)}
-                    className="px-2 py-0.5 rounded bg-card border border-border hover:border-ring hover:text-foreground text-[11px] transition-colors cursor-pointer"
+                    className="px-2 py-0.5 rounded bg-card border border-border hover:border-ring hover:text-foreground text-[11px] transition-colors cursor-pointer font-mono"
                   >
                     {chip}
                   </button>
                 ))}
               </div>
               <span>
-                550+ Chinese exporters with US/EU/BR public registrations · Any CN factory vetted
-                via SAMR
+                {CERT_REGISTRY_META.totalEntities.toLocaleString()} entities ·{' '}
+                {CERT_REGISTRY_META.totalRegistrations.toLocaleString()} US/EU/BR filings · CNAS +
+                SAMR audits
               </span>
             </div>
           </div>
 
-          {/* Focused 2-Level Primary Action Row (Clean Path: Free Traceability Check + Redacted Dossier) */}
+          {/* Focused Primary Action Row */}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <button
               onClick={() => {
-                trackEvent('verification_cta_click', { placement: 'hero-primary' });
-                navigate('/supplier-verification');
+                trackEvent('verification_cta_click', { placement: 'hero-primary-cert-check' });
+                navigate('/tools/cert-check');
               }}
               className="h-10 px-5 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-sm font-medium inline-flex items-center gap-2 transition-opacity cursor-pointer btn-primary-peach"
             >
-              <ShieldCheck className="w-4 h-4" />
-              Check Supplier Traceability — Free
+              <FileBadge2 className="w-4 h-4" />
+              Free CE / FDA / FCC Cert Reality Check
+            </button>
+            <button
+              onClick={() => {
+                trackEvent('verification_cta_click', { placement: 'hero-secondary-verify' });
+                navigate('/supplier-verification');
+              }}
+              className="h-10 px-5 rounded-md border border-border bg-card hover:bg-accent hover:border-ring text-foreground text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer"
+            >
+              <ShieldCheck className="w-4 h-4 text-trend-green" />
+              Order Audit ($99 Cert · $299 Full)
             </button>
             <a
               href="/downloads/SinoDossier-Sample-Verification-Dossier-Redacted.pdf"
               download
               data-placement="home-hero-sample-download"
-              className="h-10 px-5 rounded-md border border-border bg-card hover:bg-accent hover:border-ring text-foreground text-sm font-medium inline-flex items-center gap-2 transition-colors"
+              className="h-10 px-4 rounded-md border border-border bg-background hover:bg-card hover:border-ring text-secondary-foreground hover:text-foreground text-xs sm:text-sm font-medium inline-flex items-center gap-2 transition-colors"
             >
               <Download className="w-4 h-4 text-primary" />
-              See 4-Page Redacted Dossier (PDF)
+              4-Page Sample PDF
             </a>
           </div>
 
@@ -374,6 +410,82 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
       <div className="max-w-[1120px] mx-auto px-4 sm:px-6 py-14 space-y-16">
         {/* SECTION 1: VISUAL EVIDENCE SHOWCASE (GSXT Red-Box + Equity Penetration SVG) */}
         <EvidenceShowcase navigate={navigate} />
+
+        {/* SECTION 1.5: FAKE CERTIFICATE & AMAZON ANTI-SUSPENSION RADAR SPOTLIGHT */}
+        <section className="dir-card p-6 sm:p-8 border-primary/40 bg-gradient-to-br from-card via-card to-primary/10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div className="lg:col-span-7 space-y-3">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-primary/15 border border-primary/35 text-primary text-[11px] font-semibold">
+                <FileBadge2 className="w-3.5 h-3.5" />
+                NEW · Amazon FBA, EU GPSR &amp; Customs Anti-Suspension Radar ($99 · 24h)
+              </div>
+              <h2 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight">
+                Stop Amazon Delistings &amp; Customs Holds Caused by Fake Chinese CE, FDA, FCC &amp;
+                UL Certificates.
+              </h2>
+              <p className="text-sm text-secondary-foreground leading-relaxed">
+                Before shipping $50k of inventory, we cross-verify the PDF your factory sent against{' '}
+                <strong className="text-foreground">
+                  China’s CNAS / CMA lab accreditation registry, CNCA portals, SAMR ownership,
+                  OpenFDA, FCC EAS, and EU EUDAMED
+                </strong>
+                —catching Photoshopped reports, unaccredited Shenzhen lab mills, borrowed OEM FDA
+                numbers, and illegal transshipment origin mismatches.
+              </p>
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                <button
+                  type="button"
+                  onClick={() => navigate('/tools/cert-check')}
+                  className="h-9 px-4 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer btn-primary-peach"
+                >
+                  Run Free CE / FDA / FCC Reality Check
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleVerifyWithName('', 'home-cert-spotlight-99', 'cert-audit')}
+                  className="h-9 px-4 rounded-md border border-border bg-background hover:border-ring text-foreground text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  Order 24h Cert &amp; Lab Audit ($99)
+                </button>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 rounded-lg border border-border bg-background/85 p-4 space-y-2.5 text-xs">
+              <div className="flex items-center justify-between border-b border-border pb-2">
+                <span className="font-mono font-semibold text-foreground">
+                  CERTIFICATE AUDIT · RED FLAGS CAUGHT
+                </span>
+                <span className="px-2 py-0.5 rounded bg-primary/20 text-primary font-mono text-[10px]">
+                  24H TURNAROUND
+                </span>
+              </div>
+              <ul className="space-y-2 text-[11.5px] text-secondary-foreground">
+                <li className="flex items-start gap-2">
+                  <ShieldAlert className="w-3.5 h-3.5 text-rose-400 shrink-0 mt-0.5" />
+                  <span>
+                    <strong className="text-foreground">CNAS Lab Scope Mismatch:</strong> Lab exists
+                    but lacks active ISO 17025 accreditation for UL 62368 / EN 71 / UN38.3.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <ShieldAlert className="w-3.5 h-3.5 text-rose-400 shrink-0 mt-0.5" />
+                  <span>
+                    <strong className="text-foreground">Borrowed FDA / EUDAMED ID:</strong> Trading
+                    broker forwards an unrelated Dongguan OEM’s registration number.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <ShieldAlert className="w-3.5 h-3.5 text-rose-400 shrink-0 mt-0.5" />
+                  <span>
+                    <strong className="text-foreground">EU GPSR &amp; Origin Laundering:</strong>{' '}
+                    “Made in Vietnam” claim contradicted by mainland Chinese test report entities.
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
 
         {/* SECTION 2: PRE-WIRE PI & BENEFICIARY BANK ALIGNMENT SPOTLIGHT */}
         <section className="dir-card p-6 sm:p-8 border-rose-500/30 bg-gradient-to-br from-card via-card to-rose-950/15">
@@ -597,77 +709,121 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
           </div>
         </section>
 
-        {/* SECTION 5: THREE-TIER SERVICE PRICING ($299 Single / $699 3-Pack / $249/yr Watch) */}
+        {/* SECTION 5: FOUR-TIER SERVICE PRICING ($99 Cert Audit / $299 Full Dossier / $699 3-Pack / $49/mo Compliance Watch) */}
         <section>
           <div className="mb-6">
             <h2 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight">
-              Verify 1 Factory or Compare 3 Competing Quotes Side-by-Side
+              Start With a $99 24-Hour Certificate Audit — Or Full Pre-Wire Factory Penetration
             </h2>
             <p className="text-sm text-muted-foreground mt-1">
-              Every dossier delivers an explicit <strong>Go / Conditional / Walk Away</strong>{' '}
-              verdict. Verify first—pay only when entity traceability is confirmed.
+              Every deliverable gives an explicit <strong>Go / Conditional / Walk Away</strong>{' '}
+              verdict. Verify traceability first—pay only after we confirm official Chinese records.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-            {/* Tier 1: Single Verification */}
-            <div className="dir-card p-6 border-ring flex flex-col justify-between">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+            {/* Tier 0 (Fast Entry): $99 24h Certificate & CNAS Lab Audit */}
+            <div className="dir-card p-5 border-primary/70 bg-gradient-to-b from-primary/5 to-card flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="px-2 py-0.5 rounded-sm bg-accent border border-ring text-primary text-[11px] font-semibold">
-                    Most Popular · 1 Supplier
+                  <span className="px-2 py-0.5 rounded-sm bg-primary/15 border border-primary/40 text-primary text-[11px] font-semibold">
+                    Fast Entry · Anti-Suspension
                   </span>
-                  <span className="text-xs font-mono text-muted-foreground">48–72h</span>
+                  <span className="text-xs font-mono text-muted-foreground">24h</span>
                 </div>
-                <h3 className="text-lg font-semibold text-foreground mb-1">
-                  Single Verification Dossier
+                <h3 className="text-base font-semibold text-foreground mb-1">
+                  Certificate &amp; CNAS Lab Audit
                 </h3>
                 <div className="flex items-baseline gap-2 mb-4">
-                  <span className="text-3xl font-bold font-mono text-foreground">$299</span>
-                  <span className="text-sm text-muted-foreground line-through font-mono">$499</span>
-                  <span className="text-xs text-muted-foreground">/ one-time</span>
+                  <span className="text-3xl font-bold font-mono text-foreground">$99</span>
+                  <span className="text-sm text-muted-foreground line-through font-mono">$149</span>
+                  <span className="text-xs text-muted-foreground">/ report</span>
                 </div>
-                <ul className="space-y-2 text-xs sm:text-[13px] text-secondary-foreground mb-6">
+                <ul className="space-y-2 text-xs text-secondary-foreground mb-6">
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
-                    <span>Chinese corporate, capital, scope &amp; parent-plant penetration</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
-                    <span>Pre-wire PI beneficiary check + 3-year court &amp; enforcement screen</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
                     <span>
-                      Explicit <strong>Go / Conditional / Walk Away</strong> verdict + 2–3 backup
-                      plants
+                      CE / FDA / FCC / UL / RoHS / UN38.3 authenticity &amp; serial check
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
+                    <span>
+                      Issuing lab’s active <strong>CNAS / CMA / ISO 17025</strong> standard scope
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
+                    <span>
+                      Cross-check certificate holder vs. Chinese SAMR supplier &amp; EU GPSR
                     </span>
                   </li>
                 </ul>
               </div>
 
               <button
-                onClick={() => {
-                  trackEvent('verification_cta_click', { placement: 'home-pricing-pilot' });
-                  navigate('/supplier-verification');
-                }}
-                className="w-full h-10 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-opacity cursor-pointer btn-primary-peach"
+                onClick={() => handleVerifyWithName('', 'home-pricing-cert99', 'cert-audit')}
+                className="w-full h-10 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-opacity cursor-pointer btn-primary-peach"
               >
-                Check Traceability Free ($299)
+                Order 24h Cert Audit ($99)
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Tier 1: Full Factory + PI + Cert Dossier ($299) */}
+            <div className="dir-card p-5 border-ring flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span className="px-2 py-0.5 rounded-sm bg-accent border border-ring text-primary text-[11px] font-semibold">
+                    Most Popular · Pre-Wire
+                  </span>
+                  <span className="text-xs font-mono text-muted-foreground">48–72h</span>
+                </div>
+                <h3 className="text-base font-semibold text-foreground mb-1">
+                  Full Factory + Cert Dossier
+                </h3>
+                <div className="flex items-baseline gap-2 mb-4">
+                  <span className="text-3xl font-bold font-mono text-foreground">$299</span>
+                  <span className="text-sm text-muted-foreground line-through font-mono">$499</span>
+                  <span className="text-xs text-muted-foreground">/ supplier</span>
+                </div>
+                <ul className="space-y-2 text-xs text-secondary-foreground mb-6">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
+                    <span>SAMR capital, scope, parent-plant equity penetration &amp; certs</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
+                    <span>PI HK/mainland bank alignment + 3-year court &amp; enforcement screen</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
+                    <span>
+                      <strong>Go / Conditional / Walk Away</strong> verdict + 2–3 backup plants
+                    </span>
+                  </li>
+                </ul>
+              </div>
+
+              <button
+                onClick={() => handleVerifyWithName('', 'home-pricing-pilot299', 'pilot-single')}
+                className="w-full h-10 rounded-md border border-ring bg-accent hover:bg-primary hover:text-primary-foreground text-foreground text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+              >
+                Full Pre-Wire Dossier ($299)
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
 
             {/* Tier 2: 3-Supplier Shortlist Comparison Pack ($699) */}
-            <div className="dir-card p-6 border-emerald-500/40 flex flex-col justify-between">
+            <div className="dir-card p-5 border-emerald-500/40 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <span className="px-2 py-0.5 rounded-sm bg-emerald-500/15 border border-emerald-500/35 text-trend-green text-[11px] font-semibold">
-                    Save $198 · Compare 3 Quotes
+                    Save $198 · 3 Quotes
                   </span>
                   <span className="text-xs font-mono text-muted-foreground">72–96h</span>
                 </div>
-                <h3 className="text-lg font-semibold text-foreground mb-1">
+                <h3 className="text-base font-semibold text-foreground mb-1">
                   3-Supplier Shortlist Pack
                 </h3>
                 <div className="flex items-baseline gap-2 mb-4">
@@ -675,80 +831,95 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                   <span className="text-sm text-muted-foreground line-through font-mono">$897</span>
                   <span className="text-xs text-muted-foreground">/ 3 factories</span>
                 </div>
-                <ul className="space-y-2 text-xs sm:text-[13px] text-secondary-foreground mb-6">
+                <ul className="space-y-2 text-xs text-secondary-foreground mb-6">
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
-                    <span>3 full Verification Dossiers (PDF + screenshots + EN/CN scripts)</span>
+                    <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
+                    <span>3 complete Factory + Certificate + PI Verification Dossiers</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
-                    <span>
-                      Head-to-head comparison matrix ranking your top factory choice
-                    </span>
+                    <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
+                    <span>Head-to-head ranking matrix to pick your safest supplier</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
                     <span>Free replacement slot if any candidate is untraceable in China</span>
                   </li>
                 </ul>
               </div>
 
               <button
-                onClick={() => {
-                  trackEvent('verification_cta_click', { placement: 'home-pricing-shortlist3' });
-                  navigate('/supplier-verification');
-                }}
-                className="w-full h-10 rounded-md border border-emerald-500/50 bg-emerald-500/10 hover:bg-emerald-500/20 text-foreground text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                onClick={() => handleVerifyWithName('', 'home-pricing-shortlist3', 'shortlist-3')}
+                className="w-full h-10 rounded-md border border-emerald-500/50 bg-emerald-500/10 hover:bg-emerald-500/20 text-foreground text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
                 Compare 3 Suppliers ($699)
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Tier 3: Low-Friction Annual Core-Supplier Watch */}
-            <div className="dir-card p-6 flex flex-col justify-between">
+            {/* Tier 3: Ongoing Compliance Radar ($49/mo or $299/yr) */}
+            <div className="dir-card p-5 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <span className="px-2 py-0.5 rounded-sm bg-secondary border border-border text-secondary-foreground text-[11px] font-medium">
-                    Post-Order Retention
+                    Active SKU Protection
                   </span>
-                  <span className="text-xs font-mono text-muted-foreground">1–3 Factories</span>
+                  <span className="text-xs font-mono text-muted-foreground">Ongoing</span>
                 </div>
-                <h3 className="text-lg font-semibold text-foreground mb-1">
-                  Annual Core-Supplier Watch
+                <h3 className="text-base font-semibold text-foreground mb-1">
+                  Compliance &amp; Cert Radar
                 </h3>
-                <div className="flex items-baseline gap-2 mb-4">
-                  <span className="text-3xl font-bold font-mono text-foreground">$249</span>
-                  <span className="text-xs text-muted-foreground">/ year (up to 3 suppliers)</span>
+                <div className="flex items-baseline gap-1.5 mb-4">
+                  <span className="text-3xl font-bold font-mono text-foreground">$49</span>
+                  <span className="text-xs text-muted-foreground">/mo · or $299/yr</span>
                 </div>
-                <ul className="space-y-2 text-xs sm:text-[13px] text-secondary-foreground mb-4">
+                <ul className="space-y-2 text-xs text-secondary-foreground mb-4">
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                    <span>Alerts on legal-rep changes, equity pledges &amp; new enforcements</span>
+                    <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
+                    <span>Alerts on certificate expiry/revocation, lawsuits &amp; equity pledges</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                    <span>Quarterly pre-reorder health summary before repeat seasonal POs</span>
+                    <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
+                    <span>Quarterly pre-reorder health snapshot across up to 3 core factories</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                    <span>Enterprise 5–15 factory monitoring available ($199–$499/mo)</span>
+                    <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
+                    <span>Enterprise 5–15 factory watch ($199–$499/mo)</span>
                   </li>
                 </ul>
               </div>
 
               <button
-                onClick={() => navigate('/supplier-verification')}
-                className="w-full h-10 rounded-md border border-border bg-background hover:bg-accent hover:border-ring text-foreground text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                onClick={() => handleVerifyWithName('', 'home-pricing-watch', 'annual-watch')}
+                className="w-full h-10 rounded-md border border-border bg-background hover:bg-accent hover:border-ring text-foreground text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
-                Add Annual Watch ($249/yr)
+                Activate Radar ($49/mo)
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
           </div>
 
-          {/* Corporate Billing + 72-Hour Refund Guarantee Strip */}
+          {/* MCP / Agentic API Strip + Corporate Billing & 72-Hour Refund Guarantee */}
           <div className="mt-4 rounded-lg border border-border bg-card/80 px-5 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs text-secondary-foreground">
+            <div className="flex items-center gap-2">
+              <Cpu className="w-4 h-4 text-info shrink-0" />
+              <span>
+                <strong className="text-foreground">For ERPs, Freight Forwarders &amp; AI Agents:</strong>{' '}
+                SinoDossier MCP Server supports pay-per-call entity &amp; cert lookups ($0.50–$2/call
+                via MCP / Apify / x402).
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() =>
+                handleVerifyWithName('MCP / API Partner Access', 'home-mcp-strip', 'pilot-plus-monitoring')
+              }
+              className="inline-flex items-center gap-1 text-primary hover:underline font-medium shrink-0 cursor-pointer text-left"
+            >
+              Request MCP API Key →
+            </button>
+          </div>
+
+          <div className="mt-2.5 rounded-lg border border-border bg-card/80 px-5 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs text-secondary-foreground">
             <div className="flex items-center gap-2">
               <CreditCard className="w-4 h-4 text-primary shrink-0" />
               <span>

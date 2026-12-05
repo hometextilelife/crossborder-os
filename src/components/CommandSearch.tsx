@@ -29,6 +29,7 @@ const DUE_DILIGENCE_GUIDE_SLUGS = new Set([
   'china-trading-company-vs-factory-how-to-tell',
   'verify-shenzhen-electronics-medical-oem-factory',
   'china-checkup-importyeti-vs-sinodossier',
+  'spot-fake-chinese-ce-fda-fcc-test-report',
 ]);
 
 export const CommandSearch: React.FC<CommandSearchProps> = ({
@@ -113,7 +114,7 @@ export const CommandSearch: React.FC<CommandSearchProps> = ({
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search 550+ Chinese exporters by company name, city (Shenzhen, Ningbo) or guide..."
+            placeholder="Search 600+ exporters, FDA/EUDAMED reg IDs, city (Shenzhen, Ningbo) or guide..."
             className="flex-1 bg-transparent border-none text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
           />
           <button
@@ -134,32 +135,32 @@ export const CommandSearch: React.FC<CommandSearchProps> = ({
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
                 <button
-                  onClick={() => goInternal('/supplier-verification')}
+                  onClick={() => goInternal('/tools/cert-check')}
                   className="p-2.5 rounded-md bg-card hover:bg-accent border border-ring text-left cursor-pointer"
                 >
                   <ShieldCheck className="w-3.5 h-3.5 text-primary mb-1" />
-                  <div className="text-xs font-medium text-foreground">Verify ($299)</div>
+                  <div className="text-xs font-medium text-foreground">Free Cert Check</div>
+                </button>
+                <button
+                  onClick={() => goInternal('/supplier-verification')}
+                  className="p-2.5 rounded-md bg-card hover:bg-accent border border-border text-left cursor-pointer"
+                >
+                  <ShieldCheck className="w-3.5 h-3.5 text-trend-green mb-1" />
+                  <div className="text-xs font-medium text-foreground">Audit ($99 / $299)</div>
                 </button>
                 <button
                   onClick={() => goInternal('/suppliers')}
                   className="p-2.5 rounded-md bg-card hover:bg-accent border border-border text-left cursor-pointer"
                 >
-                  <Building2 className="w-3.5 h-3.5 text-trend-green mb-1" />
-                  <div className="text-xs font-medium text-foreground">550+ Directory</div>
+                  <Building2 className="w-3.5 h-3.5 text-info mb-1" />
+                  <div className="text-xs font-medium text-foreground">600+ Directory</div>
                 </button>
                 <button
                   onClick={() => goInternal('/tools/supplier-risk-check')}
                   className="p-2.5 rounded-md bg-card hover:bg-accent border border-border text-left cursor-pointer"
                 >
-                  <ClipboardCheck className="w-3.5 h-3.5 text-info mb-1" />
+                  <ClipboardCheck className="w-3.5 h-3.5 text-muted-foreground mb-1" />
                   <div className="text-xs font-medium text-foreground">60s Risk Check</div>
-                </button>
-                <button
-                  onClick={() => goInternal('/about')}
-                  className="p-2.5 rounded-md bg-card hover:bg-accent border border-border text-left cursor-pointer"
-                >
-                  <Info className="w-3.5 h-3.5 text-muted-foreground mb-1" />
-                  <div className="text-xs font-medium text-foreground">Methodology</div>
                 </button>
               </div>
             </div>

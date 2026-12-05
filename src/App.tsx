@@ -13,9 +13,11 @@ import { SkillGeneratorPage } from './pages/SkillGeneratorPage';
 import { StackQuizPage } from './pages/StackQuizPage';
 import { SupplierRiskCheckPage } from './pages/SupplierRiskCheckPage';
 import { UsccDecoderPage } from './pages/UsccDecoderPage';
+import { CertificateCheckPage } from './pages/CertificateCheckPage';
 import {
   SupplierVerificationPage,
   SUPPLIER_VERIFICATION_FAQS,
+  type VerificationPlanId,
 } from './pages/SupplierVerificationPage';
 import { SuppliersDirectoryPage } from './pages/SuppliersDirectoryPage';
 import { SupplierDetailPage } from './pages/SupplierDetailPage';
@@ -45,9 +47,9 @@ export interface RouteMeta {
 export const ROUTE_META: Record<string, RouteMeta> = {
   '/': {
     title:
-      'SinoDossier — Independent China Supplier Verification & Supply Chain Risk Monitoring',
+      'SinoDossier — China Certificate Verification (CE/FDA/FCC) & Factory Due Diligence',
     description:
-      'Independent, 100% buyer-funded China supplier verification before you wire your deposit: official corporate registries, linked parent plants, 3-year judicial records & ongoing risk monitoring.',
+      '100% buyer-funded China certificate authenticity audits ($99 · 24h) and factory penetration dossiers ($299) before you wire or ship: CNAS/CMA lab scope, parent plants, PI beneficiaries & 3-year judicial records.',
     schemaType: 'WebSite',
   },
   '/blueprints/notion-ecom-radar-agent': {
@@ -154,6 +156,12 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     schemaType: 'FAQPage',
     faqs: GUIDES[12].faqs,
   },
+  '/guides/spot-fake-chinese-ce-fda-fcc-test-report': {
+    title: GUIDES[13].seoTitle,
+    description: GUIDES[13].subheadline,
+    schemaType: 'FAQPage',
+    faqs: GUIDES[13].faqs,
+  },
   '/compare': {
     title: 'Cross-Border & AI Tool Head-to-Head Comparisons (2026) | SinoDossier',
     description:
@@ -249,10 +257,16 @@ export const ROUTE_META: Record<string, RouteMeta> = {
       'Decode any 18-digit Chinese Unified Social Credit Code (GB 32100-2015 checksum, corporate vs. sole proprietorship, registered city cluster) and screen PI wire beneficiaries locally.',
     schemaType: 'SoftwareApplication',
   },
-  '/supplier-verification': {
-    title: 'Independent China Supplier Verification & Supply Chain Monitoring | SinoDossier',
+  '/tools/cert-check': {
+    title: 'Free China CE / FDA / FCC Certificate Reality Check (1,787+ Official Filings) | SinoDossier',
     description:
-      '100% buyer-funded China supplier verification before you wire your deposit: official corporate registry, linked parent plant, 3-year judicial records & redacted sample ($299 pilot).',
+      'Cross-check Chinese supplier names, FDA numbers, EU EUDAMED SRNs, 18-digit USCCs, and CNAS lab codes against 1,787+ official filings and screen fake CE/UL/UN38.3 test reports before Amazon FBA shipment.',
+    schemaType: 'SoftwareApplication',
+  },
+  '/supplier-verification': {
+    title: 'China Certificate Audit ($99) & Factory Verification Dossier ($299) | SinoDossier',
+    description:
+      '100% buyer-funded China compliance radar: 24h CE/FDA/FCC/CNAS certificate authenticity audit ($99), full factory penetration + PI bank dossier ($299), 3-supplier pack ($699), and ongoing compliance monitoring ($49/mo).',
     schemaType: 'FAQPage',
     faqs: SUPPLIER_VERIFICATION_FAQS,
   },
@@ -422,6 +436,7 @@ export function App({ initialPath }: AppProps = {}) {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   const [searchOpen, setSearchOpen] = useState(false);
   const [prefillSupplier, setPrefillSupplier] = useState<string>('');
+  const [prefillPlan, setPrefillPlan] = useState<VerificationPlanId | undefined>(undefined);
   const [currentRoute, setCurrentRoute] = useState<RoutePath | null>(() =>
     resolveBaseRoute(parsedInitial.basePath)
   );
@@ -508,12 +523,15 @@ export function App({ initialPath }: AppProps = {}) {
     setCurrentRoute(path);
   };
 
-  const handleVerifySupplier = (supplierName: string) => {
+  const handleVerifySupplier = (supplierName: string, plan?: VerificationPlanId) => {
     setPrefillSupplier(supplierName);
+    setPrefillPlan(plan);
     const baseUrl = localizePath('/supplier-verification', locale);
-    const nextUrl = supplierName
-      ? `${baseUrl}?supplier=${encodeURIComponent(supplierName)}`
-      : baseUrl;
+    const params = new URLSearchParams();
+    if (supplierName) params.set('supplier', supplierName);
+    if (plan) params.set('plan', plan);
+    const qs = params.toString();
+    const nextUrl = qs ? `${baseUrl}?${qs}` : baseUrl;
     if (typeof window !== 'undefined') {
       window.history.pushState({}, '', nextUrl);
     }
@@ -644,8 +662,15 @@ export function App({ initialPath }: AppProps = {}) {
           {currentRoute === '/tools/uscc-decoder' && (
             <UsccDecoderPage navigate={navigate} onVerifySupplier={handleVerifySupplier} />
           )}
+          {currentRoute === '/tools/cert-check' && (
+            <CertificateCheckPage navigate={navigate} onVerifySupplier={handleVerifySupplier} />
+          )}
           {currentRoute === '/supplier-verification' && (
-            <SupplierVerificationPage navigate={navigate} prefillSupplier={prefillSupplier} />
+            <SupplierVerificationPage
+              navigate={navigate}
+              prefillSupplier={prefillSupplier}
+              prefillPlan={prefillPlan}
+            />
           )}
           {currentRoute === '/suppliers' && (
             <SuppliersDirectoryPage

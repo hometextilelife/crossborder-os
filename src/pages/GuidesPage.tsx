@@ -30,6 +30,7 @@ const DUE_DILIGENCE_GUIDE_SLUGS = new Set([
   'china-trading-company-vs-factory-how-to-tell',
   'verify-shenzhen-electronics-medical-oem-factory',
   'china-checkup-importyeti-vs-sinodossier',
+  'spot-fake-chinese-ce-fda-fcc-test-report',
 ]);
 
 export const GuidesPage: React.FC<GuidesPageProps> = ({ slug, navigate }) => {

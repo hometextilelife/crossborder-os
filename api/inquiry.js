@@ -139,6 +139,7 @@ async function notifyResend(record) {
     ['URL / Link', record.supplierUrl || record.referenceUrl],
     ['Order Exposure', record.orderRange],
     ['Primary Concern', record.primaryConcern],
+    ['Certificate / Lab Reference', record.certReference],
     ['Source', record.source],
     ['Notes', record.notes],
     ['Timestamp (UTC)', record.receivedAt],
@@ -199,6 +200,7 @@ async function notifyFeishu(record) {
       : '',
     record.orderRange ? `💰 订单金额：${record.orderRange}` : '',
     record.primaryConcern ? `⚠️ 核心关切：${record.primaryConcern}` : '',
+    record.certReference ? `📜 证书/实验室编号：${record.certReference}` : '',
     record.notes ? `📝 备注：${record.notes}` : '',
   ].filter(Boolean);
 
@@ -229,6 +231,7 @@ async function notifyTelegram(record) {
       : '',
     record.orderRange ? `• Order Exposure: ${record.orderRange}` : '',
     record.primaryConcern ? `• Concern: ${record.primaryConcern}` : '',
+    record.certReference ? `• Cert/Lab Ref: ${record.certReference}` : '',
     record.supplierUrl || record.referenceUrl
       ? `• URL: ${record.supplierUrl || record.referenceUrl}`
       : '',
@@ -322,6 +325,7 @@ export default async function handler(req, res) {
       referenceUrl: sanitize(body.referenceUrl, 500),
       orderRange: sanitize(body.orderRange, 80),
       primaryConcern: sanitize(body.primaryConcern, 160),
+      certReference: sanitize(body.certReference, 200),
       source: sanitize(body.source, 120),
       notes: sanitize(body.notes, 2000),
       userAgent: sanitize(req.headers['user-agent'] || '', 240),

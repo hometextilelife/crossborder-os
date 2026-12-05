@@ -20,9 +20,9 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
               <BrandLogo iconSize={22} textClassName="text-base" />
             </div>
             <p className="text-sm leading-relaxed max-w-md text-muted-foreground">
-              Independent China supplier verification, pre-wire PI beneficiary checks, and ongoing
-              supply chain risk monitoring for overseas DTC brands, Amazon FBA sellers, and SMB
-              importers.
+              Independent China certificate verification (CE/FDA/FCC/CNAS), factory ownership
+              penetration, PI beneficiary checks, and ongoing compliance radar for Amazon FBA
+              sellers, DTC brands, and SMB importers.
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-2">
               <div className="inline-flex items-center gap-2 text-xs text-secondary-foreground bg-card border border-border px-2.5 py-1 rounded-md">
@@ -44,7 +44,15 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
                   onClick={() => navigate('/supplier-verification')}
                   className="text-primary hover:underline font-medium transition-colors cursor-pointer text-left"
                 >
-                  Pilot Verification ($299)
+                  Cert Audit ($99) &amp; Dossier ($299)
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => navigate('/tools/cert-check')}
+                  className="hover:text-foreground transition-colors cursor-pointer text-left"
+                >
+                  Free CE / FDA / FCC Cert Check
                 </button>
               </li>
               <li>
@@ -52,7 +60,7 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
                   onClick={() => navigate('/suppliers')}
                   className="hover:text-foreground transition-colors cursor-pointer text-left"
                 >
-                  Public Exporter Directory (550+)
+                  Public Exporter Directory (600+)
                 </button>
               </li>
               <li>
@@ -92,7 +100,7 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
                   onClick={() => navigate('/guides')}
                   className="hover:text-foreground transition-colors cursor-pointer text-left"
                 >
-                  Pre-Wire Guides (7)
+                  Pre-Wire &amp; Cert Guides (8)
                 </button>
               </li>
               <li>

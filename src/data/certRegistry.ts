@@ -1,0 +1,390 @@
+import rawIndex from './cert-registry-index.json';
+
+export type BadgeTuple = [string, string, string, string, string];
+
+export interface CertRegistryRecord {
+  /** Canonical English entity name */
+  n: string;
+  /** City */
+  c: string;
+  /** Province */
+  p: string;
+  /** Markets e.g. ['US','EU','BR'] */
+  m: string[];
+  /** Core vertical */
+  v: string;
+  /** Name pattern */
+  pt: 'manufacturing_indicative' | 'trading_indicative' | 'mixed' | string;
+  /** Compact official badges: [region, body, reg_id, status, role] */
+  b: BadgeTuple[];
+  /** Published supplier detail slug if available */
+  s?: string;
+}
+
+export interface CertRegistryMeta {
+  generatedAt: string;
+  totalEntities: number;
+  totalRegistrations: number;
+  publishedProfiles: number;
+  markets: Record<string, number>;
+  bodies: Record<string, number>;
+}
+
+export const CERT_REGISTRY_META: CertRegistryMeta = {
+  generatedAt: rawIndex.generated_at,
+  totalEntities: rawIndex.total_entities,
+  totalRegistrations: rawIndex.total_registrations,
+  publishedProfiles: rawIndex.published_profiles,
+  markets: rawIndex.markets as Record<string, number>,
+  bodies: rawIndex.bodies as Record<string, number>,
+};
+
+export const CERT_REGISTRY_RECORDS: CertRegistryRecord[] =
+  rawIndex.records as CertRegistryRecord[];
+
+const USCC_CHARSET = '0123456789ABCDEFGHJKLMNPQRTUWXY';
+const USCC_WEIGHTS = [1, 3, 9, 27, 19, 26, 16, 17, 20, 29, 25, 13, 8, 24, 10, 30, 28];
+
+export type DetectedIdentifierKind =
+  | 'uscc'
+  | 'eudamed_srn'
+  | 'fda_reg'
+  | 'cnas_lab'
+  | 'fcc_id'
+  | 'eu_nb'
+  | 'keyword';
+
+export interface IdentifierDetection {
+  kind: DetectedIdentifierKind;
+  normalized: string;
+  label: string;
+  validFormat: boolean;
+  summary: string;
+  officialCheckTip: string;
+}
+
+/** 校验中国 18 位统一社会信用代码（GB 32100-2015） */
+export function verifyUsccChecksum(raw: string): {
+  valid: boolean;
+  entityKind: string;
+  isSoleProp: boolean;
+} {
+  const cleaned = raw.replace(/[^0-9A-Za-z]/g, '').toUpperCase();
+  if (cleaned.length !== 18) {
+    return { valid: false, entityKind: 'Invalid length', isSoleProp: false };
+  }
+  if (![...cleaned].every((ch) => USCC_CHARSET.includes(ch))) {
+    return { valid: false, entityKind: 'Invalid GB 32100 characters', isSoleProp: false };
+  }
+  let sum = 0;
+  for (let i = 0; i < 17; i++) {
+    sum += USCC_CHARSET.indexOf(cleaned[i]) * USCC_WEIGHTS[i];
+  }
+  const rem = 31 - (sum % 31);
+  const expected = USCC_CHARSET[rem === 31 ? 0 : rem];
+  const valid = cleaned[17] === expected;
+  const prefix = cleaned.slice(0, 2);
+  let entityKind = 'Registered Chinese Legal Entity';
+  let isSoleProp = false;
+  if (prefix === '91') entityKind = 'Incorporated Enterprise (Co., Ltd. / LLC)';
+  else if (prefix === '92') {
+    entityKind = 'Individual Sole Proprietorship (个体工商户 — High Caution for Export OEM)';
+    isSoleProp = true;
+  } else if (prefix === '93') {
+    entityKind = 'Agricultural Cooperative';
+  }
+  return { valid, entityKind, isSoleProp };
+}
+
+/** 自动识别用户输入的证书/注册号类型并给出格式诊断 */
+export function detectIdentifier(rawInput: string): IdentifierDetection | null {
+  const trimmed = rawInput.trim();
+  if (!trimmed) return null;
+  const upper = trimmed.toUpperCase();
+  const compact = upper.replace(/[\s-]+/g, '');
+
+  // 1. 18-digit Chinese USCC
+  if (/^[159Y][1239][0-9A-Z]{16}$/.test(compact)) {
+    const res = verifyUsccChecksum(compact);
+    return {
+      kind: 'uscc',
+      normalized: compact,
+      label: 'China 18-Digit USCC (Business License)',
+      validFormat: res.valid,
+      summary: res.valid
+        ? `Valid GB 32100-2015 checksum · ${res.entityKind}`
+        : 'Checksum mismatch — possible typo or doctored Chinese business license.',
+      officialCheckTip:
+        'Cross-verify legal name, paid-in capital, manufacturing scope & linked parent factory in China SAMR/GSXT.',
+    };
+  }
+
+  // 2. EU EUDAMED SRN (e.g. CN-MF-000022768)
+  if (/^[A-Z]{2}-(MF|AR|IM|PR)-\d{9}$/.test(upper)) {
+    return {
+      kind: 'eudamed_srn',
+      normalized: upper,
+      label: 'EU EUDAMED Single Registration Number (SRN)',
+      validFormat: true,
+      summary: upper.startsWith('CN-MF-')
+        ? 'Valid format for a China-based Non-EU Medical Device Manufacturer (CN-MF).'
+        : 'Valid EU EUDAMED SRN pattern. Confirm actor role (MF = Manufacturer, AR = Authorized Rep).',
+      officialCheckTip:
+        'Verify exact legal manufacturer name & active status in EU SANTE EUDAMED and match against your Proforma Invoice issuer.',
+    };
+  }
+
+  // 3. China CNAS Lab Accreditation ID (e.g. L1234 or CNAS L12345)
+  const cnasMatch = upper.match(/^(?:CNAS\s*)?(L\d{4,5})$/);
+  if (cnasMatch) {
+    return {
+      kind: 'cnas_lab',
+      normalized: cnasMatch[1],
+      label: 'China CNAS Laboratory Accreditation ID',
+      validFormat: true,
+      summary: `Recognized CNAS Lab code format (${cnasMatch[1]}). Note: A valid lab code alone does NOT prove the test report is genuine or covers your specific EN/IEC/UL standard.`,
+      officialCheckTip:
+        'Must verify on las.cnas.org.cn that this lab’s active accreditation scope covers the exact standard cited on your test report, and authenticate the report serial number directly with the lab.',
+    };
+  }
+
+  // 4. US FDA Establishment Registration / FEI (7–10 digits, commonly 30xxxxxxxx)
+  if (/^\d{7,10}$/.test(compact)) {
+    return {
+      kind: 'fda_reg',
+      normalized: compact,
+      label: 'US FDA Establishment / Registration Number (or ANVISA/ANATEL ID)',
+      validFormat: true,
+      summary:
+        'Numeric regulatory ID detected. Remember: FDA does NOT issue decorative “FDA Certificates” — only public establishment registrations, 510(k) clearances, or listing records.',
+      officialCheckTip:
+        'Confirm that the registered owner/operator matches your contracting Chinese factory — not an unrelated upstream OEM whose FDA number was borrowed.',
+    };
+  }
+
+  // 5. EU Notified Body 4-digit code (e.g. NB 0123, CE 2797)
+  const nbMatch = upper.match(/^(?:NB|CE)\s*(\d{4})$/);
+  if (nbMatch) {
+    return {
+      kind: 'eu_nb',
+      normalized: `NB ${nbMatch[1]}`,
+      label: 'EU Notified Body (NB) 4-Digit Identifier',
+      validFormat: true,
+      summary: `4-digit EU Notified Body pattern (${nbMatch[1]}). Many fake Chinese CE certificates are issued by non-NB agencies or agencies not designated for MDR/LVD/EMC/Toy directives.`,
+      officialCheckTip:
+        'Check the European Commission NANDO database to confirm this 4-digit NB is legally authorized for your exact EU directive/regulation.',
+    };
+  }
+
+  // 6. FCC ID (3- or 5-char Grantee Code + Product Code)
+  if (/^(?:FCC\s*ID[:\s]*)?[A-Z0-9]{3,5}-[A-Z0-9-]{1,14}$/.test(upper)) {
+    return {
+      kind: 'fcc_id',
+      normalized: upper.replace(/^FCC\s*ID[:\s]*/, ''),
+      label: 'US FCC ID Pattern',
+      validFormat: true,
+      summary:
+        'Matches FCC Grantee + Product Code structure. Common Amazon FBA trap: factory sends an FCC ID registered to a different model or another brand’s Bluetooth/Wi-Fi module.',
+      officialCheckTip:
+        'Cross-check grantee company, internal photos, and grant date in the FCC OET EAS database against the exact PCB/model you are ordering.',
+    };
+  }
+
+  return {
+    kind: 'keyword',
+    normalized: trimmed,
+    label: 'Supplier Name / City / Registry Keyword',
+    validFormat: true,
+    summary: `Searching ${CERT_REGISTRY_META.totalEntities.toLocaleString()} public Chinese exporters and ${CERT_REGISTRY_META.totalRegistrations.toLocaleString()} official US/EU/BR registration records.`,
+    officialCheckTip:
+      'If your supplier is not in US FDA / EU EUDAMED / BR ANATEL registries, domestic Chinese SAMR/CNAS/CNCA verification is required before wiring or shipping.',
+  };
+}
+
+/** 在全部 1,787 家跨国监管实体与 2,206 条注册号中实时检索 */
+export function searchCertRegistry(query: string, limit = 12): CertRegistryRecord[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return [];
+  const compactQ = q.replace(/[\s-]+/g, '');
+
+  const exactIdMatches: CertRegistryRecord[] = [];
+  const otherMatches: CertRegistryRecord[] = [];
+
+  for (const rec of CERT_REGISTRY_RECORDS) {
+    const idHit = rec.b.some((b) => {
+      const reg = b[2].toLowerCase();
+      return reg === q || reg.replace(/[\s-]+/g, '') === compactQ || reg.includes(q);
+    });
+    if (idHit) {
+      exactIdMatches.push(rec);
+      continue;
+    }
+
+    const textHit =
+      rec.n.toLowerCase().includes(q) ||
+      rec.c.toLowerCase().includes(q) ||
+      rec.p.toLowerCase().includes(q) ||
+      rec.b.some((b) => b[1].toLowerCase().includes(q));
+    if (textHit) {
+      otherMatches.push(rec);
+    }
+  }
+
+  return [...exactIdMatches, ...otherMatches].slice(0, limit);
+}
+
+export type CertStandardId = 'CE' | 'FDA' | 'FCC' | 'UL_ETL' | 'ROHS_REACH' | 'UN38_3' | 'EU_GPSR';
+
+export interface CertRedFlagItem {
+  id: string;
+  label: string;
+  weight: number;
+  applicableTo: CertStandardId[] | 'ALL';
+  explanation: string;
+}
+
+export const CERT_STANDARDS: {
+  id: CertStandardId;
+  name: string;
+  markets: string;
+  amazonRisk: string;
+  commonScam: string;
+}[] = [
+  {
+    id: 'CE',
+    name: 'CE / EU DoC & Test Report',
+    markets: 'EU / EEA',
+    amazonRisk: 'Amazon EU listing removal & EU Customs detention',
+    commonScam:
+      '“Certificate of Compliance” issued by a private Shenzhen testing shop (non-Notified Body) with fake gold seal, missing EN standards or outdated directives.',
+  },
+  {
+    id: 'FDA',
+    name: 'US FDA Registration / 510(k)',
+    markets: 'United States',
+    amazonRisk: 'US Customs / FDA import hold & Amazon compliance block',
+    commonScam:
+      'Decorative PDF “FDA Certificate” issued by a US registration agent (FDA never issues certificates) or borrowing an unrelated Dongguan OEM’s registration number.',
+  },
+  {
+    id: 'FCC',
+    name: 'FCC ID / SDoC (RF & Electronics)',
+    markets: 'United States',
+    amazonRisk: 'Instant Amazon RF compliance suspension',
+    commonScam:
+      'Reusing an old FCC ID from a different housing/antenna, or supplying a generic SDoC signed by a Chinese entity with no US responsible party.',
+  },
+  {
+    id: 'UL_ETL',
+    name: 'UL / ETL / ISO 17025 Lab Report',
+    markets: 'US / Canada',
+    amazonRisk: 'Mandatory Amazon safety audit rejection (chargers, batteries, toys)',
+    commonScam:
+      'Report issued by a lab whose CNAS / ISO 17025 accreditation is expired or does NOT cover the specific UL standard required by Amazon.',
+  },
+  {
+    id: 'ROHS_REACH',
+    name: 'RoHS / REACH / LFGB Chemical Report',
+    markets: 'EU / UK',
+    amazonRisk: 'EU Safety Gate recall & marketplace fine',
+    commonScam:
+      'Photoshoped date/applicant name on a 4-year-old material report, or testing only one plastic part while ignoring coatings and solder.',
+  },
+  {
+    id: 'UN38_3',
+    name: 'UN38.3 / MSDS (Lithium Batteries)',
+    markets: 'Global Air / Sea Freight',
+    amazonRisk: 'Hazmat shipment rejection, air-freight seizure & FBA hazmat freeze',
+    commonScam:
+      'Cell-level report swapped for pack-level report, missing DGM/CNAS verification QR code, or mismatched Wh rating vs. actual battery label.',
+  },
+  {
+    id: 'EU_GPSR',
+    name: 'EU GPSR (General Product Safety)',
+    markets: 'EU (Mandatory since Dec 2024)',
+    amazonRisk: 'Full EU catalog deactivation on Amazon / Temu / eBay',
+    commonScam:
+      'No traceable mainland manufacturer entity, invalid EU Responsible Person (RP) address, or trading company masquerading as the legal manufacturer.',
+  },
+];
+
+export const CERT_RED_FLAGS: CertRedFlagItem[] = [
+  {
+    id: 'entity_mismatch',
+    label: 'Applicant / Manufacturer name on the certificate does NOT match the Proforma Invoice or Chinese business license',
+    weight: 30,
+    applicableTo: 'ALL',
+    explanation:
+      'Classic “borrowed certificate” trap: a trading broker forwards an upstream OEM’s certificate. Amazon Compliance & Customs flag entity mismatches immediately.',
+  },
+  {
+    id: 'decorative_fda_ce',
+    label: 'Factory sent a fancy gold-sealed “FDA Certificate” or generic 1-page “CE Certificate of Compliance” without underlying test report',
+    weight: 28,
+    applicableTo: ['CE', 'FDA', 'EU_GPSR'],
+    explanation:
+      'US FDA never issues certificates (only registration/listing numbers). For EU CE, a 1-page broker certificate without accredited EN test reports & DoC is routinely rejected by Amazon EU.',
+  },
+  {
+    id: 'no_cnas_qr',
+    label: 'Chinese test report lacks a verifiable CNAS (Lxxxx) / ISO 17025 lab code, CMA mark, or scannable lab verification QR / serial number',
+    weight: 25,
+    applicableTo: ['CE', 'UL_ETL', 'ROHS_REACH', 'UN38_3', 'FCC'],
+    explanation:
+      'Amazon requires test reports from ISO 17025 / CNAS accredited labs whose active scope actually covers the exact standard. Unaccredited Shenzhen mills sell $150 “rubber-stamp” PDFs.',
+  },
+  {
+    id: 'old_or_edited_pdf',
+    label: 'Report is > 18 months old, missing test photos/model numbers, or shows font/alignment glitches suggesting PDF editing',
+    weight: 22,
+    applicableTo: 'ALL',
+    explanation:
+      'Altered dates, swapped model SKUs, and Photoshopped applicant headers are among the most common reasons for sudden Amazon account-health compliance hits.',
+  },
+  {
+    id: 'hk_shell_mismatch',
+    label: 'PI asks you to wire to an unrelated Hong Kong offshore account or trading company while certificates name a mainland plant',
+    weight: 24,
+    applicableTo: 'ALL',
+    explanation:
+      'Breaks the chain of custody between commercial invoice, bank beneficiary, and certified manufacturer—exposing you to both wire fraud and customs audit failure.',
+  },
+  {
+    id: 'no_eu_rp_or_us_party',
+    label: 'Missing verifiable EU Responsible Person (for EU GPSR/CE) or US Responsible Party (for FCC SDoC / FDA US Agent)',
+    weight: 18,
+    applicableTo: ['CE', 'EU_GPSR', 'FCC', 'FDA'],
+    explanation:
+      'Under EU GPSR and US FCC/FDA rules, overseas manufacturers without a verified local representative face immediate marketplace delisting.',
+  },
+  {
+    id: 'unverified_transshipment',
+    label: 'Supplier claims “Made in Vietnam / Malaysia / Mexico” tariff workaround, but certificates/specs trace back to a Chinese plant',
+    weight: 26,
+    applicableTo: 'ALL',
+    explanation:
+      'US CBP and EU customs aggressively audit illegal transshipment / origin laundering. Mismatched factory certificates can trigger severe retroactive duties and seizure.',
+  },
+];
+
+export function scoreCertificateRisk(selectedFlagIds: string[]) {
+  const selected = CERT_RED_FLAGS.filter((f) => selectedFlagIds.includes(f.id));
+  const rawScore = selected.reduce((sum, f) => sum + f.weight, 0);
+  const score = Math.min(100, rawScore);
+
+  let level: 'LOW' | 'ELEVATED' | 'CRITICAL' = 'LOW';
+  let verdict = 'No Major Red Flags Selected — Still Confirm Lab Authenticity Before Bulk Shipment';
+  let recommendedPlan: 'cert-audit' | 'pilot-single' = 'cert-audit';
+
+  if (score >= 50) {
+    level = 'CRITICAL';
+    verdict = 'CRITICAL: High Risk of Amazon Delisting, Customs Hold, or Fake/Borrowed Certificate';
+    recommendedPlan = 'pilot-single';
+  } else if (score >= 22) {
+    level = 'ELEVATED';
+    verdict = 'ELEVATED RISK: Verify Lab CNAS Scope, Report Authenticity & Factory Ownership First';
+    recommendedPlan = 'cert-audit';
+  }
+
+  return { score, level, verdict, selected, recommendedPlan };
+}

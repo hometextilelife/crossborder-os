@@ -32,6 +32,7 @@ export type RoutePath =
   | '/guides/china-trading-company-vs-factory-how-to-tell'
   | '/guides/verify-shenzhen-electronics-medical-oem-factory'
   | '/guides/china-checkup-importyeti-vs-sinodossier'
+  | '/guides/spot-fake-chinese-ce-fda-fcc-test-report'
   | '/compare'
   | '/compare/make-vs-n8n'
   | '/compare/adspower-vs-multilogin'
@@ -48,6 +49,7 @@ export type RoutePath =
   | '/tools/stack-quiz'
   | '/tools/supplier-risk-check'
   | '/tools/uscc-decoder'
+  | '/tools/cert-check'
   | '/supplier-verification'
   | '/suppliers'
   | `/suppliers/${string}`
@@ -130,6 +132,17 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
 
             <button
+              onClick={() => handleNav('/tools/cert-check')}
+              className={`py-1.5 text-[13.5px] whitespace-nowrap transition-colors cursor-pointer ${
+                currentPath === '/tools/cert-check'
+                  ? 'text-foreground font-medium'
+                  : 'text-primary hover:opacity-90 font-medium'
+              }`}
+            >
+              Cert Check
+            </button>
+
+            <button
               onClick={() => handleNav('/tools/supplier-risk-check')}
               className={`py-1.5 text-[13.5px] whitespace-nowrap transition-colors cursor-pointer ${
                 currentPath === '/tools/supplier-risk-check'
@@ -201,7 +214,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="hidden md:inline-flex h-8 px-3 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs font-medium items-center gap-1.5 transition-opacity cursor-pointer whitespace-nowrap btn-primary-peach"
           >
             <ShieldCheck className="w-3.5 h-3.5" />
-            Verify Supplier ($299)
+            Verify ($99+)
           </button>
 
           {/* Mobile / Tablet menu button */}
@@ -224,14 +237,14 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="w-full py-2.5 px-3 rounded-md bg-primary text-primary-foreground text-xs font-semibold flex items-center justify-center gap-1.5 btn-primary-peach cursor-pointer"
             >
               <ShieldCheck className="w-4 h-4" />
-              Verify Supplier ($299 Pilot)
+              Cert &amp; Factory Audit ($99+)
             </button>
             <button
-              onClick={() => handleNav('/tools/supplier-risk-check')}
+              onClick={() => handleNav('/tools/cert-check')}
               className="w-full py-2.5 px-3 rounded-md border border-border bg-card text-foreground text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <ClipboardCheck className="w-4 h-4 text-trend-green" />
-              Free 60s Risk Check
+              Free CE/FDA Cert Check
             </button>
           </div>
 
@@ -253,6 +266,13 @@ export const Navbar: React.FC<NavbarProps> = ({
               <Globe2 className="w-3.5 h-3.5 text-trend-green" /> Public Exporter Directory (550+)
             </button>
             <button
+              onClick={() => handleNav('/tools/cert-check')}
+              className="w-full text-left px-2.5 py-2 rounded-md text-xs font-medium text-primary hover:bg-accent flex items-center gap-2 cursor-pointer"
+            >
+              <ShieldCheck className="w-3.5 h-3.5 text-primary" /> CE / FDA / FCC Certificate Reality
+              Check (Free)
+            </button>
+            <button
               onClick={() => handleNav('/tools/uscc-decoder')}
               className="w-full text-left px-2.5 py-2 rounded-md text-xs font-medium text-foreground hover:bg-accent flex items-center gap-2 cursor-pointer"
             >
@@ -262,7 +282,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => handleNav('/guides')}
               className="w-full text-left px-2.5 py-2 rounded-md text-xs text-secondary-foreground hover:text-foreground hover:bg-accent flex items-center gap-2 cursor-pointer"
             >
-              <BookOpen className="w-3.5 h-3.5 text-muted-foreground" /> Due-Diligence Guides (3)
+              <BookOpen className="w-3.5 h-3.5 text-muted-foreground" /> Due-Diligence Guides (8)
             </button>
             <button
               onClick={() => handleNav('/about')}
