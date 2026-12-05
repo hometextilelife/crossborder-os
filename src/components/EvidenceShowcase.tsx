@@ -747,7 +747,7 @@ export const EvidenceShowcase: React.FC<EvidenceShowcaseProps> = ({
           )}
 
           {activeKey === 'court' && (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-sm">
               <div className="p-4 rounded-lg border border-emerald-500/35 bg-emerald-500/10 space-y-1">
                 <div className="text-xs text-trend-green font-semibold">Dishonest Judgment Debtor</div>
                 <div className="text-2xl font-bold font-mono text-foreground">0 Records</div>
@@ -762,6 +762,15 @@ export const EvidenceShowcase: React.FC<EvidenceShowcaseProps> = ({
                 <div className="text-2xl font-bold font-mono text-foreground">0 Active</div>
                 <p className="text-xs text-secondary-foreground">
                   No frozen corporate bank accounts or consumption bans.
+                </p>
+              </div>
+              <div className="p-4 rounded-lg border border-emerald-500/35 bg-emerald-500/10 space-y-1">
+                <div className="text-xs text-trend-green font-semibold">
+                  Plant Auctions &amp; Tax Arrears
+                </div>
+                <div className="text-2xl font-bold font-mono text-foreground">0 Alerts</div>
+                <p className="text-xs text-secondary-foreground">
+                  No court-ordered machinery/plant auctions or major tax arrears.
                 </p>
               </div>
               <div className="p-4 rounded-lg border border-amber-500/35 bg-amber-500/10 space-y-1">

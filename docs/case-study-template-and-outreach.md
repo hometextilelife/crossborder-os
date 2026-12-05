@@ -71,8 +71,8 @@ Collecting USD via a Hong Kong Limited company is common in China sourcing—and
 **3. Verify claimed FDA / 510(k) / CE filings at the source**  
 Reminder: the US FDA **never** issues gold-bordered "FDA Certificates"—only public Establishment Registrations and 510(k) clearances (`Kxxxxxx`). Always verify that the registered holder is your actual contracting factory, not an unrelated Dongguan OEM.
 
-**4. Screen China's 3-year enforcement & dishonest-debtor portals (ZXGKW)**  
-A factory with frozen bank accounts or active supplier lawsuits will happily take your 30% deposit to plug its own cash-flow hole—then stall your shipment for months.
+**4. Screen China's 3-year court enforcement, factory judicial auctions & tax arrears (ZXGKW)**  
+A factory facing frozen corporate bank accounts, court-ordered judicial auctions of its own machinery/plant premises, or severe corporate tax arrears will happily take your 30% deposit to plug its cash-flow hole—then stall your shipment indefinitely.
 
 We built two free no-login utilities if you want to run the initial checks yourself (18-digit Chinese USCC business license decoder + 4,685-entity US/EU/BR compliance lookup): `https://www.sinodossier.com/tools/uscc-decoder` and `https://www.sinodossier.com/tools/cert-check`.
 

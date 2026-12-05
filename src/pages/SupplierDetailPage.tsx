@@ -335,7 +335,7 @@ export const SupplierDetailPage: React.FC<SupplierDetailPageProps> = ({
               'Exact Chinese Legal Name & 18-Digit Unified Social Credit Code',
               'Paid-In Capital, Industrial-Park vs. Office Suite Address & Manufacturing Scope',
               'Shareholder Tree: Direct Factory vs. Linked Export Subsidiary vs. Unlinked Broker',
-              '3-Year Chinese Court Disputes, Active Enforcements & Dishonest Debtor Screening',
+              '3-Year Court Disputes, Active Enforcements, Plant Judicial Auctions & Tax Arrears',
               'Proforma Invoice (PI) SWIFT Bank Account & Certificate Holder Alignment',
               'Timestamped Official Screenshots + EN/CN Outreach Scripts + 2–3 Backup Factories',
             ].map((item) => (

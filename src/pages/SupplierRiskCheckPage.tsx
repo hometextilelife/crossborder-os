@@ -127,9 +127,9 @@ const RISK_QUESTIONS: RiskQuestion[] = [
     id: 'judicial_abnormal',
     category: 'Legal & Credit Risk',
     question:
-      'Have you checked China’s public court, enforcement, and abnormal-operations registries for the last 3 years?',
+      'Have you checked China’s 3-year court, judicial-auction (plant/machinery), tax-arrears, and abnormal-operations registries?',
     helper:
-      'Active dishonest judgment-debtor flags or repeated supplier/buyer contract lawsuits indicate severe cash-flow stress.',
+      'Active dishonest judgment-debtor flags, court auctions of factory machinery/premises, or unpaid corporate tax arrears signal imminent cash-flow collapse.',
     safeLabel: 'Checked & clean record',
     unsureLabel: 'Not checked yet',
     flagLabel: 'Found disputes / abnormal flags',
@@ -138,7 +138,7 @@ const RISK_QUESTIONS: RiskQuestion[] = [
     flagExplanation:
       'Wiring a 30% deposit to a cash-strapped entity under active court enforcement carries high risk of production delays or deposit freeze.',
     actionStep:
-      'Run a public registry check covering active enforcement cases, dishonest debtor status, tax anomalies, and contract lawsuits before releasing funds.',
+      'Run a public registry check covering active enforcement cases, dishonest debtor status, factory machinery judicial auctions, corporate tax arrears, and contract lawsuits before releasing funds.',
   },
   {
     id: 'deposit_terms',

@@ -52,11 +52,11 @@ const MATRIX_ROWS: MatrixRow[] = [
     full299: { status: 'yes', text: 'Full Structure A/B/C' },
   },
   {
-    layer: '3-Year Court, Dishonest Debtor & Enforcement',
-    source: 'China ZXGKW Enforcement + Wenshu Court Portal',
+    layer: '3-Year Court, Judicial Auctions & Tax Arrears',
+    source: 'China ZXGKW, Judicial Auction Portals, Wenshu & Tax Notices',
     diy: { status: 'no', text: 'Requires CN legal name' },
     cert99: { status: 'no', text: '—' },
-    full299: { status: 'yes', text: 'Full 3-Year Screen' },
+    full299: { status: 'yes', text: 'Court + Plant Auctions + Tax' },
   },
   {
     layer: 'Hong Kong Offshore PI Beneficiary Penetration',

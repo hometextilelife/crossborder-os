@@ -904,8 +904,8 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
                     <span>
-                      <strong>3-Year Court + HK ICRIS:</strong> ZXGKW debtors, Wenshu lawsuits &amp;
-                      HK PI director/owner trace
+                      <strong>Court, Plant Auctions, Tax &amp; HK PI:</strong> ZXGKW debtors,
+                      machinery/plant judicial auctions, tax arrears &amp; HK ICRIS trace
                     </span>
                   </li>
                   <li className="flex items-start gap-2">

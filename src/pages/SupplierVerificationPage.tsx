@@ -323,9 +323,12 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
                   <span>
-                    <strong className="text-foreground">3-Year Legal &amp; Credit Screening:</strong>{' '}
+                    <strong className="text-foreground">
+                      3-Year Legal, Judicial Auction &amp; Tax Screening:
+                    </strong>{' '}
                     Public court disputes, active enforcement orders, dishonest debtor flags,
-                    administrative penalties, and abnormal-operations listings.
+                    judicial auctions of factory machinery or plant premises, corporate tax arrears
+                    / tax violations, and abnormal-operations listings.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
@@ -936,8 +939,8 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
                     <span>
-                      <strong>3-Year Court Screen:</strong> ZXGKW dishonest debtors, active
-                      enforcements &amp; Wenshu disputes
+                      <strong>Court, Plant Auctions &amp; Tax:</strong> ZXGKW debtors, judicial
+                      auctions of machinery/plants, Wenshu lawsuits &amp; tax arrears
                     </span>
                   </li>
                   <li className="flex items-start gap-2">
