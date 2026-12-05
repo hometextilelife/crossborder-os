@@ -66,7 +66,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
   const dataLayers = [
     {
       label: 'Public Export & Certificate Compliance Layer (Free Tools · Snapshot Only)',
-      detail: `${SITE_METRICS.totalEntitiesFormatted} deduplicated Chinese entities and ${SITE_METRICS.totalFilingsFormatted} official registration/clearance filings merged from US openFDA (Reg + 510(k)), EU EUDAMED, and Brazil ANVISA & ANATEL open portals (${SITE_METRICS.publishedProfilesFormatted} public exporter profiles; synced ${SITE_METRICS.lastRegistrySyncDate}).`,
+      detail: `${SITE_METRICS.totalEntitiesFormatted} public exporter records indexed and ${SITE_METRICS.totalFilingsFormatted} official registration/clearance filings merged from US openFDA (Reg + 510(k)), EU EUDAMED, and Brazil ANVISA & ANATEL open portals (${SITE_METRICS.publishedProfilesFormatted} published public profiles; synced ${SITE_METRICS.lastRegistrySyncDate}).`,
     },
     {
       label: `24-Hour Certificate & CNAS Lab Authenticity Layer (${SITE_PRICING.certAuditLabel} Audit)`,

@@ -1108,12 +1108,12 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
-                    <span>Multi-entity portfolio &amp; MCP API data feeds ($199–$499/mo)</span>
+                    <span>Instant self-serve billing &amp; cancellation via Creem Customer Portal</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <AlertCircle className="w-3.5 h-3.5 text-muted-foreground shrink-0 mt-0.5" />
                     <span className="text-muted-foreground">
-                      Cancel anytime · 14-day refund on unused annual plans
+                      Cancel at end of billing period · 14-day refund on unused annual plans
                     </span>
                   </li>
                 </ul>
@@ -1174,8 +1174,26 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
             <div className="flex items-start sm:items-center gap-2">
               <CreditCard className="w-4 h-4 text-primary shrink-0 mt-0.5 sm:mt-0" />
               <span>
-                <strong className="text-foreground">Global Checkout &amp; Tax Invoicing:</strong>{' '}
-                {CREEM_CONFIG.billingBadge}.
+                <strong className="text-foreground">Merchant of Record:</strong>{' '}
+                {CREEM_CONFIG.billingBadge}.{' '}
+                <a
+                  href={CREEM_CONFIG.buyerTermsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-foreground underline hover:text-primary"
+                >
+                  Creem Buyer Terms
+                </a>{' '}
+                &amp;{' '}
+                <a
+                  href={CREEM_CONFIG.privacyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-foreground underline hover:text-primary"
+                >
+                  Privacy Policy
+                </a>{' '}
+                apply.
               </span>
             </div>
             <a
@@ -1340,19 +1358,19 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                       className="w-full h-9 px-3 rounded-md border border-border bg-background text-xs sm:text-sm text-foreground"
                     >
                       <option value="cert-audit">
-                        24h Certificate &amp; CNAS Lab Audit ($99 — Anti-Suspension Entry)
+                        24h Certificate &amp; CNAS Registry Report Pack ($99 USD)
                       </option>
                       <option value="pilot-single">
-                        Full Factory + PI + Cert Verification Dossier ($299)
+                        Full Registry Intelligence Pack ($299 USD)
                       </option>
                       <option value="shortlist-3">
-                        3-Supplier Shortlist Comparison Pack ($699 — Save $198)
+                        3-Supplier Shortlist Report Bundle ($699 USD — 3 credits)
                       </option>
                       <option value="annual-watch">
-                        Ongoing Compliance &amp; Cert Radar ($49/mo or $299/yr · 1–3 factories)
+                        Compliance &amp; Cert Radar — Monthly ($49 USD/mo · 1–3 entities)
                       </option>
                       <option value="pilot-plus-monitoring">
-                        Enterprise Portfolio Monitoring / MCP API ($199–$499/mo)
+                        Compliance &amp; Cert Radar — Annual ($299 USD/yr · 1–3 entities)
                       </option>
                     </select>
                   </div>

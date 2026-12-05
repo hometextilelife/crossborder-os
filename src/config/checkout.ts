@@ -8,10 +8,12 @@ import type { VerificationPlanId } from '../pages/SupplierVerificationPage';
 export const CREEM_CONFIG = {
   merchantOfRecordName: 'Creem',
   merchantOfRecordUrl: 'https://www.creem.io',
+  buyerTermsUrl: 'https://www.creem.io/terms',
+  privacyUrl: 'https://www.creem.io/privacy',
   storeUrl: 'https://www.creem.io/stores/sinodossier',
   customerPortalUrl: 'https://www.creem.io/portal/login',
   billingBadge:
-    'Processed by Creem (Merchant of Record) · Automated Tax Receipt & Invoice Issued by Creem',
+    'All prices in USD · Processed by Creem (Merchant of Record) with regional VAT/sales tax calculated at checkout',
   checkoutUrls: {
     'cert-audit':
       import.meta.env.VITE_CREEM_CHECKOUT_CERT99 ||

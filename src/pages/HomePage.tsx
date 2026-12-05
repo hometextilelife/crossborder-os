@@ -7,7 +7,6 @@ import {
   Building2,
   CheckCircle2,
   Clock,
-  Cpu,
   CreditCard,
   Download,
   FileBadge2,
@@ -354,9 +353,8 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                 ))}
               </div>
               <span>
-                {CERT_REGISTRY_META.totalEntities.toLocaleString()} entities ·{' '}
-                {CERT_REGISTRY_META.totalRegistrations.toLocaleString()} US/EU/BR filings · CNAS +
-                SAMR audits
+                {CERT_REGISTRY_META.totalEntities.toLocaleString()} public exporter records indexed ·{' '}
+                {CERT_REGISTRY_META.totalRegistrations.toLocaleString()} US/EU/BR filings
               </span>
             </div>
           </div>
@@ -862,7 +860,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                 </h3>
                 <div className="flex items-baseline gap-2 mb-4">
                   <span className="text-3xl font-bold font-mono text-foreground">$99</span>
-                  <span className="text-xs text-muted-foreground">/ report · fixed fee</span>
+                  <span className="text-xs text-muted-foreground">USD / report · fixed fee</span>
                 </div>
                 <ul className="space-y-2 text-xs text-secondary-foreground mb-4">
                   <li className="flex items-start gap-2">
@@ -933,7 +931,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                 </h3>
                 <div className="flex items-baseline gap-2 mb-4">
                   <span className="text-3xl font-bold font-mono text-foreground">$299</span>
-                  <span className="text-xs text-muted-foreground">/ report credit · fixed fee</span>
+                  <span className="text-xs text-muted-foreground">USD / report credit · fixed fee</span>
                 </div>
                 <ul className="space-y-2 text-xs text-secondary-foreground mb-6">
                   <li className="flex items-start gap-2">
@@ -1002,7 +1000,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                 </h3>
                 <div className="flex items-baseline gap-2 mb-4">
                   <span className="text-3xl font-bold font-mono text-foreground">$699</span>
-                  <span className="text-xs text-muted-foreground">/ 3 credits ($233 each)</span>
+                  <span className="text-xs text-muted-foreground">USD / 3 credits ($233 each)</span>
                 </div>
                 <ul className="space-y-2 text-xs text-secondary-foreground mb-6">
                   <li className="flex items-start gap-2">
@@ -1062,7 +1060,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                 </h3>
                 <div className="flex items-baseline gap-1.5 mb-4">
                   <span className="text-3xl font-bold font-mono text-foreground">$49</span>
-                  <span className="text-xs text-muted-foreground">/mo · or $299/yr</span>
+                  <span className="text-xs text-muted-foreground">USD/mo · or $299 USD/yr</span>
                 </div>
                 <ul className="space-y-2 text-xs text-secondary-foreground mb-4">
                   <li className="flex items-start gap-2">
@@ -1123,33 +1121,40 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
             />
           </div>
 
-          {/* MCP / Agentic API Strip + Corporate Billing & 72-Hour Refund Guarantee */}
+          {/* Merchant of Record Billing, Buyer Terms & Refund Guarantee */}
           <div className="mt-4 rounded-lg border border-border bg-card/80 px-5 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs text-secondary-foreground">
-            <div className="flex items-center gap-2">
-              <Cpu className="w-4 h-4 text-info shrink-0" />
+            <div className="flex items-start sm:items-center gap-2">
+              <CreditCard className="w-4 h-4 text-primary shrink-0 mt-0.5 sm:mt-0" />
               <span>
-                <strong className="text-foreground">For ERPs, Freight Forwarders &amp; AI Agents:</strong>{' '}
-                SinoDossier MCP Server supports pay-per-call entity &amp; cert lookups ($0.50–$2/call
-                via MCP / Apify / x402).
-              </span>
-            </div>
-            <button
-              type="button"
-              onClick={() =>
-                handleVerifyWithName('MCP / API Partner Access', 'home-mcp-strip', 'pilot-plus-monitoring')
-              }
-              className="inline-flex items-center gap-1 text-primary hover:underline font-medium shrink-0 cursor-pointer text-left"
-            >
-              Request MCP API Key →
-            </button>
-          </div>
-
-          <div className="mt-2.5 rounded-lg border border-border bg-card/80 px-5 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs text-secondary-foreground">
-            <div className="flex items-center gap-2">
-              <CreditCard className="w-4 h-4 text-primary shrink-0" />
-              <span>
-                <strong className="text-foreground">Global Checkout &amp; Tax Invoicing:</strong>{' '}
-                {CREEM_CONFIG.billingBadge}.
+                <strong className="text-foreground">Merchant of Record:</strong>{' '}
+                {CREEM_CONFIG.billingBadge}.{' '}
+                <a
+                  href={CREEM_CONFIG.buyerTermsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-foreground underline hover:text-primary"
+                >
+                  Creem Buyer Terms
+                </a>{' '}
+                &amp;{' '}
+                <a
+                  href={CREEM_CONFIG.privacyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-foreground underline hover:text-primary"
+                >
+                  Privacy Policy
+                </a>{' '}
+                apply. Subscriptions cancel at end of billing period via{' '}
+                <a
+                  href={CREEM_CONFIG.customerPortalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary underline hover:opacity-90"
+                >
+                  Creem Customer Portal
+                </a>
+                .
               </span>
             </div>
             <a
@@ -1158,7 +1163,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
               className="inline-flex items-center gap-1.5 text-trend-green hover:underline font-medium shrink-0 cursor-pointer text-left"
             >
               <ShieldCheck className="w-4 h-4 shrink-0" />
-              <span>24h / 72-Hour Delivery or 100% Full Refund Guarantee →</span>
+              <span>14-Day Refund &amp; Delivery SLA →</span>
             </a>
           </div>
         </section>

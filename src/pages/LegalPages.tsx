@@ -110,16 +110,37 @@ export const RefundPolicyPage: React.FC<LegalPageProps> = ({ navigate }) => (
           >
             Creem Customer Portal
           </a>{' '}
-          (zero cancellation penalties, no email required). Annual Radar subscriptions (
-          {SITE_PRICING.monitoringAnnualLabel}) are refundable in full within{' '}
+          (zero cancellation penalties, no email required). Cancelled subscriptions remain active
+          through the end of the current paid billing period and do not auto-renew. Annual Radar
+          subscriptions ({SITE_PRICING.monitoringAnnualLabel} USD) are refundable in full within{' '}
           <strong className="text-foreground">14 days</strong> of purchase if no monitoring digest
           or data export has yet been consumed.
         </p>
         <p className="mt-2">
-          All checkout receipts, tax invoices, and refunds are issued directly by{' '}
-          <strong className="text-foreground">Creem (Merchant of Record)</strong>; SinoDossier does
-          not issue separate duplicate invoices for Creem-processed transactions. In accordance with
-          Creem’s Merchant of Record policies, Creem also retains discretion to issue refunds within{' '}
+          All prices are listed in <strong className="text-foreground">USD</strong>; applicable
+          regional VAT/sales tax is calculated at checkout. All checkout receipts, tax invoices, and
+          refunds are issued directly by{' '}
+          <strong className="text-foreground">Creem (Merchant of Record)</strong>, and{' '}
+          <a
+            href={CREEM_CONFIG.buyerTermsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-foreground underline hover:text-primary"
+          >
+            Creem’s Buyer Terms
+          </a>{' '}
+          and{' '}
+          <a
+            href={CREEM_CONFIG.privacyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-foreground underline hover:text-primary"
+          >
+            Privacy Policy
+          </a>{' '}
+          apply to the payment transaction. SinoDossier does not issue separate duplicate invoices
+          for Creem-processed transactions. In accordance with Creem’s Merchant of Record policies,
+          Creem also retains discretion to issue refunds within{' '}
           <strong className="text-foreground">60 days of purchase</strong> to resolve disputes or
           prevent chargebacks.
         </p>
@@ -318,11 +339,30 @@ export const TermsOfServicePage: React.FC<LegalPageProps> = ({ navigate }) => (
           2. Merchant of Record Billing, Self-Serve Cancellation &amp; Refunds
         </h2>
         <p>
-          Checkout, global sales tax / VAT collection, and automated tax-compliant receipts/invoices
-          are issued exclusively by{' '}
-          <strong className="text-foreground">Creem (creem.io)</strong> acting as our Merchant of
-          Record (MoR); SinoDossier does not issue separate duplicate invoices for Creem-processed
-          orders. Subscriptions can be managed or cancelled with one click anytime via the{' '}
+          All prices are listed in <strong className="text-foreground">USD</strong>. Checkout,
+          regional sales tax / VAT calculation, and automated tax-compliant receipts/invoices are
+          issued exclusively by <strong className="text-foreground">Creem (creem.io)</strong>{' '}
+          acting as our Merchant of Record (MoR);{' '}
+          <a
+            href={CREEM_CONFIG.buyerTermsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-foreground underline hover:text-primary"
+          >
+            Creem’s Buyer Terms
+          </a>{' '}
+          and{' '}
+          <a
+            href={CREEM_CONFIG.privacyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-foreground underline hover:text-primary"
+          >
+            Privacy Policy
+          </a>{' '}
+          apply to the payment transaction, and SinoDossier does not issue separate duplicate
+          invoices for Creem-processed orders. Subscriptions can be managed or cancelled at the end
+          of the current billing period with one click anytime via the{' '}
           <a
             href={CREEM_CONFIG.customerPortalUrl}
             target="_blank"
