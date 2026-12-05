@@ -518,7 +518,7 @@ export function App({ initialPath }: AppProps = {}) {
       if (window.location.pathname !== nextUrl) {
         window.history.pushState({}, '', nextUrl);
       }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'auto' });
     }
     setCurrentRoute(path);
   };
@@ -534,6 +534,7 @@ export function App({ initialPath }: AppProps = {}) {
     const nextUrl = qs ? `${baseUrl}?${qs}` : baseUrl;
     if (typeof window !== 'undefined') {
       window.history.pushState({}, '', nextUrl);
+      window.scrollTo({ top: 0, behavior: 'auto' });
     }
     setCurrentRoute('/supplier-verification');
   };
@@ -588,6 +589,14 @@ export function App({ initialPath }: AppProps = {}) {
 
     trackPageView(window.location.pathname, meta.title);
   }, [currentRoute, locale]);
+
+  // Ensure every SPA route change resets viewport scroll to top unless targeting an explicit hash
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (!window.location.hash) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }, [currentRoute]);
 
   useEffect(() => {
     const onPopState = () => {

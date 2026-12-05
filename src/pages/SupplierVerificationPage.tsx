@@ -52,8 +52,8 @@ export const SUPPLIER_VERIFICATION_FAQS: { q: string; a: string }[] = [
     a: 'No. In real Chinese manufacturing, legitimate factories frequently invoice overseas buyers through a dedicated export subsidiary that reports only 2–5 direct staff while manufacturing workers sit under an affiliated plant. Our reports strictly separate Verified Facts from Analytical Inference (with confidence ratings) and check shareholder linkages before drawing conclusions.',
   },
   {
-    q: 'How does payment work during the pilot?',
-    a: 'Submit the supplier details first with zero upfront payment. Within 2–4 business hours, we verify whether the target entity is traceable in Chinese public registries. Only after confirming we can deliver a high-evidence report do we email your Stripe invoice/payment link. Delivery takes 48–72 hours after payment.',
+    q: 'How does Verify-First billing work?',
+    a: 'Submit the supplier or certificate details first with $0 upfront payment. Within 2–4 business hours, we verify whether the target entity or lab report is traceable in official Chinese registries. Only after confirming traceability do we email your invoice link. Delivery takes 24 hours for Certificate Audits ($99) and 48–72 hours for Full Factory Dossiers ($299).',
   },
   {
     q: 'Is my supplier list or Proforma Invoice kept confidential?',
@@ -173,7 +173,7 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
   };
 
   const mailtoFallback = `mailto:${SITE_CONFIG.contactEmail}?subject=${encodeURIComponent(
-    `[SinoDossier Verification Pilot] ${supplierName || 'Supplier Verification Request'}`
+    `[SinoDossier Verification Request] ${supplierName || 'Supplier / Certificate Audit'}`
   )}&body=${encodeURIComponent(
     `Plan: ${plan}\nWork Email: ${workEmail}\nTarget Supplier Name (EN/CN): ${supplierName}\nAlibaba / 1688 / Website URL: ${supplierUrl}\nEstimated Order Size: ${orderRange}\nPrimary Concern: ${primaryConcern}\nNotes / PI details: ${notes}`
   )}`;
@@ -761,7 +761,7 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                       <td className="py-3 px-4 text-warning">Often hidden 5%–15% markup</td>
                       <td className="py-3 px-4 text-secondary-foreground">$800 – $1,500+</td>
                       <td className="py-3 px-4 font-semibold text-foreground">
-                        $299 pilot ($499 std)
+                        $99 Cert · $299 Full
                       </td>
                     </tr>
                     <tr>
@@ -769,7 +769,9 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                       <td className="py-3 px-4 text-secondary-foreground">Hours of guesswork</td>
                       <td className="py-3 px-4 text-secondary-foreground">3–7 days</td>
                       <td className="py-3 px-4 text-secondary-foreground">1–2 weeks scheduling</td>
-                      <td className="py-3 px-4 font-semibold text-trend-green">48–72 hours</td>
+                      <td className="py-3 px-4 font-semibold text-trend-green">
+                        24h Cert · 48–72h Full
+                      </td>
                     </tr>
                     <tr>
                       <td className="py-3 px-4 font-medium text-foreground">
@@ -1180,7 +1182,7 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                   </div>
                 )}
                 <p className="text-sm text-secondary-foreground max-w-md mx-auto leading-relaxed">
-                  We have logged your pilot inquiry for{' '}
+                  We have logged your verification request for{' '}
                   <strong className="text-foreground">{supplierName}</strong>. We will check
                   public-registry traceability within 2–4 business hours and email{' '}
                   <strong className="text-foreground">{workEmail}</strong> before sending any

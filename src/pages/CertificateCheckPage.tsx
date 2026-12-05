@@ -51,10 +51,7 @@ export const CertificateCheckPage: React.FC<CertificateCheckPageProps> = ({
 }) => {
   const [query, setQuery] = useState('');
   const [activeStandard, setActiveStandard] = useState<CertStandardId>('CE');
-  const [selectedFlags, setSelectedFlags] = useState<string[]>([
-    'entity_mismatch',
-    'no_cnas_qr',
-  ]);
+  const [selectedFlags, setSelectedFlags] = useState<string[]>([]);
 
   const trimmed = query.trim();
   const detection = useMemo(() => detectIdentifier(trimmed), [trimmed]);
@@ -465,14 +462,18 @@ export const CertificateCheckPage: React.FC<CertificateCheckPageProps> = ({
                 </span>
                 <span
                   className={`px-2.5 py-0.5 rounded font-mono text-xs font-semibold ${
-                    riskResult.level === 'CRITICAL'
+                    riskResult.level === 'PENDING'
+                      ? 'bg-secondary text-muted-foreground border border-border'
+                      : riskResult.level === 'CRITICAL'
                       ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
                       : riskResult.level === 'ELEVATED'
                       ? 'bg-warning/20 text-warning border border-warning/40'
                       : 'bg-emerald-500/15 text-trend-green border border-emerald-500/40'
                   }`}
                 >
-                  {riskResult.level} · {riskResult.score}/100
+                  {riskResult.score === null
+                    ? 'AWAITING INPUT'
+                    : `${riskResult.level} · ${riskResult.score}/100`}
                 </span>
               </div>
 
@@ -480,13 +481,15 @@ export const CertificateCheckPage: React.FC<CertificateCheckPageProps> = ({
               <div className="h-2.5 rounded-full bg-secondary overflow-hidden">
                 <div
                   className={`h-full transition-all duration-300 ${
-                    riskResult.level === 'CRITICAL'
+                    riskResult.level === 'PENDING'
+                      ? 'bg-muted-foreground/30'
+                      : riskResult.level === 'CRITICAL'
                       ? 'bg-rose-500'
                       : riskResult.level === 'ELEVATED'
                       ? 'bg-warning'
                       : 'bg-trend-green'
                   }`}
-                  style={{ width: `${Math.max(8, riskResult.score)}%` }}
+                  style={{ width: `${riskResult.score === null ? 0 : Math.max(8, riskResult.score)}%` }}
                 />
               </div>
 

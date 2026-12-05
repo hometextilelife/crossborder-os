@@ -384,11 +384,22 @@ export const CERT_RED_FLAGS: CertRedFlagItem[] = [
 
 export function scoreCertificateRisk(selectedFlagIds: string[]) {
   const selected = CERT_RED_FLAGS.filter((f) => selectedFlagIds.includes(f.id));
+  if (selected.length === 0) {
+    return {
+      score: null as number | null,
+      level: 'PENDING' as 'PENDING' | 'LOW' | 'ELEVATED' | 'CRITICAL',
+      verdict:
+        'Awaiting Selection — Check any warning signs observed on your supplier’s certificate PDF or PI',
+      selected,
+      recommendedPlan: 'cert-audit' as 'cert-audit' | 'pilot-single',
+    };
+  }
+
   const rawScore = selected.reduce((sum, f) => sum + f.weight, 0);
   const score = Math.min(100, rawScore);
 
-  let level: 'LOW' | 'ELEVATED' | 'CRITICAL' = 'LOW';
-  let verdict = 'No Major Red Flags Selected — Still Confirm Lab Authenticity Before Bulk Shipment';
+  let level: 'PENDING' | 'LOW' | 'ELEVATED' | 'CRITICAL' = 'LOW';
+  let verdict = 'Low Initial Flags — Still Confirm Lab Authenticity Before Bulk Shipment';
   let recommendedPlan: 'cert-audit' | 'pilot-single' = 'cert-audit';
 
   if (score >= 50) {

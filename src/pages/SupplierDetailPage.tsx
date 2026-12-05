@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   ClipboardCheck,
   ExternalLink,
+  FileBadge2,
   Globe2,
   Lock,
   MapPin,
@@ -22,11 +23,12 @@ import {
 import { useI18n } from '../i18n/I18nContext';
 import { trackEvent } from '../utils/analytics';
 import type { RoutePath } from '../components/Navbar';
+import type { VerificationPlanId } from './SupplierVerificationPage';
 
 interface SupplierDetailPageProps {
   slug: string;
   navigate: (path: RoutePath) => void;
-  onVerifySupplier: (supplierName: string) => void;
+  onVerifySupplier: (supplierName: string, plan?: VerificationPlanId) => void;
 }
 
 const PATTERN_NOTICE: Record<
@@ -74,10 +76,10 @@ export const SupplierDetailPage: React.FC<SupplierDetailPageProps> = ({
             Back to Directory
           </button>
           <button
-            onClick={() => onVerifySupplier(slug.replace(/-/g, ' '))}
+            onClick={() => onVerifySupplier(slug.replace(/-/g, ' '), 'pilot-single')}
             className="h-10 px-5 rounded-md bg-primary text-primary-foreground text-sm font-medium btn-primary-peach cursor-pointer"
           >
-            Verify This Supplier ($299 Pilot)
+            Verify This Supplier ($299)
           </button>
         </div>
       </div>
@@ -93,13 +95,14 @@ export const SupplierDetailPage: React.FC<SupplierDetailPageProps> = ({
         .slice(0, 6)
     : [];
 
-  const handleVerifyClick = (placement: string) => {
+  const handleVerifyClick = (placement: string, plan: VerificationPlanId = 'pilot-single') => {
     trackEvent('supplier_profile_verify_click', {
       supplier_slug: supplier.slug,
       placement,
+      plan,
       markets: supplier.target_markets.join(','),
     });
-    onVerifySupplier(supplier.canonical_name_en);
+    onVerifySupplier(supplier.canonical_name_en, plan);
   };
 
   return (
@@ -306,15 +309,15 @@ export const SupplierDetailPage: React.FC<SupplierDetailPageProps> = ({
           </div>
         </section>
 
-        {/* 4. LOCKED DOMESTIC CHINESE REGISTRY GAPS -> $299 CONVERSION */}
-        <section className="mt-8 rounded-xl border-2 border-primary/50 bg-card p-6 sm:p-8 shadow-sm">
+        {/* 4. LOCKED DOMESTIC CHINESE REGISTRY GAPS -> $99 / $299 CONVERSION */}
+        <section className="mt-8 rounded-xl border border-ring bg-card p-6 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-primary/15 text-primary text-xs font-semibold">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-secondary border border-border text-primary text-xs font-mono font-semibold">
               <ShieldCheck className="w-3.5 h-3.5" />
-              100% Buyer-Funded · Verify-First Billing · 48–72h Human QA
+              100% Buyer-Funded · Verify-First Billing · $0 Upfront
             </span>
             <span className="text-xs font-mono text-muted-foreground">
-              Pilot Cohort: $299 one-time
+              $99 Cert Audit (24h) · $299 Full Dossier (48–72h)
             </span>
           </div>
 
@@ -348,19 +351,25 @@ export const SupplierDetailPage: React.FC<SupplierDetailPageProps> = ({
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <button
-              onClick={() => handleVerifyClick('profile-primary-cta')}
+              onClick={() => handleVerifyClick('profile-cert99-cta', 'cert-audit')}
               className="h-11 px-5 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-sm font-semibold inline-flex items-center gap-2 btn-primary-peach cursor-pointer"
             >
-              <ShieldCheck className="w-4 h-4" />
-              Verify {supplier.canonical_name_en.slice(0, 32)}
-              {supplier.canonical_name_en.length > 32 ? '…' : ''} ($299 Pilot)
+              <FileBadge2 className="w-4 h-4" />
+              Audit Certificate &amp; CNAS Lab ($99 · 24h)
             </button>
             <button
-              onClick={() => navigate('/tools/supplier-risk-check')}
-              className="h-11 px-4 rounded-md border border-border bg-background hover:bg-accent text-sm font-medium text-foreground inline-flex items-center gap-2 cursor-pointer"
+              onClick={() => handleVerifyClick('profile-full299-cta', 'pilot-single')}
+              className="h-11 px-5 rounded-md border border-ring bg-accent hover:bg-primary hover:text-primary-foreground text-sm font-semibold text-foreground inline-flex items-center gap-2 transition-colors cursor-pointer"
             >
-              <ClipboardCheck className="w-4 h-4 text-trend-green" />
-              Free 60s Pre-Wire Risk Check
+              <ShieldCheck className="w-4 h-4 text-trend-green" />
+              Full Factory + PI + Court Dossier ($299)
+            </button>
+            <button
+              onClick={() => navigate('/tools/cert-check')}
+              className="h-11 px-4 rounded-md border border-border bg-background hover:bg-accent text-sm font-medium text-secondary-foreground hover:text-foreground inline-flex items-center gap-2 cursor-pointer"
+            >
+              <ClipboardCheck className="w-4 h-4 text-primary" />
+              Free Cert Reality Check
             </button>
           </div>
         </section>
