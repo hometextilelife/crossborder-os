@@ -84,6 +84,8 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
     'CE / FDA / FCC / UL / UN38.3 certificate & CNAS lab authenticity'
   );
   const [notes, setNotes] = useState('');
+  const [addRush, setAddRush] = useState(false);
+  const [addVideoWalkthrough, setAddVideoWalkthrough] = useState(false);
   const [requestNda, setRequestNda] = useState(false);
   const [agreedTerms, setAgreedTerms] = useState(true);
   const [submitting, setSubmitting] = useState(false);
@@ -144,7 +146,15 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
           certReference: certReference.trim(),
           orderRange,
           primaryConcern,
-          notes: `${requestNda ? '[MUTUAL NDA REQUESTED BEFORE SHARING PI]\n' : ''}${notes.trim()}`,
+          notes: `${requestNda ? '[MUTUAL NDA REQUESTED BEFORE SHARING PI]\n' : ''}${
+            addRush
+              ? '[ADD-ON: PRIORITY RUSH SLA (+$50 for 12h Cert / +$100 for 24h Full)]\n'
+              : ''
+          }${
+            addVideoWalkthrough
+              ? '[ADD-ON: 15-MIN LOOM VIDEO WALKTHROUGH / LIVE Q&A (+$49)]\n'
+              : ''
+          }${notes.trim()}`,
           source: 'supplier-verification-page',
         }),
       });
@@ -1361,6 +1371,40 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                     placeholder="Optional: Mention if they sent a Proforma Invoice (PI), business license, or HK bank account details."
                     className="w-full p-3 rounded-md border border-border bg-background text-xs sm:text-sm text-foreground resize-none focus:outline-none focus:border-ring"
                   />
+                </div>
+
+                <div className="p-3.5 rounded-md border border-border bg-background/60 space-y-2">
+                  <div className="text-[11px] font-mono uppercase tracking-wider text-primary font-semibold">
+                    Optional High-Priority Add-Ons (Billed Only After Traceability Check)
+                  </div>
+                  <label className="flex items-start gap-2 text-xs text-secondary-foreground cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={addRush}
+                      onChange={(e) => setAddRush(e.target.checked)}
+                      className="mt-0.5"
+                    />
+                    <span>
+                      <strong className="text-foreground">Priority Rush Turnaround:</strong> 12h
+                      delivery for Cert Audit (+$50) or 24h delivery for Full Factory Dossier (+$100)
+                      — for urgent wire or shipment cutoffs.
+                    </span>
+                  </label>
+                  <label className="flex items-start gap-2 text-xs text-secondary-foreground cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={addVideoWalkthrough}
+                      onChange={(e) => setAddVideoWalkthrough(e.target.checked)}
+                      className="mt-0.5"
+                    />
+                    <span>
+                      <strong className="text-foreground">
+                        15-Min Analyst Loom Video or Live Q&amp;A (+$49):
+                      </strong>{' '}
+                      Walk through raw Chinese registry captures, lab call findings &amp; negotiation
+                      leverage directly with your assigned analyst.
+                    </span>
+                  </label>
                 </div>
 
                 <div className="space-y-2.5">

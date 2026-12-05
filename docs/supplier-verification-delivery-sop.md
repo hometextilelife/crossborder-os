@@ -1,9 +1,10 @@
 # SinoDossier 标准化交付 SOP 与双语沟通话术包（V2.0 双档版）
 
 > **适用产品**：
-> - **入门爆款**：\$99 `24h Certificate & CNAS Lab Audit`（30–45 分钟/单，毛利 90%+，24 小时交付）
-> - **核心旗舰**：\$299 `Full Factory + PI + Cert Dossier`（2.5–4.0 小时/单，48–72 小时交付） / \$699 三厂对比包
-> - **续费留存**：\$49/月 或 \$299/年 `Compliance & Cert Radar`（1–3 厂持续监控）
+> - **入门爆款**：$99 `24h Certificate & CNAS Lab Audit`（30–45 分钟/单，毛利 90%+，24 小时交付）
+> - **核心旗舰**：$299 `Full Factory + PI + Cert Dossier`（2.5–4.0 小时/单，48–72 小时交付） / $699 三厂对比包
+> - **高毛利增值项（Add-Ons）**：**Priority Rush**（12h Cert Audit `+$50` / 24h Full Dossier `+$100`）、**15-Min Loom Video Walkthrough / Live Q&A**（`+$49`，强破匿名感）
+> - **续费留存**：$49/月 或 $299/年 `Compliance & Cert Radar`（1–3 厂持续监控）
 >
 > **总原则**：严守“**先确认可查性、再收款（Verify-First）**”与“**客观事实 vs. 分析推断严格分离**”，零工厂佣金、零武断定性词。
 
@@ -29,14 +30,14 @@
 
 ---
 
-## 二、 \$99 入门爆款 SOP：24 小时证书与 CNAS 实验室验真包（30–45 分钟/单）
+## 二、 $99 入门爆款 SOP：24 小时证书与 CNAS 实验室验真包（30–45 分钟/单）
 
-> **定位**：打穿“防亚马逊封店 / 防欧盟海关扣货”高频刚需，低门槛快速拿第一笔信任付费，并在交付时自然转化为 **\$299 全套尽调（补差价 \$200）** 或 **\$49/月 持续监控**。
+> **定位**：打穿“防亚马逊封店 / 防欧盟海关扣货”高频刚需，低门槛快速拿第一笔信任付费，并在交付时自然转化为 **$299 全套尽调（补差价 $200）** 或 **$49/月 持续监控**。
 
 ### 阶段 0：免费初筛（5–10 分钟，确认可查后再发收款链接）
 1. 收到 `/supplier-verification?plan=cert-audit` 询盘后，邮件索要（或检查客户已提供的）**证书/测试报告 PDF** 与 **供应商 PI/公司名**。
 2. 确认 PDF 中至少包含：**发证机构/实验室名称 + 报告编号/证书号 + 申请人/制造商名称**。若完全无编号且无发证方，如实告知客户“该文件属于无从核验的自制宣传单，建议直接退回工厂重发合规报告”，免费提供建议，不乱收费。
-3. 确认可核验后，发送下方《\$99 接单确认与收款邮件》。
+3. 确认可核验后，发送下方《$99 接单确认与收款邮件》。
 
 ### 阶段 1：4 步核心核验与官方截图（20–25 分钟，必须人工核对）
 按固定顺序核验并保存带日期时间戳截图至 `02_Screenshots/`：
@@ -64,12 +65,12 @@
 
 ---
 
-## 三、 \$299 核心旗舰 SOP：全套工厂穿透 + 银行 + 司法 + 证书尽调（2.5–4.0 小时/单）
+## 三、 $299 核心旗舰 SOP：全套工厂穿透 + 银行 + 司法 + 证书尽调（2.5–4.0 小时/单）
 
 ### 阶段 0：接单前置闸门（15–20 分钟，免费）
 1. 收到客户表单后，2–4 小时内确认能定位该主体的**唯一中国大陆合法工商名称/18 位 USCC**。
 2. **明确拒接/提醒退出情形**：只有微信号无任何可查主体，或纯离岸壳公司且拒绝披露大陆生产/发货主体。
-3. 确认可查后，发送下方《\$299 接单确认与收款邮件》。
+3. 确认可查后，发送下方《$299 接单确认与收款邮件》。
 
 ### 阶段 1：一手官方取证与截图存证（1.5 小时，必须人工核对）
 按固定清单截带日期水印官方图放入 `02_Timestamped_Screenshots/`：
@@ -95,7 +96,7 @@
   - `01_Verification_Report.pdf`
   - `02_Timestamped_Screenshots/`
   - `03_Bilingual_Supplier_Templates.md`
-- 登记 `docs/supplier-verification-unit-economics-tracker.csv`；日历定好第 7 天回访提醒（转 **\$49/月 或 \$299/年 合规雷达** + 老板圈转介绍）。
+- 登记 `docs/supplier-verification-unit-economics-tracker.csv`；日历定好第 7 天回访提醒（转 **$49/月 或 $299/年 合规雷达** + 老板圈转介绍）。
 
 ---
 
@@ -121,7 +122,7 @@ Best regards,
 
 ---
 
-### 模板 B：发现证书持有人/实验室资质存疑时，要求工厂补发合规检测报告（\$99 专用）
+### 模板 B：发现证书持有人/实验室资质存疑时，要求工厂补发合规检测报告（$99 专用）
 **Subject:** Compliance Documentation Clarification for Amazon / Customs — PO #[Number]
 
 Hi [Sales Rep Name],
@@ -175,7 +176,7 @@ Best regards,
 
 ## 五、 客户全流程跟进邮件模板（创始人自用）
 
-### 邮件 1A（\$99 证书验真）：确认可查性并发送收款链接
+### 邮件 1A（$99 证书验真）：确认可查性并发送收款链接
 **Subject:** Ready to Audit Your [CE/FDA/FCC] Certificate — [Supplier Name] ($99 · 24h)
 
 Hi [Client Name],
@@ -193,7 +194,7 @@ SinoDossier
 
 ---
 
-### 邮件 1B（\$99 交付邮件 + 顺势升单 \$299 工厂穿透钩子）
+### 邮件 1B（$99 交付邮件 + 顺势升单 $299 工厂穿透钩子）
 **Subject:** [Delivered] 24h Certificate & CNAS Lab Audit — [Supplier Name]
 
 Hi [Client Name],
@@ -207,7 +208,7 @@ Attached is your completed **Certificate Authenticity & CNAS Lab Audit Pack** fo
 **Key Finding at a Glance:**
 - [1–2 sentences summarizing whether the lab scope & report are genuine and whether holder matches PI.]
 
-**Before you wire a \$10k+ deposit:** If you also want full parent-factory equity penetration, Hong Kong PI bank-beneficiary checks, 3-year Chinese court screening, and 2–3 verified backup plants, you can **credit 100% of your \$99 fee toward a Full Factory Dossier within 7 days (pay just \$200 difference)**—just reply `"upgrade"` and I'll send the link.
+**Before you wire a $10k+ deposit:** If you also want full parent-factory equity penetration, Hong Kong PI bank-beneficiary checks, 3-year Chinese court screening, and 2–3 verified backup plants, you can **credit 100% of your $99 fee toward a Full Factory Dossier within 7 days (pay just $200 difference)**—just reply `"upgrade"` and I'll send the link.
 
 Best,  
 [Your Name]  
@@ -215,7 +216,7 @@ SinoDossier
 
 ---
 
-### 邮件 2A（\$299 全套尽调）：确认可查性并发送收款链接
+### 邮件 2A（$299 全套尽调）：确认可查性并发送收款链接
 **Subject:** Confirmed Traceable: Ready to Start Your Verification Dossier for [Supplier Name]
 
 Hi [Client Name],
@@ -233,7 +234,7 @@ SinoDossier
 
 ---
 
-### 邮件 2B（\$299 交付邮件）
+### 邮件 2B（$299 交付邮件）
 **Subject:** [Delivered] Independent Supplier Verification Evidence Pack — [Supplier Name]
 
 Hi [Client Name],
@@ -256,7 +257,7 @@ SinoDossier
 
 ---
 
-### 邮件 3：交付后第 7 天回访（转 \$49/月 或 \$299/年 合规雷达 + 老板圈转介绍）
+### 邮件 3：交付后第 7 天回访（转 $49/月 或 $299/年 合规雷达 + 老板圈转介绍）
 **Subject:** Quick check-in on [Supplier Name] + compliance radar note
 
 Hi [Client Name],
@@ -264,8 +265,8 @@ Hi [Client Name],
 Hope negotiations with **[Supplier Name]** went smoothly after the verification report. Did the bilingual checklist help clarify things before wiring or shipping?
 
 Two quick notes as you move into active production:
-1. **Ongoing Compliance & Cert Radar (\$49/mo or \$299/yr, cancel anytime):** We keep watching up to 3 of your active factories for certificate expiry/revocation, legal-rep or equity changes, new court enforcements, and abnormal-operations flags—plus refresh backup plants if risk appears. Just reply `"radar"` to activate.
-2. **Founder Referral Credit:** If another Amazon seller or DTC founder is about to ship or wire a deposit to a new Chinese supplier, feel free to introduce us—they get **\$50 off** their first dossier, and you get **1 free \$99 Certificate Audit (or 2 free months of Radar)**.
+1. **Ongoing Compliance & Cert Radar ($49/mo or $299/yr, cancel anytime):** We keep watching up to 3 of your active factories for certificate expiry/revocation, legal-rep or equity changes, new court enforcements, and abnormal-operations flags—plus refresh backup plants if risk appears. Just reply `"radar"` to activate.
+2. **Founder Referral Credit:** If another Amazon seller or DTC founder is about to ship or wire a deposit to a new Chinese supplier, feel free to introduce us—they get **$50 off** their first dossier, and you get **1 free $99 Certificate Audit (or 2 free months of Radar)**.
 
 Best,  
 [Your Name]  

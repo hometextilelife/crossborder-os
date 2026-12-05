@@ -360,6 +360,36 @@ export const CertificateCheckPage: React.FC<CertificateCheckPageProps> = ({
               <div className="text-[11px] text-muted-foreground">24h Human Audit</div>
             </div>
           </div>
+
+          {/* Supported High-Risk Standards Coverage Strip */}
+          <div className="mt-4 max-w-3xl text-[11px] text-muted-foreground flex flex-wrap items-center gap-1.5">
+            <span className="font-mono uppercase tracking-wider text-foreground font-semibold mr-1">
+              Audited Standards:
+            </span>
+            {[
+              'CE',
+              'FDA / 510(k)',
+              'FCC',
+              'UL / ETL',
+              'CPC / ASTM F963',
+              'EN 71',
+              'UN38.3',
+              'LFGB',
+              'RoHS / REACH',
+              'EU GPSR',
+              'ISO 9001',
+              'BSCI',
+              'CCC',
+              'NMPA',
+            ].map((tag) => (
+              <span
+                key={tag}
+                className="px-2 py-0.5 rounded-sm bg-card border border-border text-secondary-foreground font-mono text-[10.5px]"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
         </div>
       </section>
 

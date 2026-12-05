@@ -248,7 +248,16 @@ export function searchCertRegistry(query: string, limit = 12): CertRegistryRecor
   return [...exactIdMatches, ...otherMatches].slice(0, limit);
 }
 
-export type CertStandardId = 'CE' | 'FDA' | 'FCC' | 'UL_ETL' | 'ROHS_REACH' | 'UN38_3' | 'EU_GPSR';
+export type CertStandardId =
+  | 'CE'
+  | 'FDA'
+  | 'FCC'
+  | 'UL_ETL'
+  | 'CPC_TOYS'
+  | 'FOOD_LFGB'
+  | 'ROHS_REACH'
+  | 'UN38_3'
+  | 'EU_GPSR';
 
 export interface CertRedFlagItem {
   id: string;
@@ -293,9 +302,25 @@ export const CERT_STANDARDS: {
     id: 'UL_ETL',
     name: 'UL / ETL / ISO 17025 Lab Report',
     markets: 'US / Canada',
-    amazonRisk: 'Mandatory Amazon safety audit rejection (chargers, batteries, toys)',
+    amazonRisk: 'Mandatory Amazon safety audit rejection (chargers, batteries, appliances)',
     commonScam:
       'Report issued by a lab whose CNAS / ISO 17025 accreditation is expired or does NOT cover the specific UL standard required by Amazon.',
+  },
+  {
+    id: 'CPC_TOYS',
+    name: 'CPC / ASTM F963 / EN 71 (Kids & Toys)',
+    markets: 'US CPSC & EU',
+    amazonRisk: 'Strictest Amazon category takedown & CPSC recall penalty',
+    commonScam:
+      'Recycled ASTM F963 / EN 71 PDF from a non-CPSC-accepted Shenzhen lab, missing tracking-label match, or wrong age-grade testing.',
+  },
+  {
+    id: 'FOOD_LFGB',
+    name: 'LFGB / FDA Food Contact (Kitchenware)',
+    markets: 'EU (Germany) & US',
+    amazonRisk: 'EU customs rejection & Amazon DE / EU compliance block',
+    commonScam:
+      'Testing only bare stainless steel while omitting silicone seals/coatings, or Photoshopped German LFGB lab headers from an unaccredited lab.',
   },
   {
     id: 'ROHS_REACH',
@@ -344,9 +369,9 @@ export const CERT_RED_FLAGS: CertRedFlagItem[] = [
     id: 'no_cnas_qr',
     label: 'Chinese test report lacks a verifiable CNAS (Lxxxx) / ISO 17025 lab code, CMA mark, or scannable lab verification QR / serial number',
     weight: 25,
-    applicableTo: ['CE', 'UL_ETL', 'ROHS_REACH', 'UN38_3', 'FCC'],
+    applicableTo: ['CE', 'UL_ETL', 'CPC_TOYS', 'FOOD_LFGB', 'ROHS_REACH', 'UN38_3', 'FCC'],
     explanation:
-      'Amazon requires test reports from ISO 17025 / CNAS accredited labs whose active scope actually covers the exact standard. Unaccredited Shenzhen mills sell $150 “rubber-stamp” PDFs.',
+      'Amazon requires test reports from ISO 17025 / CNAS (and CPSC-accepted for kids toys) accredited labs whose active scope actually covers the exact standard. Unaccredited Shenzhen mills sell $150 “rubber-stamp” PDFs.',
   },
   {
     id: 'old_or_edited_pdf',
