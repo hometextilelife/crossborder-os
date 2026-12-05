@@ -133,12 +133,26 @@ def _dedupe_badges(badges: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     return out
 
 
+def _bucket_keys(norm_key: str) -> List[str]:
+    """生成前缀分桶键，将模糊归并从 O(N^2) 降为近似 O(N)，支撑万级实体秒级去重。"""
+    tokens = norm_key.split()
+    keys = []
+    if tokens:
+        keys.append(f"t0:{tokens[0][:6]}")
+        if len(tokens) >= 2:
+            keys.append(f"t01:{tokens[0][:4]}_{tokens[1][:4]}")
+    if len(norm_key) >= 6:
+        keys.append(f"p6:{norm_key[:6]}")
+    return keys or ["fallback"]
+
+
 def merge_cross_market_records(
     records: List[RawSupplierRecord],
     fuzzy_threshold: float = 93.0,
 ) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
     """将美/欧/南美多源原始记录去噪、标准化并归并为统一实体列表。"""
     entities_by_key: Dict[str, Dict[str, Any]] = {}
+    buckets: Dict[str, List[str]] = {}
     stats = {
         "input_records": len(records),
         "filtered_freight_noise": 0,
@@ -164,10 +178,16 @@ def merge_cross_market_records(
             target_key = norm_key
             stats["exact_merged"] += 1
         else:
-            # 跨洲拼写小差异模糊归并（仅当核心主体名高度相似且城市不冲突时合并）
-            for existing_key, existing_ent in entities_by_key.items():
+            # 仅在命中的前缀分桶内做跨洲拼写模糊归并（兼顾精度与万级吞吐）
+            candidate_keys = set()
+            for bk in _bucket_keys(norm_key):
+                for ek in buckets.get(bk, ()):
+                    candidate_keys.add(ek)
+
+            for existing_key in candidate_keys:
                 if abs(len(existing_key) - len(norm_key)) > 6:
                     continue
+                existing_ent = entities_by_key[existing_key]
                 if existing_ent["city"] and city and existing_ent["city"] != city:
                     continue
                 if _similarity(existing_key, norm_key) >= fuzzy_threshold:
@@ -177,6 +197,8 @@ def merge_cross_market_records(
 
         if target_key is None:
             slug = make_slug(rec.raw_name)
+            for bk in _bucket_keys(norm_key):
+                buckets.setdefault(bk, []).append(norm_key)
             entities_by_key[norm_key] = {
                 "slug": slug,
                 "canonical_name_en": rec.raw_name.strip(),

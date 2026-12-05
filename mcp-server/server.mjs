@@ -177,13 +177,13 @@ const TOOLS = [
   {
     name: 'lookup_china_exporter_registry',
     description:
-      'Search 1,787+ Chinese exporters and 2,206+ official US openFDA, EU EUDAMED, Brazil ANVISA & ANATEL registrations by company name, city, or certificate/registration ID.',
+      'Search 4,685+ Chinese exporters and 8,623+ official US openFDA (Reg + 510(k) K-numbers), EU EUDAMED, Brazil ANVISA & ANATEL registrations by company name, city, or certificate/registration ID.',
     inputSchema: {
       type: 'object',
       properties: {
         query: {
           type: 'string',
-          description: 'Chinese supplier English name, city, FDA registration #, or EUDAMED SRN (e.g. 3006787036, CN-MF-000022768, Mindray)',
+          description: 'Chinese supplier English name, city, FDA 510(k) K-number, FDA registration #, or EUDAMED SRN (e.g. K263868, 3006787036, CN-MF-000022768, Mindray)',
         },
         limit: {
           type: 'number',

@@ -48,6 +48,7 @@ const USCC_WEIGHTS = [1, 3, 9, 27, 19, 26, 16, 17, 20, 29, 25, 13, 8, 24, 10, 30
 export type DetectedIdentifierKind =
   | 'uscc'
   | 'eudamed_srn'
+  | 'fda_510k'
   | 'fda_reg'
   | 'cnas_lab'
   | 'fcc_id'
@@ -131,6 +132,20 @@ export function detectIdentifier(rawInput: string): IdentifierDetection | null {
         : 'Valid EU EUDAMED SRN pattern. Confirm actor role (MF = Manufacturer, AR = Authorized Rep).',
       officialCheckTip:
         'Verify exact legal manufacturer name & active status in EU SANTE EUDAMED and match against your Proforma Invoice issuer.',
+    };
+  }
+
+  // 2.5 US FDA 510(k) / De Novo Clearance Number (e.g. K211354, DEN200045)
+  if (/^(K\d{6}|DEN\d{6})$/.test(compact)) {
+    return {
+      kind: 'fda_510k',
+      normalized: compact,
+      label: 'US FDA 510(k) Premarket Notification Number',
+      validFormat: true,
+      summary:
+        'Valid US FDA 510(k) clearance format. Common Amazon FBA trap: trading brokers forward another Chinese factory’s genuine K-number without OEM authorization.',
+      officialCheckTip:
+        'Cross-check exact 510(k) holder, cleared device name & decision date against openFDA and your contracting factory’s Chinese SAMR entity.',
     };
   }
 

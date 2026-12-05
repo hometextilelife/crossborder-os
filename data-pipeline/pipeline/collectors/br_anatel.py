@@ -218,7 +218,8 @@ def parse_br_anatel_csv(
     records: List[RawSupplierRecord] = []
     for item in ranked:
         certs = item["sample_certs"] or ["HOMOLOGATED"]
-        for cid in certs[:1]:
+        # 保留前 3 个真实 ANATEL 认证编号（独立 reg_id，便于买家直接按证书号精确反查）
+        for cid in certs[:3]:
             records.append(
                 RawSupplierRecord(
                     raw_name=item["raw_name"],
@@ -230,9 +231,9 @@ def parse_br_anatel_csv(
                     compliance_badge={
                         "region": "BR",
                         "body": "ANATEL",
-                        "reg_id": f"{cid} ({item['cert_count']} certs)" if item["cert_count"] > 1 else cid,
-                        "status": "Active (Emitida)",
-                        "role": "Certified Manufacturer (Fabricante)",
+                        "reg_id": cid,
+                        "status": f"Active ({item['cert_count']} certs)" if item["cert_count"] > 1 else "Active",
+                        "role": "Certified Manufacturer",
                         "source_url": "https://informacoes.anatel.gov.br/paineis/certificacao-de-produtos/consulta-de-produtos",
                     },
                 )

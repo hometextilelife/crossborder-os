@@ -258,9 +258,9 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     schemaType: 'SoftwareApplication',
   },
   '/tools/cert-check': {
-    title: 'Free China CE / FDA / FCC Certificate Reality Check (1,787+ Official Filings) | SinoDossier',
+    title: 'Free China CE / FDA / 510(k) / FCC Certificate Reality Check (4,600+ Entities) | SinoDossier',
     description:
-      'Cross-check Chinese supplier names, FDA numbers, EU EUDAMED SRNs, 18-digit USCCs, and CNAS lab codes against 1,787+ official filings and screen fake CE/UL/UN38.3 test reports before Amazon FBA shipment.',
+      'Cross-check Chinese supplier names, US FDA 510(k) K-numbers, FDA Establishment IDs, EU EUDAMED SRNs, 18-digit USCCs, and CNAS lab codes against 4,685 entities & 8,623 official filings before Amazon FBA shipment.',
     schemaType: 'SoftwareApplication',
   },
   '/supplier-verification': {

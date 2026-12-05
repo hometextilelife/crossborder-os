@@ -15,7 +15,7 @@ on:
       limit:
         description: '单个官方源最大拉取条数'
         required: false
-        default: '600'
+        default: '1200'
         type: string
 
 permissions:
@@ -46,28 +46,30 @@ jobs:
           python3 -m pip install --upgrade pip
           pip install rapidfuzz || true
 
-      - name: Run 4-source US/EU/Brazil supplier sync pipeline
+      - name: Run 5-source US/EU/Brazil supplier & certificate sync pipeline
         env:
           OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
-          LIMIT="${{ github.event.inputs.limit || '600' }}"
+          LIMIT="${{ github.event.inputs.limit || '1200' }}"
           python3 data-pipeline/sync_to_site.py \
             --limit "$LIMIT" \
-            --max-publish 550 \
-            --min-entities 300 \
-            --output src/data/suppliers-live.json
+            --max-publish 600 \
+            --max-cert-index 5000 \
+            --min-entities 500 \
+            --output src/data/suppliers-live.json \
+            --cert-index-output src/data/cert-registry-index.json
 
-      - name: Check if supplier dataset changed
+      - name: Check if supplier or certificate dataset changed
         id: diff
         run: |
-          if git diff --quiet src/data/suppliers-live.json; then
+          if git diff --quiet src/data/suppliers-live.json src/data/cert-registry-index.json; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "ℹ️ 本次官方公开数据无实质变更。"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
-            echo "✅ 检测到最新跨洲公开供应商数据变更！"
+            echo "✅ 检测到最新跨洲公开供应商与证书索引数据变更！"
           fi
 
       - name: Setup Node.js 22
@@ -89,8 +91,8 @@ jobs:
         run: |
           git config user.name "CrossBorderOS Data Bot"
           git config user.email "bot@crossborder-os.local"
-          git add src/data/suppliers-live.json public/sitemap.xml
-          git commit -m "chore(data): 自动同步最新美欧巴官方公开供应商目录与 sitemap"
+          git add src/data/suppliers-live.json src/data/cert-registry-index.json public/sitemap.xml
+          git commit -m "chore(data): 自动同步最新5源美欧巴官方供应商与证书索引及 sitemap"
           git push origin HEAD:main
 
       - name: Deploy production build to Vercel (if VERCEL_TOKEN secret is set)

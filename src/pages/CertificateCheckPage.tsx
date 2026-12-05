@@ -36,11 +36,11 @@ interface CertificateCheckPageProps {
 }
 
 const SAMPLE_QUERIES = [
+  { label: 'FDA 510(k) K263868', value: 'K263868' },
   { label: 'FDA #3006787036', value: '3006787036' },
   { label: 'EUDAMED CN-MF-000022768', value: 'CN-MF-000022768' },
   { label: 'Mindray (Shenzhen)', value: 'Mindray' },
   { label: 'CNAS Lab L1234', value: 'CNAS L1234' },
-  { label: 'USCC 91440300MA5D9T2K4Y', value: '91440300MA5D9T2K4Y' },
 ];
 
 export const CertificateCheckPage: React.FC<CertificateCheckPageProps> = ({
@@ -326,30 +326,38 @@ export const CertificateCheckPage: React.FC<CertificateCheckPageProps> = ({
             )}
           </div>
 
-          {/* 4-Source Coverage Strip */}
-          <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-2.5 max-w-3xl text-xs">
+          {/* 5-Source Coverage Strip */}
+          <div className="mt-6 grid grid-cols-2 sm:grid-cols-5 gap-2.5 max-w-3xl text-xs">
             <div className="p-3 rounded-lg bg-card/80 border border-border">
               <div className="font-mono text-base font-bold text-foreground">
-                {CERT_REGISTRY_META.bodies.FDA || 412}
+                {(CERT_REGISTRY_META.bodies.FDA || 0).toLocaleString()}
               </div>
-              <div className="text-[11px] text-muted-foreground">US openFDA Filings</div>
+              <div className="text-[11px] text-muted-foreground">US openFDA Reg</div>
+            </div>
+            <div className="p-3 rounded-lg bg-card/80 border border-border">
+              <div className="font-mono text-base font-bold text-trend-green">
+                {(CERT_REGISTRY_META.bodies.FDA_510K || 0).toLocaleString()}
+              </div>
+              <div className="text-[11px] text-muted-foreground">US FDA 510(k)</div>
             </div>
             <div className="p-3 rounded-lg bg-card/80 border border-border">
               <div className="font-mono text-base font-bold text-foreground">
-                {CERT_REGISTRY_META.bodies.EUDAMED || 594}
+                {(CERT_REGISTRY_META.bodies.EUDAMED || 0).toLocaleString()}
               </div>
               <div className="text-[11px] text-muted-foreground">EU EUDAMED SRNs</div>
             </div>
             <div className="p-3 rounded-lg bg-card/80 border border-border">
               <div className="font-mono text-base font-bold text-foreground">
-                {(CERT_REGISTRY_META.bodies.ANVISA || 600) +
-                  (CERT_REGISTRY_META.bodies.ANATEL || 600)}
+                {(
+                  (CERT_REGISTRY_META.bodies.ANVISA || 0) +
+                  (CERT_REGISTRY_META.bodies.ANATEL || 0)
+                ).toLocaleString()}
               </div>
               <div className="text-[11px] text-muted-foreground">BR ANVISA &amp; ANATEL</div>
             </div>
-            <div className="p-3 rounded-lg bg-card/80 border border-border">
+            <div className="p-3 rounded-lg bg-card/80 border border-border col-span-2 sm:col-span-1">
               <div className="font-mono text-base font-bold text-primary">CNAS + SAMR</div>
-              <div className="text-[11px] text-muted-foreground">24h Human Lab Audit</div>
+              <div className="text-[11px] text-muted-foreground">24h Human Audit</div>
             </div>
           </div>
         </div>

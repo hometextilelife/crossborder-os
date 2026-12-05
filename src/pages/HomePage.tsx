@@ -40,7 +40,7 @@ interface HomePageProps {
   onVerifySupplier?: (supplierName: string, plan?: VerificationPlanId) => void;
 }
 
-const SAMPLE_SEARCH_CHIPS = ['3006787036', 'CN-MF-000022768', 'Mindray', 'Shenzhen', 'Solar'];
+const SAMPLE_SEARCH_CHIPS = ['K263868', '3006787036', 'CN-MF-000022768', 'Mindray', 'Shenzhen'];
 
 export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }) => {
   const [lookupQuery, setLookupQuery] = useState('');
