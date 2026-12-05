@@ -227,16 +227,19 @@ export const EvidenceShowcase: React.FC<EvidenceShowcaseProps> = ({ navigate }) 
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-rose-500/30">
                 <div className="text-sm font-semibold text-foreground">
-                  国家企业信用信息公示系统 · 基础登记信息（脱敏原图样例）
+                  China National Enterprise Credit Information System (GSXT) · Basic Filing Extract
+                  (Redacted Sample)
                 </div>
                 <span className="px-2 py-0.5 rounded-sm bg-emerald-500/15 border border-emerald-500/30 text-trend-green text-xs font-medium">
-                  登记状态：存续（在营）
+                  Status: Active (In Operation)
                 </span>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm">
                 <div className="p-4 rounded-lg border border-border bg-card space-y-1.5">
                   <div className="text-xs text-muted-foreground">Quoted Contracting Entity</div>
-                  <div className="font-semibold text-foreground">宁波[已脱敏]进出口有限公司</div>
+                  <div className="font-semibold text-foreground">
+                    Ningbo [REDACTED] Imp &amp; Exp Co., Ltd.
+                  </div>
                   <div className="font-mono text-xs text-muted-foreground">
                     USCC: 91330200MA2H****** · Est. 2021-04-12
                   </div>
@@ -246,10 +249,12 @@ export const EvidenceShowcase: React.FC<EvidenceShowcaseProps> = ({ navigate }) 
                 </div>
                 <div className="p-4 rounded-lg border-2 border-dashed border-rose-500/80 bg-rose-500/10 space-y-1.5">
                   <div className="text-sm text-foreground">
-                    注册资本：100万人民币 ｜ <strong className="text-rose-400">实缴资本：0万</strong>
+                    Subscribed Capital: 1,000,000 RMB ·{' '}
+                    <strong className="text-rose-400">Paid-In Capital: 0 RMB</strong>
                   </div>
                   <div className="text-sm text-foreground">
-                    2025年报社保人数：<strong className="text-rose-400">4 人</strong>
+                    2025 Social-Security Headcount:{' '}
+                    <strong className="text-rose-400">4 Employees</strong>
                   </div>
                   <div className="inline-block mt-1 px-2 py-0.5 rounded bg-rose-600 text-white text-xs font-semibold">
                     RED FLAG #1 · Zero Paid-In Capital &amp; Thin Legal Recourse
@@ -258,7 +263,9 @@ export const EvidenceShowcase: React.FC<EvidenceShowcaseProps> = ({ navigate }) 
               </div>
               <div className="p-4 rounded-lg border-2 border-dashed border-rose-500/80 bg-rose-500/10 space-y-2 text-sm">
                 <div className="text-foreground leading-relaxed">
-                  <strong>经营范围：</strong>货物进出口；技术进出口；日用百货销售；金属制品销售；塑料制品销售。（无任何生产、制造、加工许可范围）
+                  <strong>Statutory Business Scope:</strong> Import &amp; export of goods and
+                  technology; wholesale of general merchandise, metal products, and plastic
+                  products. (Zero manufacturing, processing, or production scope registered.)
                 </div>
                 <div className="inline-block px-2 py-0.5 rounded bg-rose-600 text-white text-xs font-semibold">
                   RED FLAG #2 · Trading &amp; Export Scope Only — Not a Licensed Manufacturer
@@ -450,7 +457,7 @@ export const EvidenceShowcase: React.FC<EvidenceShowcaseProps> = ({ navigate }) 
           {activeKey === 'court' && (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
               <div className="p-4 rounded-lg border border-emerald-500/35 bg-emerald-500/10 space-y-1">
-                <div className="text-xs text-trend-green font-semibold">Dishonest Debtor (失信)</div>
+                <div className="text-xs text-trend-green font-semibold">Dishonest Judgment Debtor</div>
                 <div className="text-2xl font-bold font-mono text-foreground">0 Records</div>
                 <p className="text-xs text-secondary-foreground">
                   Clean across both Ningbo exporter &amp; Yongkang parent plant.
@@ -458,7 +465,7 @@ export const EvidenceShowcase: React.FC<EvidenceShowcaseProps> = ({ navigate }) 
               </div>
               <div className="p-4 rounded-lg border border-emerald-500/35 bg-emerald-500/10 space-y-1">
                 <div className="text-xs text-trend-green font-semibold">
-                  Active Enforcement (被执行)
+                  Active Court Enforcement
                 </div>
                 <div className="text-2xl font-bold font-mono text-foreground">0 Active</div>
                 <p className="text-xs text-secondary-foreground">
