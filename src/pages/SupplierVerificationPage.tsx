@@ -25,6 +25,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
+import { VerificationMatrix } from '../components/VerificationMatrix';
 import { trackEvent } from '../utils/analytics';
 import type { RoutePath } from '../components/Navbar';
 
@@ -847,24 +848,37 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                   <span className="text-sm text-muted-foreground line-through font-mono">$149</span>
                   <span className="text-xs text-muted-foreground">/ report</span>
                 </div>
-                <ul className="space-y-2 text-xs text-secondary-foreground mb-6">
+                <ul className="space-y-2 text-xs text-secondary-foreground mb-4">
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
-                    <span>CE / FDA / FCC / UL / RoHS / UN38.3 authenticity &amp; serial check</span>
+                    <span>
+                      <strong>CNAS / CMA Scope:</strong> Verify lab{' '}
+                      <code className="font-mono">Lxxxx</code> &amp; exact standard annex (EN 71 /
+                      UL / UN38.3 / RoHS)
+                    </span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
-                    <span>CNAS / CMA / ISO 17025 lab scope &amp; active status proof</span>
+                    <span>
+                      <strong>Lab-Direct Anti-Photoshop:</strong> Chinese portal check + direct
+                      Mandarin lab confirmation
+                    </span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
-                    <span>Cross-check holder vs. Chinese SAMR supplier &amp; EU GPSR</span>
+                    <span>
+                      <strong>US/EU &amp; SAMR Match:</strong> FDA/510(k)/FCC/NANDO cross-check
+                      &amp; holder vs. PI match
+                    </span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
-                    <span>Timestamped Chinese portal screenshots + Go/Hold verdict</span>
+                    <span>Timestamped Chinese portal captures + EN/CN supplier fix script</span>
                   </li>
                 </ul>
+                <div className="mb-4 px-2.5 py-1.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-[11px] text-trend-green font-medium">
+                  ✓ Credit 100% ($99) toward $299 Full Dossier within 7 days
+                </div>
               </div>
 
               <a
@@ -901,19 +915,28 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                 <ul className="space-y-2 text-xs text-secondary-foreground mb-6">
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
-                    <span>Full SAMR registry, capital, scope &amp; parent-plant linkage</span>
+                    <span>
+                      <strong>SAMR Equity Penetration:</strong> Paid-in capital, headcount, scope
+                      &amp; parent-plant linkage
+                    </span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
-                    <span>PI bank alignment + certificate screening + 3-year court screen</span>
+                    <span>
+                      <strong>3-Year Court Screen:</strong> ZXGKW dishonest debtors, active
+                      enforcements &amp; Wenshu disputes
+                    </span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
-                    <span>3-file Evidence Pack (PDF + screenshots + EN/CN scripts)</span>
+                    <span>
+                      <strong>HK ICRIS Offshore PI Check:</strong> Director/owner cross-check +
+                      certificate red-flag audit
+                    </span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
-                    <span>Custom pre-wire checklist + 2–3 verified backup factories</span>
+                    <span>2–3 vetted backup factories + EN/CN WeChat &amp; video-audit scripts</span>
                   </li>
                 </ul>
               </div>
@@ -1035,6 +1058,22 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                 <ArrowRight className="w-4 h-4" />
               </a>
             </div>
+          </div>
+
+          {/* Primary-Source Verification Matrix (DIY/ChatGPT vs $99 vs $299) */}
+          <div className="mt-6">
+            <VerificationMatrix
+              onSelectPlan={(selectedPlan, placement) => {
+                setPlan(selectedPlan);
+                if (selectedPlan === 'cert-audit') {
+                  setPrimaryConcern(
+                    'CE / FDA / FCC / UL / UN38.3 certificate & CNAS lab authenticity'
+                  );
+                }
+                trackEvent('verification_tier_select', { tier: selectedPlan, placement });
+                document.getElementById('request-pilot')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+            />
           </div>
 
           {/* Corporate Billing, Commercial Invoice & 72-Hour Refund Guarantee */}

@@ -25,6 +25,8 @@ import {
   type CertStandardId,
 } from '../data/certRegistry';
 import { trackEvent } from '../utils/analytics';
+import { EvidenceShowcase } from '../components/EvidenceShowcase';
+import { VerificationMatrix } from '../components/VerificationMatrix';
 import type { RoutePath } from '../components/Navbar';
 
 interface CertificateCheckPageProps {
@@ -589,6 +591,19 @@ export const CertificateCheckPage: React.FC<CertificateCheckPageProps> = ({
             </div>
           </div>
         </section>
+
+        {/* REDACTED $99 CERTIFICATE AUDIT SAMPLE & PRIMARY-SOURCE COMPARISON MATRIX */}
+        <EvidenceShowcase navigate={navigate} defaultCase="cert" />
+
+        <VerificationMatrix
+          onSelectPlan={(selectedPlan, placement) =>
+            triggerOrder(
+              trimmed || `${activeStandard} Verification Request`,
+              selectedPlan === 'cert-audit' ? 'cert-audit' : 'pilot-single',
+              placement
+            )
+          }
+        />
 
         {/* WHY CROSS-CHECK CHINESE OFFICIAL SYSTEMS (TRUST & MOAT SECTION) */}
         <section className="dir-card p-6 sm:p-8 space-y-5">
