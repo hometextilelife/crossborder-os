@@ -81,7 +81,7 @@ export const ClusterDetailPage: React.FC<ClusterDetailPageProps> = ({
               className="inline-flex items-center gap-1.5 text-primary hover:underline font-medium cursor-pointer"
             >
               <ShieldCheck className="w-3.5 h-3.5" />
-              Request Verified Backup Plants in {cluster.city} ($299 Pilot) →
+              Order Registry Intelligence Pack for {cluster.city} ($299 USD) →
             </button>
           </div>
         </header>

@@ -71,6 +71,11 @@
       "source": "/ja/:path*",
       "destination": "/:path*",
       "permanent": false
+    },
+    {
+      "source": "/pro-bundle",
+      "destination": "/supplier-verification",
+      "permanent": false
     }
   ],
   "rewrites": [

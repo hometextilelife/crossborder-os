@@ -124,11 +124,14 @@ async function notifyResend(record) {
   if (!apiKey) return null;
 
   const isCorrection = record.type === 'correction';
+  const defaultNotifyTo =
+    process.env.NOTIFY_TO_EMAIL || process.env.INQUIRY_TO_EMAIL || 'support@sinodossier.com';
   const toEmail =
-    (isCorrection ? process.env.CORRECTION_TO_EMAIL : process.env.NOTIFY_TO_EMAIL) ||
-    process.env.NOTIFY_TO_EMAIL ||
-    'support@sinodossier.com';
-  const fromEmail = process.env.RESEND_FROM_EMAIL || 'SinoDossier Desk <onboarding@resend.dev>';
+    (isCorrection ? process.env.CORRECTION_TO_EMAIL : defaultNotifyTo) || defaultNotifyTo;
+  const fromEmail =
+    process.env.RESEND_FROM_EMAIL ||
+    process.env.INQUIRY_FROM_EMAIL ||
+    'SinoDossier Desk <onboarding@resend.dev>';
 
   const rows = [
     ['Reference ID', record.referenceId],

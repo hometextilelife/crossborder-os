@@ -29,8 +29,6 @@ export const SITE_CONFIG = {
     import.meta.env.VITE_PRO_BUNDLE_URL || 'https://www.sinodossier.com/supplier-verification',
   ogImagePath: '/og-cover.png',
   socials: {
-    youtube: 'https://youtube.com/@YOUR_CHANNEL',
-    x: 'https://x.com/YOUR_HANDLE',
-    pinterest: 'https://pinterest.com/YOUR_HANDLE',
+    github: 'https://github.com/hometextilelife',
   },
 } as const;

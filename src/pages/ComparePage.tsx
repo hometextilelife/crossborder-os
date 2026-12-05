@@ -277,9 +277,8 @@ export const ComparePage: React.FC<ComparePageProps> = ({ slug, navigate }) => {
             Sourcing inventory from China alongside this stack?
           </h3>
           <p className="text-xs sm:text-sm text-secondary-foreground leading-relaxed">
-            Run our free 60-second pre-wire risk self-check or order an independent corporate
-            registry &amp; linked-factory verification report ($299 pilot) before wiring your next
-            deposit.
+            Run our free 60-second pre-wire risk self-check or order a standardized corporate
+            registry intelligence report pack ($99 / $299 USD) before wiring your next deposit.
           </p>
         </div>
         <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
@@ -292,7 +291,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ slug, navigate }) => {
             }}
             className="h-9 px-4 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer btn-primary-peach"
           >
-            View Sample &amp; Pilot
+            View Sample &amp; Report Packs
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
           <button

@@ -7,10 +7,13 @@ import path from 'node:path';
  */
 const root = process.cwd();
 
-const localeRedirects = ['es', 'de', 'fr', 'ja'].flatMap((lang) => [
-  { source: `/${lang}`, destination: '/', permanent: false },
-  { source: `/${lang}/:path*`, destination: '/:path*', permanent: false },
-]);
+const localeRedirects = [
+  ...['es', 'de', 'fr', 'ja'].flatMap((lang) => [
+    { source: `/${lang}`, destination: '/', permanent: false },
+    { source: `/${lang}/:path*`, destination: '/:path*', permanent: false },
+  ]),
+  { source: '/pro-bundle', destination: '/supplier-verification', permanent: false },
+];
 
 const cspPolicy = [
   "default-src 'self'",

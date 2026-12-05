@@ -1,6 +1,7 @@
 import React from 'react';
 import { Lock, Scale, ShieldCheck } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
+import { CREEM_CONFIG } from '../config/checkout';
 
 export const DisclosurePage: React.FC = () => {
   return (
@@ -90,16 +91,42 @@ export const DisclosurePage: React.FC = () => {
 
         <section className="pt-5 border-t border-border">
           <h2 className="text-base font-semibold text-foreground mb-2">
-            4. FTC 16 CFR Part 255 Affiliate Disclosure (Free Resources Section)
+            4. Merchant of Record Billing &amp; B2B Corporate Scope Boundary
           </h2>
           <p>
-            Separately from our buyer-funded supplier verification services, the optional{' '}
-            <strong className="text-foreground">Free Seller Resources</strong> section of
-            SinoDossier (guides, tool comparisons, and automation blueprints) contains outbound
-            affiliate links to third-party software providers such as Wise, Notion, Make.com, n8n,
-            Shopify, ClickUp, and Hostinger. Clicking those links may earn SinoDossier a referral
-            commission at zero additional cost to you. Software affiliate partnerships have zero
-            influence over our China supplier verification reports or public exporter directory.
+            All paid digital compliance report packages and Compliance &amp; Cert Radar
+            subscriptions are processed in USD by{' '}
+            <strong className="text-foreground">Creem (creem.io)</strong> acting as Merchant of
+            Record (MoR).{' '}
+            <a
+              href={CREEM_CONFIG.buyerTermsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-foreground underline hover:text-primary"
+            >
+              Creem’s Buyer Terms
+            </a>{' '}
+            and{' '}
+            <a
+              href={CREEM_CONFIG.privacyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-foreground underline hover:text-primary"
+            >
+              Privacy Policy
+            </a>{' '}
+            apply to payment transactions, and subscriptions may be managed or cancelled anytime via
+            the{' '}
+            <a
+              href={CREEM_CONFIG.customerPortalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary underline hover:opacity-90"
+            >
+              Creem Customer Portal
+            </a>
+            . SinoDossier covers commercial B2B corporate registry records only and never provides
+            consumer background checks, people-search reports, or personal credit screening.
           </p>
         </section>
       </div>
