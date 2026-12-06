@@ -262,9 +262,9 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     schemaType: 'SoftwareApplication',
   },
   '/tools/cert-check': {
-    title: 'Free China CE / FDA / 510(k) / FCC Certificate Reality Check (4,685 Entities) | SinoDossier',
+    title: 'Free China CE / FDA / 510(k) / FCC Certificate Reality Check (4,874 Entities) | SinoDossier',
     description:
-      'Cross-check Chinese supplier names, US FDA 510(k) K-numbers, FDA Establishment IDs, EU EUDAMED SRNs, 18-digit USCCs, and CNAS lab codes against 4,685 entities & 8,623 official filings before Amazon FBA shipment.',
+      'Cross-check Chinese supplier names, US FDA 510(k) K-numbers, FDA Establishment IDs, EU EUDAMED SRNs, 18-digit USCCs, and CNAS lab codes against 4,874 entities & 8,609 official filings before Amazon FBA shipment.',
     schemaType: 'SoftwareApplication',
   },
   '/supplier-verification': {
@@ -296,7 +296,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     title:
       'Verified China Exporters & Factories (FDA / EUDAMED / ANVISA) | SinoDossier',
     description:
-      'Browse 601+ China manufacturers with public FDA, EUDAMED, ANVISA & ANATEL records (4,685-entity index). Order an independent 3-piece due diligence dossier with Verify-First billing.',
+      'Browse 601+ China manufacturers with public FDA, EUDAMED, ANVISA & ANATEL records (4,874-entity index). Order an independent 3-piece due diligence dossier with Verify-First billing.',
     schemaType: 'WebSite',
   },
   '/pro-bundle': {
@@ -367,6 +367,18 @@ export function getBaseRouteMeta(route: RoutePath): RouteMeta {
       };
     }
   }
+  if (route.startsWith('/guides/')) {
+    const slug = route.replace('/guides/', '');
+    const guide = GUIDES.find((g) => g.slug === slug);
+    if (guide) {
+      return {
+        title: `${guide.seoTitle} | SinoDossier`,
+        description: guide.subheadline,
+        schemaType: 'FAQPage',
+        faqs: guide.faqs,
+      };
+    }
+  }
   if (route.startsWith('/clusters/')) {
     const slug = route.replace('/clusters/', '');
     const cluster = getClusterBySlug(slug);
@@ -387,6 +399,10 @@ export function resolveBaseRoute(basePath: string): RoutePath | null {
   if (normalized.startsWith('/suppliers/')) {
     const slug = normalized.replace('/suppliers/', '');
     if (getSupplierBySlug(slug)) return normalized as RoutePath;
+  }
+  if (normalized.startsWith('/guides/')) {
+    const slug = normalized.replace('/guides/', '');
+    if (GUIDES.some((g) => g.slug === slug)) return normalized as RoutePath;
   }
   if (normalized.startsWith('/clusters/')) {
     const slug = normalized.replace('/clusters/', '');

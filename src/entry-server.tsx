@@ -3,7 +3,7 @@ import { renderToString } from 'react-dom/server';
 import App, { ALL_ROUTES, getBaseRouteMeta, getLocalizedMeta } from './App';
 import { SITE_CONFIG } from './config/site';
 import { SITE_METRICS } from './config/metrics';
-import { GUIDES } from './data/guides';
+import { DAILY_GUIDES, GUIDES } from './data/guides';
 import { localizePath } from './i18n/I18nContext';
 import { type Locale } from './i18n/translations';
 import {
@@ -51,9 +51,18 @@ export interface PrerenderTarget {
 export function getAllPrerenderTargets(): PrerenderTarget[] {
   const targets: PrerenderTarget[] = [];
 
-  // 1. 纯英文核心尽调落地页与 3 篇专业指南
+  // 1. 纯英文核心尽调落地页、核心指南及每日新增产品导向指南
+  const seenRoutes = new Set<string>();
   for (const route of PUBLIC_SEO_CORE_ROUTES) {
+    seenRoutes.add(route);
     targets.push({ baseRoute: route, locale: 'en', urlPath: route });
+  }
+  for (const g of DAILY_GUIDES) {
+    const route = (`/guides/${g.slug}`) as RoutePath;
+    if (!seenRoutes.has(route)) {
+      seenRoutes.add(route);
+      targets.push({ baseRoute: route, locale: 'en', urlPath: route });
+    }
   }
 
   // 2. 英文预渲染所有活跃中国产业带聚合页
@@ -223,9 +232,29 @@ export function renderLocalizedRoute(baseRoute: RoutePath, locale: Locale) {
     };
   }
 
+  const extraNodes: Record<string, unknown>[] = [];
+  if (baseRoute.startsWith('/guides/')) {
+    const guideSlug = baseRoute.replace('/guides/', '');
+    const guide = GUIDES.find((g) => g.slug === guideSlug);
+    if (guide?.faqs && guide.faqs.length > 0) {
+      extraNodes.push({
+        '@type': 'FAQPage',
+        inLanguage: locale,
+        mainEntity: guide.faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: f.a,
+          },
+        })),
+      });
+    }
+  }
+
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@graph': [orgNode, breadcrumbNode, primaryNode],
+    '@graph': [orgNode, breadcrumbNode, primaryNode, ...extraNodes],
   };
 
   return {

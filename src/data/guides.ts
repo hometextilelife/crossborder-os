@@ -1,4 +1,5 @@
 import type { RoutePath } from '../components/Navbar';
+import dailyGuidesRaw from './daily-guides.json';
 
 export interface GuideSection {
   heading: string;
@@ -26,7 +27,7 @@ export interface GuideArticle {
   faqs: { q: string; a: string }[];
 }
 
-export const GUIDES: GuideArticle[] = [
+export const STATIC_GUIDES: GuideArticle[] = [
   {
     slug: 'self-host-n8n-hostinger-vps',
     route: '/guides/self-host-n8n-hostinger-vps',
@@ -735,7 +736,7 @@ docker compose pull && docker compose up -d`,
         heading: '2. The 5-Minute Reality Check Every Importer Can Run Today',
         body: 'You do not need to pay $5,000 for a full SGS re-test just to screen out invalid paperwork before placing a PO. Start with four primary-source checks (last regulatory workflow review: Dec 2026):',
         bullets: [
-          'Step 1 — Cross-Check Overseas Public Registries: Search the supplier name, FDA Establishment #, FDA 510(k) K-number, or EU EUDAMED SRN in our 4,685-entity / 8,623-filing Certificate Reality Check (/tools/cert-check) and official openFDA / FCC EAS / EU NANDO portals.',
+          'Step 1 — Cross-Check Overseas Public Registries: Search the supplier name, FDA Establishment #, FDA 510(k) K-number, or EU EUDAMED SRN in our 4,874-entity / 8,609-filing Certificate Reality Check (/tools/cert-check) and official openFDA / FCC EAS / EU NANDO portals.',
           'Step 2 — Verify the Lab’s CNAS / ISO 17025 Scope: Look for the CNAS Lxxxx code on the test report and check China’s official CNAS portal (las.cnas.org.cn) to confirm both active status and exact standard coverage.',
           'Step 3 — Authenticate the Report Serial Number Directly With the Lab: Altered PDFs frequently recycle real lab templates with edited applicant names, dates, or model numbers. Query the issuing lab’s official Chinese verification portal or contact desk with the report ID.',
           'Step 4 — Match Applicant Name Against Chinese SAMR Equity & PI Beneficiary: Verify the legal manufacturer in Chinese SAMR/GSXT and confirm whether your Proforma Invoice issuer is the same entity or a shareholder-linked export subsidiary.',
@@ -751,7 +752,7 @@ docker compose pull && docker compose up -d`,
       },
     ],
     relatedBlueprintRoute: '/tools/cert-check',
-    relatedBlueprintLabel: 'Run Free China CE / FDA / 510(k) / FCC Cert Check (4,685 Entities · 8,623 Filings)',
+    relatedBlueprintLabel: 'Run Free China CE / FDA / 510(k) / FCC Cert Check (4,874 Entities · 8,609 Filings)',
     faqs: [
       {
         q: 'Can ChatGPT tell me if my Chinese supplier’s CE or UL test report PDF is fake?',
@@ -764,3 +765,10 @@ docker compose pull && docker compose up -d`,
     ],
   },
 ];
+
+export const DAILY_GUIDES: GuideArticle[] = (dailyGuidesRaw as GuideArticle[]).map((g) => ({
+  ...g,
+  route: (`/guides/${g.slug}`) as RoutePath,
+}));
+
+export const GUIDES: GuideArticle[] = [...DAILY_GUIDES, ...STATIC_GUIDES];

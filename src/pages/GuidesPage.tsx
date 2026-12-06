@@ -11,7 +11,7 @@ import {
   Info,
   Sparkles,
 } from 'lucide-react';
-import { GUIDES, type GuideArticle } from '../data/guides';
+import { DAILY_GUIDES, GUIDES, type GuideArticle } from '../data/guides';
 import { SITE_METRICS, SITE_PRICING } from '../config/metrics';
 import { AFFILIATE_TOOLS } from '../data/affiliates';
 import { trackEvent } from '../utils/analytics';
@@ -38,7 +38,10 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({ slug, navigate }) => {
   const { t } = useI18n();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  const dueDiligenceGuides = GUIDES.filter((g) => DUE_DILIGENCE_GUIDE_SLUGS.has(g.slug));
+  const dailySlugSet = new Set(DAILY_GUIDES.map((g) => g.slug));
+  const dueDiligenceGuides = GUIDES.filter(
+    (g) => dailySlugSet.has(g.slug) || DUE_DILIGENCE_GUIDE_SLUGS.has(g.slug)
+  );
 
   const handleLinkClick = (path: RoutePath) => (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;

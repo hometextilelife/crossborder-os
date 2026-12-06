@@ -1,14 +1,27 @@
 User-agent: *
 Allow: /
 
-# Explicitly welcome AI search & GEO crawlers for citation visibility
+# Explicitly welcome AI search, answer-engine, and GEO crawlers for citation visibility
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
 User-agent: GPTBot
 Allow: /
 
 User-agent: PerplexityBot
 Allow: /
 
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
 User-agent: ClaudeBot
 Allow: /
 
+# Machine-readable site index for LLMs: https://www.sinodossier.com/llms.txt
 Sitemap: https://www.sinodossier.com/sitemap.xml

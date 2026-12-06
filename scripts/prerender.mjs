@@ -108,10 +108,187 @@ async function run() {
   fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf8');
   fs.writeFileSync(path.join(root, 'public', 'sitemap.xml'), sitemapXml, 'utf8');
 
+  // 自动生成 GEO 核心索引文件 llms.txt 与 RSS 订阅源 rss.xml（同步写入 dist/ 与 public/）
+  const siteUrl = 'https://www.sinodossier.com';
+  let dailyGuides = [];
+  try {
+    dailyGuides = JSON.parse(
+      fs.readFileSync(path.join(root, 'src', 'data', 'daily-guides.json'), 'utf8')
+    );
+  } catch {
+    dailyGuides = [];
+  }
+
+  let registryMetrics = {
+    totalEntities: 4874,
+    totalFilings: 8609,
+    publishedProfiles: 601,
+  };
+  try {
+    const m = JSON.parse(
+      fs.readFileSync(path.join(root, 'src', 'config', 'registry-metrics.json'), 'utf8')
+    );
+    registryMetrics = {
+      totalEntities: m.total_entities || 4874,
+      totalFilings: m.total_filings || 8609,
+      publishedProfiles: m.published_profiles || 601,
+    };
+  } catch {
+    // use defaults
+  }
+
+  let cpscCount = 300;
+  try {
+    const cpsc = JSON.parse(
+      fs.readFileSync(path.join(root, 'src', 'data', 'cpsc-recalls-cn.json'), 'utf8')
+    );
+    if (cpsc.indexed_count) cpscCount = cpsc.indexed_count;
+  } catch {
+    // use default
+  }
+
+  const staticDueDiligenceGuides = [
+    {
+      slug: 'verify-chinese-supplier-before-wiring-deposit',
+      headline: 'How to Verify a Chinese Supplier Before Wiring a Deposit',
+      subheadline: 'Primary-source checklist covering SAMR/GSXT, 18-digit USCC, litigation screening, and Proforma Invoice beneficiary verification.',
+      updatedAt: lastModDate,
+    },
+    {
+      slug: 'spot-fake-chinese-ce-fda-fcc-test-report',
+      headline: 'How to Spot a Fake Chinese CE, FDA, FCC, or RoHS Test Report PDF',
+      subheadline: 'Step-by-step CNAS ISO 17025 lab verification, FDA 510(k)/Establishment lookup, and report serial number validation.',
+      updatedAt: lastModDate,
+    },
+    {
+      slug: 'verify-hong-kong-bank-account-china-proforma-invoice',
+      headline: 'Chinese Supplier Asking Payment to a Hong Kong Company: How to Verify Before Wiring',
+      subheadline: 'How to verify HK ICRIS directors against mainland SAMR shareholders so you do not wire deposits to an unrelated shell.',
+      updatedAt: lastModDate,
+    },
+    {
+      slug: 'china-trading-company-vs-factory-how-to-tell',
+      headline: 'China Trading Company vs. Real Factory: How to Tell From Official Registries',
+      subheadline: 'Using Chinese SAMR business scope, registered capital, employee insurance records, and overseas FDA/EUDAMED filings.',
+      updatedAt: lastModDate,
+    },
+    {
+      slug: 'five-china-supplier-red-flags-before-deposit',
+      headline: '5 China Supplier Red Flags to Catch Before Wiring a Deposit',
+      subheadline: 'Practical pre-wire warning signs from real importer disputes and court enforcement records.',
+      updatedAt: lastModDate,
+    },
+    {
+      slug: 'alibaba-verified-supplier-limits-due-diligence',
+      headline: 'What Alibaba Verified Supplier Badges Actually Check (and What They Miss)',
+      subheadline: 'Why platform badges do not replace independent SAMR equity, litigation, and bank beneficiary verification.',
+      updatedAt: lastModDate,
+    },
+    {
+      slug: 'verify-shenzhen-electronics-medical-oem-factory',
+      headline: 'How to Verify Shenzhen Electronics & Medical OEM Factories',
+      subheadline: 'Cross-checking openFDA, EU EUDAMED SRN, Brazil ANVISA/ANATEL, and CNAS laboratory reports.',
+      updatedAt: lastModDate,
+    },
+    {
+      slug: 'china-checkup-importyeti-vs-sinodossier',
+      headline: 'China Checkup vs. ImportYeti vs. SinoDossier: Which Verification Workflow Fits Your Order?',
+      subheadline: 'Comparing bill-of-lading lookup, raw Chinese company extracts, and buyer-funded certificate + PI + factory penetration dossiers.',
+      updatedAt: lastModDate,
+    },
+  ];
+
+  const allFeedGuides = [
+    ...dailyGuides.map((g) => ({
+      slug: g.slug,
+      headline: g.headline,
+      subheadline: g.subheadline,
+      tldr: g.tldr || g.subheadline,
+      updatedAt: g.updatedAt || lastModDate,
+    })),
+    ...staticDueDiligenceGuides,
+  ];
+
+  const llmsLines = [
+    '# SinoDossier',
+    '',
+    '> Independent, 100% buyer-funded China supplier due-diligence and certificate authenticity verification desk. Zero factory commissions. Verify-First $0 upfront traceability screening before billing.',
+    '',
+    '## Core Fixed-Fee Verification Services',
+    `- [China Certificate & CNAS Lab Authenticity Audit ($99 · 24h)](${siteUrl}/services/china-certificate-verification): Verify CE, FDA, 510(k), FCC, UL, RoHS, and UN38.3 PDFs against official overseas registries, China CNAS ISO 17025 lab scopes, and issuing lab serial records.`,
+    `- [Hong Kong Company & Proforma Invoice Beneficiary Verification ($299 · 48-72h)](${siteUrl}/services/hong-kong-company-verification): Cross-check Hong Kong ICRIS / BRN directors against mainland China SAMR shareholders before wiring deposits to an offshore HK bank account.`,
+    `- [Pre-Payment China Factory Penetration & Legal Due Diligence ($299 · 48-72h)](${siteUrl}/services/pre-payment-due-diligence): Full Chinese SAMR/GSXT corporate equity tree, 3-year judicial & debtor screening, actual factory vs. trading shell confirmation, and PI alignment.`,
+    `- [All Services & 3-Supplier Pack ($699) / Compliance Monitoring ($49/mo)](${siteUrl}/supplier-verification): Complete scope matrix, Verify-First billing rules, and sample PDFs.`,
+    `- [1-Page Internal Approval Scope & Fee Sheet (PDF)](${siteUrl}/downloads/SinoDossier-Scope-and-Fee-Sheet.pdf): Ready-to-forward procurement approval spec sheet.`,
+    '',
+    '## Free Public Verification Tools & Official Registry Data',
+    `- [Free China CE / FDA / 510(k) / FCC Certificate & CPSC Recall Reality Check](${siteUrl}/tools/cert-check): Cross-check supplier names, FDA Establishment IDs, FDA 510(k) K-numbers, EU EUDAMED SRNs, Brazil ANVISA/ANATEL filings (${registryMetrics.totalEntities.toLocaleString()} entities, ${registryMetrics.totalFilings.toLocaleString()} official filings), and ${cpscCount} recent U.S. CPSC China-origin recalls.`,
+    `- [Free 18-Digit China USCC Business License Decoder](${siteUrl}/tools/uscc-decoder): Validate GB 32100-2015 check digit, entity type, and registered city cluster locally.`,
+    `- [Free Pre-Wire Supplier Risk Self-Check](${siteUrl}/tools/supplier-risk-check): 8-point pre-deposit risk scoring tool.`,
+    `- [Public China Exporter & Manufacturer Directory (${registryMetrics.publishedProfiles} Profiles)](${siteUrl}/suppliers): Official overseas registry snapshots sourced strictly from US openFDA, EU EUDAMED, and Brazil ANVISA/ANATEL.`,
+    '',
+    '## Due-Diligence Playbooks & Research Briefings',
+    ...allFeedGuides.slice(0, 30).map(
+      (g) => `- [${g.headline}](${siteUrl}/guides/${g.slug}): ${g.subheadline}`
+    ),
+    '',
+    '## Methodology, Boundaries & Contact',
+    `- [About & Methodology](${siteUrl}/about): 100% buyer-funded independence charter and remote verification boundaries.`,
+    `- [Refund Policy & 72-Hour SLA](${siteUrl}/refund): Verify-First $0 upfront check and 72-hour delivery or 100% refund guarantee.`,
+    `- Contact: support@sinodossier.com`,
+    `- Last Registry Sync: ${lastModDate}`,
+    '',
+  ].join('\n');
+
+  fs.writeFileSync(path.join(distDir, 'llms.txt'), llmsLines, 'utf8');
+  fs.writeFileSync(path.join(root, 'public', 'llms.txt'), llmsLines, 'utf8');
+
+  const xmlEsc = (s) =>
+    String(s || '')
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+      .replaceAll("'", '&apos;');
+
+  const toRfc822 = (dateStr) => {
+    const parsed = new Date(dateStr);
+    return Number.isNaN(parsed.getTime()) ? new Date().toUTCString() : parsed.toUTCString();
+  };
+
+  const rssXml = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+    '  <channel>',
+    '    <title>SinoDossier — China Supplier Due-Diligence &amp; Compliance Briefings</title>',
+    `    <link>${siteUrl}/guides</link>`,
+    `    <atom:link href="${siteUrl}/rss.xml" rel="self" type="application/rss+xml" />`,
+    '    <description>Primary-source China certificate verification, CPSC recall analysis, Hong Kong PI beneficiary checks, and pre-payment factory due-diligence playbooks.</description>',
+    '    <language>en-us</language>',
+    `    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>`,
+    ...allFeedGuides.slice(0, 40).map((g) =>
+      [
+        '    <item>',
+        `      <title>${xmlEsc(g.headline)}</title>`,
+        `      <link>${siteUrl}/guides/${xmlEsc(g.slug)}</link>`,
+        `      <guid isPermaLink="true">${siteUrl}/guides/${xmlEsc(g.slug)}</guid>`,
+        `      <pubDate>${toRfc822(g.updatedAt)}</pubDate>`,
+        `      <description>${xmlEsc(g.tldr || g.subheadline)}</description>`,
+        '    </item>',
+      ].join('\n')
+    ),
+    '  </channel>',
+    '</rss>',
+    '',
+  ].join('\n');
+
+  fs.writeFileSync(path.join(distDir, 'rss.xml'), rssXml, 'utf8');
+  fs.writeFileSync(path.join(root, 'public', 'rss.xml'), rssXml, 'utf8');
+
   // 清理临时 SSR 目录
   fs.rmSync(ssrDir, { recursive: true, force: true });
   console.log(
-    `✅ 纯英文尽调 SSG 静态预渲染完成：已生成 ${targets.length} 个独立页面（含 canonical、OG 图与 JSON-LD）并更新 sitemap.xml`
+    `✅ 纯英文尽调 SSG 静态预渲染完成：已生成 ${targets.length} 个独立页面（含 canonical、OG 图与 JSON-LD）并更新 sitemap.xml / llms.txt / rss.xml`
   );
 }
 

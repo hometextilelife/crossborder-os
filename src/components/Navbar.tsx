@@ -34,6 +34,7 @@ export type RoutePath =
   | '/guides/verify-shenzhen-electronics-medical-oem-factory'
   | '/guides/china-checkup-importyeti-vs-sinodossier'
   | '/guides/spot-fake-chinese-ce-fda-fcc-test-report'
+  | `/guides/${string}`
   | '/compare'
   | '/compare/make-vs-n8n'
   | '/compare/adspower-vs-multilogin'

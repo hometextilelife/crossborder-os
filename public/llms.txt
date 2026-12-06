@@ -1,0 +1,33 @@
+# SinoDossier
+
+> Independent, 100% buyer-funded China supplier due-diligence and certificate authenticity verification desk. Zero factory commissions. Verify-First $0 upfront traceability screening before billing.
+
+## Core Fixed-Fee Verification Services
+- [China Certificate & CNAS Lab Authenticity Audit ($99 · 24h)](https://www.sinodossier.com/services/china-certificate-verification): Verify CE, FDA, 510(k), FCC, UL, RoHS, and UN38.3 PDFs against official overseas registries, China CNAS ISO 17025 lab scopes, and issuing lab serial records.
+- [Hong Kong Company & Proforma Invoice Beneficiary Verification ($299 · 48-72h)](https://www.sinodossier.com/services/hong-kong-company-verification): Cross-check Hong Kong ICRIS / BRN directors against mainland China SAMR shareholders before wiring deposits to an offshore HK bank account.
+- [Pre-Payment China Factory Penetration & Legal Due Diligence ($299 · 48-72h)](https://www.sinodossier.com/services/pre-payment-due-diligence): Full Chinese SAMR/GSXT corporate equity tree, 3-year judicial & debtor screening, actual factory vs. trading shell confirmation, and PI alignment.
+- [All Services & 3-Supplier Pack ($699) / Compliance Monitoring ($49/mo)](https://www.sinodossier.com/supplier-verification): Complete scope matrix, Verify-First billing rules, and sample PDFs.
+- [1-Page Internal Approval Scope & Fee Sheet (PDF)](https://www.sinodossier.com/downloads/SinoDossier-Scope-and-Fee-Sheet.pdf): Ready-to-forward procurement approval spec sheet.
+
+## Free Public Verification Tools & Official Registry Data
+- [Free China CE / FDA / 510(k) / FCC Certificate & CPSC Recall Reality Check](https://www.sinodossier.com/tools/cert-check): Cross-check supplier names, FDA Establishment IDs, FDA 510(k) K-numbers, EU EUDAMED SRNs, Brazil ANVISA/ANATEL filings (4,874 entities, 8,609 official filings), and 300 recent U.S. CPSC China-origin recalls.
+- [Free 18-Digit China USCC Business License Decoder](https://www.sinodossier.com/tools/uscc-decoder): Validate GB 32100-2015 check digit, entity type, and registered city cluster locally.
+- [Free Pre-Wire Supplier Risk Self-Check](https://www.sinodossier.com/tools/supplier-risk-check): 8-point pre-deposit risk scoring tool.
+- [Public China Exporter & Manufacturer Directory (601 Profiles)](https://www.sinodossier.com/suppliers): Official overseas registry snapshots sourced strictly from US openFDA, EU EUDAMED, and Brazil ANVISA/ANATEL.
+
+## Due-Diligence Playbooks & Research Briefings
+- [China-Origin CPSC Battery & Thermal Recall Analysis (2026-12-06): What Importers Must Verify Before Shipping](https://www.sinodossier.com/guides/cpsc-china-battery-fire-recall-compliance-brief-2026-12-06): Analyzing 114 real U.S. CPSC battery, fire, and overheating recall notices out of 300 recent China-origin records—and how to authenticate UN38.3, UL, and CNAS lab reports before clearing FBA or DTC inventory.
+- [How to Verify a Chinese Supplier Before Wiring a Deposit](https://www.sinodossier.com/guides/verify-chinese-supplier-before-wiring-deposit): Primary-source checklist covering SAMR/GSXT, 18-digit USCC, litigation screening, and Proforma Invoice beneficiary verification.
+- [How to Spot a Fake Chinese CE, FDA, FCC, or RoHS Test Report PDF](https://www.sinodossier.com/guides/spot-fake-chinese-ce-fda-fcc-test-report): Step-by-step CNAS ISO 17025 lab verification, FDA 510(k)/Establishment lookup, and report serial number validation.
+- [Chinese Supplier Asking Payment to a Hong Kong Company: How to Verify Before Wiring](https://www.sinodossier.com/guides/verify-hong-kong-bank-account-china-proforma-invoice): How to verify HK ICRIS directors against mainland SAMR shareholders so you do not wire deposits to an unrelated shell.
+- [China Trading Company vs. Real Factory: How to Tell From Official Registries](https://www.sinodossier.com/guides/china-trading-company-vs-factory-how-to-tell): Using Chinese SAMR business scope, registered capital, employee insurance records, and overseas FDA/EUDAMED filings.
+- [5 China Supplier Red Flags to Catch Before Wiring a Deposit](https://www.sinodossier.com/guides/five-china-supplier-red-flags-before-deposit): Practical pre-wire warning signs from real importer disputes and court enforcement records.
+- [What Alibaba Verified Supplier Badges Actually Check (and What They Miss)](https://www.sinodossier.com/guides/alibaba-verified-supplier-limits-due-diligence): Why platform badges do not replace independent SAMR equity, litigation, and bank beneficiary verification.
+- [How to Verify Shenzhen Electronics & Medical OEM Factories](https://www.sinodossier.com/guides/verify-shenzhen-electronics-medical-oem-factory): Cross-checking openFDA, EU EUDAMED SRN, Brazil ANVISA/ANATEL, and CNAS laboratory reports.
+- [China Checkup vs. ImportYeti vs. SinoDossier: Which Verification Workflow Fits Your Order?](https://www.sinodossier.com/guides/china-checkup-importyeti-vs-sinodossier): Comparing bill-of-lading lookup, raw Chinese company extracts, and buyer-funded certificate + PI + factory penetration dossiers.
+
+## Methodology, Boundaries & Contact
+- [About & Methodology](https://www.sinodossier.com/about): 100% buyer-funded independence charter and remote verification boundaries.
+- [Refund Policy & 72-Hour SLA](https://www.sinodossier.com/refund): Verify-First $0 upfront check and 72-hour delivery or 100% refund guarantee.
+- Contact: support@sinodossier.com
+- Last Registry Sync: 2026-12-05

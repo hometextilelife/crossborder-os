@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>SinoDossier — China Supplier Due-Diligence &amp; Compliance Briefings</title>
+    <link>https://www.sinodossier.com/guides</link>
+    <atom:link href="https://www.sinodossier.com/rss.xml" rel="self" type="application/rss+xml" />
+    <description>Primary-source China certificate verification, CPSC recall analysis, Hong Kong PI beneficiary checks, and pre-payment factory due-diligence playbooks.</description>
+    <language>en-us</language>
+    <lastBuildDate>Sun, 06 Dec 2026 00:46:31 GMT</lastBuildDate>
+    <item>
+      <title>China-Origin CPSC Battery &amp; Thermal Recall Analysis (2026-12-06): What Importers Must Verify Before Shipping</title>
+      <link>https://www.sinodossier.com/guides/cpsc-china-battery-fire-recall-compliance-brief-2026-12-06</link>
+      <guid isPermaLink="true">https://www.sinodossier.com/guides/cpsc-china-battery-fire-recall-compliance-brief-2026-12-06</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Out of 300 recent China-origin U.S. CPSC recall records indexed by SinoDossier (from 835 total 2024+ filings), 114 involve lithium-ion overheating, button-cell ingestion, or electrical fire hazards. Before wiring final balances or shipping to Amazon FBA, verify the factory&apos;s CNAS ISO 17025 lab code, confirm the test report serial number directly with the issuing lab, and match the certificate applicant against mainland SAMR ownership—or order a fixed-fee $99 24-hour Certificate Authenticity Audit.</description>
+    </item>
+    <item>
+      <title>How to Verify a Chinese Supplier Before Wiring a Deposit</title>
+      <link>https://www.sinodossier.com/guides/verify-chinese-supplier-before-wiring-deposit</link>
+      <guid isPermaLink="true">https://www.sinodossier.com/guides/verify-chinese-supplier-before-wiring-deposit</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Primary-source checklist covering SAMR/GSXT, 18-digit USCC, litigation screening, and Proforma Invoice beneficiary verification.</description>
+    </item>
+    <item>
+      <title>How to Spot a Fake Chinese CE, FDA, FCC, or RoHS Test Report PDF</title>
+      <link>https://www.sinodossier.com/guides/spot-fake-chinese-ce-fda-fcc-test-report</link>
+      <guid isPermaLink="true">https://www.sinodossier.com/guides/spot-fake-chinese-ce-fda-fcc-test-report</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Step-by-step CNAS ISO 17025 lab verification, FDA 510(k)/Establishment lookup, and report serial number validation.</description>
+    </item>
+    <item>
+      <title>Chinese Supplier Asking Payment to a Hong Kong Company: How to Verify Before Wiring</title>
+      <link>https://www.sinodossier.com/guides/verify-hong-kong-bank-account-china-proforma-invoice</link>
+      <guid isPermaLink="true">https://www.sinodossier.com/guides/verify-hong-kong-bank-account-china-proforma-invoice</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+      <description>How to verify HK ICRIS directors against mainland SAMR shareholders so you do not wire deposits to an unrelated shell.</description>
+    </item>
+    <item>
+      <title>China Trading Company vs. Real Factory: How to Tell From Official Registries</title>
+      <link>https://www.sinodossier.com/guides/china-trading-company-vs-factory-how-to-tell</link>
+      <guid isPermaLink="true">https://www.sinodossier.com/guides/china-trading-company-vs-factory-how-to-tell</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Using Chinese SAMR business scope, registered capital, employee insurance records, and overseas FDA/EUDAMED filings.</description>
+    </item>
+    <item>
+      <title>5 China Supplier Red Flags to Catch Before Wiring a Deposit</title>
+      <link>https://www.sinodossier.com/guides/five-china-supplier-red-flags-before-deposit</link>
+      <guid isPermaLink="true">https://www.sinodossier.com/guides/five-china-supplier-red-flags-before-deposit</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Practical pre-wire warning signs from real importer disputes and court enforcement records.</description>
+    </item>
+    <item>
+      <title>What Alibaba Verified Supplier Badges Actually Check (and What They Miss)</title>
+      <link>https://www.sinodossier.com/guides/alibaba-verified-supplier-limits-due-diligence</link>
+      <guid isPermaLink="true">https://www.sinodossier.com/guides/alibaba-verified-supplier-limits-due-diligence</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Why platform badges do not replace independent SAMR equity, litigation, and bank beneficiary verification.</description>
+    </item>
+    <item>
+      <title>How to Verify Shenzhen Electronics &amp; Medical OEM Factories</title>
+      <link>https://www.sinodossier.com/guides/verify-shenzhen-electronics-medical-oem-factory</link>
+      <guid isPermaLink="true">https://www.sinodossier.com/guides/verify-shenzhen-electronics-medical-oem-factory</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Cross-checking openFDA, EU EUDAMED SRN, Brazil ANVISA/ANATEL, and CNAS laboratory reports.</description>
+    </item>
+    <item>
+      <title>China Checkup vs. ImportYeti vs. SinoDossier: Which Verification Workflow Fits Your Order?</title>
+      <link>https://www.sinodossier.com/guides/china-checkup-importyeti-vs-sinodossier</link>
+      <guid isPermaLink="true">https://www.sinodossier.com/guides/china-checkup-importyeti-vs-sinodossier</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Comparing bill-of-lading lookup, raw Chinese company extracts, and buyer-funded certificate + PI + factory penetration dossiers.</description>
+    </item>
+  </channel>
+</rss>
