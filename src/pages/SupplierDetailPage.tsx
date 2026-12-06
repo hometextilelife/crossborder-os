@@ -1,17 +1,22 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
   ArrowRight,
+  Bell,
   Building2,
   CheckCircle2,
   ClipboardCheck,
   ExternalLink,
+  Eye,
+  EyeOff,
   FileBadge2,
   Globe2,
   Lock,
   MapPin,
+  Send,
   ShieldCheck,
+  Ship,
 } from 'lucide-react';
 import {
   getSupplierBySlug,
@@ -22,6 +27,8 @@ import {
   type PublicSupplier,
 } from '../data/suppliers';
 import { useI18n } from '../i18n/I18nContext';
+import { CREEM_CONFIG, getCreemCheckoutUrl } from '../config/checkout';
+import { SITE_PRICING } from '../config/metrics';
 import { trackEvent } from '../utils/analytics';
 import type { RoutePath } from '../components/Navbar';
 import type { VerificationPlanId } from './SupplierVerificationPage';
@@ -60,6 +67,10 @@ export const SupplierDetailPage: React.FC<SupplierDetailPageProps> = ({
 }) => {
   const { locale } = useI18n();
   const supplier = getSupplierBySlug(slug);
+  const [watchEmail, setWatchEmail] = useState('');
+  const [watchSubmitting, setWatchSubmitting] = useState(false);
+  const [watchSent, setWatchSent] = useState(false);
+  const [watchError, setWatchError] = useState('');
 
   if (!supplier) {
     return (
@@ -114,6 +125,65 @@ export const SupplierDetailPage: React.FC<SupplierDetailPageProps> = ({
     });
     onVerifySupplier(supplier.canonical_name_en, plan);
   };
+
+  const handleOpenImportYetiCheck = () => {
+    const qs = new URLSearchParams({ supplier: supplier.canonical_name_en }).toString();
+    if (typeof window !== 'undefined') {
+      window.history.pushState({}, '', `/tools/importyeti-check?${qs}`);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+    navigate('/tools/importyeti-check');
+  };
+
+  const handleWatchlistSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setWatchError('');
+    const cleanEmail = watchEmail.trim();
+    if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      setWatchError('Please enter a valid work email.');
+      return;
+    }
+    setWatchSubmitting(true);
+    try {
+      const res = await fetch('/api/inquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'supplier_watchlist_alert',
+          email: cleanEmail,
+          supplierName: supplier.canonical_name_en,
+          supplierUrl: `https://www.sinodossier.com/suppliers/${supplier.slug}`,
+          source: 'supplier-detail-watchlist',
+          notes: `Free public registry / CPSC recall watchlist alert requested for ${supplier.canonical_name_en}.`,
+        }),
+      });
+      if (!res.ok) throw new Error('Request failed');
+      setWatchSent(true);
+      trackEvent('free_watchlist_alert_signup', {
+        source: 'supplier-detail',
+        supplier_slug: supplier.slug,
+      });
+    } catch {
+      setWatchError('Could not save your alert. Please email support@sinodossier.com.');
+    } finally {
+      setWatchSubmitting(false);
+    }
+  };
+
+  const marketCoverage = [
+    { code: 'US', label: 'US · openFDA / 510(k)', active: supplier.target_markets.includes('US') },
+    { code: 'EU', label: 'EU · EUDAMED', active: supplier.target_markets.includes('EU') },
+    { code: 'BR', label: 'BR · ANVISA / ANATEL', active: supplier.target_markets.includes('BR') },
+  ];
+
+  const domesticBlindSpots: Array<{ label: string; tier: string; plan: VerificationPlanId }> = [
+    { label: 'China SAMR Paid-In Capital & Social-Security Headcount', tier: '$299 Dossier', plan: 'pilot-single' },
+    { label: 'Structure B Parent-Plant Equity Penetration (Factory vs. Shell)', tier: '$299 Dossier', plan: 'pilot-single' },
+    { label: '3-Year ZXGKW Court Enforcements & Plant Judicial Auctions', tier: '$299 Dossier', plan: 'pilot-single' },
+    { label: 'Hong Kong ICRIS / SWIFT Proforma Invoice Beneficiary Match', tier: '$299 Dossier', plan: 'pilot-single' },
+    { label: 'CNAS ISO 17025 Lab Scope & Report Serial Verification', tier: '$99 Cert Report', plan: 'cert-audit' },
+    { label: 'Exact 18-Digit USCC & Statutory Manufacturing Scope', tier: '$299 Dossier', plan: 'pilot-single' },
+  ];
 
   return (
     <div className="bg-background text-foreground">
@@ -238,7 +308,103 @@ export const SupplierDetailPage: React.FC<SupplierDetailPageProps> = ({
           </div>
         </section>
 
-        {/* 2. OBJECTIVE NAMING SIGNAL */}
+        {/* 2. PUBLIC VISIBILITY VS. MAINLAND CHINA BLIND-SPOT DASHBOARD */}
+        <section className="mt-6 rounded-xl border border-border bg-card p-5 sm:p-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-border">
+            <div>
+              <div className="text-[11px] font-mono uppercase tracking-wider text-primary font-semibold">
+                Pre-Wire Coverage Radar · 2 of 8 Checks Visible Publicly
+              </div>
+              <h2 className="mt-0.5 text-sm sm:text-base font-semibold text-foreground">
+                What Free Overseas Registries Show vs. Mainland China Black Box
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={handleOpenImportYetiCheck}
+              className="h-8 px-3 rounded-md border border-border bg-background hover:border-ring text-[11px] font-medium text-foreground inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <Ship className="w-3.5 h-3.5 text-primary" />
+              Found on ImportYeti / Alibaba? Run Blind-Spot Check
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            {/* Left: Visible Public Overseas Signals */}
+            <div className="lg:col-span-5 rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-4 space-y-3">
+              <div className="flex items-center justify-between text-xs font-semibold text-foreground">
+                <span className="inline-flex items-center gap-1.5 text-trend-green">
+                  <Eye className="w-4 h-4" />
+                  Visible in Free Public Filings
+                </span>
+                <span className="font-mono text-[10.5px] text-trend-green">25% COVERAGE</span>
+              </div>
+
+              <div className="space-y-2">
+                {marketCoverage.map((mkt) => (
+                  <div
+                    key={mkt.code}
+                    className="flex items-center justify-between text-xs px-2.5 py-1.5 rounded bg-background/80 border border-border"
+                  >
+                    <span className="text-secondary-foreground">{mkt.label}</span>
+                    {mkt.active ? (
+                      <span className="inline-flex items-center gap-1 font-mono text-[10.5px] font-semibold text-trend-green">
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        LISTED
+                      </span>
+                    ) : (
+                      <span className="font-mono text-[10.5px] text-muted-foreground">
+                        NOT INDEXED
+                      </span>
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              <div className="pt-1">
+                <div className="flex items-center justify-between text-[11px] text-muted-foreground mb-1">
+                  <span>Pre-Wire Verification Completeness</span>
+                  <span className="font-mono text-foreground">2 / 8 Verified</span>
+                </div>
+                <div className="h-2 rounded-full bg-secondary overflow-hidden">
+                  <div className="h-full w-1/4 bg-trend-green rounded-full" />
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Locked China Domestic Blind Spots */}
+            <div className="lg:col-span-7 rounded-lg border border-amber-500/35 bg-background/80 p-4 space-y-3">
+              <div className="flex items-center justify-between text-xs font-semibold text-foreground">
+                <span className="inline-flex items-center gap-1.5 text-warning">
+                  <EyeOff className="w-4 h-4" />
+                  Hidden in Mainland China Registries (Locked)
+                </span>
+                <span className="font-mono text-[10.5px] text-warning">6 BLIND SPOTS</span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {domesticBlindSpots.map((item) => (
+                  <button
+                    key={item.label}
+                    type="button"
+                    onClick={() => handleVerifyClick('profile-blindspot-lock-card', item.plan)}
+                    className="p-2.5 rounded-md border border-dashed border-border hover:border-ring bg-card/70 hover:bg-accent/50 flex items-start justify-between gap-2 text-[11.5px] text-left transition-colors cursor-pointer"
+                  >
+                    <span className="inline-flex items-start gap-1.5 text-secondary-foreground leading-snug">
+                      <Lock className="w-3.5 h-3.5 text-warning shrink-0 mt-0.5" />
+                      <span>{item.label}</span>
+                    </span>
+                    <span className="font-mono text-[9.5px] px-1.5 py-0.5 rounded bg-secondary text-primary shrink-0">
+                      {item.tier}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 2.5 OBJECTIVE NAMING SIGNAL */}
         <section className={`mt-6 rounded-xl border p-5 ${notice.tone}`}>
           <div className="flex items-start gap-3">
             <AlertTriangle className="w-4 h-4 text-warning shrink-0 mt-0.5" />
@@ -302,7 +468,20 @@ export const SupplierDetailPage: React.FC<SupplierDetailPageProps> = ({
                       )}
                     </td>
                     <td className="py-3 pr-4 font-mono text-xs text-secondary-foreground">
-                      {b.reg_id}
+                      <a
+                        href={`/certificates/${b.reg_id.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '')}`}
+                        onClick={(e) => {
+                          if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                            e.preventDefault();
+                            navigate(
+                              `/certificates/${b.reg_id.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '')}` as RoutePath
+                            );
+                          }
+                        }}
+                        className="text-primary hover:underline"
+                      >
+                        {b.reg_id}
+                      </a>
                     </td>
                     <td className="py-3 pr-4 text-secondary-foreground">{b.role}</td>
                     <td className="py-3">
@@ -488,6 +667,70 @@ export const SupplierDetailPage: React.FC<SupplierDetailPageProps> = ({
             </div>
           </section>
         )}
+
+        {/* 6.5 FREE PUBLIC REGISTRY & RECALL WATCHLIST ALERT */}
+        <section className="mt-8 rounded-xl border border-border bg-card p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div className="lg:col-span-7 space-y-1.5">
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-primary font-semibold">
+              <Bell className="w-3.5 h-3.5" />
+              Free Public Watchlist Alert · Zero Subscription
+            </div>
+            <h2 className="text-base font-semibold text-foreground">
+              Track Public FDA / EUDAMED / CPSC Recall Changes for {supplier.canonical_name_en}
+            </h2>
+            <p className="text-xs text-secondary-foreground leading-relaxed">
+              Not ready to wire a deposit today? Leave your work email to receive a free alert if
+              new public regulatory filings or U.S. CPSC recall signals match this exporter.
+            </p>
+            {!CREEM_CONFIG.reviewLaunchMode && (
+              <div className="pt-1">
+                <a
+                  href={getCreemCheckoutUrl('annual-watch')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-medium text-primary hover:underline inline-flex items-center gap-1"
+                >
+                  Upgrade to Continuous China Court &amp; SAMR Radar ({SITE_PRICING.monitoringMonthlyLabel}) →
+                </a>
+              </div>
+            )}
+          </div>
+          <div className="lg:col-span-5">
+            {watchSent ? (
+              <div className="p-3.5 rounded-lg border border-emerald-500/35 bg-emerald-500/10 text-xs text-foreground">
+                <div className="font-semibold text-trend-green flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4" />
+                  Free Watchlist Alert Active
+                </div>
+                <p className="mt-1 text-secondary-foreground">
+                  Saved for <strong>{supplier.canonical_name_en}</strong>. Never shared with
+                  factories.
+                </p>
+              </div>
+            ) : (
+              <form onSubmit={handleWatchlistSubmit} className="flex flex-col sm:flex-row gap-2">
+                <input
+                  type="email"
+                  required
+                  value={watchEmail}
+                  onChange={(e) => setWatchEmail(e.target.value)}
+                  placeholder="work.email@company.com"
+                  aria-label="Work email for free supplier watchlist alert"
+                  className="flex-1 h-9 px-3 rounded-md border border-border bg-background text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-ring"
+                />
+                <button
+                  type="submit"
+                  disabled={watchSubmitting}
+                  className="h-9 px-3.5 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs font-semibold inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer btn-primary-peach disabled:opacity-60"
+                >
+                  <Send className="w-3.5 h-3.5" />
+                  {watchSubmitting ? 'Saving...' : 'Alert Me (Free)'}
+                </button>
+              </form>
+            )}
+            {watchError && <p className="mt-1.5 text-xs text-rose-400">{watchError}</p>}
+          </div>
+        </section>
 
         {/* 7. COMPLIANCE DISCLAIMER */}
         <div className="mt-8 pt-6 border-t border-border text-xs text-muted-foreground leading-relaxed">

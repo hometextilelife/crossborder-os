@@ -115,7 +115,12 @@ export type AnalyticsEventName =
   | 'cert_check_search'
   | 'cert_check_profile_click'
   | 'inquiry_form_start'
-  | 'inquiry_optional_expand';
+  | 'inquiry_optional_expand'
+  | 'importyeti_blindspot_search'
+  | 'importyeti_check_cta_click'
+  | 'free_watchlist_alert_signup'
+  | 'lab_directory_cta_click'
+  | 'lab_detail_cta_click';
 
 let lastEventKey = '';
 let lastEventTime = 0;

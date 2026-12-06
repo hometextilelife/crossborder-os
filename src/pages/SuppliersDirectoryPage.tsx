@@ -360,6 +360,18 @@ export const SuppliersDirectoryPage: React.FC<SuppliersDirectoryPageProps> = ({
             records
           </div>
           <div className="flex flex-wrap items-center gap-2">
+            <a
+              href="/tools/importyeti-check"
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                  e.preventDefault();
+                  navigate('/tools/importyeti-check');
+                }
+              }}
+              className="h-8 px-3 rounded-md border border-border bg-card hover:border-ring text-foreground text-xs font-medium inline-flex items-center gap-1.5"
+            >
+              ImportYeti / Alibaba Blind-Spot Check
+            </a>
             <button
               onClick={() => onVerifySupplier(query.trim())}
               className="h-8 px-3 rounded-md bg-primary text-primary-foreground text-xs font-medium inline-flex items-center gap-1.5 btn-primary-peach cursor-pointer"

@@ -12,6 +12,9 @@
 
 ## Free Public Verification Tools & Official Registry Data
 - [Free China CE / FDA / 510(k) / FCC Certificate & CPSC Recall Reality Check](https://www.sinodossier.com/tools/cert-check): Cross-check supplier names, FDA Establishment IDs, FDA 510(k) K-numbers, EU EUDAMED SRNs, Brazil ANVISA/ANATEL filings (4,874 entities, 8,609 official filings), and 300 recent U.S. CPSC China-origin recalls.
+- [Free ImportYeti & Alibaba Supplier Blind-Spot Screener](https://www.sinodossier.com/tools/importyeti-check): Paste any English shipper name from ImportYeti or Alibaba to screen for freight forwarders, Hong Kong offshore PI shells, trading arms, openFDA/EUDAMED matches, and CPSC recalls.
+- [China CNAS / ISO 17025 Testing Lab & EU Notified Body Verification Directory (24 Labs)](https://www.sinodossier.com/labs): Official verification portals, PDF tampering traps, and Amazon compliance checks for SGS, TÜV Rheinland (NB 0197), TÜV SÜD (NB 0123), Intertek ETL, UL Solutions, CTI, EMTEK, LCS, BCTC, AGC, NB 1282, and NB 2797.
+- [U.S. CPSC China-Origin Product Recalls Radar (300 Official Notices)](https://www.sinodossier.com/recalls): Searchable database of recent China-manufactured consumer product recalls with category-specific pre-shipment UL/CPC/UN38.3 verification checklists.
 - [Free 18-Digit China USCC Business License Decoder](https://www.sinodossier.com/tools/uscc-decoder): Validate GB 32100-2015 check digit, entity type, and registered city cluster locally.
 - [Free Pre-Wire Supplier Risk Self-Check](https://www.sinodossier.com/tools/supplier-risk-check): 8-point pre-deposit risk scoring tool.
 - [Public China Exporter & Manufacturer Directory (601 Profiles)](https://www.sinodossier.com/suppliers): Official overseas registry snapshots sourced strictly from US openFDA, EU EUDAMED, and Brazil ANVISA/ANATEL.

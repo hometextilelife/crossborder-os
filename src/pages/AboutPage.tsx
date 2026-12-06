@@ -26,7 +26,7 @@ interface AboutPageProps {
 }
 
 export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
-  const [inquiryType, setInquiryType] = useState<'enterprise' | 'correction'>('enterprise');
+  const [inquiryType, setInquiryType] = useState<'enterprise' | 'correction' | 'buyer_partner'>('enterprise');
   const [entityName, setEntityName] = useState('');
   const [referenceUrl, setReferenceUrl] = useState('');
   const [contactEmail, setContactEmail] = useState('');
@@ -127,7 +127,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
 
   const mailtoHref = `mailto:${targetEmail}?subject=${encodeURIComponent(
     `[SinoDossier ${
-      inquiryType === 'correction' ? 'Supplier Record Correction' : 'Due-Diligence Inquiry'
+      inquiryType === 'correction'
+        ? 'Supplier Record Correction'
+        : inquiryType === 'buyer_partner'
+        ? 'Buyer-Side Partner Referral'
+        : 'Due-Diligence Inquiry'
     }] ${entityName}`
   )}&body=${encodeURIComponent(
     `Inquiry Type: ${inquiryType}\nCompany / Supplier Name: ${entityName}\nReference URL / Record Link: ${referenceUrl}\nContact Email: ${contactEmail}\nDetails:\n${notes}`
@@ -464,7 +468,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
         </div>
 
         <div className="lg:col-span-7 dir-card p-6">
-          <div className="inline-flex p-1 rounded-md bg-background border border-border gap-1 mb-5">
+          <div className="inline-flex flex-wrap p-1 rounded-md bg-background border border-border gap-1 mb-5">
             <button
               type="button"
               onClick={() => setInquiryType('enterprise')}
@@ -487,7 +491,26 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
             >
               Supplier Record Correction
             </button>
+            <button
+              type="button"
+              onClick={() => setInquiryType('buyer_partner')}
+              className={`px-3 py-1.5 rounded text-xs font-medium cursor-pointer transition-colors ${
+                inquiryType === 'buyer_partner'
+                  ? 'bg-accent text-foreground'
+                  : 'text-muted-foreground hover:text-foreground'
+              }`}
+            >
+              Buyer-Side Partner (QC / Legal / Freight)
+            </button>
           </div>
+          {inquiryType === 'buyer_partner' && (
+            <div className="mb-4 p-3 rounded-lg border border-emerald-500/30 bg-emerald-500/5 text-xs text-secondary-foreground leading-relaxed">
+              <strong className="text-foreground">Buyer-Side Ecosystem Only (Zero Factory Commissions):</strong>{' '}
+              We welcome referral collaborations with independent on-site QC/PSI inspectors,
+              freight forwarders, customs brokers, and cross-border trade attorneys serving buyers.
+              We strictly decline all supplier sponsorships or factory referral commissions.
+            </div>
+          )}
 
           {submitted ? (
             <div className="rounded-lg bg-background border border-border p-6 text-center space-y-3">

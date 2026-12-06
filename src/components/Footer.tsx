@@ -158,6 +158,15 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
               </li>
               <li>
                 <a
+                  href="/recalls"
+                  onClick={handleLinkClick('/recalls')}
+                  className="hover:text-foreground transition-colors cursor-pointer text-left"
+                >
+                  U.S. CPSC China Recalls (300)
+                </a>
+              </li>
+              <li>
+                <a
                   href="/tools/supplier-risk-check"
                   onClick={handleLinkClick('/tools/supplier-risk-check')}
                   className="hover:text-foreground transition-colors cursor-pointer text-left"

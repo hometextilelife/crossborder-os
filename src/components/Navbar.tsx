@@ -52,6 +52,7 @@ export type RoutePath =
   | '/tools/supplier-risk-check'
   | '/tools/uscc-decoder'
   | '/tools/cert-check'
+  | '/tools/importyeti-check'
   | '/supplier-verification'
   | '/order-intake'
   | '/services/china-certificate-verification'
@@ -60,6 +61,11 @@ export type RoutePath =
   | '/suppliers'
   | `/suppliers/${string}`
   | `/clusters/${string}`
+  | '/labs'
+  | `/labs/${string}`
+  | '/recalls'
+  | `/recalls/${string}`
+  | `/certificates/${string}`
   | '/pro-bundle'
   | '/stack'
   | '/about'
@@ -305,6 +311,20 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="w-full text-left px-2.5 py-2 rounded-md text-xs font-medium text-foreground hover:bg-accent flex items-center gap-2 cursor-pointer"
             >
               <ClipboardCheck className="w-3.5 h-3.5 text-primary" /> 18-Digit USCC License Decoder
+            </a>
+            <a
+              href="/tools/importyeti-check"
+              onClick={handleLinkClick('/tools/importyeti-check')}
+              className="w-full text-left px-2.5 py-2 rounded-md text-xs font-medium text-foreground hover:bg-accent flex items-center gap-2 cursor-pointer"
+            >
+              <Globe2 className="w-3.5 h-3.5 text-primary" /> ImportYeti / Alibaba Blind-Spot Check
+            </a>
+            <a
+              href="/labs"
+              onClick={handleLinkClick('/labs')}
+              className="w-full text-left px-2.5 py-2 rounded-md text-xs font-medium text-foreground hover:bg-accent flex items-center gap-2 cursor-pointer"
+            >
+              <ShieldCheck className="w-3.5 h-3.5 text-trend-green" /> CNAS Testing Lab Directory (24)
             </a>
             <a
               href="/guides"

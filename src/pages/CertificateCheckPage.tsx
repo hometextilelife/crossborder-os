@@ -22,6 +22,7 @@ import {
   CERT_STANDARDS,
   CPSC_RECALLS_META,
   detectIdentifier,
+  getRegistrySlugForRecord,
   scoreCertificateRisk,
   searchCertRegistry,
   searchCpscRecalls,
@@ -346,24 +347,27 @@ export const CertificateCheckPage: React.FC<CertificateCheckPageProps> = ({
                           </div>
 
                           <div className="flex items-center gap-1.5 shrink-0">
-                            {rec.s && (
-                              <a
-                                href={`/suppliers/${rec.s}`}
-                                onClick={(e) => {
-                                  trackEvent('cert_check_profile_click', {
-                                    supplier_slug: rec.s || '',
-                                    placement: 'cert-check-page',
-                                  });
-                                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-                                    e.preventDefault();
-                                    navigate(`/suppliers/${rec.s}` as RoutePath);
-                                  }
-                                }}
-                                className="h-8 px-2.5 rounded border border-border bg-card hover:border-ring text-[11px] text-foreground inline-flex items-center cursor-pointer"
-                              >
-                                Public File
-                              </a>
-                            )}
+                            {(() => {
+                              const entitySlug = getRegistrySlugForRecord(rec);
+                              return (
+                                <a
+                                  href={`/suppliers/${entitySlug}`}
+                                  onClick={(e) => {
+                                    trackEvent('cert_check_profile_click', {
+                                      supplier_slug: entitySlug,
+                                      placement: 'cert-check-page',
+                                    });
+                                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                                      e.preventDefault();
+                                      navigate(`/suppliers/${entitySlug}` as RoutePath);
+                                    }
+                                  }}
+                                  className="h-8 px-2.5 rounded border border-border bg-card hover:border-ring text-[11px] text-foreground inline-flex items-center cursor-pointer"
+                                >
+                                  Public File
+                                </a>
+                              );
+                            })()}
                             <button
                               type="button"
                               onClick={() =>
@@ -494,6 +498,18 @@ export const CertificateCheckPage: React.FC<CertificateCheckPageProps> = ({
                 {tag}
               </span>
             ))}
+            <a
+              href="/labs"
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                  e.preventDefault();
+                  navigate('/labs');
+                }
+              }}
+              className="ml-1 text-primary hover:underline font-medium inline-flex items-center gap-1"
+            >
+              Browse 24 CNAS / EU Notified Body Lab Guides →
+            </a>
           </div>
         </div>
       </section>

@@ -27,6 +27,7 @@ import {
 import { DAILY_GUIDES, GUIDES } from '../data/guides';
 import {
   CERT_REGISTRY_META,
+  getRegistrySlugForRecord,
   searchCertRegistry,
 } from '../data/certRegistry';
 import { CREEM_CONFIG, DIGITAL_REPORT_CATALOG, getCreemCheckoutUrl } from '../config/checkout';
@@ -247,21 +248,24 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                             </div>
                           </div>
                           <div className="flex items-center gap-1.5 shrink-0">
-                            {s.s && (
-                              <a
-                                href={`/suppliers/${s.s}`}
-                                onClick={(e) => {
-                                  trackEvent('cert_check_profile_click', {
-                                    supplier_slug: s.s || '',
-                                    placement: 'home-hero-lookup',
-                                  });
-                                  handleLinkClick(`/suppliers/${s.s}` as RoutePath)(e);
-                                }}
-                                className="h-7 px-2.5 rounded border border-border bg-card hover:border-ring text-[11px] text-foreground inline-flex items-center cursor-pointer"
-                              >
-                                Public File
-                              </a>
-                            )}
+                            {(() => {
+                              const entitySlug = getRegistrySlugForRecord(s);
+                              return (
+                                <a
+                                  href={`/suppliers/${entitySlug}`}
+                                  onClick={(e) => {
+                                    trackEvent('cert_check_profile_click', {
+                                      supplier_slug: entitySlug,
+                                      placement: 'home-hero-lookup',
+                                    });
+                                    handleLinkClick(`/suppliers/${entitySlug}` as RoutePath)(e);
+                                  }}
+                                  className="h-7 px-2.5 rounded border border-border bg-card hover:border-ring text-[11px] text-foreground inline-flex items-center cursor-pointer"
+                                >
+                                  Public File
+                                </a>
+                              );
+                            })()}
                             <button
                               type="button"
                               onClick={() =>

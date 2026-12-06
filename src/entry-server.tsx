@@ -11,6 +11,12 @@ import {
   INDUSTRIAL_CLUSTERS,
   TOP_PRERENDER_SUPPLIER_SLUGS,
 } from './data/suppliers';
+import {
+  CPSC_RECALL_RECORDS,
+  getExtraPrerenderEntitySlugs,
+  getTopPrerenderCertificateSlugs,
+} from './data/certRegistry';
+import { TESTING_LABS } from './data/cnasLabs';
 import type { RoutePath } from './components/Navbar';
 
 export { ALL_ROUTES };
@@ -24,9 +30,12 @@ export const PUBLIC_SEO_CORE_ROUTES: RoutePath[] = [
   '/services/hong-kong-company-verification',
   '/services/pre-payment-due-diligence',
   '/suppliers',
+  '/labs',
+  '/recalls',
   '/tools/supplier-risk-check',
   '/tools/uscc-decoder',
   '/tools/cert-check',
+  '/tools/importyeti-check',
   '/guides',
   '/guides/verify-chinese-supplier-before-wiring-deposit',
   '/guides/alibaba-verified-supplier-limits-due-diligence',
@@ -72,8 +81,29 @@ export function getAllPrerenderTargets(): PrerenderTarget[] {
     targets.push({ baseRoute: route, locale: 'en', urlPath: route });
   }
 
-  // 3. 英文全量预渲染 601 家公开中国出口商档案页
-  for (const slug of TOP_PRERENDER_SUPPLIER_SLUGS) {
+  // 3. 英文全量预渲染 24 个高频 CNAS / 国际检测实验室与 EU 公告机构核验指南页
+  for (const lab of TESTING_LABS) {
+    const route = `/labs/${lab.slug}` as RoutePath;
+    targets.push({ baseRoute: route, locale: 'en', urlPath: route });
+  }
+
+  // 4. 英文全量预渲染 300 条美国 CPSC 中国原产官方召回合规分析页
+  for (const recall of CPSC_RECALL_RECORDS) {
+    const route = `/recalls/${recall.id}` as RoutePath;
+    targets.push({ baseRoute: route, locale: 'en', urlPath: route });
+  }
+
+  // 5. 英文预渲染 320 个高搜索意图官方证书/注册号直达核验页（优先 FDA 510(k) 与 EU EUDAMED SRN）
+  for (const certSlug of getTopPrerenderCertificateSlugs(320)) {
+    const route = `/certificates/${certSlug}` as RoutePath;
+    targets.push({ baseRoute: route, locale: 'en', urlPath: route });
+  }
+
+  // 6. 英文全量预渲染 601 家深度档案 + 900 家额外高价值跨国监管公开实体（共 1,501 页，且 4,874 家全量支持直达访问）
+  const supplierSlugSet = new Set<string>();
+  for (const slug of [...TOP_PRERENDER_SUPPLIER_SLUGS, ...getExtraPrerenderEntitySlugs(900)]) {
+    if (supplierSlugSet.has(slug)) continue;
+    supplierSlugSet.add(slug);
     const route = `/suppliers/${slug}` as RoutePath;
     targets.push({ baseRoute: route, locale: 'en', urlPath: route });
   }
@@ -126,6 +156,27 @@ export function renderLocalizedRoute(baseRoute: RoutePath, locale: Locale) {
         position: 2,
         name: 'Due-Diligence Guides',
         item: `${SITE_CONFIG.siteUrl}/guides`,
+      });
+    } else if (baseRoute.startsWith('/labs/')) {
+      breadcrumbItems.push({
+        '@type': 'ListItem',
+        position: 2,
+        name: 'CNAS Testing Lab Directory',
+        item: `${SITE_CONFIG.siteUrl}/labs`,
+      });
+    } else if (baseRoute.startsWith('/recalls/')) {
+      breadcrumbItems.push({
+        '@type': 'ListItem',
+        position: 2,
+        name: 'U.S. CPSC China-Origin Recalls',
+        item: `${SITE_CONFIG.siteUrl}/recalls`,
+      });
+    } else if (baseRoute.startsWith('/certificates/')) {
+      breadcrumbItems.push({
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Certificate Reality Check',
+        item: `${SITE_CONFIG.siteUrl}/tools/cert-check`,
       });
     } else if (baseRoute.startsWith('/tools/')) {
       breadcrumbItems.push({

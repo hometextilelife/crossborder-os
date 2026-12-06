@@ -1,4 +1,8 @@
 import rawData from './suppliers-live.json';
+import {
+  getRegistryRecordBySlug,
+  type CertRegistryRecord,
+} from './certRegistry';
 
 export interface ComplianceBadge {
   region: string;
@@ -65,8 +69,103 @@ const SUPPLIER_BY_SLUG = new Map<string, PublicSupplier>(
   PUBLIC_SUPPLIERS.map((s) => [s.slug.toLowerCase(), s])
 );
 
+function buildSnapshotFromRegistryRecord(
+  slug: string,
+  rec: CertRegistryRecord
+): PublicSupplier {
+  const namePattern: PublicSupplier['name_pattern'] =
+    rec.pt === 'manufacturing_indicative' || rec.pt === 'trading_indicative'
+      ? rec.pt
+      : 'mixed';
+
+  const bodyPortalMap: Record<string, string> = {
+    FDA: 'https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRL/rl.cfm',
+    FDA_510K: 'https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm',
+    EUDAMED: 'https://ec.europa.eu/tools/eudamed/#/screen/search-eo',
+    ANVISA: 'https://consultas.anvisa.gov.br/',
+    ANATEL: 'https://informacoes.anatel.gov.br/',
+  };
+
+  const badges: ComplianceBadge[] = rec.b.map(([region, body, reg_id, status, role]) => ({
+    region,
+    body,
+    reg_id,
+    status: status || 'Active',
+    role: role || 'Registered Entity',
+    source_url:
+      body === 'FDA_510K'
+        ? `https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=${encodeURIComponent(reg_id)}`
+        : bodyPortalMap[body],
+  }));
+
+  const dataSources = Array.from(
+    new Set(
+      badges.map((b) =>
+        b.body === 'FDA_510K'
+          ? 'US_OPENFDA_510K'
+          : b.body === 'FDA'
+          ? 'US_OPENFDA'
+          : b.body === 'EUDAMED'
+          ? 'EU_EUDAMED'
+          : b.body === 'ANVISA'
+          ? 'BR_ANVISA'
+          : b.body === 'ANATEL'
+          ? 'BR_ANATEL'
+          : b.body
+      )
+    )
+  );
+
+  const cityLabel = rec.c || 'China';
+  const bodiesPhrase = Array.from(new Set(badges.map((b) => (b.body === 'FDA_510K' ? 'FDA 510(k)' : b.body)))).join(', ');
+
+  return {
+    slug,
+    canonical_name_en: rec.n,
+    normalized_key: slug,
+    aliases: [rec.n],
+    city: rec.c || null,
+    province: rec.p || null,
+    industrial_cluster_slug: null,
+    industrial_cluster_name: null,
+    address_en: rec.c ? `${rec.c}${rec.p ? `, ${rec.p}` : ''}, China (Full street address verified in mainland SAMR dossier)` : 'China (Verify exact registered address in China SAMR/GSXT)',
+    name_pattern: namePattern,
+    core_vertical: rec.v || 'general',
+    primary_categories:
+      rec.v === 'medical_beauty'
+        ? ['Medical & Health Equipment (Public Regulatory Filing)']
+        : rec.v === 'electronics_iot'
+        ? ['Electronics, RF / IoT & Electrical Equipment']
+        : ['Export Manufacturing / Regulated Goods'],
+    hs_codes: [],
+    target_markets: rec.m,
+    compliance_badges: badges,
+    risk_alerts: [],
+    data_sources: dataSources,
+    source_record_count: badges.length,
+    cross_market_score: rec.m.length,
+    is_published: true,
+    ai_summary: {
+      en: {
+        overview: `${rec.n} appears in official overseas regulatory filings (${bodiesPhrase || rec.m.join(' / ')}) indexed from government open-data portals. Overseas registration proves a public filing exists—it does not verify mainland Chinese SAMR paid-in capital, social-security headcount, parent-plant equity, or Proforma Invoice bank alignment.`,
+        cluster_context: `Located in ${cityLabel}${rec.p && rec.p !== rec.c ? `, ${rec.p}` : ''}, China. Before wiring a 30% deposit or shipping regulated inventory to Amazon FBA, cross-check domestic Chinese SAMR/GSXT corporate filings and confirm the Proforma Invoice beneficiary matches the registered manufacturer.`,
+        pre_wire_focus: [
+          'Verify exact 18-digit Chinese Unified Social Credit Code (USCC) and statutory manufacturing scope in SAMR/GSXT.',
+          'Confirm whether the contracting entity is a direct plant (Structure A), linked export arm (Structure B), or unlinked broker (Structure C).',
+          'Cross-check certificate holder name and issuing CNAS ISO 17025 lab scope before Amazon FBA or customs clearance.',
+        ],
+      },
+    },
+  };
+}
+
 export function getSupplierBySlug(slug: string): PublicSupplier | undefined {
-  return SUPPLIER_BY_SLUG.get((slug || '').toLowerCase());
+  const key = (slug || '').toLowerCase();
+  const deep = SUPPLIER_BY_SLUG.get(key);
+  if (deep) return deep;
+  const regRec = getRegistryRecordBySlug(key);
+  if (regRec) return buildSnapshotFromRegistryRecord(key, regRec);
+  return undefined;
 }
 
 export const INDUSTRIAL_CLUSTERS: IndustrialClusterSummary[] = (() => {

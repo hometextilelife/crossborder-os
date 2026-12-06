@@ -14,6 +14,14 @@ import { StackQuizPage } from './pages/StackQuizPage';
 import { SupplierRiskCheckPage } from './pages/SupplierRiskCheckPage';
 import { UsccDecoderPage } from './pages/UsccDecoderPage';
 import { CertificateCheckPage } from './pages/CertificateCheckPage';
+import { ImportYetiCheckPage } from './pages/ImportYetiCheckPage';
+import { LabsDirectoryPage } from './pages/LabsDirectoryPage';
+import { LabDetailPage } from './pages/LabDetailPage';
+import { RecallsDirectoryPage } from './pages/RecallsDirectoryPage';
+import { RecallDetailPage } from './pages/RecallDetailPage';
+import { CertificateDetailPage } from './pages/CertificateDetailPage';
+import { getTestingLabBySlug } from './data/cnasLabs';
+import { getCertificateBySlug, getCpscRecallById } from './data/certRegistry';
 import {
   SupplierVerificationPage,
   SUPPLIER_VERIFICATION_FAQS,
@@ -268,6 +276,24 @@ export const ROUTE_META: Record<string, RouteMeta> = {
       'Cross-check Chinese supplier names, US FDA 510(k) K-numbers, FDA Establishment IDs, EU EUDAMED SRNs, 18-digit USCCs, and CNAS lab codes against 4,874 entities & 8,609 official filings before Amazon FBA shipment.',
     schemaType: 'SoftwareApplication',
   },
+  '/tools/importyeti-check': {
+    title: 'Free ImportYeti & Alibaba China Supplier Blind-Spot Screener | SinoDossier',
+    description:
+      'Found a Chinese supplier on ImportYeti or Alibaba? Screen for freight-forwarder shippers, Hong Kong offshore PI shells, trading arms, openFDA/EUDAMED matches, and U.S. CPSC recalls in seconds.',
+    schemaType: 'SoftwareApplication',
+  },
+  '/labs': {
+    title: 'China CNAS / ISO 17025 Testing Labs & EU Notified Body Verification Directory | SinoDossier',
+    description:
+      'Official verification portals, common PDF tampering traps, and Amazon compliance checks for 24 high-frequency China testing labs (SGS, TÜV, Intertek, UL, CTI, EMTEK, LCS, BCTC, AGC, NB 1282 & NB 2797).',
+    schemaType: 'WebSite',
+  },
+  '/recalls': {
+    title: 'China-Origin U.S. CPSC Product Recalls & Compliance Failure Radar (300 Recalls) | SinoDossier',
+    description:
+      'Search 300 recent official U.S. CPSC China-manufactured product recalls (batteries, chargers, toys, appliances) and see which CNAS, UL, CPC, and UN38.3 documents importers must verify before shipping.',
+    schemaType: 'WebSite',
+  },
   '/supplier-verification': {
     title: 'China Certificate Report ($99) & Supplier Registry Dossier ($299) | SinoDossier',
     description:
@@ -395,6 +421,39 @@ export function getBaseRouteMeta(route: RoutePath): RouteMeta {
       };
     }
   }
+  if (route.startsWith('/labs/')) {
+    const slug = route.replace('/labs/', '');
+    const lab = getTestingLabBySlug(slug);
+    if (lab) {
+      return {
+        title: `How to Verify ${lab.shortName} Test Reports & Certificates (CNAS / Official Check) | SinoDossier`,
+        description: `Official verification portal, common PDF forgery traps, and Amazon FBA compliance rules for ${lab.name} (${lab.typicalStandards.slice(0, 3).join(', ')}).`,
+        schemaType: 'FAQPage',
+        faqs: lab.faqs,
+      };
+    }
+  }
+  if (route.startsWith('/recalls/')) {
+    const id = route.replace('/recalls/', '');
+    const recall = getCpscRecallById(id);
+    if (recall) {
+      return {
+        title: `CPSC Recall #${recall.id} (China Origin): ${recall.p || recall.t} | SinoDossier`,
+        description: `Official U.S. CPSC recall #${recall.id} (${recall.d}) — ${recall.h.slice(0, 155)}`,
+      };
+    }
+  }
+  if (route.startsWith('/certificates/')) {
+    const slug = route.replace('/certificates/', '');
+    const cert = getCertificateBySlug(slug);
+    if (cert) {
+      const bodyLabel = cert.body === 'FDA_510K' ? 'US FDA 510(k)' : `${cert.region} ${cert.body}`;
+      return {
+        title: `${cert.regId} (${bodyLabel}) Verification & Registered China Factory | SinoDossier`,
+        description: `Verify official ${bodyLabel} filing ${cert.regId} held by ${cert.holders[0]?.name || 'registered China manufacturer'}. Confirm your Proforma Invoice entity matches the certificate holder before shipping.`,
+      };
+    }
+  }
   return ROUTE_META['/'];
 }
 
@@ -413,6 +472,18 @@ export function resolveBaseRoute(basePath: string): RoutePath | null {
   if (normalized.startsWith('/clusters/')) {
     const slug = normalized.replace('/clusters/', '');
     if (getClusterBySlug(slug)) return normalized as RoutePath;
+  }
+  if (normalized.startsWith('/labs/')) {
+    const slug = normalized.replace('/labs/', '');
+    if (getTestingLabBySlug(slug)) return normalized as RoutePath;
+  }
+  if (normalized.startsWith('/recalls/')) {
+    const id = normalized.replace('/recalls/', '');
+    if (getCpscRecallById(id)) return normalized as RoutePath;
+  }
+  if (normalized.startsWith('/certificates/')) {
+    const slug = normalized.replace('/certificates/', '');
+    if (getCertificateBySlug(slug)) return normalized as RoutePath;
   }
   return null;
 }
@@ -705,6 +776,21 @@ export function App({ initialPath }: AppProps = {}) {
       ? currentRoute.replace('/clusters/', '')
       : undefined;
 
+  const labSlug =
+    currentRoute && currentRoute.startsWith('/labs/')
+      ? currentRoute.replace('/labs/', '')
+      : undefined;
+
+  const recallId =
+    currentRoute && currentRoute.startsWith('/recalls/')
+      ? currentRoute.replace('/recalls/', '')
+      : undefined;
+
+  const certSlug =
+    currentRoute && currentRoute.startsWith('/certificates/')
+      ? currentRoute.replace('/certificates/', '')
+      : undefined;
+
   const serviceSlug =
     currentRoute && currentRoute.startsWith('/services/')
       ? (currentRoute.replace('/services/', '') as ServiceSlug)
@@ -755,6 +841,36 @@ export function App({ initialPath }: AppProps = {}) {
           )}
           {currentRoute === '/tools/cert-check' && (
             <CertificateCheckPage navigate={navigate} onVerifySupplier={handleVerifySupplier} />
+          )}
+          {currentRoute === '/tools/importyeti-check' && (
+            <ImportYetiCheckPage navigate={navigate} onVerifySupplier={handleVerifySupplier} />
+          )}
+          {currentRoute === '/labs' && (
+            <LabsDirectoryPage navigate={navigate} onVerifySupplier={handleVerifySupplier} />
+          )}
+          {labSlug && (
+            <LabDetailPage
+              slug={labSlug}
+              navigate={navigate}
+              onVerifySupplier={handleVerifySupplier}
+            />
+          )}
+          {currentRoute === '/recalls' && (
+            <RecallsDirectoryPage navigate={navigate} onVerifySupplier={handleVerifySupplier} />
+          )}
+          {recallId && (
+            <RecallDetailPage
+              id={recallId}
+              navigate={navigate}
+              onVerifySupplier={handleVerifySupplier}
+            />
+          )}
+          {certSlug && (
+            <CertificateDetailPage
+              slug={certSlug}
+              navigate={navigate}
+              onVerifySupplier={handleVerifySupplier}
+            />
           )}
           {currentRoute === '/supplier-verification' && (
             <SupplierVerificationPage

@@ -107,6 +107,7 @@ export type DetectedIdentifierKind =
   | 'cnas_lab'
   | 'fcc_id'
   | 'eu_nb'
+  | 'email_or_domain'
   | 'keyword';
 
 export interface IdentifierDetection {
@@ -276,6 +277,25 @@ export function detectIdentifier(rawInput: string): IdentifierDetection | null {
     };
   }
 
+  // 7. Email address or corporate website domain reverse-lookup
+  const domainInfo = extractDomainOrEmailSignal(trimmed);
+  if (domainInfo) {
+    return {
+      kind: 'email_or_domain',
+      normalized: domainInfo.domain,
+      label: domainInfo.isFreeMail
+        ? 'Free / Personal Email Domain Warning (High BEC Wire-Fraud Caution)'
+        : `Corporate Domain / Email Reverse Lookup (${domainInfo.brandKeywords.join(' ')})`,
+      validFormat: !domainInfo.isFreeMail,
+      summary: domainInfo.isFreeMail
+        ? `Detected free email host (${domainInfo.domain}). While some real Chinese reps still use QQ/163/Gmail, free webmail accounts cannot prove corporate identity and are the #1 vector for BEC bank-switch scams.`
+        : `Extracted corporate domain root "${domainInfo.brandKeywords.join(' ')}" from ${domainInfo.domain} to cross-match against ${CERT_REGISTRY_META.totalEntities.toLocaleString()} indexed public exporters & testing labs.`,
+      officialCheckTip: domainInfo.isFreeMail
+        ? 'Never wire a deposit based solely on a Gmail/QQ/163 quote. Request the 18-digit Chinese USCC license and verify corporate bank beneficiary alignment first.'
+        : 'Confirm the website owner’s Chinese ICP filing / SAMR legal entity matches the contracting name on your Proforma Invoice.',
+    };
+  }
+
   return {
     kind: 'keyword',
     normalized: trimmed,
@@ -287,36 +307,523 @@ export function detectIdentifier(rawInput: string): IdentifierDetection | null {
   };
 }
 
-/** 在全部跨国监管实体与官方注册号索引中实时检索 */
+const LEGAL_STOP_TOKENS = new Set([
+  'co',
+  'ltd',
+  'limited',
+  'inc',
+  'incorporated',
+  'corp',
+  'corporation',
+  'company',
+  'llc',
+  'llp',
+  'gmbh',
+  'plc',
+  'pte',
+  'srl',
+  'bv',
+  'sa',
+  'the',
+  'of',
+  'and',
+]);
+
+const FREE_EMAIL_DOMAINS = new Set([
+  'gmail.com',
+  'googlemail.com',
+  'yahoo.com',
+  'hotmail.com',
+  'outlook.com',
+  'live.com',
+  'icloud.com',
+  'aol.com',
+  'qq.com',
+  'foxmail.com',
+  '163.com',
+  '126.com',
+  'vip.163.com',
+  'yeah.net',
+  'sina.com',
+  'sohu.com',
+  'aliyun.com',
+  '139.com',
+  'proton.me',
+  'protonmail.com',
+]);
+
+const ABBREVIATION_MAP: Record<string, string> = {
+  sz: 'shenzhen',
+  dg: 'dongguan',
+  gz: 'guangzhou',
+  nb: 'ningbo',
+  sh: 'shanghai',
+  hz: 'hangzhou',
+  bj: 'beijing',
+  hk: 'hong kong',
+  gd: 'guangdong',
+  zj: 'zhejiang',
+  js: 'jiangsu',
+  med: 'medical',
+  tech: 'technology',
+  elec: 'electronics',
+  mfg: 'manufacturing',
+  equip: 'equipment',
+  inst: 'instruments',
+  bio: 'biotech',
+  pharma: 'pharmaceutical',
+  int: 'international',
+  intl: 'international',
+};
+
+export interface DomainOrEmailSignal {
+  isEmail: boolean;
+  domain: string;
+  isFreeMail: boolean;
+  brandKeywords: string[];
+}
+
+/** 识别邮箱或网站域名并提取企业品牌核心词（用于域名/邮箱后缀反推中国制造商） */
+export function extractDomainOrEmailSignal(raw: string): DomainOrEmailSignal | null {
+  const s = raw.trim().toLowerCase();
+  if (!s || /\s/.test(s)) return null;
+
+  let domain = '';
+  let isEmail = false;
+
+  const emailMatch = s.match(/^[^\s@]+@([a-z0-9.-]+\.[a-z]{2,})$/);
+  if (emailMatch) {
+    isEmail = true;
+    domain = emailMatch[1].replace(/^www\./, '');
+  } else {
+    const urlClean = s.replace(/^https?:\/\//, '').split('/')[0].split('?')[0];
+    if (/^(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}$/.test(urlClean)) {
+      domain = urlClean.replace(/^www\./, '');
+    }
+  }
+
+  if (!domain) return null;
+  const isFreeMail = FREE_EMAIL_DOMAINS.has(domain);
+
+  // 剥离常见多级顶级域名（.com.cn / .co.uk / .com.hk / .com / .cn 等）
+  const hostRoot = domain
+    .replace(/\.(com|net|org|co|gov|edu)\.(cn|hk|uk|au|jp|br|de)$/i, '')
+    .replace(/\.(com|cn|hk|net|org|io|co|biz|info|vip|cc|tv|me|tech|med|shop)$/i, '');
+
+  const parts = hostRoot
+    .split(/[.-]+/)
+    .filter((p) => p.length >= 2 && !['www', 'mail', 'smtp', 'shop', 'store', 'global', 'china', 'cn'].includes(p));
+
+  const expanded = parts.map((p) => ABBREVIATION_MAP[p] || p);
+  return {
+    isEmail,
+    domain,
+    isFreeMail,
+    brandKeywords: expanded.length > 0 ? expanded : [hostRoot],
+  };
+}
+
+/** 实体名称归一化：去除标点与冗余英文公司后缀，展开常见城市/行业缩写，并支持邮箱/域名反推 */
+export function normalizeEntityTokens(raw: string): string[] {
+  const domainInfo = extractDomainOrEmailSignal(raw);
+  if (domainInfo && !domainInfo.isFreeMail) {
+    return domainInfo.brandKeywords.flatMap((kw) => kw.split(/\s+/)).filter((t) => t.length >= 2);
+  }
+  const cleaned = raw
+    .toLowerCase()
+    .replace(/&/g, ' ')
+    .replace(/[^a-z0-9\u4e00-\u9fff]+/g, ' ')
+    .trim();
+  if (!cleaned) return [];
+  const allTokens = cleaned.split(/\s+/).filter(Boolean);
+  const meaningful = allTokens
+    .filter((tok) => tok.length >= 2 && !LEGAL_STOP_TOKENS.has(tok))
+    .map((tok) => ABBREVIATION_MAP[tok] || tok)
+    .flatMap((tok) => tok.split(/\s+/));
+  return meaningful.length > 0 ? meaningful : allTokens;
+}
+
+/** 为全量 4,874 家公开实体生成确定性 URL Slug（优先沿用已发布的 601 深度档案 slug） */
+export function toRegistryEntitySlug(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/&/g, ' and ')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 96);
+}
+
+export interface ExtendedRegistryEntry {
+  slug: string;
+  record: CertRegistryRecord;
+}
+
+const EXTENDED_REGISTRY_INDEX: {
+  bySlug: Map<string, CertRegistryRecord>;
+  slugByName: Map<string, string>;
+  allEntries: ExtendedRegistryEntry[];
+} = (() => {
+  const bySlug = new Map<string, CertRegistryRecord>();
+  const slugByName = new Map<string, string>();
+  const allEntries: ExtendedRegistryEntry[] = [];
+
+  for (const rec of CERT_REGISTRY_RECORDS) {
+    const base = (rec.s || toRegistryEntitySlug(rec.n)).toLowerCase();
+    if (!base) continue;
+    let slug = base;
+    let suffix = 2;
+    while (bySlug.has(slug)) {
+      slug = `${base}-${suffix}`;
+      suffix += 1;
+    }
+    bySlug.set(slug, rec);
+    slugByName.set(rec.n, slug);
+    allEntries.push({ slug, record: rec });
+  }
+  return { bySlug, slugByName, allEntries };
+})();
+
+export function getRegistrySlugForRecord(rec: CertRegistryRecord): string {
+  return rec.s || EXTENDED_REGISTRY_INDEX.slugByName.get(rec.n) || toRegistryEntitySlug(rec.n);
+}
+
+export function getRegistryRecordBySlug(slug: string): CertRegistryRecord | undefined {
+  return EXTENDED_REGISTRY_INDEX.bySlug.get((slug || '').toLowerCase());
+}
+
+/** 获取未在 601 深度档案里的额外高价值实体 slug（按跨市场/多注册号优先，供 SSG 扩充 pSEO 规模） */
+export function getExtraPrerenderEntitySlugs(limit = 900): string[] {
+  const extra: string[] = [];
+  for (const entry of EXTENDED_REGISTRY_INDEX.allEntries) {
+    if (entry.record.s) continue; // 601 深度档案已由 suppliers.ts 全量预渲染
+    extra.push(entry.slug);
+    if (extra.length >= limit) break;
+  }
+  return extra;
+}
+
+export interface CertificateLookupProfile {
+  regId: string;
+  slug: string;
+  region: string;
+  body: string;
+  status: string;
+  role: string;
+  holders: Array<{
+    name: string;
+    slug: string;
+    city: string;
+    province: string;
+    markets: string[];
+    namePattern: string;
+    isDeepProfile: boolean;
+  }>;
+}
+
+const CERTIFICATE_INDEX: {
+  bySlug: Map<string, CertificateLookupProfile>;
+  allProfiles: CertificateLookupProfile[];
+} = (() => {
+  const bySlug = new Map<string, CertificateLookupProfile>();
+  for (const rec of CERT_REGISTRY_RECORDS) {
+    const entitySlug = getRegistrySlugForRecord(rec);
+    for (const b of rec.b) {
+      const [region, body, regId, status, role] = b;
+      const cleanId = (regId || '').trim();
+      if (!cleanId || cleanId.length < 4) continue;
+      const slug = cleanId.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
+      if (!slug) continue;
+      const existing = bySlug.get(slug);
+      const holder = {
+        name: rec.n,
+        slug: entitySlug,
+        city: rec.c,
+        province: rec.p,
+        markets: rec.m,
+        namePattern: rec.pt,
+        isDeepProfile: Boolean(rec.s),
+      };
+      if (!existing) {
+        bySlug.set(slug, {
+          regId: cleanId,
+          slug,
+          region,
+          body,
+          status,
+          role,
+          holders: [holder],
+        });
+      } else if (!existing.holders.some((h) => h.slug === holder.slug)) {
+        existing.holders.push(holder);
+      }
+    }
+  }
+  const allProfiles = Array.from(bySlug.values());
+  return { bySlug, allProfiles };
+})();
+
+export function getCertificateBySlug(slug: string): CertificateLookupProfile | undefined {
+  return CERTIFICATE_INDEX.bySlug.get((slug || '').toLowerCase());
+}
+
+/** 精选高搜索意图的官方证书/注册号用于 SSG 静态预渲染（优先 FDA 510(k) K-numbers 与 EU EUDAMED SRNs） */
+export function getTopPrerenderCertificateSlugs(limit = 320): string[] {
+  const prioritized = [...CERTIFICATE_INDEX.allProfiles].sort((a, b) => {
+    const score = (p: CertificateLookupProfile) =>
+      (p.body === 'FDA_510K' ? 30 : p.body === 'EUDAMED' ? 20 : p.body === 'FDA' ? 15 : 5) +
+      (p.holders.some((h) => h.isDeepProfile) ? 10 : 0) +
+      p.holders.length;
+    return score(b) - score(a) || a.regId.localeCompare(b.regId);
+  });
+  return prioritized.slice(0, limit).map((p) => p.slug);
+}
+
+const CPSC_BY_ID = new Map<string, CpscRecallRecord>(
+  CPSC_RECALL_RECORDS.map((r) => [r.id.toLowerCase(), r])
+);
+
+export function getCpscRecallById(id: string): CpscRecallRecord | undefined {
+  return CPSC_BY_ID.get((id || '').toLowerCase());
+}
+
+export interface ShipperNameSignal {
+  category:
+    | 'freight_forwarder'
+    | 'hong_kong_offshore'
+    | 'trading_arm'
+    | 'manufacturing_indicative'
+    | 'tech_mixed';
+  badge: string;
+  headline: string;
+  explanation: string;
+  recommendedAction: string;
+  recommendedPlan: 'cert-audit' | 'pilot-single';
+  matchedKeywords: string[];
+  tone: 'danger' | 'warning' | 'success' | 'neutral';
+}
+
+/** 针对从 ImportYeti 提单或 Alibaba 报价单复制的英文供应商抬头做客观结构信号初筛 */
+export function analyzeShipperNamePattern(rawName: string): ShipperNameSignal {
+  const lower = rawName.trim().toLowerCase();
+  const findHits = (list: string[]) => list.filter((kw) => lower.includes(kw));
+
+  const forwarderHits = findHits([
+    'logistics',
+    'freight',
+    'forward',
+    'shipping',
+    'cargo',
+    'express',
+    'transport',
+    'customs',
+    'warehouse',
+    'marine',
+    'airfreight',
+    'courier',
+    'consolidation',
+  ]);
+  if (forwarderHits.length > 0) {
+    return {
+      category: 'freight_forwarder',
+      badge: 'FREIGHT / LOGISTICS SHIPPER SIGNAL',
+      headline: 'Likely a Freight Forwarder or Logistics Consolidator — Not the Real Factory',
+      explanation:
+        'On ImportYeti (U.S. sea-freight bills of lading), Chinese NVOCCs and freight forwarders routinely appear as the "Shipper of Record" for consolidated LCL containers. Wiring money or sourcing directly from a logistics entity will not give you factory pricing or OEM warranty.',
+      recommendedAction:
+        'Ask for the actual mainland Chinese manufacturer’s 18-digit USCC business license and verify parent-plant ownership before paying any deposit.',
+      recommendedPlan: 'pilot-single',
+      matchedKeywords: forwarderHits,
+      tone: 'danger',
+    };
+  }
+
+  const hkHits = findHits([
+    'hong kong',
+    'hongkong',
+    '(hk)',
+    ' hk ',
+    'kowloon',
+    'wan chai',
+    'tsim sha tsui',
+    'mongkok',
+    'central, hk',
+  ]);
+  const endsWithHkLimited =
+    /\blimited\b/.test(lower) && !/\bco\.?,?\s*ltd\b/.test(lower) && hkHits.length === 0 && lower.includes('international');
+
+  if (hkHits.length > 0 || endsWithHkLimited) {
+    return {
+      category: 'hong_kong_offshore',
+      badge: 'HONG KONG / OFFSHORE ENTITY SIGNAL',
+      headline: 'Offshore Hong Kong Contracting Entity Detected — Cross-Check Mainland Plant Link',
+      explanation:
+        'Many legitimate Chinese factories collect USD via a Hong Kong entity (Structure B), while unrelated middlemen and BEC wire-fraud shells also use Hong Kong Limited accounts (Structure C). U.S. customs manifests cannot verify whether HK ICRIS directors own the mainland factory.',
+      recommendedAction:
+        'Cross-verify Hong Kong ICRIS / BRN directors against mainland Chinese SAMR shareholders before wiring a deposit to an offshore SWIFT account.',
+      recommendedPlan: 'pilot-single',
+      matchedKeywords: hkHits.length > 0 ? hkHits : ['offshore international limited'],
+      tone: 'warning',
+    };
+  }
+
+  const tradingHits = findHits([
+    'trading',
+    'trade',
+    'imp & exp',
+    'imp.&exp',
+    'imp and exp',
+    'import',
+    'export',
+    'supply chain',
+    'sourcing',
+    'commerce',
+    'e-commerce',
+    'ecommerce',
+    'merchandise',
+    'international',
+    'global',
+    'int\'l',
+  ]);
+  if (tradingHits.length > 0) {
+    return {
+      category: 'trading_arm',
+      badge: 'TRADING / EXPORT ARM SIGNAL (STRUCTURE B OR C)',
+      headline: 'Trading or Export-Office Naming Detected — Equity Penetration Needed',
+      explanation:
+        'In China, a name containing Trading / Imp & Exp / Supply Chain can be either a real factory’s dedicated export subsidiary (Structure B, typically 2–6 staff sharing controlling shareholders with the parent plant) OR an unlinked middleman with zero factory equity (Structure C).',
+      recommendedAction:
+        'Run Chinese SAMR/GSXT shareholder tree penetration and check 3-year court enforcement before trusting "we are the factory" claims.',
+      recommendedPlan: 'pilot-single',
+      matchedKeywords: tradingHits,
+      tone: 'warning',
+    };
+  }
+
+  const mfgHits = findHits([
+    'manufacturing',
+    'manufacture',
+    'mfg',
+    'factory',
+    'industrial',
+    'industry',
+    'machinery',
+    'equipment',
+    'instruments',
+    'medical',
+    'biotech',
+    'pharmaceutical',
+    'precision',
+    'molding',
+    'plastics',
+    'metal',
+    'hardware',
+    'packaging',
+    'textile',
+    'garment',
+    'apparel',
+    'furniture',
+    'lighting',
+    'solar',
+    'energy',
+    'battery',
+    'optoelectronics',
+  ]);
+  if (mfgHits.length > 0) {
+    return {
+      category: 'manufacturing_indicative',
+      badge: 'MANUFACTURING TERMINOLOGY SIGNAL',
+      headline: 'Industrial / Manufacturing Keywords Present — Still Verify Paid-In Capital & Scope',
+      explanation:
+        'This English name uses manufacturing terminology, which is a positive initial sign—but English trade names on Alibaba and U.S. bills of lading are self-declared and unverified against China’s statutory business scope, paid-in capital, social-security headcount, or active court debtor lists.',
+      recommendedAction:
+        'Confirm Chinese SAMR manufacturing scope, industrial-park address vs. office suite, and verify CE/FDA/UL test report serials with the issuing CNAS lab.',
+      recommendedPlan: 'pilot-single',
+      matchedKeywords: mfgHits,
+      tone: 'success',
+    };
+  }
+
+  return {
+    category: 'tech_mixed',
+    badge: 'TECHNOLOGY / GENERAL ENTITY (SCOPE UNCONFIRMED)',
+    headline: 'Ambiguous Commercial / Technology Entity — Cannot Infer Factory Status From Name',
+    explanation:
+      'In hubs like Shenzhen, Dongguan, and Hangzhou, "Technology Co., Ltd." is used equally by 500-person OEM factories and 2-person Huaqiangbei trading offices. Neither ImportYeti nor Alibaba badges reveal actual Chinese statutory manufacturing scope or active lawsuits.',
+    recommendedAction:
+      'Check China SAMR/GSXT registration scope, social-security headcount, and certificate holder alignment before wiring funds.',
+    recommendedPlan: 'pilot-single',
+    matchedKeywords: ['general / technology'],
+    tone: 'neutral',
+  };
+}
+
+/** 在全部跨国监管实体与官方注册号索引中实时检索（支持实体归一化、无序多词匹配与精确注册号优先） */
 export function searchCertRegistry(query: string, limit = 12): CertRegistryRecord[] {
   const q = query.trim().toLowerCase();
   if (!q) return [];
   const compactQ = q.replace(/[\s-]+/g, '');
+  const normTokens = normalizeEntityTokens(q);
 
-  const exactIdMatches: CertRegistryRecord[] = [];
-  const otherMatches: CertRegistryRecord[] = [];
+  const scored: Array<{ score: number; rec: CertRegistryRecord }> = [];
 
   for (const rec of CERT_REGISTRY_RECORDS) {
-    const idHit = rec.b.some((b) => {
+    let score = 0;
+
+    // 1. 精确注册号 / 证书号命中最高优先级
+    for (const b of rec.b) {
       const reg = b[2].toLowerCase();
-      return reg === q || reg.replace(/[\s-]+/g, '') === compactQ || reg.includes(q);
-    });
-    if (idHit) {
-      exactIdMatches.push(rec);
-      continue;
+      const compactReg = reg.replace(/[\s-]+/g, '');
+      if (reg === q || compactReg === compactQ) {
+        score = Math.max(score, 200);
+      } else if (compactQ.length >= 4 && (reg.includes(q) || compactReg.includes(compactQ))) {
+        score = Math.max(score, 140);
+      }
     }
 
-    const textHit =
-      rec.n.toLowerCase().includes(q) ||
-      rec.c.toLowerCase().includes(q) ||
-      rec.p.toLowerCase().includes(q) ||
-      rec.b.some((b) => b[1].toLowerCase().includes(q));
-    if (textHit) {
-      otherMatches.push(rec);
+    const nameLower = rec.n.toLowerCase();
+    const cityLower = rec.c.toLowerCase();
+    const provLower = rec.p.toLowerCase();
+    const bodiesLower = rec.b.map((b) => b[1].toLowerCase()).join(' ');
+    const fullHay = `${nameLower} ${cityLower} ${provLower} ${bodiesLower}`;
+
+    // 2. 完整子串命中
+    if (nameLower === q) {
+      score = Math.max(score, 180);
+    } else if (nameLower.startsWith(q)) {
+      score = Math.max(score, 120);
+    } else if (fullHay.includes(q)) {
+      score = Math.max(score, 90);
+    }
+
+    // 3. 实体归一化多词无序匹配（兼容 "Mindray Shenzhen" / "Jumper Medical Co., Ltd." 等变体）
+    if (score === 0 && normTokens.length > 0) {
+      let matchedTokens = 0;
+      let nameTokenHits = 0;
+      for (const tok of normTokens) {
+        if (nameLower.includes(tok)) {
+          matchedTokens += 1;
+          nameTokenHits += 1;
+        } else if (fullHay.includes(tok)) {
+          matchedTokens += 1;
+        }
+      }
+      if (matchedTokens === normTokens.length) {
+        score = 60 + nameTokenHits * 10;
+      } else if (normTokens.length >= 3 && nameTokenHits >= Math.ceil(normTokens.length * 0.67)) {
+        // 允许从 ImportYeti 粘贴带额外地区/后缀的长名称时做高重合度模糊匹配
+        score = 35 + nameTokenHits * 6;
+      }
+    }
+
+    if (score > 0) {
+      // 优先展示有公开详情页且跨多市场的实体
+      const bonus = (rec.s ? 8 : 0) + Math.min(rec.m.length * 2, 6);
+      scored.push({ score: score + bonus, rec });
     }
   }
 
-  return [...exactIdMatches, ...otherMatches].slice(0, limit);
+  scored.sort((a, b) => b.score - a.score || b.rec.m.length - a.rec.m.length);
+  return scored.slice(0, limit).map((item) => item.rec);
 }
 
 export type CertStandardId =
