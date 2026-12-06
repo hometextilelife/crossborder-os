@@ -110,8 +110,8 @@ export const SuppliersDirectoryPage: React.FC<SuppliersDirectoryPageProps> = ({
               <div className="inline-flex flex-wrap items-center gap-2 px-2.5 py-1 rounded-sm bg-card border border-border text-[11px] font-mono text-secondary-foreground mb-4">
                 <Database className="w-3.5 h-3.5 text-primary" />
                 <span>
-                  {SUPPLIER_DB_META.publishedCount} Curated Profiles (from{' '}
-                  {SUPPLIER_DB_META.totalIndexedRaw.toLocaleString()}-Entity Index)
+                  {SUPPLIER_DB_META.publishedCount} Exporter Records (from{' '}
+                  {SUPPLIER_DB_META.totalIndexedRaw.toLocaleString()}-Company Index)
                 </span>
                 <span className="text-muted-foreground">·</span>
                 <span className="text-trend-green">Synced {SUPPLIER_DB_META.generatedAt}</span>
@@ -160,12 +160,12 @@ export const SuppliersDirectoryPage: React.FC<SuppliersDirectoryPageProps> = ({
               </div>
               <div className="grid grid-cols-2 gap-2.5">
                 <div className="rounded-lg border border-border bg-background/80 p-3">
-                  <div className="text-[11px] text-muted-foreground">Curated Profiles</div>
+                  <div className="text-[11px] text-muted-foreground">Exporter Records</div>
                   <div className="mt-0.5 text-xl font-semibold font-mono text-foreground">
                     {SUPPLIER_DB_META.publishedCount}
                   </div>
                   <div className="text-[10.5px] text-muted-foreground">
-                    {SUPPLIER_DB_META.totalIndexedRaw.toLocaleString()} total indexed
+                    {SUPPLIER_DB_META.totalIndexedRaw.toLocaleString()} companies indexed
                   </div>
                 </div>
                 <div className="rounded-lg border border-border bg-background/80 p-3">

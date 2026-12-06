@@ -176,7 +176,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
             className="h-9 px-4 rounded-md border border-border bg-card hover:bg-accent hover:border-ring text-foreground text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <Building2 className="w-3.5 h-3.5 text-primary" />
-            Browse {SITE_METRICS.publishedProfilesFormatted} Public Profiles
+            Browse {SITE_METRICS.publishedProfilesFormatted} Exporter Records
           </a>
           <button
             onClick={() => navigate('/tools/supplier-risk-check')}

@@ -200,7 +200,7 @@ export const CommandSearch: React.FC<CommandSearchProps> = ({
                 >
                   <Building2 className="w-3.5 h-3.5 text-info mb-1" />
                   <div className="text-xs font-medium text-foreground">
-                    {SITE_METRICS.publishedProfilesFormatted} Public Profiles
+                    {SITE_METRICS.publishedProfilesFormatted} Exporter Records
                   </div>
                 </button>
                 <button
