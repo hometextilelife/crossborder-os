@@ -69,12 +69,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
       detail: `${SITE_METRICS.totalEntitiesFormatted} public exporter records indexed and ${SITE_METRICS.totalFilingsFormatted} official registration/clearance filings merged from US openFDA (Reg + 510(k)), EU EUDAMED, and Brazil ANVISA & ANATEL open portals (${SITE_METRICS.publishedProfilesFormatted} published public profiles; synced ${SITE_METRICS.lastRegistrySyncDate}).`,
     },
     {
-      label: `24-Hour Certificate & CNAS Lab Authenticity Layer (${SITE_PRICING.certAuditLabel} Audit)`,
+      label: `China Certificate & CNAS Lab Verification Report (${SITE_PRICING.certAuditLabel} · 24 Business Hours)`,
       detail:
         'China CNAS/CMA laboratory accreditation scope (Lxxxx standard annex check), direct lab portal & Mandarin anti-Photoshop report serial verification, US/EU registry cross-check, and SAMR holder alignment.',
     },
     {
-      label: `Full Factory Penetration, HK PI & Judicial Layer (${SITE_PRICING.fullDossierLabel} Dossier · ${SITE_PRICING.monitoringMonthlyLabel} Radar)`,
+      label: `China Supplier Registry & PI Verification Dossier (${SITE_PRICING.fullDossierLabel} · 48–72 Business Hours)`,
       detail:
         'SAMR/GSXT paid-in capital, headcount, statutory scope, Structure A/B/C parent-plant penetration, Hong Kong ICRIS offshore PI beneficiary checks, 3-year ZXGKW/Wenshu court screening, judicial asset auctions, tax arrears checks, and ongoing compliance alerts.',
     },
@@ -428,7 +428,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
 
           <div className="dir-card p-4 space-y-2.5 text-xs">
             <div className="flex items-center justify-between">
-              <span className="text-secondary-foreground">General &amp; Enterprise Desk</span>
+              <span className="text-secondary-foreground">Order Support &amp; Compliance Desk</span>
               <a
                 href={`mailto:${SITE_CONFIG.contactEmail}`}
                 className="font-medium text-foreground hover:text-primary underline"
@@ -474,7 +474,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
                   : 'text-muted-foreground hover:text-foreground'
               }`}
             >
-              Buyer / Enterprise Inquiry
+              Buyer Order / Pre-Order Inquiry
             </button>
             <button
               type="button"
