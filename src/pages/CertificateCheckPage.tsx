@@ -479,16 +479,18 @@ export const CertificateCheckPage: React.FC<CertificateCheckPageProps> = ({
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {[
-                    'CE',
+                    'CE / NANDO',
+                    'EU GPSR',
+                    'UKCA / BS 1363',
+                    'AU RCM / EESS',
+                    'BR ANVISA / ANATEL',
+                    'CNAS ISO 17025',
                     'FDA / 510(k)',
                     'FCC',
                     'UL / ETL',
                     'CPC / ASTM F963',
-                    'EN 71',
                     'UN38.3',
-                    'LFGB',
                     'RoHS / REACH',
-                    'EU GPSR',
                   ].map((tag) => (
                     <span
                       key={tag}
@@ -521,7 +523,19 @@ export const CertificateCheckPage: React.FC<CertificateCheckPageProps> = ({
                     }}
                     className="text-secondary-foreground hover:text-primary hover:underline font-medium inline-flex items-center gap-1"
                   >
-                    300 CPSC Recalls →
+                    300 U.S. + 150 EU Recalls →
+                  </a>
+                  <a
+                    href="/guides/verify-eu-ce-nando-gpsr-china-supplier"
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                        e.preventDefault();
+                        navigate('/guides/verify-eu-ce-nando-gpsr-china-supplier');
+                      }
+                    }}
+                    className="text-secondary-foreground hover:text-primary hover:underline font-medium inline-flex items-center gap-1"
+                  >
+                    EU CE / NANDO Guide →
                   </a>
                 </div>
               </div>

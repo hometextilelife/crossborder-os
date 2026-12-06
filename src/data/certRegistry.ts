@@ -1,5 +1,62 @@
 import rawIndex from './cert-registry-index.json';
 import rawCpscRecalls from './cpsc-recalls-cn.json';
+import rawEuSafetyGate from './eu-safety-gate-cn.json';
+
+export interface EuSafetyGateRecord {
+  /** Official EU Safety Gate Alert Number (e.g. SR/03549/26) */
+  id: string;
+  /** Publication Date YYYY-MM-DD */
+  d: string;
+  /** Notifying EU Member State */
+  c: string;
+  /** Product Category */
+  cat: string;
+  /** Product Name / Type */
+  p: string;
+  /** Brand */
+  b: string;
+  /** Risk Type (e.g. Electric shock, Chemical, Fire, Choking) */
+  r: string;
+  /** Violated EU Directive / Standard / Technical Defect */
+  law: string;
+  /** Official ec.europa.eu Safety Gate URL */
+  u: string;
+}
+
+export const EU_SAFETY_GATE_META = {
+  source: rawEuSafetyGate.source,
+  generatedAt: rawEuSafetyGate.generated_at,
+  totalChinaAlertsAvailable: rawEuSafetyGate.total_china_alerts_available,
+  indexedCount: rawEuSafetyGate.indexed_count,
+};
+
+export const EU_SAFETY_GATE_RECORDS: EuSafetyGateRecord[] =
+  rawEuSafetyGate.records as EuSafetyGateRecord[];
+
+export function searchEuSafetyGate(query: string, limit = 50): EuSafetyGateRecord[] {
+  const q = query.trim().toLowerCase();
+  if (q.length < 2) return EU_SAFETY_GATE_RECORDS.slice(0, limit);
+  const tokens = q.split(/\s+/).filter((tok) => tok.length >= 2);
+  if (!tokens.length) return EU_SAFETY_GATE_RECORDS.slice(0, limit);
+
+  const scored: Array<{ score: number; rec: EuSafetyGateRecord }> = [];
+  for (const rec of EU_SAFETY_GATE_RECORDS) {
+    if (rec.id.toLowerCase() === q) {
+      scored.push({ score: 100, rec });
+      continue;
+    }
+    const hay = `${rec.id} ${rec.c} ${rec.cat} ${rec.p} ${rec.b} ${rec.r} ${rec.law}`.toLowerCase();
+    let matched = 0;
+    for (const tok of tokens) {
+      if (hay.includes(tok)) matched += 1;
+    }
+    if (matched === tokens.length) {
+      scored.push({ score: 10 + matched, rec });
+    }
+  }
+  scored.sort((a, b) => b.score - a.score || b.rec.d.localeCompare(a.rec.d));
+  return scored.slice(0, limit).map((s) => s.rec);
+}
 
 export interface CpscRecallRecord {
   /** Official CPSC Recall Number */

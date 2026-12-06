@@ -388,6 +388,40 @@ export const UsccDecoderPage: React.FC<UsccDecoderPageProps> = ({
                   </div>
                 </div>
               </div>
+
+              {/* Context-Aware Immediate Conversion Bar */}
+              <div className="p-4 rounded-lg border border-primary/40 bg-primary/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="space-y-0.5 text-xs">
+                  <div className="font-semibold text-foreground">
+                    {!decoded.checksumValid || !decoded.lengthValid
+                      ? 'Format or Checksum Failed — Do Not Wire Until Verified'
+                      : decoded.entityRisk === 'high'
+                      ? 'Elevated Risk Entity Class — Verify Parent Plant & Solvency First'
+                      : 'Next Step: Confirm Active SAMR Standing, Parent Plant & 3-Yr Courts'}
+                  </div>
+                  <p className="text-[11.5px] text-secondary-foreground">
+                    Offline USCC math cannot see court enforcements, 0-capital trading shells, or
+                    fake CNAS lab certificates.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => handleTriggerVerify(`USCC ${decoded.cleaned}`)}
+                    className="h-8 px-3.5 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs font-semibold inline-flex items-center gap-1 cursor-pointer btn-primary-peach"
+                  >
+                    Full Factory Dossier ($299)
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/services/china-certificate-verification')}
+                    className="h-8 px-3 rounded-md border border-border bg-card hover:border-ring text-xs font-medium text-foreground cursor-pointer"
+                  >
+                    Cert &amp; CNAS Audit ($99)
+                  </button>
+                </div>
+              </div>
             </div>
           )}
         </div>
