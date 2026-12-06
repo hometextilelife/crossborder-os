@@ -38,7 +38,7 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
             </p>
           </div>
 
-          <div className="lg:w-[400px] shrink-0 rounded-md bg-card/60 border border-border px-4 py-3.5 space-y-2 text-xs text-secondary-foreground">
+          <div className="lg:min-w-[420px] shrink-0 rounded-md bg-card/60 border border-border px-4 py-3.5 space-y-2 text-xs text-secondary-foreground">
             <div className="flex items-center gap-2">
               <Mail className="w-3.5 h-3.5 text-primary shrink-0" />
               <span>
@@ -53,11 +53,15 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
             </div>
             <div className="flex items-center gap-2">
               <Clock className="w-3.5 h-3.5 text-trend-green shrink-0" />
-              <span>Desk Hours: Mon–Sat · 09:00–21:00 UTC+8 · 24h / 48–72h SLA</span>
+              <span className="lg:whitespace-nowrap">
+                Desk Hours: Mon–Sat · 09:00–21:00 UTC+8 · 24h / 48–72h SLA
+              </span>
             </div>
             <div className="flex items-center gap-2">
               <Lock className="w-3.5 h-3.5 text-info shrink-0" />
-              <span>Mutual NDA Available · 30-Day Automatic Document Purge</span>
+              <span className="lg:whitespace-nowrap">
+                Mutual NDA Available · 30-Day Automatic Document Purge
+              </span>
             </div>
           </div>
         </div>
