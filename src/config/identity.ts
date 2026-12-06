@@ -4,36 +4,39 @@
  * VITE_ENTITY_ADDRESS / VITE_ENTITY_REG_NO / VITE_GOVERNING_LAW 与 Creem KYC 主体一键同步。
  */
 export const OPERATOR_IDENTITY = {
-  /** 法定运营主体名称（公司全称或个体经营者名称，与 Creem KYC 主体保持一致） */
+  /** 运营主体名称（与 Creem 个人 KYC 保持一致，不暴露家庭门牌号） */
   legalEntityName:
     import.meta.env.VITE_LEGAL_ENTITY_NAME ||
-    'SinoDossier (Independent Sole-Proprietor Compliance Research Operator)',
-  /** 注册/经营地址（含国家/地区） */
+    'SinoDossier (Operated by Wei Zhou, Independent Individual Operator)',
+  /** 公开展示的运营城市与国家/地区（不含个人家庭街道门牌号） */
   registeredAddress:
     import.meta.env.VITE_ENTITY_ADDRESS ||
-    'Jiangsu Province, People’s Republic of China',
+    'Nantong, Jiangsu Province, People’s Republic of China',
+  /** 个人隐私保护与合规备案地址说明 */
+  addressDisclosureNote:
+    'Full service address is verified on file with our Merchant of Record (Creem) and available to contracting B2B clients upon verified compliance or NDA request.',
   /** 国家/地区 */
   jurisdictionCountry:
     import.meta.env.VITE_ENTITY_COUNTRY || 'People’s Republic of China',
   /** 办公/运营司法辖区简写（兼容旧引用） */
   jurisdictionCity:
     import.meta.env.VITE_ENTITY_JURISDICTION ||
-    'Jiangsu Province, People’s Republic of China',
-  /** 商业登记号 / 统一社会信用代码 / 税号（可选公开，与 Creem KYC 一致） */
+    'Nantong, Jiangsu Province, People’s Republic of China',
+  /** 商业登记号 / 统一社会信用代码 / 税号（可选公开，个人 KYC 留空） */
   registrationNumber: import.meta.env.VITE_ENTITY_REG_NO || '',
   /** 数据控制者名称（用于 Privacy Policy） */
   dataControllerName:
     import.meta.env.VITE_DATA_CONTROLLER ||
     import.meta.env.VITE_LEGAL_ENTITY_NAME ||
-    'SinoDossier (Independent Sole-Proprietor Compliance Research Operator)',
+    'Wei Zhou (Independent Individual Operator, SinoDossier)',
   /** 明确管辖法律（用于 Terms 与 Standard Mutual NDA） */
   governingLaw:
     import.meta.env.VITE_GOVERNING_LAW ||
     'Laws of the People’s Republic of China',
-  /** 创始人 / 首席尽调分析师姓名 */
-  founderName: import.meta.env.VITE_FOUNDER_NAME || '',
-  /** 创始人头衔 */
-  founderTitle: import.meta.env.VITE_FOUNDER_TITLE || 'Founder & Lead Supply Chain Analyst',
+  /** 运营者姓名 */
+  founderName: import.meta.env.VITE_FOUNDER_NAME || 'Wei Zhou',
+  /** 运营者头衔 */
+  founderTitle: import.meta.env.VITE_FOUNDER_TITLE || 'Founder & Independent Compliance Analyst',
   /** 创始人真实 LinkedIn 主页 URL */
   founderLinkedIn: import.meta.env.VITE_FOUNDER_LINKEDIN || '',
   /** 15 分钟免费初诊预约链接（如 Calendly / Cal.com） */

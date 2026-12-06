@@ -370,9 +370,10 @@ export const PrivacyPolicyPage: React.FC<LegalPageProps> = ({ navigate }) => (
             {OPERATOR_IDENTITY.dataControllerName}
           </div>
           <div>
-            <strong className="text-foreground">Operating Address &amp; Country:</strong>{' '}
+            <strong className="text-foreground">Operating Location &amp; Country:</strong>{' '}
             {OPERATOR_IDENTITY.registeredAddress}
           </div>
+          <div className="text-muted-foreground">{OPERATOR_IDENTITY.addressDisclosureNote}</div>
           {OPERATOR_IDENTITY.registrationNumber && (
             <div>
               <strong className="text-foreground">Registration / Tax ID:</strong>{' '}
@@ -624,8 +625,9 @@ export const TermsOfServicePage: React.FC<LegalPageProps> = ({ navigate }) => (
           {OPERATOR_IDENTITY.registrationNumber
             ? ` (Registration ID: ${OPERATOR_IDENTITY.registrationNumber})`
             : ''}
-          . Contact: {SITE_CONFIG.contactEmail}. Any commercial dispute not resolved through
-          good-faith written negotiation within 15 business days shall be governed by the{' '}
+          . {OPERATOR_IDENTITY.addressDisclosureNote} Contact: {SITE_CONFIG.contactEmail}. Any
+          commercial dispute not resolved through good-faith written negotiation within 15 business
+          days shall be governed by the{' '}
           <strong className="text-foreground">{OPERATOR_IDENTITY.governingLaw}</strong>, without
           regard to conflict-of-law rules.
         </p>
