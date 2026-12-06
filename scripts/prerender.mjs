@@ -219,6 +219,36 @@ async function run() {
       subheadline: 'Comparing bill-of-lading lookup, raw Chinese company extracts, and buyer-funded certificate + PI + factory penetration dossiers.',
       updatedAt: lastModDate,
     },
+    {
+      slug: 'verify-eu-ce-nando-gpsr-china-supplier',
+      headline: 'How to Verify Chinese CE Certificates, NANDO Numbers & EU GPSR Compliance Before Importing',
+      subheadline: 'Spotting voluntary 1-page CE CoCs, verifying 4-digit NANDO Notified Bodies, checking CNAS ISO 17025 lab scopes, and meeting EU GPSR manufacturer traceability.',
+      updatedAt: lastModDate,
+    },
+    {
+      slug: 'verify-australia-rcm-eess-china-electrical-supplier',
+      headline: 'Australia RCM & EESS Compliance: How to Verify Chinese Electrical Suppliers Before Shipping',
+      subheadline: 'Responsible Supplier legal rules, ERAC EESS Level 1-3 checks, external AC adapter pitfalls, and AS/NZS ISO 17025 lab verification.',
+      updatedAt: lastModDate,
+    },
+    {
+      slug: 'verify-uk-ukca-opss-china-supplier',
+      headline: 'UKCA, CE & OPSS Compliance: How to Verify Chinese Suppliers Before Importing to the UK',
+      subheadline: 'Indefinite GB CE recognition, BS 1363 UK mains plug compliance, PSTI cybersecurity, and Hong Kong PI beneficiary checks.',
+      updatedAt: lastModDate,
+    },
+    {
+      slug: 'verify-brazil-anvisa-anatel-china-oem-factory',
+      headline: 'Brazil ANVISA & ANATEL Compliance: How to Verify Chinese Medical & IoT OEM Factories',
+      subheadline: 'Pre-BRH Chinese physical plant verification for ANVISA CBPF (RDC 665/2022), ANATEL OCD homologation, and 3-year Chinese court screening.',
+      updatedAt: lastModDate,
+    },
+    {
+      slug: 'verify-chinese-cnas-lab-report-iso-17025-scope',
+      headline: 'How to Verify a Chinese CNAS (ISO/IEC 17025) Test Report Before Amazon or Customs Rejects It',
+      subheadline: '5-step forensic verification of CNAS L-numbers, standard-level accreditation annexes, native PDF metadata, and spoofed QR domains.',
+      updatedAt: lastModDate,
+    },
   ];
 
   const allFeedGuides = [

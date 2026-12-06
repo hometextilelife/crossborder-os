@@ -30,6 +30,8 @@ export const OrderIntakePage: React.FC<OrderIntakePageProps> = ({ navigate }) =>
   const [supplierName, setSupplierName] = useState('');
   const [targetReference, setTargetReference] = useState('');
   const [supplierUrl, setSupplierUrl] = useState('');
+  const [buyerCountry, setBuyerCountry] = useState('');
+  const [discoveryChannel, setDiscoveryChannel] = useState('');
   const [notes, setNotes] = useState('');
   const [requestNda, setRequestNda] = useState(false);
   const [agreedB2bTerms, setAgreedB2bTerms] = useState(true);
@@ -59,10 +61,15 @@ export const OrderIntakePage: React.FC<OrderIntakePageProps> = ({ navigate }) =>
     setSubmitError('');
     const endpoint = SITE_CONFIG.verificationEndpoint || '/api/inquiry';
     const attribution = getAttributionContext();
-    const utmLine =
-      attribution.utm_source || attribution.referrer_host
-        ? `[ATTRIBUTION: source=${attribution.utm_source || 'direct'} ref=${attribution.referrer_host || '-'}]\n`
-        : '';
+    const attrParts = [
+      attribution.utm_source ? `source=${attribution.utm_source}` : '',
+      attribution.utm_medium ? `medium=${attribution.utm_medium}` : '',
+      attribution.utm_campaign ? `campaign=${attribution.utm_campaign}` : '',
+      attribution.referrer_host ? `ref=${attribution.referrer_host}` : '',
+      buyerCountry ? `country=${buyerCountry}` : '',
+      discoveryChannel ? `channel=${discoveryChannel}` : '',
+    ].filter(Boolean);
+    const utmLine = attrParts.length > 0 ? `[ATTRIBUTION: ${attrParts.join(' ')}]\n` : '';
 
     try {
       const res = await fetch(endpoint, {
@@ -88,7 +95,11 @@ export const OrderIntakePage: React.FC<OrderIntakePageProps> = ({ navigate }) =>
       if (data.referenceId) {
         setReferenceId(String(data.referenceId));
       }
-      trackEvent('order_intake_submitted', { plan: reportId });
+      trackEvent('order_intake_submitted', {
+        plan: reportId,
+        ...(buyerCountry ? { buyer_country: buyerCountry } : {}),
+        ...(discoveryChannel ? { discovery_channel: discoveryChannel } : {}),
+      });
       setSubmitted(true);
     } catch (err) {
       setSubmitError(
@@ -344,6 +355,52 @@ export const OrderIntakePage: React.FC<OrderIntakePageProps> = ({ navigate }) =>
                     placeholder="https://..."
                     className="w-full h-9 px-3 rounded-md border border-border bg-background text-xs sm:text-sm text-foreground"
                   />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-medium text-foreground mb-1.5">
+                    Destination / Importer Country (Optional)
+                  </label>
+                  <select
+                    value={buyerCountry}
+                    onChange={(e) => setBuyerCountry(e.target.value)}
+                    className="w-full h-9 px-3 rounded-md border border-border bg-background text-xs sm:text-sm text-foreground"
+                  >
+                    <option value="">Select destination market...</option>
+                    <option value="US">United States (US)</option>
+                    <option value="UK">United Kingdom (UK)</option>
+                    <option value="DE">Germany (DE)</option>
+                    <option value="NL">Netherlands (NL)</option>
+                    <option value="FR">France (FR)</option>
+                    <option value="EU-Other">Other EU / EEA</option>
+                    <option value="AU">Australia / New Zealand</option>
+                    <option value="CA">Canada (CA)</option>
+                    <option value="BR">Brazil (BR)</option>
+                    <option value="UAE-SA">UAE / Saudi Arabia</option>
+                    <option value="MX">Mexico (MX)</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-foreground mb-1.5">
+                    How Did You Find SinoDossier? (Optional)
+                  </label>
+                  <select
+                    value={discoveryChannel}
+                    onChange={(e) => setDiscoveryChannel(e.target.value)}
+                    className="w-full h-9 px-3 rounded-md border border-border bg-background text-xs sm:text-sm text-foreground"
+                  >
+                    <option value="">Select source...</option>
+                    <option value="google_search">Google Search</option>
+                    <option value="ai_search">ChatGPT / Perplexity / AI Search</option>
+                    <option value="reddit">Reddit</option>
+                    <option value="linkedin">LinkedIn</option>
+                    <option value="referral">Colleague / Sourcing Referral</option>
+                    <option value="other">Other</option>
+                  </select>
                 </div>
               </div>
 

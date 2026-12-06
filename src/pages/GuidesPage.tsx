@@ -34,6 +34,11 @@ const DUE_DILIGENCE_GUIDE_SLUGS = new Set([
   'verify-shenzhen-electronics-medical-oem-factory',
   'china-checkup-importyeti-vs-sinodossier',
   'spot-fake-chinese-ce-fda-fcc-test-report',
+  'verify-eu-ce-nando-gpsr-china-supplier',
+  'verify-australia-rcm-eess-china-electrical-supplier',
+  'verify-uk-ukca-opss-china-supplier',
+  'verify-brazil-anvisa-anatel-china-oem-factory',
+  'verify-chinese-cnas-lab-report-iso-17025-scope',
 ]);
 
 type BlogCategory = 'all' | 'cpsc' | 'certs' | 'hk-pi' | 'factory';
@@ -50,7 +55,23 @@ function classifyGuide(g: GuideArticle): BlogCategory[] {
   const text = `${g.slug} ${g.badge} ${g.headline}`.toLowerCase();
   const cats: BlogCategory[] = [];
   if (text.includes('cpsc') || text.includes('recall')) cats.push('cpsc');
-  if (text.includes('ce') || text.includes('fda') || text.includes('fcc') || text.includes('cert') || text.includes('test-report') || text.includes('registry')) cats.push('certs');
+  if (
+    text.includes('ce') ||
+    text.includes('fda') ||
+    text.includes('fcc') ||
+    text.includes('cert') ||
+    text.includes('test-report') ||
+    text.includes('registry') ||
+    text.includes('cnas') ||
+    text.includes('nando') ||
+    text.includes('rcm') ||
+    text.includes('eess') ||
+    text.includes('ukca') ||
+    text.includes('anvisa') ||
+    text.includes('anatel')
+  ) {
+    cats.push('certs');
+  }
   if (text.includes('hong-kong') || text.includes('hk') || text.includes('proforma') || text.includes('bank')) cats.push('hk-pi');
   if (text.includes('factory') || text.includes('trading') || text.includes('alibaba') || text.includes('red-flag') || text.includes('deposit') || text.includes('checkup') || text.includes('shenzhen')) cats.push('factory');
   return cats.length > 0 ? cats : ['factory'];

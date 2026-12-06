@@ -41,6 +41,11 @@ const DUE_DILIGENCE_GUIDE_SLUGS = new Set([
   'verify-shenzhen-electronics-medical-oem-factory',
   'china-checkup-importyeti-vs-sinodossier',
   'spot-fake-chinese-ce-fda-fcc-test-report',
+  'verify-eu-ce-nando-gpsr-china-supplier',
+  'verify-australia-rcm-eess-china-electrical-supplier',
+  'verify-uk-ukca-opss-china-supplier',
+  'verify-brazil-anvisa-anatel-china-oem-factory',
+  'verify-chinese-cnas-lab-report-iso-17025-scope',
 ]);
 
 export const CommandSearch: React.FC<CommandSearchProps> = ({

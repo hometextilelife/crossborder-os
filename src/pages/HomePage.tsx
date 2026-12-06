@@ -57,6 +57,11 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
     'china-trading-company-vs-factory-how-to-tell',
     'verify-shenzhen-electronics-medical-oem-factory',
     'china-checkup-importyeti-vs-sinodossier',
+    'verify-eu-ce-nando-gpsr-china-supplier',
+    'verify-australia-rcm-eess-china-electrical-supplier',
+    'verify-uk-ukca-opss-china-supplier',
+    'verify-brazil-anvisa-anatel-china-oem-factory',
+    'verify-chinese-cnas-lab-report-iso-17025-scope',
   ]);
   const dailySlugSet = new Set(DAILY_GUIDES.map((g) => g.slug));
   const allDueDiligenceGuides = GUIDES.filter(

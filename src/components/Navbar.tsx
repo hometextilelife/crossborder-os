@@ -34,6 +34,11 @@ export type RoutePath =
   | '/guides/verify-shenzhen-electronics-medical-oem-factory'
   | '/guides/china-checkup-importyeti-vs-sinodossier'
   | '/guides/spot-fake-chinese-ce-fda-fcc-test-report'
+  | '/guides/verify-eu-ce-nando-gpsr-china-supplier'
+  | '/guides/verify-australia-rcm-eess-china-electrical-supplier'
+  | '/guides/verify-uk-ukca-opss-china-supplier'
+  | '/guides/verify-brazil-anvisa-anatel-china-oem-factory'
+  | '/guides/verify-chinese-cnas-lab-report-iso-17025-scope'
   | `/guides/${string}`
   | '/compare'
   | '/compare/make-vs-n8n'

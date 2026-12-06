@@ -175,6 +175,36 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     schemaType: 'FAQPage',
     faqs: STATIC_GUIDES[13].faqs,
   },
+  '/guides/verify-eu-ce-nando-gpsr-china-supplier': {
+    title: STATIC_GUIDES[14].seoTitle,
+    description: STATIC_GUIDES[14].subheadline,
+    schemaType: 'FAQPage',
+    faqs: STATIC_GUIDES[14].faqs,
+  },
+  '/guides/verify-australia-rcm-eess-china-electrical-supplier': {
+    title: STATIC_GUIDES[15].seoTitle,
+    description: STATIC_GUIDES[15].subheadline,
+    schemaType: 'FAQPage',
+    faqs: STATIC_GUIDES[15].faqs,
+  },
+  '/guides/verify-uk-ukca-opss-china-supplier': {
+    title: STATIC_GUIDES[16].seoTitle,
+    description: STATIC_GUIDES[16].subheadline,
+    schemaType: 'FAQPage',
+    faqs: STATIC_GUIDES[16].faqs,
+  },
+  '/guides/verify-brazil-anvisa-anatel-china-oem-factory': {
+    title: STATIC_GUIDES[17].seoTitle,
+    description: STATIC_GUIDES[17].subheadline,
+    schemaType: 'FAQPage',
+    faqs: STATIC_GUIDES[17].faqs,
+  },
+  '/guides/verify-chinese-cnas-lab-report-iso-17025-scope': {
+    title: STATIC_GUIDES[18].seoTitle,
+    description: STATIC_GUIDES[18].subheadline,
+    schemaType: 'FAQPage',
+    faqs: STATIC_GUIDES[18].faqs,
+  },
   '/compare': {
     title: 'Cross-Border & AI Tool Head-to-Head Comparisons (2026) | SinoDossier',
     description:
