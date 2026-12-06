@@ -503,14 +503,14 @@ export const OrderIntakePage: React.FC<OrderIntakePageProps> = ({ navigate }) =>
             <div className="pt-2 border-t border-border text-[11px] text-muted-foreground flex items-start gap-1.5">
               <CreditCard className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
               <span>
-                Processed by Creem (Merchant of Record).{' '}
+                Processed by {CREEM_CONFIG.merchantOfRecordName} (Merchant of Record).{' '}
                 <a
                   href={CREEM_CONFIG.buyerTermsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-foreground underline hover:text-primary"
                 >
-                  Creem Buyer Terms
+                  {CREEM_CONFIG.buyerTermsLabel}
                 </a>{' '}
                 ·{' '}
                 <a
@@ -519,7 +519,7 @@ export const OrderIntakePage: React.FC<OrderIntakePageProps> = ({ navigate }) =>
                   rel="noopener noreferrer"
                   className="text-primary underline"
                 >
-                  Creem Customer Portal
+                  {CREEM_CONFIG.customerPortalLabel}
                 </a>
                 .
               </span>

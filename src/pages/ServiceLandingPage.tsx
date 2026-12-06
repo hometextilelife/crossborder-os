@@ -646,7 +646,7 @@ export const ServiceLandingPage: React.FC<ServiceLandingPageProps> = ({
                   rel="noopener noreferrer"
                   className="text-foreground underline hover:text-primary"
                 >
-                  Creem Buyer Terms
+                  {CREEM_CONFIG.buyerTermsLabel}
                 </a>{' '}
                 &amp;{' '}
                 <a
@@ -655,7 +655,7 @@ export const ServiceLandingPage: React.FC<ServiceLandingPageProps> = ({
                   rel="noopener noreferrer"
                   className="text-primary underline"
                 >
-                  Customer Portal
+                  {CREEM_CONFIG.customerPortalLabel}
                 </a>
                 .
               </span>

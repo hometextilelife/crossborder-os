@@ -1081,7 +1081,7 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                   rel="noopener noreferrer"
                   className="text-foreground underline hover:text-primary"
                 >
-                  Creem Buyer Terms
+                  {CREEM_CONFIG.buyerTermsLabel}
                 </a>{' '}
                 &amp;{' '}
                 <a

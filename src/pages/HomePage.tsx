@@ -415,6 +415,26 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                 </a>
                 . 100% full refund if untraceable.
               </p>
+
+              {/* High-Intent Free Companion Links (ImportYeti Blind-Spot + CNAS Lab Directory) */}
+              <div className="mt-3.5 pt-3 border-t border-border/70 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs">
+                <a
+                  href="/tools/importyeti-check"
+                  onClick={handleLinkClick('/tools/importyeti-check')}
+                  className="text-secondary-foreground hover:text-primary inline-flex items-center gap-1 transition-colors"
+                >
+                  <span>Found a supplier on ImportYeti or Alibaba?</span>
+                  <strong className="text-primary">Run Free Blind-Spot Check →</strong>
+                </a>
+                <span className="text-border hidden sm:inline">|</span>
+                <a
+                  href="/labs"
+                  onClick={handleLinkClick('/labs')}
+                  className="text-secondary-foreground hover:text-primary inline-flex items-center gap-1 transition-colors"
+                >
+                  <span>Check SGS / TÜV / LCS / CNAS Lab PDFs →</span>
+                </a>
+              </div>
             </div>
 
             {/* Right 5 cols: 4-Row Institutional Audit Spec Card (Answer-First) */}
@@ -1263,7 +1283,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                   rel="noopener noreferrer"
                   className="text-foreground underline hover:text-primary"
                 >
-                  Creem Buyer Terms
+                  {CREEM_CONFIG.buyerTermsLabel}
                 </a>{' '}
                 &amp;{' '}
                 <a
@@ -1281,7 +1301,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                   rel="noopener noreferrer"
                   className="text-primary underline hover:opacity-90"
                 >
-                  Creem Customer Portal
+                  {CREEM_CONFIG.customerPortalLabel}
                 </a>{' '}
                 or submit target details at{' '}
                 <a

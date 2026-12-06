@@ -140,6 +140,24 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
               </li>
               <li>
                 <a
+                  href="/tools/importyeti-check"
+                  onClick={handleLinkClick('/tools/importyeti-check')}
+                  className="hover:text-foreground transition-colors cursor-pointer text-left"
+                >
+                  ImportYeti / Alibaba Blind-Spot Check
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/labs"
+                  onClick={handleLinkClick('/labs')}
+                  className="hover:text-foreground transition-colors cursor-pointer text-left"
+                >
+                  CNAS Testing Lab Directory (24)
+                </a>
+              </li>
+              <li>
+                <a
                   href="/tools/supplier-risk-check"
                   onClick={handleLinkClick('/tools/supplier-risk-check')}
                   className="hover:text-foreground transition-colors cursor-pointer text-left"
@@ -235,7 +253,7 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
                   rel="noopener noreferrer"
                   className="text-primary hover:underline font-medium transition-colors text-left"
                 >
-                  Creem Customer Portal
+                  {CREEM_CONFIG.customerPortalLabel}
                 </a>
               </li>
               <li>
@@ -271,7 +289,7 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
               B2B Corporate Registries Only · Zero Personal Background Checks
             </span>
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-card border border-border text-[11px] text-secondary-foreground">
-              Automated Tax Receipt by Creem (Merchant of Record)
+              Automated Tax Receipt by {CREEM_CONFIG.merchantOfRecordName} (Merchant of Record)
             </span>
           </div>
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pt-1">
