@@ -7,13 +7,19 @@ const RATE_MAX_REQUESTS = 5;
 const rateLimiterStore = new Map();
 
 function getClientIp(req) {
-  const xff = req.headers['x-forwarded-for'];
-  if (typeof xff === 'string' && xff.trim()) {
-    return xff.split(',')[0].trim();
+  // 优先信任 Vercel 边缘节点注入的不可伪造真实客户端 IP，防止攻击者伪造 X-Forwarded-For 首位绕过限流
+  const vercelIp = req.headers['x-vercel-forwarded-for'];
+  if (typeof vercelIp === 'string' && vercelIp.trim()) {
+    return vercelIp.split(',')[0].trim();
   }
   const realIp = req.headers['x-real-ip'];
   if (typeof realIp === 'string' && realIp.trim()) {
     return realIp.trim();
+  }
+  const xff = req.headers['x-forwarded-for'];
+  if (typeof xff === 'string' && xff.trim()) {
+    const parts = xff.split(',').map((s) => s.trim()).filter(Boolean);
+    if (parts.length > 0) return parts[parts.length - 1];
   }
   return req.socket?.remoteAddress || 'unknown';
 }
@@ -58,9 +64,25 @@ function isOriginAllowed(req) {
   }
 }
 
-function sanitize(value, maxLen = 1200) {
+function sanitize(value, maxLen = 1200, allowNewlines = false) {
   if (typeof value !== 'string') return '';
-  return value.trim().slice(0, maxLen);
+  let cleaned = value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '');
+  if (!allowNewlines) {
+    cleaned = cleaned.replace(/[\r\n]+/g, ' ');
+  }
+  return cleaned.trim().slice(0, maxLen);
+}
+
+function sanitizeSafeUrl(value, maxLen = 500) {
+  const raw = sanitize(value, maxLen, false);
+  if (!raw) return '';
+  try {
+    const parsed = new URL(raw.startsWith('http://') || raw.startsWith('https://') ? raw : `https://${raw}`);
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return '';
+    return parsed.href.slice(0, maxLen);
+  } catch {
+    return '';
+  }
 }
 
 function escapeHtml(str) {
@@ -276,6 +298,9 @@ async function notifyGenericWebhook(record) {
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Accept');
 
@@ -292,6 +317,11 @@ export default async function handler(req, res) {
 
   if (req.method !== 'POST') {
     return res.status(405).json({ ok: false, error: 'Method not allowed' });
+  }
+
+  const contentType = String(req.headers['content-type'] || '').toLowerCase();
+  if (contentType && !contentType.includes('application/json')) {
+    return res.status(415).json({ ok: false, error: 'Unsupported Media Type. Use application/json.' });
   }
 
   if (!isOriginAllowed(req)) {
@@ -328,13 +358,13 @@ export default async function handler(req, res) {
       email,
       supplierName: sanitize(body.supplierName, 240),
       entityName: sanitize(body.entityName, 240),
-      supplierUrl: sanitize(body.supplierUrl, 500),
-      referenceUrl: sanitize(body.referenceUrl, 500),
+      supplierUrl: sanitizeSafeUrl(body.supplierUrl, 500),
+      referenceUrl: sanitizeSafeUrl(body.referenceUrl, 500),
       orderRange: sanitize(body.orderRange, 80),
       primaryConcern: sanitize(body.primaryConcern, 160),
       certReference: sanitize(body.certReference, 200),
       source: sanitize(body.source, 120),
-      notes: sanitize(body.notes, 2000),
+      notes: sanitize(body.notes, 2000, true),
       userAgent: sanitize(req.headers['user-agent'] || '', 240),
     };
 

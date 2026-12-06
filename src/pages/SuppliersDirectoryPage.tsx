@@ -101,97 +101,98 @@ export const SuppliersDirectoryPage: React.FC<SuppliersDirectoryPageProps> = ({
 
   return (
     <div className="bg-background text-foreground">
-      {/* HERO */}
-      <section className="relative overflow-hidden border-b border-border">
+      {/* HERO — Balanced 12-Col Layout */}
+      <section className="relative overflow-hidden border-b border-border bg-background">
         <div className="absolute inset-0 hero-grid-bg pointer-events-none" />
-        <div className="relative max-w-[1120px] mx-auto px-4 sm:px-6 py-12 sm:py-16">
-          <div className="max-w-3xl">
-            <div className="inline-flex flex-wrap items-center gap-2 px-2.5 py-1 rounded-sm bg-card border border-border text-xs text-secondary-foreground mb-4">
-              <Database className="w-3.5 h-3.5 text-primary" />
-              <span>
-                {SUPPLIER_DB_META.publishedCount} Public Registry Snapshots (from{' '}
-                {SUPPLIER_DB_META.totalIndexedRaw.toLocaleString()}-Entity Index) · Overseas Records
-                Only
-              </span>
-              <span className="text-muted-foreground">·</span>
-              <span className="text-trend-green">Synced {SUPPLIER_DB_META.generatedAt}</span>
+        <div className="relative max-w-[1120px] mx-auto px-4 sm:px-6 pt-10 pb-12 sm:pt-14 sm:pb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-7">
+              <div className="inline-flex flex-wrap items-center gap-2 px-2.5 py-1 rounded-sm bg-card border border-border text-[11px] font-mono text-secondary-foreground mb-4">
+                <Database className="w-3.5 h-3.5 text-primary" />
+                <span>
+                  {SUPPLIER_DB_META.publishedCount} Curated Profiles (from{' '}
+                  {SUPPLIER_DB_META.totalIndexedRaw.toLocaleString()}-Entity Index)
+                </span>
+                <span className="text-muted-foreground">·</span>
+                <span className="text-trend-green">Synced {SUPPLIER_DB_META.generatedAt}</span>
+              </div>
+
+              <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-[-0.025em] leading-[1.1] text-foreground">
+                {isEs
+                  ? 'Directorio Público de Fabricantes de China (EE. UU. · Unión Europea · Brasil)'
+                  : 'Public China Exporter & Manufacturer Directory (US · EU · South America)'}
+              </h1>
+
+              <p className="mt-4 text-sm sm:text-base text-secondary-foreground leading-relaxed max-w-2xl">
+                {isEs
+                  ? 'Explora fabricantes chinos en registros oficiales de EE. UU. (openFDA), Unión Europea (EUDAMED) y Brasil (ANVISA + ANATEL electrónica y solar). Verifica el registro empresarial chino real antes de transferir tu depósito.'
+                  : 'Search Chinese medical, beauty-tech, smart electronics, IoT, and solar inverter manufacturers registered across US openFDA, European Commission EUDAMED, and Brazil ANVISA/ANATEL public databases—then order a standardized $299 China Supplier Registry & PI Verification Dossier before wiring a deposit.'}
+              </p>
+
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => navigate('/supplier-verification')}
+                  className="h-10 px-5 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 transition-opacity cursor-pointer btn-primary-peach"
+                >
+                  <ShieldCheck className="w-4 h-4" />
+                  Order Registry Dossier ($299)
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+                <a
+                  href="/downloads/SinoDossier-Sample-Medical-Device-OEM-Redacted.pdf"
+                  download
+                  className="h-10 px-4 rounded-md border border-border bg-card hover:bg-accent hover:border-ring text-xs sm:text-sm font-medium text-foreground inline-flex items-center gap-1.5 transition-colors"
+                >
+                  <Download className="w-4 h-4 text-primary" />
+                  Medical OEM Sample (3p PDF)
+                </a>
+              </div>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] leading-[1.1] text-foreground">
-              {isEs
-                ? 'Directorio Público de Fabricantes de China (EE. UU. · Unión Europea · Brasil)'
-                : 'Public China Exporter & Manufacturer Directory (US · EU · South America)'}
-            </h1>
-
-            <p className="mt-4 text-sm sm:text-base text-secondary-foreground leading-relaxed">
-              {isEs
-                ? 'Explora fabricantes chinos en registros oficiales de EE. UU. (openFDA), Unión Europea (EUDAMED) y Brasil (ANVISA + ANATEL electrónica y solar). Verifica el registro empresarial chino real antes de transferir tu depósito.'
-                : 'Search Chinese medical, beauty-tech, smart electronics, IoT, and solar inverter manufacturers registered across US openFDA, European Commission EUDAMED, and Brazil ANVISA/ANATEL public databases—then order a standardized $299 China Supplier Registry & PI Verification Dossier before wiring a deposit.'}
-            </p>
-
-            <div className="mt-5 flex flex-wrap items-center gap-2.5">
-              <a
-                href="/downloads/SinoDossier-Sample-Medical-Device-OEM-Redacted.pdf"
-                download
-                className="h-9 px-3.5 rounded-md border border-ring/80 bg-card hover:bg-accent text-xs font-medium text-foreground inline-flex items-center gap-1.5 transition-colors"
-              >
-                <Download className="w-3.5 h-3.5 text-primary" />
-                Regulated Medical / Beauty OEM Sample (3p PDF)
-              </a>
-              <button
-                type="button"
-                onClick={() => navigate('/supplier-verification')}
-                className="h-9 px-3.5 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs font-medium inline-flex items-center gap-1.5 transition-opacity cursor-pointer btn-primary-peach"
-              >
-                <ShieldCheck className="w-3.5 h-3.5" />
-                Order Registry Dossier ($299)
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
-
-          {/* KPI STRIP */}
-          <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="rounded-lg border border-border bg-card/80 p-4">
-              <div className="text-xs text-muted-foreground">Published Public Profiles</div>
-              <div className="mt-1 text-2xl font-semibold font-mono text-foreground">
-                {SUPPLIER_DB_META.publishedCount}
+            {/* Right 5 cols: 2x2 KPI Summary Card */}
+            <aside className="lg:col-span-5 rounded-xl border border-border bg-card/95 p-5 space-y-3">
+              <div className="flex items-center justify-between border-b border-border pb-2.5 text-[11px] font-mono">
+                <span className="uppercase tracking-wider font-semibold text-foreground">
+                  Official Open-Data Index
+                </span>
+                <span className="text-trend-green">B2B ENTITIES ONLY</span>
               </div>
-              <div className="mt-0.5 text-[11px] text-muted-foreground">
-                From {SUPPLIER_DB_META.totalIndexedRaw.toLocaleString()} merged official entities
+              <div className="grid grid-cols-2 gap-2.5">
+                <div className="rounded-lg border border-border bg-background/80 p-3">
+                  <div className="text-[11px] text-muted-foreground">Curated Profiles</div>
+                  <div className="mt-0.5 text-xl font-semibold font-mono text-foreground">
+                    {SUPPLIER_DB_META.publishedCount}
+                  </div>
+                  <div className="text-[10.5px] text-muted-foreground">
+                    {SUPPLIER_DB_META.totalIndexedRaw.toLocaleString()} total indexed
+                  </div>
+                </div>
+                <div className="rounded-lg border border-border bg-background/80 p-3">
+                  <div className="text-[11px] text-muted-foreground">Cross-Source Match</div>
+                  <div className="mt-0.5 text-xl font-semibold font-mono text-trend-green">
+                    {crossMarketTotal}
+                  </div>
+                  <div className="text-[10.5px] text-muted-foreground">2–3 overseas registries</div>
+                </div>
+                <div className="rounded-lg border border-border bg-background/80 p-3">
+                  <div className="text-[11px] text-muted-foreground">EU EUDAMED</div>
+                  <div className="mt-0.5 text-xl font-semibold font-mono text-info">{euTotal}</div>
+                  <div className="text-[10.5px] text-muted-foreground">EU SRN actors</div>
+                </div>
+                <div className="rounded-lg border border-border bg-background/80 p-3">
+                  <div className="text-[11px] text-muted-foreground">Electronics &amp; Solar</div>
+                  <div className="mt-0.5 text-xl font-semibold font-mono text-primary">
+                    {electronicsTotal}
+                  </div>
+                  <div className="text-[10.5px] text-muted-foreground">ANATEL certified</div>
+                </div>
               </div>
-            </div>
-            <div className="rounded-lg border border-border bg-card/80 p-4">
-              <div className="text-xs text-muted-foreground">Cross-Source Match</div>
-              <div className="mt-1 text-2xl font-semibold font-mono text-trend-green">
-                {crossMarketTotal}
-              </div>
-              <div className="mt-0.5 text-[11px] text-muted-foreground">
-                Matched across 2–3 overseas registries
-              </div>
-            </div>
-            <div className="rounded-lg border border-border bg-card/80 p-4">
-              <div className="text-xs text-muted-foreground">EU EUDAMED Registered</div>
-              <div className="mt-1 text-2xl font-semibold font-mono text-info">
-                {euTotal}
-              </div>
-              <div className="mt-0.5 text-[11px] text-muted-foreground">
-                Official EU SRN medical/health actors
-              </div>
-            </div>
-            <div className="rounded-lg border border-border bg-card/80 p-4">
-              <div className="text-xs text-muted-foreground">Electronics, IoT &amp; Solar</div>
-              <div className="mt-1 text-2xl font-semibold font-mono text-primary">
-                {electronicsTotal}
-              </div>
-              <div className="mt-0.5 text-[11px] text-muted-foreground">
-                Brazil ANATEL public listings
-              </div>
-            </div>
+            </aside>
           </div>
 
           {/* Explicit Verification Tier Scale (Registration != Due Diligence) */}
-          <div className="mt-4 rounded-lg border border-border bg-background/70 px-4 py-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted-foreground">
+          <div className="mt-8 rounded-lg border border-border bg-card/70 px-4 py-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted-foreground">
             <span className="font-semibold text-foreground">Verification Levels:</span>
             <span className="px-2 py-0.5 rounded-sm bg-card border border-border text-foreground font-mono text-[11px]">
               1. Registered (Directory)

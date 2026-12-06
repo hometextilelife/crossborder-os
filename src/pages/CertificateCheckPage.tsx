@@ -109,40 +109,41 @@ export const CertificateCheckPage: React.FC<CertificateCheckPageProps> = ({
 
   return (
     <div className="bg-background text-foreground">
-      {/* HERO */}
-      <section className="relative overflow-hidden border-b border-border">
+      {/* HERO — Balanced 12-Col Layout */}
+      <section className="relative overflow-hidden border-b border-border bg-background">
         <div className="absolute inset-0 hero-grid-bg pointer-events-none" />
-        <div className="relative max-w-[1120px] mx-auto px-4 sm:px-6 pt-12 pb-14">
-          <div className="max-w-3xl">
-            <div className="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-sm bg-card border border-border text-xs font-medium text-secondary-foreground mb-4">
-              <FileBadge2 className="w-3.5 h-3.5 text-primary" />
-              <span className="text-foreground font-semibold">
-                Free Pre-Shipment &amp; Amazon FBA Compliance Tool
-              </span>
-              <span className="text-muted-foreground">·</span>
-              <span className="text-trend-green">
-                {CERT_REGISTRY_META.totalEntities.toLocaleString()} Public Exporter Records Indexed ·{' '}
-                {CERT_REGISTRY_META.totalRegistrations.toLocaleString()} Official Filings ·
-                Snapshot {CERT_REGISTRY_META.generatedAt}
-              </span>
-            </div>
+        <div className="relative max-w-[1120px] mx-auto px-4 sm:px-6 pt-10 pb-12 sm:pt-14 sm:pb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Left 7 cols: Title + Live Search Box */}
+            <div className="lg:col-span-7">
+              <div className="inline-flex flex-wrap items-center gap-2 px-2.5 py-1 rounded-sm bg-card border border-border text-[11px] font-mono text-secondary-foreground mb-4">
+                <FileBadge2 className="w-3.5 h-3.5 text-primary" />
+                <span className="text-foreground font-semibold">
+                  Free Pre-Shipment &amp; Amazon FBA Tool
+                </span>
+                <span className="text-muted-foreground">·</span>
+                <span className="text-trend-green">
+                  {CERT_REGISTRY_META.totalEntities.toLocaleString()} Entities ·{' '}
+                  {CERT_REGISTRY_META.totalRegistrations.toLocaleString()} Filings
+                </span>
+              </div>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-foreground tracking-[-0.025em] leading-[1.08]">
-              China CE / FDA / FCC{' '}
-              <span className="text-primary">Certificate Reality Check</span>
-            </h1>
+              <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-foreground tracking-[-0.025em] leading-[1.1]">
+                China CE / FDA / FCC{' '}
+                <span className="text-primary">Certificate Reality Check</span>
+              </h1>
 
-            <p className="mt-4 text-sm sm:text-base text-secondary-foreground leading-relaxed max-w-2xl">
-              Don’t get your Amazon listing suspended or container detained over a Photoshopped CE,
-              borrowed FDA number, or unaccredited Shenzhen lab PDF. Cross-check supplier names,
-              FDA/EUDAMED numbers, 18-digit USCCs, and CNAS lab codes in seconds—then run a{' '}
-              <strong className="text-foreground">24-hour $99 Lab &amp; Certificate Audit</strong>{' '}
-              before you ship or wire.
-            </p>
-          </div>
+              <p className="mt-4 text-sm sm:text-base text-secondary-foreground leading-relaxed max-w-2xl">
+                Don’t get your Amazon listing suspended or container detained over a Photoshopped CE,
+                borrowed FDA number, or unaccredited Shenzhen lab PDF. Cross-check supplier names,
+                domains/emails, FDA/EUDAMED numbers, 18-digit USCCs, and CNAS lab codes in
+                seconds—then run a{' '}
+                <strong className="text-foreground">24-hour $99 Lab &amp; Certificate Audit</strong>{' '}
+                before you ship or wire.
+              </p>
 
-          {/* LIVE CROSS-REGISTRY SEARCH BOX */}
-          <div className="mt-7 max-w-3xl">
+              {/* LIVE CROSS-REGISTRY SEARCH BOX */}
+              <div className="mt-6">
             <div className="rounded-xl border border-ring/80 bg-card/95 p-2 shadow-xl">
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                 <div className="relative flex-1 flex items-center">
@@ -431,85 +432,100 @@ export const CertificateCheckPage: React.FC<CertificateCheckPageProps> = ({
                 )}
               </div>
             )}
-          </div>
+              </div>
+            </div>
 
-          {/* 5-Source Coverage Strip */}
-          <div className="mt-6 grid grid-cols-2 sm:grid-cols-5 gap-2.5 max-w-3xl text-xs">
-            <div className="p-3 rounded-lg bg-card/80 border border-border">
-              <div className="font-mono text-base font-bold text-foreground">
-                {(CERT_REGISTRY_META.bodies.FDA || 0).toLocaleString()}
+            {/* Right 5 cols: 5-Source Live Coverage & Audited Standards Panel */}
+            <aside className="lg:col-span-5 rounded-xl border border-border bg-card/95 p-5 space-y-4">
+              <div className="flex items-center justify-between border-b border-border pb-3">
+                <span className="text-[11px] font-mono uppercase tracking-wider font-semibold text-foreground">
+                  Live Official Registry Index
+                </span>
+                <span className="text-[11px] font-mono text-trend-green">
+                  Synced {CERT_REGISTRY_META.generatedAt}
+                </span>
               </div>
-              <div className="text-[11px] text-muted-foreground">US openFDA Reg</div>
-            </div>
-            <div className="p-3 rounded-lg bg-card/80 border border-border">
-              <div className="font-mono text-base font-bold text-trend-green">
-                {(CERT_REGISTRY_META.bodies.FDA_510K || 0).toLocaleString()}
-              </div>
-              <div className="text-[11px] text-muted-foreground">US FDA 510(k)</div>
-            </div>
-            <div className="p-3 rounded-lg bg-card/80 border border-border">
-              <div className="font-mono text-base font-bold text-foreground">
-                {(CERT_REGISTRY_META.bodies.EUDAMED || 0).toLocaleString()}
-              </div>
-              <div className="text-[11px] text-muted-foreground">EU EUDAMED SRNs</div>
-            </div>
-            <div className="p-3 rounded-lg bg-card/80 border border-border">
-              <div className="font-mono text-base font-bold text-foreground">
-                {(
-                  (CERT_REGISTRY_META.bodies.ANVISA || 0) +
-                  (CERT_REGISTRY_META.bodies.ANATEL || 0)
-                ).toLocaleString()}
-              </div>
-              <div className="text-[11px] text-muted-foreground">BR ANVISA &amp; ANATEL</div>
-            </div>
-            <div className="p-3 rounded-lg bg-card/80 border border-border col-span-2 sm:col-span-1">
-              <div className="font-mono text-base font-bold text-warning">
-                {CPSC_RECALLS_META.indexedCount.toLocaleString()}
-              </div>
-              <div className="text-[11px] text-muted-foreground">US CPSC CN Recalls</div>
-            </div>
-          </div>
 
-          {/* Supported High-Risk Standards Coverage Strip */}
-          <div className="mt-4 max-w-3xl text-[11px] text-muted-foreground flex flex-wrap items-center gap-1.5">
-            <span className="font-mono uppercase tracking-wider text-foreground font-semibold mr-1">
-              Audited Standards:
-            </span>
-            {[
-              'CE',
-              'FDA / 510(k)',
-              'FCC',
-              'UL / ETL',
-              'CPC / ASTM F963',
-              'EN 71',
-              'UN38.3',
-              'LFGB',
-              'RoHS / REACH',
-              'EU GPSR',
-              'ISO 9001',
-              'BSCI',
-              'CCC',
-              'NMPA',
-            ].map((tag) => (
-              <span
-                key={tag}
-                className="px-2 py-0.5 rounded-sm bg-card border border-border text-secondary-foreground font-mono text-[10.5px]"
-              >
-                {tag}
-              </span>
-            ))}
-            <a
-              href="/labs"
-              onClick={(e) => {
-                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-                  e.preventDefault();
-                  navigate('/labs');
-                }
-              }}
-              className="ml-1 text-primary hover:underline font-medium inline-flex items-center gap-1"
-            >
-              Browse 24 CNAS / EU Notified Body Lab Guides →
-            </a>
+              <div className="grid grid-cols-2 gap-2.5 text-xs">
+                <div className="p-3 rounded-lg bg-background/80 border border-border">
+                  <div className="font-mono text-base font-bold text-foreground">
+                    {(CERT_REGISTRY_META.bodies.FDA || 0).toLocaleString()}
+                  </div>
+                  <div className="text-[11px] text-muted-foreground">US openFDA Reg</div>
+                </div>
+                <div className="p-3 rounded-lg bg-background/80 border border-border">
+                  <div className="font-mono text-base font-bold text-trend-green">
+                    {(CERT_REGISTRY_META.bodies.FDA_510K || 0).toLocaleString()}
+                  </div>
+                  <div className="text-[11px] text-muted-foreground">US FDA 510(k)</div>
+                </div>
+                <div className="p-3 rounded-lg bg-background/80 border border-border">
+                  <div className="font-mono text-base font-bold text-foreground">
+                    {(CERT_REGISTRY_META.bodies.EUDAMED || 0).toLocaleString()}
+                  </div>
+                  <div className="text-[11px] text-muted-foreground">EU EUDAMED SRNs</div>
+                </div>
+                <div className="p-3 rounded-lg bg-background/80 border border-border">
+                  <div className="font-mono text-base font-bold text-warning">
+                    {CPSC_RECALLS_META.indexedCount.toLocaleString()}
+                  </div>
+                  <div className="text-[11px] text-muted-foreground">US CPSC CN Recalls</div>
+                </div>
+              </div>
+
+              <div className="pt-2 border-t border-border space-y-2 text-[11px]">
+                <div className="font-mono uppercase tracking-wider text-muted-foreground font-semibold">
+                  Audited Standards (24h · $99)
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {[
+                    'CE',
+                    'FDA / 510(k)',
+                    'FCC',
+                    'UL / ETL',
+                    'CPC / ASTM F963',
+                    'EN 71',
+                    'UN38.3',
+                    'LFGB',
+                    'RoHS / REACH',
+                    'EU GPSR',
+                  ].map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-2 py-0.5 rounded-sm bg-background border border-border text-secondary-foreground font-mono text-[10.5px]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <div className="pt-1 flex flex-wrap items-center gap-3">
+                  <a
+                    href="/labs"
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                        e.preventDefault();
+                        navigate('/labs');
+                      }
+                    }}
+                    className="text-primary hover:underline font-medium inline-flex items-center gap-1"
+                  >
+                    24 CNAS / EU Lab Guides →
+                  </a>
+                  <a
+                    href="/recalls"
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                        e.preventDefault();
+                        navigate('/recalls');
+                      }
+                    }}
+                    className="text-secondary-foreground hover:text-primary hover:underline font-medium inline-flex items-center gap-1"
+                  >
+                    300 CPSC Recalls →
+                  </a>
+                </div>
+              </div>
+            </aside>
           </div>
         </div>
       </section>
@@ -560,7 +576,7 @@ export const CertificateCheckPage: React.FC<CertificateCheckPageProps> = ({
                   Market: {currentStandardObj.markets}
                 </span>
               </div>
-              <div className="text-rose-300">
+              <div className="text-rose-600 dark:text-rose-400">
                 <strong>Suspension / Seizure Risk:</strong> {currentStandardObj.amazonRisk}
               </div>
               <div className="text-secondary-foreground leading-relaxed">
@@ -652,8 +668,8 @@ export const CertificateCheckPage: React.FC<CertificateCheckPageProps> = ({
                 One Amazon compliance suspension or EU customs hold routinely costs{' '}
                 <strong className="text-foreground">$15,000–$80,000</strong> in stranded inventory
                 and lost BSR. Before you approve production or wire your deposit, let our bilingual
-                our verification pipeline authenticates the lab scope, certificate serial, and parent factory directly in
-                Chinese official systems.
+                compliance desk authenticate the lab scope, certificate serial, and parent factory
+                directly in Chinese official systems.
               </p>
 
               {/* Entry Offer: $99 24h Certificate & CNAS Lab Audit */}

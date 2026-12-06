@@ -110,7 +110,7 @@ export const ImportYetiCheckPage: React.FC<ImportYetiCheckPageProps> = ({
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const sp = new URLSearchParams(window.location.search);
-    const incoming = (sp.get('supplier') || '').trim();
+    const incoming = (sp.get('supplier') || '').trim().slice(0, 160);
     if (incoming) setQuery(incoming);
   }, []);
 
@@ -197,35 +197,35 @@ export const ImportYetiCheckPage: React.FC<ImportYetiCheckPageProps> = ({
 
   return (
     <div className="bg-background text-foreground">
-      {/* HERO */}
-      <section className="relative overflow-hidden border-b border-border">
+      {/* HERO — Balanced 12-Col Layout */}
+      <section className="relative overflow-hidden border-b border-border bg-background">
         <div className="absolute inset-0 hero-grid-bg pointer-events-none" />
-        <div className="relative max-w-[1120px] mx-auto px-4 sm:px-6 pt-12 pb-14">
-          <div className="max-w-3xl">
-            <div className="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-sm bg-card border border-border text-xs font-medium text-secondary-foreground mb-4">
-              <Ship className="w-3.5 h-3.5 text-primary" />
-              <span className="text-foreground font-semibold">
-                Free Pre-Wire Companion Tool for ImportYeti &amp; Alibaba Buyers
-              </span>
-              <span className="text-muted-foreground">·</span>
-              <span className="text-trend-green">100% Instant Local Screening</span>
-            </div>
+        <div className="relative max-w-[1120px] mx-auto px-4 sm:px-6 pt-10 pb-12 sm:pt-14 sm:pb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-7">
+              <div className="inline-flex flex-wrap items-center gap-2 px-2.5 py-1 rounded-sm bg-card border border-border text-[11px] font-mono text-secondary-foreground mb-4">
+                <Ship className="w-3.5 h-3.5 text-primary" />
+                <span className="text-foreground font-semibold">
+                  Free Companion for ImportYeti &amp; Alibaba Buyers
+                </span>
+                <span className="text-muted-foreground">·</span>
+                <span className="text-trend-green">100% Instant Local Screening</span>
+              </div>
 
-            <h1 className="text-3xl sm:text-4xl md:text-[42px] font-semibold text-foreground tracking-[-0.025em] leading-[1.08]">
-              Found a Supplier on ImportYeti or Alibaba?{' '}
-              <span className="text-primary">Check What Shipping Manifests Can’t See.</span>
-            </h1>
+              <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-foreground tracking-[-0.025em] leading-[1.1]">
+                Found a Supplier on ImportYeti or Alibaba?{' '}
+                <span className="text-primary">Check What Shipping Manifests Can’t See.</span>
+              </h1>
 
-            <p className="mt-4 text-sm sm:text-base text-secondary-foreground leading-relaxed max-w-2xl">
-              ImportYeti is great for discovering U.S. sea-freight shippers—but bills of lading
-              cannot tell you if the shipper is a freight forwarder, a 3-person trading shell with 0
-              RMB paid-in capital, facing Chinese court auctions, or sending borrowed CE/FDA
-              certificates. Paste the English supplier name below for an instant blind-spot check.
-            </p>
-          </div>
+              <p className="mt-4 text-sm sm:text-base text-secondary-foreground leading-relaxed max-w-2xl">
+                ImportYeti is great for discovering U.S. sea-freight shippers—but bills of lading
+                cannot tell you if the shipper is a freight forwarder, a 3-person trading shell with
+                0 RMB paid-in capital, facing Chinese court auctions, or sending borrowed CE/FDA
+                certificates. Paste the English supplier name, email, or domain below.
+              </p>
 
-          {/* SEARCH INPUT BOX */}
-          <div className="mt-7 max-w-3xl">
+              {/* SEARCH INPUT BOX */}
+              <div className="mt-6">
             <div className="rounded-xl border border-ring/80 bg-card/95 p-2.5 shadow-xl space-y-2.5">
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                 <div className="relative flex-1 flex items-center">
@@ -473,6 +473,66 @@ export const ImportYetiCheckPage: React.FC<ImportYetiCheckPageProps> = ({
                 )}
               </div>
             )}
+              </div>
+            </div>
+
+            {/* Right 5 cols: 4 Blind Spots Preview Card */}
+            <aside className="lg:col-span-5 rounded-xl border border-border bg-card/95 p-5 space-y-3.5">
+              <div className="flex items-center justify-between border-b border-border pb-3">
+                <span className="text-[11px] font-mono uppercase tracking-wider font-semibold text-foreground">
+                  4 Manifest Blind Spots Caught
+                </span>
+                <span className="text-[11px] font-mono text-warning font-medium">
+                  PRE-WIRE CHECK
+                </span>
+              </div>
+              <ul className="space-y-2.5 text-xs text-secondary-foreground">
+                <li className="flex items-start gap-2">
+                  <EyeOff className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
+                  <span>
+                    <strong className="text-foreground">Forwarders Listed as Shipper:</strong> LCL
+                    consolidators routinely appear on U.S. Bills of Lading instead of the factory.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <EyeOff className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
+                  <span>
+                    <strong className="text-foreground">Structure B vs. C Equity:</strong> Only
+                    China SAMR shareholder trees prove if a 4-staff export office owns the plant.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <EyeOff className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
+                  <span>
+                    <strong className="text-foreground">HK Offshore PI Mismatch:</strong> Manifests
+                    never check Hong Kong ICRIS directors against mainland factory owners.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <EyeOff className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
+                  <span>
+                    <strong className="text-foreground">Borrowed CE / FDA / UL PDFs:</strong> Verify
+                    active CNAS ISO 17025 lab scope &amp; report serials in 24h ($99).
+                  </span>
+                </li>
+              </ul>
+              <div className="pt-2 border-t border-border flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => handleOrder('pilot-single', 'importyeti-aside-299')}
+                  className="flex-1 h-8 px-3 rounded-md bg-primary text-primary-foreground text-[11px] font-semibold cursor-pointer btn-primary-peach"
+                >
+                  Full Dossier ($299)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleOrder('cert-audit', 'importyeti-aside-99')}
+                  className="flex-1 h-8 px-3 rounded-md border border-border bg-background hover:border-ring text-foreground text-[11px] font-medium cursor-pointer"
+                >
+                  Cert Audit ($99)
+                </button>
+              </div>
+            </aside>
           </div>
         </div>
       </section>

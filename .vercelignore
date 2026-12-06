@@ -1,0 +1,16 @@
+# Exclude local caches, internal docs, build outputs, and tooling from Vercel upload context
+.git
+.github
+.playwright-cli
+node_modules
+dist
+dist-ssr
+data-pipeline
+docs
+mcp-server
+output
+*.log
+.env
+.env.*
+!.env.example
+tsconfig.tsbuildinfo

@@ -56,56 +56,89 @@ export const LabsDirectoryPage: React.FC<LabsDirectoryPageProps> = ({
 
   return (
     <div className="bg-background text-foreground">
-      {/* HERO */}
-      <section className="relative overflow-hidden border-b border-border">
+      {/* HERO — Balanced 12-Col Layout */}
+      <section className="relative overflow-hidden border-b border-border bg-background">
         <div className="absolute inset-0 hero-grid-bg pointer-events-none" />
-        <div className="relative max-w-[1120px] mx-auto px-4 sm:px-6 py-12 sm:py-16">
-          <div className="max-w-3xl">
-            <div className="inline-flex flex-wrap items-center gap-2 px-2.5 py-1 rounded-sm bg-card border border-border text-xs text-secondary-foreground mb-4">
-              <FlaskConical className="w-3.5 h-3.5 text-primary" />
-              <span className="font-semibold text-foreground">
-                China CNAS / ISO 17025 &amp; EU Notified Body Verification Directory
-              </span>
-              <span className="text-muted-foreground">·</span>
-              <span className="text-trend-green">{TESTING_LABS.length} High-Frequency Labs Indexed</span>
+        <div className="relative max-w-[1120px] mx-auto px-4 sm:px-6 pt-10 pb-12 sm:pt-14 sm:pb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-7">
+              <div className="inline-flex flex-wrap items-center gap-2 px-2.5 py-1 rounded-sm bg-card border border-border text-[11px] font-mono text-secondary-foreground mb-4">
+                <FlaskConical className="w-3.5 h-3.5 text-primary" />
+                <span className="font-semibold text-foreground">
+                  China CNAS / ISO 17025 &amp; EU Notified Body Directory
+                </span>
+                <span className="text-muted-foreground">·</span>
+                <span className="text-trend-green">{TESTING_LABS.length} Labs Indexed</span>
+              </div>
+
+              <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-[-0.025em] leading-[1.1] text-foreground">
+                Verify the Testing Lab Behind Your Chinese Supplier’s{' '}
+                <span className="text-primary">CE, FDA, FCC, UL &amp; UN38.3 PDF</span>
+              </h1>
+
+              <p className="mt-4 text-sm sm:text-base text-secondary-foreground leading-relaxed max-w-2xl">
+                Received a test report from SGS, TÜV, Intertek, CTI, EMTEK, LCS, BCTC, or an EU
+                Notified Body like NB 1282? Look up official verification portals, common PDF
+                tampering patterns, and CNAS / EU NANDO scope checks before shipping to Amazon FBA
+                or EU/US customs.
+              </p>
+
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() =>
+                    handleOrderCert(
+                      query.trim() || 'Certificate & CNAS Lab Verification',
+                      'labs-hero-cert99'
+                    )
+                  }
+                  className="h-10 px-5 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer btn-primary-peach"
+                >
+                  <ShieldCheck className="w-4 h-4" />
+                  Order 24h Cert &amp; Lab Report ($99)
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate('/tools/cert-check')}
+                  className="h-10 px-4 rounded-md border border-border bg-card hover:border-ring text-xs sm:text-sm font-medium text-foreground inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  <FileBadge2 className="w-4 h-4 text-primary" />
+                  Free Cert / ID Reality Check
+                </button>
+              </div>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] leading-[1.1] text-foreground">
-              Verify the Testing Lab Behind Your Chinese Supplier’s{' '}
-              <span className="text-primary">CE, FDA, FCC, UL &amp; UN38.3 PDF</span>
-            </h1>
-
-            <p className="mt-4 text-sm sm:text-base text-secondary-foreground leading-relaxed">
-              Received a test report from SGS, TÜV, Intertek, CTI, EMTEK, LCS, BCTC, or an EU
-              Notified Body like NB 1282? Look up official verification portals, common PDF
-              tampering patterns, and CNAS / EU NANDO scope checks before shipping to Amazon FBA or
-              EU/US customs.
-            </p>
-
-            <div className="mt-5 flex flex-wrap items-center gap-2.5">
-              <button
-                type="button"
-                onClick={() => navigate('/tools/cert-check')}
-                className="h-9 px-3.5 rounded-md border border-ring/80 bg-card hover:bg-accent text-xs font-medium text-foreground inline-flex items-center gap-1.5 cursor-pointer"
-              >
-                <FileBadge2 className="w-3.5 h-3.5 text-primary" />
-                Run Free Cert / ID Reality Check
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  handleOrderCert(
-                    query.trim() || 'Certificate & CNAS Lab Verification',
-                    'labs-hero-cert99'
-                  )
-                }
-                className="h-9 px-4 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer btn-primary-peach"
-              >
-                <ShieldCheck className="w-3.5 h-3.5" />
-                Order 24h Cert &amp; Lab Report ($99)
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
+            <aside className="lg:col-span-5 rounded-xl border border-border bg-card/95 p-5 space-y-3.5 text-xs">
+              <div className="flex items-center justify-between border-b border-border pb-3">
+                <span className="font-mono text-[11px] uppercase tracking-wider font-semibold text-foreground">
+                  Directory Coverage Breakdown
+                </span>
+                <span className="font-mono text-[11px] text-trend-green">OFFICIAL PORTALS</span>
+              </div>
+              <div className="grid grid-cols-2 gap-2.5">
+                <div className="p-3 rounded-lg bg-background/80 border border-border">
+                  <div className="font-mono text-base font-bold text-foreground">8</div>
+                  <div className="text-[11px] text-muted-foreground">Global TIC China Labs</div>
+                </div>
+                <div className="p-3 rounded-lg bg-background/80 border border-border">
+                  <div className="font-mono text-base font-bold text-foreground">7</div>
+                  <div className="text-[11px] text-muted-foreground">China Listed / National</div>
+                </div>
+                <div className="p-3 rounded-lg bg-background/80 border border-border">
+                  <div className="font-mono text-base font-bold text-primary">7</div>
+                  <div className="text-[11px] text-muted-foreground">Shenzhen Export Labs</div>
+                </div>
+                <div className="p-3 rounded-lg bg-background/80 border border-border">
+                  <div className="font-mono text-base font-bold text-warning">2</div>
+                  <div className="text-[11px] text-muted-foreground">EU Notified Bodies</div>
+                </div>
+              </div>
+              <p className="text-[11.5px] text-secondary-foreground leading-relaxed pt-1">
+                Every guide includes the lab’s real official verification domain (to beat fake PDF
+                QR codes), live CNAS / NANDO scope traps, and Amazon compliance rules.
+              </p>
+            </aside>
           </div>
         </div>
       </section>

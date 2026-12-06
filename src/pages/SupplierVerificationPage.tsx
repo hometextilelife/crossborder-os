@@ -97,11 +97,11 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
   const [submitError, setSubmitError] = useState('');
 
   useEffect(() => {
-    let incoming = (prefillSupplier || '').trim();
+    let incoming = (prefillSupplier || '').trim().slice(0, 160);
     let incomingPlan = prefillPlan;
     if (typeof window !== 'undefined') {
       const sp = new URLSearchParams(window.location.search);
-      if (!incoming) incoming = (sp.get('supplier') || '').trim();
+      if (!incoming) incoming = (sp.get('supplier') || '').trim().slice(0, 160);
       const qp = sp.get('plan') as VerificationPlanId | null;
       if (
         !incomingPlan &&
@@ -196,96 +196,174 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
 
   return (
     <div className="bg-background text-foreground">
-      {/* HERO SECTION */}
-      <section className="relative overflow-hidden border-b border-border">
+      {/* HERO SECTION — Balanced 12-Col Institutional Layout */}
+      <section className="relative overflow-hidden border-b border-border bg-background">
         <div className="absolute inset-0 hero-grid-bg pointer-events-none" />
-        <div className="relative max-w-[1120px] mx-auto px-4 sm:px-6 py-14 sm:py-18">
-          <div className="max-w-3xl">
-            <div className="inline-flex flex-wrap items-center gap-2 px-2.5 py-1 rounded-sm bg-card border border-border text-secondary-foreground text-xs font-medium mb-5">
-              <ShieldCheck className="w-3.5 h-3.5 text-trend-green" />
-              <span>SinoDossier Verification</span>
-              <span className="text-muted-foreground">·</span>
-              <span>100% Buyer-Funded</span>
-              <span className="text-muted-foreground">·</span>
-              <span className="text-primary">Zero Factory Commissions</span>
+        <div className="relative max-w-[1120px] mx-auto px-4 sm:px-6 pt-10 pb-12 sm:pt-14 sm:pb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            {/* Left 7 cols: Value Prop + Clean 2-Button CTA Row */}
+            <div className="lg:col-span-7">
+              <div className="inline-flex flex-wrap items-center gap-2 px-2.5 py-1 rounded-sm bg-card border border-border text-secondary-foreground text-[11px] font-mono uppercase tracking-wider mb-5">
+                <ShieldCheck className="w-3.5 h-3.5 text-trend-green" />
+                <span className="text-foreground font-semibold">SinoDossier Verification</span>
+                <span className="text-muted-foreground">·</span>
+                <span>100% Buyer-Funded</span>
+                <span className="text-muted-foreground">·</span>
+                <span className="text-primary">Zero Factory Commissions</span>
+              </div>
+
+              <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-foreground tracking-[-0.025em] leading-[1.1] mb-4">
+                China Certificate Verification &amp; Factory Penetration{' '}
+                <span className="text-primary">Before You Wire or Ship.</span>
+              </h1>
+
+              <p className="text-sm sm:text-base text-secondary-foreground leading-relaxed max-w-2xl mb-6">
+                Order standardized B2B PDF verification reports: confirm CE / FDA / FCC / UL /
+                UN38.3 test reports &amp; CNAS lab scope in{' '}
+                <strong className="text-foreground">{SITE_SLA.certReport} ($99)</strong>, or get a
+                full parent-plant ownership, PI bank alignment &amp; 3-year judicial dossier in{' '}
+                <strong className="text-foreground">{SITE_SLA.fullDossier} ($299)</strong>.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href={getCreemCheckoutUrl('cert-audit')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent('verification_cta_click', { placement: 'hero-primary-cert99' })
+                  }
+                  className="h-10 px-5 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-sm font-medium inline-flex items-center gap-2 transition-opacity btn-primary-peach"
+                >
+                  <FileBadge2 className="w-4 h-4" />
+                  Buy $99 Cert Verification Report
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+                <a
+                  href={getCreemCheckoutUrl('pilot-single')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent('verification_cta_click', { placement: 'hero-secondary-pilot299' })
+                  }
+                  className="h-10 px-5 rounded-md border border-border bg-card hover:bg-accent hover:border-ring text-foreground text-sm font-medium inline-flex items-center gap-2 transition-colors"
+                >
+                  <ShieldCheck className="w-4 h-4 text-trend-green" />
+                  Buy $299 Registry &amp; PI Dossier
+                </a>
+              </div>
+
+              <p className="mt-3 text-xs text-muted-foreground flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span>Already completed checkout?</span>
+                <button
+                  type="button"
+                  onClick={() => navigate('/order-intake')}
+                  className="text-foreground underline hover:text-primary font-medium inline-flex items-center gap-1 cursor-pointer"
+                >
+                  <ClipboardCheck className="w-3.5 h-3.5 text-primary" />
+                  Submit Target at Order Intake →
+                </button>
+              </p>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-foreground tracking-[-0.025em] leading-[1.08] mb-5">
-              China Certificate Verification &amp; Factory Penetration{' '}
-              <span className="text-primary">Before You Wire or Ship.</span>
-            </h1>
+            {/* Right 5 cols: Institutional Fixed-Scope Spec Card (Eliminates Empty Right Half) */}
+            <aside
+              aria-label="Standardized report comparison summary"
+              className="lg:col-span-5 rounded-xl border border-border bg-card/95 p-5 space-y-4"
+            >
+              <div className="flex items-center justify-between border-b border-border pb-3">
+                <span className="text-[11px] font-mono uppercase tracking-wider font-semibold text-foreground">
+                  Fixed-Scope Report Tiers
+                </span>
+                <span className="text-[11px] font-mono text-trend-green font-medium">
+                  One-Time USD · No Subscription
+                </span>
+              </div>
 
-            <p className="text-base sm:text-lg text-secondary-foreground leading-relaxed max-w-2xl mb-7">
-              Order standardized B2B PDF verification reports: confirm CE / FDA / FCC / UL / UN38.3
-              test reports &amp; CNAS lab scope in{' '}
-              <strong className="text-foreground">{SITE_SLA.certReport} ($99)</strong>, or get a
-              full parent-plant ownership, PI bank alignment &amp; 3-year judicial dossier in{' '}
-              <strong className="text-foreground">{SITE_SLA.fullDossier} ($299)</strong>.
-            </p>
+              <div className="space-y-2.5 text-xs">
+                <div className="p-3 rounded-lg border border-border bg-background/80 space-y-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-semibold text-foreground">
+                      01 · Cert &amp; CNAS Lab Report
+                    </span>
+                    <span className="font-mono font-bold text-primary">$99 · 24h</span>
+                  </div>
+                  <p className="text-[11.5px] text-secondary-foreground leading-relaxed">
+                    CNAS ISO 17025 lab scope, report serial authenticity, openFDA / EUDAMED / NANDO
+                    &amp; holder match.
+                  </p>
+                </div>
 
-            <div className="flex flex-wrap items-center gap-3">
-              <a
-                href={getCreemCheckoutUrl('cert-audit')}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() =>
-                  trackEvent('verification_cta_click', { placement: 'hero-primary-cert99' })
-                }
-                className="h-10 px-5 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-sm font-medium inline-flex items-center gap-2 transition-opacity btn-primary-peach"
-              >
-                <FileBadge2 className="w-4 h-4" />
-                Buy $99 Cert Verification Report
-                <ArrowRight className="w-4 h-4" />
-              </a>
-              <a
-                href={getCreemCheckoutUrl('pilot-single')}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() =>
-                  trackEvent('verification_cta_click', { placement: 'hero-secondary-pilot299' })
-                }
-                className="h-10 px-4 rounded-md border border-border bg-card hover:bg-accent hover:border-ring text-foreground text-sm font-medium inline-flex items-center gap-1.5 transition-colors"
-              >
-                <ShieldCheck className="w-4 h-4 text-trend-green" />
-                Buy $299 Registry &amp; PI Dossier
-              </a>
-              <button
-                onClick={() => navigate('/order-intake')}
-                className="h-10 px-4 rounded-md border border-border bg-background hover:bg-card hover:border-ring text-secondary-foreground hover:text-foreground text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
-              >
-                <ClipboardCheck className="w-4 h-4 text-primary" />
-                Post-Checkout Order Intake
-              </button>
+                <div className="p-3 rounded-lg border border-ring/60 bg-background/80 space-y-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-semibold text-foreground">
+                      02 · Full Registry &amp; PI Dossier
+                    </span>
+                    <span className="font-mono font-bold text-trend-green">$299 · 48–72h</span>
+                  </div>
+                  <p className="text-[11.5px] text-secondary-foreground leading-relaxed">
+                    SAMR/GSXT equity tree (Structure A/B/C), 3-year ZXGKW courts, HK ICRIS PI bank
+                    check &amp; 2–3 backup plants.
+                  </p>
+                </div>
+              </div>
+
+              <div className="pt-2 border-t border-border flex flex-wrap items-center gap-2">
+                <a
+                  href="/downloads/SinoDossier-Sample-Verification-Dossier-Redacted.pdf"
+                  download
+                  className="h-8 px-3 rounded-md border border-border bg-background hover:bg-accent text-foreground text-[11px] font-medium inline-flex items-center gap-1.5 transition-colors"
+                >
+                  <Download className="w-3.5 h-3.5 text-primary" />
+                  5-Page Sample PDF
+                </a>
+                <button
+                  type="button"
+                  onClick={() => navigate('/order-intake')}
+                  className="h-8 px-3 rounded-md border border-border bg-background hover:bg-accent text-foreground text-[11px] font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                >
+                  <ClipboardCheck className="w-3.5 h-3.5 text-trend-green" />
+                  Order Intake Portal
+                </button>
+              </div>
+            </aside>
+          </div>
+
+          {/* Full-Width 4-Pillar Trust Strip (Balanced 12-Col Alignment) */}
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div className="dir-card p-3.5 flex items-start gap-2.5">
+              <Clock className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+              <div>
+                <div className="font-semibold text-foreground">24h Cert · 48–72h Dossier</div>
+                <div className="text-[11px] text-muted-foreground mt-0.5">
+                  Business-hour SLA from Order Intake
+                </div>
+              </div>
             </div>
-
-            {/* Trust Strip (4 compact pillars) */}
-            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-              <div className="p-3 rounded-md bg-card/80 border border-border flex items-start gap-2">
-                <Clock className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                <div>
-                  <div className="font-semibold text-foreground">24h Cert · 48–72h Dossier</div>
-                  <div className="text-muted-foreground">Business-hour SLA from Order Intake</div>
+            <div className="dir-card p-3.5 flex items-start gap-2.5">
+              <Scale className="w-4 h-4 text-info shrink-0 mt-0.5" />
+              <div>
+                <div className="font-semibold text-foreground">Strict Fact / Inference Split</div>
+                <div className="text-[11px] text-muted-foreground mt-0.5">
+                  Confidence scores, zero guesswork
                 </div>
               </div>
-              <div className="p-3 rounded-md bg-card/80 border border-border flex items-start gap-2">
-                <Scale className="w-4 h-4 text-info shrink-0 mt-0.5" />
-                <div>
-                  <div className="font-semibold text-foreground">Strict Fact / Inference Split</div>
-                  <div className="text-muted-foreground">Confidence scores, zero guesswork</div>
+            </div>
+            <div className="dir-card p-3.5 flex items-start gap-2.5">
+              <Lock className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+              <div>
+                <div className="font-semibold text-foreground">100% Refund Guarantee</div>
+                <div className="text-[11px] text-muted-foreground mt-0.5">
+                  Full refund if untraceable or late
                 </div>
               </div>
-              <div className="p-3 rounded-md bg-card/80 border border-border flex items-start gap-2">
-                <Lock className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
-                <div>
-                  <div className="font-semibold text-foreground">100% Refund Guarantee</div>
-                  <div className="text-muted-foreground">Full refund if untraceable or late</div>
-                </div>
-              </div>
-              <div className="p-3 rounded-md bg-card/80 border border-border flex items-start gap-2">
-                <ShieldCheck className="w-4 h-4 text-warning shrink-0 mt-0.5" />
-                <div>
-                  <div className="font-semibold text-foreground">Mutual NDA &amp; Tax Invoice</div>
-                  <div className="text-muted-foreground">30-day automatic document purge</div>
+            </div>
+            <div className="dir-card p-3.5 flex items-start gap-2.5">
+              <ShieldCheck className="w-4 h-4 text-warning shrink-0 mt-0.5" />
+              <div>
+                <div className="font-semibold text-foreground">Mutual NDA &amp; Tax Invoice</div>
+                <div className="text-[11px] text-muted-foreground mt-0.5">
+                  30-day automatic document purge
                 </div>
               </div>
             </div>

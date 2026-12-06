@@ -24,9 +24,11 @@ const cspPolicy = [
   "font-src 'self' https://fonts.gstatic.com data:",
   "img-src 'self' data: blob: https:",
   "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://vitals.vercel-insights.com https://va.vercel-scripts.com",
+  "object-src 'none'",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
+  'upgrade-insecure-requests',
 ].join('; ');
 
 const securityHeaders = [
@@ -78,6 +80,13 @@ const vercelConfig = {
     {
       source: '/(.*)',
       headers: securityHeaders,
+    },
+    {
+      source: '/api/(.*)',
+      headers: [
+        { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+        { key: 'Cache-Control', value: 'no-store' },
+      ],
     },
   ],
   redirects: [...localeRedirects],

@@ -131,10 +131,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             <a
               href="/supplier-verification"
               onClick={handleLinkClick('/supplier-verification')}
-              className={`py-1.5 text-[13.5px] whitespace-nowrap transition-colors cursor-pointer ${
+              className={`h-14 inline-flex items-center border-b-2 text-[13.5px] whitespace-nowrap transition-colors cursor-pointer ${
                 currentPath === '/supplier-verification'
-                  ? 'text-foreground font-medium'
-                  : 'text-muted-foreground hover:text-foreground'
+                  ? 'border-primary text-foreground font-semibold'
+                  : 'border-transparent text-muted-foreground hover:text-foreground'
               }`}
             >
               Verification
@@ -143,10 +143,12 @@ export const Navbar: React.FC<NavbarProps> = ({
             <a
               href="/suppliers"
               onClick={handleLinkClick('/suppliers')}
-              className={`py-1.5 text-[13.5px] whitespace-nowrap transition-colors cursor-pointer ${
-                currentPath.startsWith('/suppliers') || currentPath.startsWith('/clusters')
-                  ? 'text-foreground font-medium'
-                  : 'text-muted-foreground hover:text-foreground'
+              className={`h-14 inline-flex items-center border-b-2 text-[13.5px] whitespace-nowrap transition-colors cursor-pointer ${
+                currentPath.startsWith('/suppliers') ||
+                currentPath.startsWith('/clusters') ||
+                currentPath.startsWith('/labs')
+                  ? 'border-primary text-foreground font-semibold'
+                  : 'border-transparent text-muted-foreground hover:text-foreground'
               }`}
             >
               Directory
@@ -155,10 +157,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             <a
               href="/tools/cert-check"
               onClick={handleLinkClick('/tools/cert-check')}
-              className={`py-1.5 text-[13.5px] whitespace-nowrap transition-colors cursor-pointer ${
-                currentPath === '/tools/cert-check'
-                  ? 'text-foreground font-medium'
-                  : 'text-primary hover:opacity-90 font-medium'
+              className={`h-14 inline-flex items-center border-b-2 text-[13.5px] whitespace-nowrap transition-colors cursor-pointer ${
+                currentPath === '/tools/cert-check' || currentPath.startsWith('/certificates')
+                  ? 'border-primary text-foreground font-semibold'
+                  : 'border-transparent text-muted-foreground hover:text-foreground'
               }`}
             >
               Cert Check
@@ -167,10 +169,11 @@ export const Navbar: React.FC<NavbarProps> = ({
             <a
               href="/tools/supplier-risk-check"
               onClick={handleLinkClick('/tools/supplier-risk-check')}
-              className={`py-1.5 text-[13.5px] whitespace-nowrap transition-colors cursor-pointer ${
-                currentPath === '/tools/supplier-risk-check'
-                  ? 'text-foreground font-medium'
-                  : 'text-muted-foreground hover:text-foreground'
+              className={`h-14 inline-flex items-center border-b-2 text-[13.5px] whitespace-nowrap transition-colors cursor-pointer ${
+                currentPath === '/tools/supplier-risk-check' ||
+                currentPath === '/tools/importyeti-check'
+                  ? 'border-primary text-foreground font-semibold'
+                  : 'border-transparent text-muted-foreground hover:text-foreground'
               }`}
             >
               Risk Check
@@ -179,10 +182,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             <a
               href="/tools/uscc-decoder"
               onClick={handleLinkClick('/tools/uscc-decoder')}
-              className={`py-1.5 text-[13.5px] whitespace-nowrap transition-colors cursor-pointer ${
+              className={`h-14 inline-flex items-center border-b-2 text-[13.5px] whitespace-nowrap transition-colors cursor-pointer ${
                 currentPath === '/tools/uscc-decoder'
-                  ? 'text-foreground font-medium'
-                  : 'text-muted-foreground hover:text-foreground'
+                  ? 'border-primary text-foreground font-semibold'
+                  : 'border-transparent text-muted-foreground hover:text-foreground'
               }`}
             >
               USCC Decoder
@@ -191,10 +194,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             <a
               href="/guides"
               onClick={handleLinkClick('/guides')}
-              className={`py-1.5 text-[13.5px] whitespace-nowrap transition-colors cursor-pointer ${
-                currentPath.startsWith('/guides')
-                  ? 'text-foreground font-medium'
-                  : 'text-muted-foreground hover:text-foreground'
+              className={`h-14 inline-flex items-center border-b-2 text-[13.5px] whitespace-nowrap transition-colors cursor-pointer ${
+                currentPath.startsWith('/guides') || currentPath.startsWith('/recalls')
+                  ? 'border-primary text-foreground font-semibold'
+                  : 'border-transparent text-muted-foreground hover:text-foreground'
               }`}
             >
               Blog
@@ -203,10 +206,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             <a
               href="/about"
               onClick={handleLinkClick('/about')}
-              className={`py-1.5 text-[13.5px] whitespace-nowrap transition-colors cursor-pointer ${
+              className={`h-14 inline-flex items-center border-b-2 text-[13.5px] whitespace-nowrap transition-colors cursor-pointer ${
                 currentPath === '/about'
-                  ? 'text-foreground font-medium'
-                  : 'text-muted-foreground hover:text-foreground'
+                  ? 'border-primary text-foreground font-semibold'
+                  : 'border-transparent text-muted-foreground hover:text-foreground'
               }`}
             >
               About

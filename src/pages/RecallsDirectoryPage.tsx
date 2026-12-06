@@ -54,56 +54,80 @@ export const RecallsDirectoryPage: React.FC<RecallsDirectoryPageProps> = ({
 
   return (
     <div className="bg-background text-foreground">
-      <section className="relative overflow-hidden border-b border-border">
+      <section className="relative overflow-hidden border-b border-border bg-background">
         <div className="absolute inset-0 hero-grid-bg pointer-events-none" />
-        <div className="relative max-w-[1120px] mx-auto px-4 sm:px-6 py-12 sm:py-16">
-          <div className="max-w-3xl">
-            <div className="inline-flex flex-wrap items-center gap-2 px-2.5 py-1 rounded-sm bg-card border border-border text-xs text-secondary-foreground mb-4">
-              <ShieldAlert className="w-3.5 h-3.5 text-warning" />
-              <span className="font-semibold text-foreground">
-                Official U.S. CPSC China-Origin Recall Database
-              </span>
-              <span className="text-muted-foreground">·</span>
-              <span className="text-trend-green">
-                {CPSC_RECALLS_META.indexedCount} Recent Recalls Indexed (Synced{' '}
-                {CPSC_RECALLS_META.generatedAt})
-              </span>
+        <div className="relative max-w-[1120px] mx-auto px-4 sm:px-6 pt-10 pb-12 sm:pt-14 sm:pb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-7">
+              <div className="inline-flex flex-wrap items-center gap-2 px-2.5 py-1 rounded-sm bg-card border border-border text-[11px] font-mono text-secondary-foreground mb-4">
+                <ShieldAlert className="w-3.5 h-3.5 text-warning" />
+                <span className="font-semibold text-foreground">
+                  Official U.S. CPSC China-Origin Recall Database
+                </span>
+                <span className="text-muted-foreground">·</span>
+                <span className="text-trend-green">
+                  {CPSC_RECALLS_META.indexedCount} Recalls (Synced {CPSC_RECALLS_META.generatedAt})
+                </span>
+              </div>
+
+              <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-[-0.025em] leading-[1.1] text-foreground">
+                China-Origin U.S. CPSC Product Recalls{' '}
+                <span className="text-primary">&amp; Compliance Failure Radar</span>
+              </h1>
+
+              <p className="mt-4 text-sm sm:text-base text-secondary-foreground leading-relaxed max-w-2xl">
+                Before importing batteries, chargers, toys, appliances, or home goods from China,
+                inspect real U.S. Consumer Product Safety Commission (CPSC) recalls to see which
+                safety standards fail most—and verify your factory’s CNAS / UL / CPC / UN38.3
+                reports before Amazon or customs flags your shipment.
+              </p>
+
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() =>
+                    onVerifySupplier
+                      ? onVerifySupplier('Pre-Shipment CPSC / UL / CPC Cert Audit', 'cert-audit')
+                      : navigate('/supplier-verification')
+                  }
+                  className="h-10 px-5 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer btn-primary-peach"
+                >
+                  <FileBadge2 className="w-4 h-4" />
+                  Order 24h Cert &amp; CNAS Lab Audit ($99)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate('/labs')}
+                  className="h-10 px-4 rounded-md border border-border bg-card hover:border-ring text-xs sm:text-sm font-medium text-foreground inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  Verify Testing Lab Directory (24 Labs)
+                  <ArrowRight className="w-4 h-4 text-primary" />
+                </button>
+              </div>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] leading-[1.1] text-foreground">
-              China-Origin U.S. CPSC Product Recalls{' '}
-              <span className="text-primary">&amp; Compliance Failure Radar</span>
-            </h1>
-
-            <p className="mt-4 text-sm sm:text-base text-secondary-foreground leading-relaxed">
-              Before importing batteries, chargers, toys, appliances, or home goods from China,
-              inspect real U.S. Consumer Product Safety Commission (CPSC) recalls to see which
-              safety standards fail most—and verify your factory’s CNAS / UL / CPC / UN38.3 reports
-              before Amazon or customs flags your shipment.
-            </p>
-
-            <div className="mt-5 flex flex-wrap items-center gap-2.5">
-              <button
-                type="button"
-                onClick={() =>
-                  onVerifySupplier
-                    ? onVerifySupplier('Pre-Shipment CPSC / UL / CPC Cert Audit', 'cert-audit')
-                    : navigate('/supplier-verification')
-                }
-                className="h-9 px-4 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer btn-primary-peach"
-              >
-                <FileBadge2 className="w-3.5 h-3.5" />
-                Order 24h Cert &amp; CNAS Lab Audit ($99)
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate('/labs')}
-                className="h-9 px-3.5 rounded-md border border-border bg-card hover:border-ring text-xs font-medium text-foreground inline-flex items-center gap-1.5 cursor-pointer"
-              >
-                Verify Testing Lab Directory (24 Labs)
-                <ArrowRight className="w-3.5 h-3.5 text-primary" />
-              </button>
-            </div>
+            <aside className="lg:col-span-5 rounded-xl border border-warning/35 bg-card/95 p-5 space-y-3 text-xs">
+              <div className="flex items-center justify-between border-b border-border pb-3">
+                <span className="font-mono text-[11px] uppercase tracking-wider font-semibold text-foreground">
+                  Top Recall Triggers (2024–2026)
+                </span>
+                <span className="font-mono text-[11px] text-warning">CPSC.GOV API</span>
+              </div>
+              <ul className="space-y-2 text-secondary-foreground leading-relaxed">
+                <li>
+                  <strong className="text-foreground">Lithium Batteries &amp; Power Banks:</strong>{' '}
+                  Thermal runaway / missing pack-level UL 2054, UL 2056 &amp; UN38.3 reports.
+                </li>
+                <li>
+                  <strong className="text-foreground">Children’s Products &amp; Toys:</strong> Lead,
+                  phthalates, small-parts choking &amp; unverified non-CPSC lab CPCs.
+                </li>
+                <li>
+                  <strong className="text-foreground">Chargers &amp; Small Appliances:</strong>{' '}
+                  Shock / fire hazards from forged or out-of-scope UL 62368 / ETL reports.
+                </li>
+              </ul>
+            </aside>
           </div>
         </div>
       </section>
