@@ -371,7 +371,7 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({ slug, navigate }) => {
       <div className="dir-card p-6 mb-12 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-ring/70">
         <div>
           <div className="text-xs font-medium text-primary mb-1">
-            Next Step · Verify-First ($0 Upfront)
+            Next Step · Standardized B2B PDF Reports
           </div>
           <div className="text-base font-semibold text-foreground">
             Need primary Chinese registry proof before wiring your deposit?

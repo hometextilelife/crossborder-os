@@ -426,11 +426,11 @@ export const UsccDecoderPage: React.FC<UsccDecoderPageProps> = ({
             className="w-full h-10 px-4 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer btn-primary-peach"
           >
             <ShieldCheck className="w-4 h-4" />
-            Deep-Verify This USCC ($299 Verify-First)
+            Order $299 Supplier Registry &amp; PI Dossier
             <ArrowRight className="w-4 h-4" />
           </button>
           <p className="text-[11px] text-muted-foreground text-center">
-            Free 2–4 hr Chinese registry traceability check first · Optional Mutual NDA available.
+            48–72 business-hour SLA · 100% full refund if untraceable · Optional Mutual NDA.
           </p>
         </div>
       </section>

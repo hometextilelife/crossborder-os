@@ -19,6 +19,7 @@ export { ALL_ROUTES };
 export const PUBLIC_SEO_CORE_ROUTES: RoutePath[] = [
   '/',
   '/supplier-verification',
+  '/order-intake',
   '/services/china-certificate-verification',
   '/services/hong-kong-company-verification',
   '/services/pre-payment-due-diligence',
@@ -100,7 +101,7 @@ export function renderLocalizedRoute(baseRoute: RoutePath, locale: Locale) {
     logo: `${SITE_CONFIG.siteUrl}/favicon.svg`,
     email: SITE_CONFIG.contactEmail,
     description:
-      'Independent, 100% buyer-funded China certificate verification and supplier due-diligence research service.',
+      'Independent, 100% buyer-funded publisher of standardized B2B China certificate and supplier registry verification PDF reports.',
   };
 
   const breadcrumbItems: Array<{ '@type': string; position: number; name: string; item: string }> = [

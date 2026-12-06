@@ -108,7 +108,11 @@ export const SuppliersDirectoryPage: React.FC<SuppliersDirectoryPageProps> = ({
           <div className="max-w-3xl">
             <div className="inline-flex flex-wrap items-center gap-2 px-2.5 py-1 rounded-sm bg-card border border-border text-xs text-secondary-foreground mb-4">
               <Database className="w-3.5 h-3.5 text-primary" />
-              <span>601 Public Registry Snapshots (from 4,685-Entity Index) · Overseas Records Only</span>
+              <span>
+                {SUPPLIER_DB_META.publishedCount} Public Registry Snapshots (from{' '}
+                {SUPPLIER_DB_META.totalIndexedRaw.toLocaleString()}-Entity Index) · Overseas Records
+                Only
+              </span>
               <span className="text-muted-foreground">·</span>
               <span className="text-trend-green">Synced {SUPPLIER_DB_META.generatedAt}</span>
             </div>
@@ -122,7 +126,7 @@ export const SuppliersDirectoryPage: React.FC<SuppliersDirectoryPageProps> = ({
             <p className="mt-4 text-sm sm:text-base text-secondary-foreground leading-relaxed">
               {isEs
                 ? 'Explora fabricantes chinos en registros oficiales de EE. UU. (openFDA), Unión Europea (EUDAMED) y Brasil (ANVISA + ANATEL electrónica y solar). Verifica el registro empresarial chino real antes de transferir tu depósito.'
-                : 'Search Chinese medical, beauty-tech, smart electronics, IoT, and solar inverter manufacturers registered across US openFDA, European Commission EUDAMED, and Brazil ANVISA/ANATEL public databases—then order a $299 standardized Chinese domestic registry intelligence pack before wiring a deposit.'}
+                : 'Search Chinese medical, beauty-tech, smart electronics, IoT, and solar inverter manufacturers registered across US openFDA, European Commission EUDAMED, and Brazil ANVISA/ANATEL public databases—then order a standardized $299 China Supplier Registry & PI Verification Dossier before wiring a deposit.'}
             </p>
 
             <div className="mt-5 flex flex-wrap items-center gap-2.5">
@@ -132,7 +136,7 @@ export const SuppliersDirectoryPage: React.FC<SuppliersDirectoryPageProps> = ({
                 className="h-9 px-3.5 rounded-md border border-ring/80 bg-card hover:bg-accent text-xs font-medium text-foreground inline-flex items-center gap-1.5 transition-colors"
               >
                 <Download className="w-3.5 h-3.5 text-primary" />
-                Download Regulated Medical / Beauty OEM Sample (PDF)
+                Regulated Medical / Beauty OEM Sample (3p PDF)
               </a>
               <button
                 type="button"
@@ -140,7 +144,7 @@ export const SuppliersDirectoryPage: React.FC<SuppliersDirectoryPageProps> = ({
                 className="h-9 px-3.5 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs font-medium inline-flex items-center gap-1.5 transition-opacity cursor-pointer btn-primary-peach"
               >
                 <ShieldCheck className="w-3.5 h-3.5" />
-                Verify Any Listed Factory ($299)
+                Order Registry Dossier ($299)
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -335,29 +339,33 @@ export const SuppliersDirectoryPage: React.FC<SuppliersDirectoryPageProps> = ({
           </div>
         </div>
 
+        {/* B2B Public Registry Boundary Notice (Not a Lead List) */}
+        <div className="mt-5 rounded-lg border border-border bg-card/60 px-4 py-3 text-xs text-secondary-foreground leading-relaxed flex items-start gap-2.5">
+          <Lock className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
+          <p>
+            <strong className="text-foreground">B2B Public Registry Index Only (Not a Lead List):</strong>{' '}
+            This directory contains publicly disclosed overseas regulatory registrations for corporate
+            entities only. It contains <strong className="text-foreground">zero personal contact
+            details, phone numbers, email addresses, or individual profiles</strong>, is not a
+            data-enrichment or bulk CSV export product, and may not be used for sales prospecting or
+            personal background checks.
+          </p>
+        </div>
+
         {/* TOOLBAR */}
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
           <div className="text-xs text-muted-foreground">
             Showing <strong className="text-foreground">{shown.length}</strong> of{' '}
-            <strong className="text-foreground">{filtered.length}</strong> matched public records
+            <strong className="text-foreground">{filtered.length}</strong> matched public corporate
+            records
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <button
-              onClick={() => {
-                trackEvent('directory_export_cta_click', { matched_count: filtered.length });
-                navigate('/supplier-verification');
-              }}
-              className="h-8 px-3 rounded-md border border-border bg-card hover:border-ring text-xs font-medium text-foreground inline-flex items-center gap-1.5 cursor-pointer"
-            >
-              <Lock className="w-3.5 h-3.5 text-warning" />
-              Export Filtered CSV + Risk Alerts ($199/mo)
-            </button>
             <button
               onClick={() => onVerifySupplier(query.trim())}
               className="h-8 px-3 rounded-md bg-primary text-primary-foreground text-xs font-medium inline-flex items-center gap-1.5 btn-primary-peach cursor-pointer"
             >
               <ShieldCheck className="w-3.5 h-3.5" />
-              Verify Any China Entity ($299)
+              Order $299 Registry Dossier
             </button>
           </div>
         </div>

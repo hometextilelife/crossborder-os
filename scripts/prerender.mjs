@@ -153,7 +153,7 @@ async function run() {
     );
     registryMetrics = {
       totalEntities: m.total_entities || 4874,
-      totalFilings: m.total_filings || 8609,
+      totalFilings: m.total_registrations || m.total_filings || 8609,
       publishedProfiles: m.published_profiles || 601,
     };
   } catch {
@@ -235,14 +235,15 @@ async function run() {
   const llmsLines = [
     '# SinoDossier',
     '',
-    '> Independent, 100% buyer-funded China supplier due-diligence and certificate authenticity verification desk. Zero factory commissions. Verify-First $0 upfront traceability screening before billing.',
+    '> Independent, 100% buyer-funded publisher of standardized B2B China certificate and supplier registry verification PDF reports. Zero factory commissions. 100% full refund guarantee if untraceable or delivery SLA is missed.',
     '',
-    '## Core Fixed-Fee Verification Services',
-    `- [China Certificate & CNAS Lab Authenticity Audit ($99 · 24h)](${siteUrl}/services/china-certificate-verification): Verify CE, FDA, 510(k), FCC, UL, RoHS, and UN38.3 PDFs against official overseas registries, China CNAS ISO 17025 lab scopes, and issuing lab serial records.`,
-    `- [Hong Kong Company & Proforma Invoice Beneficiary Verification ($299 · 48-72h)](${siteUrl}/services/hong-kong-company-verification): Cross-check Hong Kong ICRIS / BRN directors against mainland China SAMR shareholders before wiring deposits to an offshore HK bank account.`,
-    `- [Pre-Payment China Factory Penetration & Legal Due Diligence ($299 · 48-72h)](${siteUrl}/services/pre-payment-due-diligence): Full Chinese SAMR/GSXT corporate equity tree, 3-year judicial & debtor screening, actual factory vs. trading shell confirmation, and PI alignment.`,
-    `- [All Services & 3-Supplier Pack ($699) / Compliance Monitoring ($49/mo)](${siteUrl}/supplier-verification): Complete scope matrix, Verify-First billing rules, and sample PDFs.`,
-    `- [1-Page Internal Approval Scope & Fee Sheet (PDF)](${siteUrl}/downloads/SinoDossier-Scope-and-Fee-Sheet.pdf): Ready-to-forward procurement approval spec sheet.`,
+    '## Standardized Fixed-Scope Digital PDF Reports',
+    `- [China Certificate & CNAS Lab Verification Report ($99 USD · 24 business hours)](${siteUrl}/services/china-certificate-verification): Standardized PDF report verifying CE, FDA, 510(k), FCC, UL, RoHS, and UN38.3 documents against official overseas registries, China CNAS ISO 17025 lab scopes, and issuing lab serial records.`,
+    `- [China Supplier Registry & PI Verification Dossier ($299 USD · 48–72 business hours)](${siteUrl}/services/pre-payment-due-diligence): 3-piece standardized digital report package covering Chinese SAMR/GSXT equity tree, 3-year judicial & debtor screening, parent-plant confirmation, and Hong Kong ICRIS PI beneficiary alignment.`,
+    `- [Hong Kong Company & Proforma Invoice Beneficiary Check ($299 Dossier)](${siteUrl}/services/hong-kong-company-verification): Cross-check Hong Kong ICRIS / BRN directors against mainland China SAMR shareholders before wiring deposits to an offshore HK bank account.`,
+    `- [Digital Report Catalog & Sample PDFs](${siteUrl}/supplier-verification): Complete fixed-scope comparison matrix, B2B compliance boundaries, and redacted sample PDFs.`,
+    `- [Post-Checkout Order Intake & Fulfillment Portal](${siteUrl}/order-intake): Submit your Creem Order ID and target supplier, PI, or certificate details to start SLA delivery.`,
+    `- [1-Page Scope & Fixed-Fee Brief (PDF)](${siteUrl}/downloads/SinoDossier-Scope-and-Fee-Sheet.pdf): Ready-to-forward procurement approval spec sheet.`,
     '',
     '## Free Public Verification Tools & Official Registry Data',
     `- [Free China CE / FDA / 510(k) / FCC Certificate & CPSC Recall Reality Check](${siteUrl}/tools/cert-check): Cross-check supplier names, FDA Establishment IDs, FDA 510(k) K-numbers, EU EUDAMED SRNs, Brazil ANVISA/ANATEL filings (${registryMetrics.totalEntities.toLocaleString()} entities, ${registryMetrics.totalFilings.toLocaleString()} official filings), and ${cpscCount} recent U.S. CPSC China-origin recalls.`,
@@ -257,7 +258,7 @@ async function run() {
     '',
     '## Methodology, Boundaries & Contact',
     `- [About & Methodology](${siteUrl}/about): 100% buyer-funded independence charter and remote verification boundaries.`,
-    `- [Refund Policy & 72-Hour SLA](${siteUrl}/refund): Verify-First $0 upfront check and 72-hour delivery or 100% refund guarantee.`,
+    `- [Refund Policy & Digital Delivery SLA](${siteUrl}/refund): 14-day refund for unstarted orders, 100% full refund if untraceable or business-hour SLA is missed.`,
     `- Contact: support@sinodossier.com`,
     `- Last Registry Sync: ${lastModDate}`,
     '',

@@ -135,6 +135,7 @@ async function notifyResend(record) {
 
   const rows = [
     ['Reference ID', record.referenceId],
+    ['Creem Order ID', record.creemOrderId],
     ['Inquiry Type', record.type],
     ['Plan / Scope', record.plan],
     ['Buyer Email', record.email],
@@ -193,6 +194,7 @@ async function notifyFeishu(record) {
 
   const lines = [
     `📌 新询盘单号：${record.referenceId}`,
+    record.creemOrderId ? `🧾 Creem 订单号：${record.creemOrderId}` : '',
     `📋 类型：${record.type}${record.plan ? ` (${record.plan})` : ''}`,
     `📧 客户邮箱：${record.email}`,
     record.supplierName || record.entityName
@@ -227,6 +229,7 @@ async function notifyTelegram(record) {
 
   const text = [
     `🔔 *SinoDossier Inquiry* \`${record.referenceId}\``,
+    record.creemOrderId ? `• Creem Order ID: ${record.creemOrderId}` : '',
     `• Type: ${record.type}${record.plan ? ` (${record.plan})` : ''}`,
     `• Email: ${record.email}`,
     record.supplierName || record.entityName
@@ -321,6 +324,7 @@ export default async function handler(req, res) {
       receivedAt: new Date().toISOString(),
       type: sanitize(body.type || 'general_inquiry', 64),
       plan: sanitize(body.plan, 64),
+      creemOrderId: sanitize(body.creemOrderId, 120),
       email,
       supplierName: sanitize(body.supplierName, 240),
       entityName: sanitize(body.entityName, 240),

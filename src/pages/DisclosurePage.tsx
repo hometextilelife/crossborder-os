@@ -2,6 +2,7 @@ import React from 'react';
 import { Lock, Scale, ShieldCheck } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
 import { CREEM_CONFIG } from '../config/checkout';
+import { OPERATOR_IDENTITY } from '../config/identity';
 
 export const DisclosurePage: React.FC = () => {
   return (
@@ -94,10 +95,10 @@ export const DisclosurePage: React.FC = () => {
             4. Merchant of Record Billing &amp; B2B Corporate Scope Boundary
           </h2>
           <p>
-            All paid digital compliance report packages and Compliance &amp; Cert Radar
-            subscriptions are processed in USD by{' '}
-            <strong className="text-foreground">Creem (creem.io)</strong> acting as Merchant of
-            Record (MoR).{' '}
+            All one-time digital compliance PDF reports ($99 China Certificate &amp; CNAS Lab
+            Verification Report and $299 China Supplier Registry &amp; PI Verification Dossier) are
+            processed in USD by <strong className="text-foreground">Creem (creem.io)</strong>{' '}
+            acting as Merchant of Record (MoR).{' '}
             <a
               href={CREEM_CONFIG.buyerTermsUrl}
               target="_blank"
@@ -115,8 +116,7 @@ export const DisclosurePage: React.FC = () => {
             >
               Privacy Policy
             </a>{' '}
-            apply to payment transactions, and subscriptions may be managed or cancelled anytime via
-            the{' '}
+            apply to payment transactions, and billing receipts may be accessed anytime via the{' '}
             <a
               href={CREEM_CONFIG.customerPortalUrl}
               target="_blank"
@@ -125,8 +125,11 @@ export const DisclosurePage: React.FC = () => {
             >
               Creem Customer Portal
             </a>
-            . SinoDossier covers commercial B2B corporate registry records only and never provides
-            consumer background checks, people-search reports, or personal credit screening.
+            .
+          </p>
+          <p className="mt-2">
+            {CREEM_CONFIG.b2bBoundaryNotice} Operated by {OPERATOR_IDENTITY.legalEntityName},{' '}
+            {OPERATOR_IDENTITY.registeredAddress} ({SITE_CONFIG.contactEmail}).
           </p>
         </section>
       </div>

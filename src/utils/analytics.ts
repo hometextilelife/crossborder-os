@@ -106,6 +106,7 @@ export type AnalyticsEventName =
   | 'verification_cta_click'
   | 'verification_tier_select'
   | 'supplier_verification_request'
+  | 'order_intake_submitted'
   | 'supplier_risk_checklist_copy'
   | 'supplier_risk_to_verification_click'
   | 'supplier_profile_verify_click'

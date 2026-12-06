@@ -432,12 +432,12 @@ export const EvidenceShowcase: React.FC<EvidenceShowcaseProps> = ({
                 </div>
                 <div className="p-4 rounded-lg border border-emerald-500/40 bg-emerald-500/10 space-y-2">
                   <div className="text-xs font-semibold text-trend-green">
-                    100% Upgrade Credit Applied Next
+                    Followed By Full Registry Dossier
                   </div>
                   <p className="text-xs text-secondary-foreground leading-relaxed">
-                    Buyer credited their full $99 toward a $299 Full Dossier (paying just $200
-                    difference) to vet a backup Dongguan OEM factory with genuine UL 62368-1 and
-                    clean 3-year court records.
+                    Buyer next ordered a $299 China Supplier Registry &amp; PI Verification Dossier
+                    to vet a backup Dongguan OEM factory with genuine UL 62368-1 and clean 3-year
+                    court records.
                   </p>
                 </div>
               </div>

@@ -103,10 +103,10 @@ export const VerificationMatrix: React.FC<VerificationMatrixProps> = ({ onSelect
               </th>
               <th className="py-3 px-4 font-semibold min-w-[155px]">DIY / ChatGPT</th>
               <th className="py-3 px-4 font-semibold text-primary min-w-[165px]">
-                $99 Cert Audit (24h)
+                $99 Cert Report (24 bus. hrs)
               </th>
               <th className="py-3 px-4 font-semibold text-trend-green min-w-[175px]">
-                $299 Full Dossier (48–72h)
+                $299 Registry Dossier (48–72 bus. hrs)
               </th>
             </tr>
           </thead>
@@ -154,17 +154,18 @@ export const VerificationMatrix: React.FC<VerificationMatrixProps> = ({ onSelect
         </table>
       </div>
 
-      {/* Footer Trust + 100% Upgrade Credit Strip */}
+      {/* Footer Trust + Clear Refund Guarantee Strip */}
       <div className="px-5 py-3.5 bg-background/80 border-t border-border flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-secondary-foreground">
           <span className="inline-flex items-center gap-1.5 text-foreground font-medium">
             <Sparkles className="w-3.5 h-3.5 text-primary shrink-0" />
-            Zero-Risk Upgrade Path:
+            Fixed-Scope Digital Reports:
           </span>
           <span>
-            Order the <strong className="text-foreground">$99 Cert Audit</strong> first and{' '}
-            <strong className="text-trend-green">credit 100% ($99)</strong> toward a $299 Full
-            Factory Dossier within 7 days (pay just $200 difference).
+            Choose the <strong className="text-foreground">$99 Certificate Report</strong> (24
+            business hours) or{' '}
+            <strong className="text-trend-green">$299 Registry &amp; PI Dossier</strong> (48–72
+            business hours) — 100% full refund if untraceable or SLA is missed.
           </span>
         </div>
 
@@ -176,7 +177,7 @@ export const VerificationMatrix: React.FC<VerificationMatrixProps> = ({ onSelect
               className="h-8 px-3 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer btn-primary-peach"
             >
               <FileBadge2 className="w-3.5 h-3.5" />
-              Start $99 Cert Audit
+              Select $99 Cert Report
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
             <button
@@ -184,7 +185,7 @@ export const VerificationMatrix: React.FC<VerificationMatrixProps> = ({ onSelect
               onClick={() => onSelectPlan('pilot-single', 'matrix-full299-cta')}
               className="h-8 px-3 rounded-md border border-border bg-card hover:border-ring text-foreground text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
             >
-              Order $299 Full Dossier
+              Select $299 Registry Dossier
             </button>
           </div>
         )}

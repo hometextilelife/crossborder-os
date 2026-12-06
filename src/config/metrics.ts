@@ -5,8 +5,8 @@ import rawMetrics from './registry-metrics.json';
  * 任何页面引用实体数、备案数、公开目录档案数或服务定价时，统一从此模块读取，
  * 避免跨页数字冲突。registry-metrics.json 由 data-pipeline/sync_to_site.py 自动刷新。
  */
-const totalEntities = Number(rawMetrics.total_entities) || 4685;
-const totalFilings = Number(rawMetrics.total_registrations) || 8623;
+const totalEntities = Number(rawMetrics.total_entities) || 4874;
+const totalFilings = Number(rawMetrics.total_registrations) || 8609;
 const publishedProfiles = Number(rawMetrics.published_profiles) || 601;
 
 export const SITE_METRICS = {
@@ -22,8 +22,19 @@ export const SITE_METRICS = {
   /** 最近一次官方注册源同步日期 */
   lastRegistrySyncDate: rawMetrics.generated_at || '2026-12-05',
   /** 法规指引与合规文案最近人工复核日期 */
-  regulatoryLastReviewed: '2026-12-05',
+  regulatoryLastReviewed: '2026-12-06',
+  /** 样报实际页数（与 public/downloads/*.pdf 严格一致） */
+  drinkwareSamplePages: 5,
+  medicalSamplePages: 3,
   bodies: rawMetrics.bodies,
+} as const;
+
+export const SITE_SLA = {
+  certReport: '24 business hours',
+  fullDossier: '48–72 business hours',
+  deskHours: 'Mon–Sat · 09:00–21:00 UTC+8 (excluding Sundays and PRC statutory holidays)',
+  clockRule:
+    'Turnaround is measured in business hours (Mon–Sat 09:00–21:00 UTC+8, excluding Sundays and PRC statutory holidays), starting from the next business hour after complete target input is received at Order Intake.',
 } as const;
 
 export const SITE_PRICING = {
@@ -39,5 +50,6 @@ export const SITE_PRICING = {
   monitoringAnnualLabel: '$299/yr',
   rush12hAddOnUsd: 50,
   videoWalkthroughAddOnUsd: 49,
+  upgradeWindowDays: 7,
   creditWindowDays: 7,
 } as const;

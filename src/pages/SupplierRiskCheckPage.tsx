@@ -599,7 +599,7 @@ export const SupplierRiskCheckPage: React.FC<SupplierRiskCheckPageProps> = ({
           {/* Independent Verification Service CTA Card */}
           <div className="dir-card p-5 border-ring">
             <div className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-primary mb-2">
-              <FileSearch className="w-3.5 h-3.5" /> SinoDossier Verification · Verify-First
+              <FileSearch className="w-3.5 h-3.5" /> SinoDossier · Standardized PDF Reports
             </div>
             <h3 className="text-base font-semibold text-foreground leading-snug mb-2">
               Want Us to Close These Evidence Gaps in China’s Official Registries?
@@ -615,8 +615,8 @@ export const SupplierRiskCheckPage: React.FC<SupplierRiskCheckPageProps> = ({
                 className="w-full h-9 px-4 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-opacity cursor-pointer btn-primary-peach"
               >
                 {supplierLabel.trim()
-                  ? `Check “${supplierLabel.trim()}” Free (Verify-First)`
-                  : 'Check Supplier Traceability — Free'}
+                  ? `Order Dossier for “${supplierLabel.trim()}” ($299)`
+                  : 'View Standardized PDF Reports ($99 / $299)'}
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
 

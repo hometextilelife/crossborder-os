@@ -222,7 +222,7 @@ export const CommandSearch: React.FC<CommandSearchProps> = ({
             </div>
           )}
 
-          {/* Unmatched Supplier -> Instant Verify-First Intake */}
+          {/* Unmatched Supplier -> Standardized Report / Pre-Order Check */}
           {query.trim() && results.matchedSuppliers.length === 0 && (
             <div className="p-4 rounded-lg bg-card border border-ring/60 space-y-2.5">
               <div className="text-xs font-semibold text-foreground">
@@ -230,13 +230,14 @@ export const CommandSearch: React.FC<CommandSearchProps> = ({
               </div>
               <p className="text-[11px] text-secondary-foreground leading-relaxed">
                 Most Chinese OEM factories only appear in domestic Chinese SAMR/GSXT corporate
-                registries. Run a free 2–4 hour traceability check before paying anything.
+                registries. Order a standardized PDF verification report (100% refund if
+                untraceable) or run an optional pre-order traceability check.
               </p>
               <button
                 onClick={() => triggerVerify(query.trim())}
                 className="h-8 px-3.5 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer btn-primary-peach"
               >
-                Check &ldquo;{query.trim()}&rdquo; Free (Verify-First)
+                Verify &ldquo;{query.trim()}&rdquo; ($99 / $299)
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>

@@ -57,25 +57,24 @@ export const SERVICE_LANDING_SPECS: Record<ServiceSlug, ServiceLandingSpec> = {
   'china-certificate-verification': {
     slug: 'china-certificate-verification',
     route: '/services/china-certificate-verification',
-    seoTitle: 'China Certificate Verification (CE, FDA, FCC, UL, CNAS) — 24h | SinoDossier',
+    seoTitle: 'China Certificate & CNAS Lab Verification Report ($99 · 24 Bus. Hrs) | SinoDossier',
     seoDescription:
-      'Independent 24-hour verification of Chinese CE, FDA 510(k), FCC, UL, RoHS & UN38.3 test reports ($99). Verify CNAS lab scope, serial authenticity & holder match before Amazon FBA.',
-    eyebrow: 'Service · 24h Lab & Certificate Audit',
-    h1: 'China Certificate Verification: CE, FDA 510(k), FCC, UL & UN38.3',
+      'Standardized $99 PDF verification report for Chinese CE, FDA 510(k), FCC, UL, RoHS & UN38.3 test reports. Delivered in 24 business hours with 100% refund if untraceable.',
+    eyebrow: 'Digital Report · 24 Business Hours',
+    h1: 'China Certificate & CNAS Lab Verification Report (CE, FDA, FCC, UL & UN38.3)',
     lead: 'Confirm whether the test report or compliance PDF your Chinese supplier emailed is genuine, issued by an actively accredited CNAS/CMA or Notified Body lab, and legally tied to the factory on your Proforma Invoice—before Amazon FBA suspends your listing or customs holds your container.',
     specBox: {
       whatYouGet:
-        'Written PDF verification report, timestamped CNAS/FDA/EUDAMED/NANDO portal screenshots (SHA-256 hashed), PDF tamper screening, and Pass/Hold verdict.',
-      turnaround: '24 hours after receiving the certificate PDF or report serial number.',
-      fixedFee:
-        '$99 fixed fee per audit (100% credited toward the $299 Full Factory Dossier within 7 days).',
+        'Standardized PDF Verification Report, timestamped CNAS/FDA/EUDAMED/NANDO portal captures (SHA-256 hashed), PDF tamper screening, and Pass/Hold verdict.',
+      turnaround: '24 business hours from complete Order Intake (Mon–Sat 09:00–21:00 UTC+8).',
+      fixedFee: '$99 USD one-time (1 report).',
       guarantee:
-        'Verify-First ($0 upfront until traceability is confirmed) · Mutual NDA · Full refund if 24h SLA or factual scope is missed.',
+        '100% full refund if untraceable, unstarted within 14 days, or 24 business-hour SLA is missed · Mutual NDA.',
     },
     primaryPlan: 'cert-audit',
-    primaryCtaLabel: 'Start 24h Verify-First Cert Audit',
+    primaryCtaLabel: 'Optional Free Pre-Order Check',
     creemCheckoutUrl: getCreemCheckoutUrl('cert-audit'),
-    creemCtaLabel: 'Direct Checkout ($99 via Creem)',
+    creemCtaLabel: 'Buy $99 Verification Report',
     questionBlocks: [
       {
         h2: 'How does this differ from scanning a QR code on a Chinese test report?',
@@ -132,12 +131,12 @@ export const SERVICE_LANDING_SPECS: Record<ServiceSlug, ServiceLandingSpec> = {
     ],
     faqs: [
       {
-        q: 'What do I need to send to start a 24-hour certificate audit?',
-        a: 'Just the certificate/test report PDF (or certificate number + supplier name). One document or serial number is enough for us to run our free Verify-First traceability check before invoicing.',
+        q: 'What do I need to submit after purchasing the $99 report?',
+        a: 'Submit your Creem Order ID and the certificate/test report PDF (or certificate serial number + supplier name) at /order-intake or email support@sinodossier.com. Delivery takes 24 business hours from complete input.',
       },
       {
-        q: 'Can I upgrade from the $99 Certificate Audit to the $299 Full Factory Dossier?',
-        a: 'Yes. 100% of your $99 fee is credited toward the $299 Full Factory, Court & Hong Kong PI Dossier within 7 days—you only pay the $200 difference.',
+        q: 'What if the certificate or lab cannot be traced in official Chinese portals?',
+        a: 'If your submitted certificate or lab code is untraceable in official registries, or if we miss our 24 business-hour delivery SLA, we issue a 100% full refund via Creem.',
       },
       {
         q: 'Do you accept commissions from Chinese testing labs or factories?',
@@ -152,22 +151,22 @@ export const SERVICE_LANDING_SPECS: Record<ServiceSlug, ServiceLandingSpec> = {
     seoTitle: 'Hong Kong Company Verification for China Suppliers (ICRIS & PI) | SinoDossier',
     seoDescription:
       'Before wiring a deposit to a Hong Kong bank account for a Mainland China factory, verify HK ICRIS filings, directors, shareholders & Mainland factory equity linkage.',
-    eyebrow: 'Service · Hong Kong Beneficiary & ICRIS Audit',
+    eyebrow: 'Digital Report · Hong Kong PI & ICRIS Verification',
     h1: 'Hong Kong Company Verification for a Mainland China Supplier',
     lead: 'When a Mainland Chinese factory asks you to wire a $10,000–$200,000+ deposit to a Hong Kong Limited company on the Proforma Invoice, SinoDossier verifies the Hong Kong entity at the Companies Registry (ICRIS), checks directors and shareholders, and confirms whether it is legally tied to the Mainland manufacturer.',
     specBox: {
       whatYouGet:
-        'Hong Kong Companies Registry (ICRIS) entity profile, director/shareholder alignment check against Mainland SAMR records, PI SWIFT review & risk verdict.',
-      turnaround: '48–72 hours (included inside our Full Factory + HK PI Dossier).',
+        'Hong Kong Companies Registry (ICRIS) entity profile, director/shareholder alignment check against Mainland SAMR records, PI SWIFT review & risk verdict inside our 3-piece PDF Dossier.',
+      turnaround: '48–72 business hours from complete Order Intake (Mon–Sat 09:00–21:00 UTC+8).',
       fixedFee:
-        'Included in $299 Full Factory + HK PI Dossier (or start with a $99 Verify-First Document/Cert Check credited 100% within 7 days).',
+        '$299 USD one-time (1 report — China Supplier Registry & PI Verification Dossier).',
       guarantee:
-        'Verify-First ($0 upfront until traceability is confirmed) · Mutual NDA · 30-day automatic PI document purge.',
+        '100% full refund if untraceable, unstarted within 14 days, or 72 business-hour SLA is missed · Mutual NDA · 30-day automatic PI purge.',
     },
     primaryPlan: 'pilot-single',
-    primaryCtaLabel: 'Start Verify-First HK + Factory Check',
+    primaryCtaLabel: 'Optional Free Pre-Order Check',
     creemCheckoutUrl: getCreemCheckoutUrl('pilot-single'),
-    creemCtaLabel: 'Order Full Factory + HK PI Dossier ($299)',
+    creemCtaLabel: 'Buy $299 Verification Dossier',
     questionBlocks: [
       {
         h2: 'Why do Mainland Chinese factories invoice through a Hong Kong company—and when is it dangerous?',
@@ -225,7 +224,7 @@ export const SERVICE_LANDING_SPECS: Record<ServiceSlug, ServiceLandingSpec> = {
     faqs: [
       {
         q: 'Can you verify a Hong Kong beneficiary if I only have the Proforma Invoice PDF?',
-        a: 'Yes. A Proforma Invoice PDF showing the Hong Kong beneficiary name and Mainland supplier name is enough to start our free Verify-First traceability review.',
+        a: 'Yes. After purchasing the $299 China Supplier Registry & PI Verification Dossier, submit your Proforma Invoice showing the Hong Kong beneficiary name and Mainland supplier name at /order-intake (or email support@sinodossier.com).',
       },
       {
         q: 'What if the Hong Kong company is legitimate, but owned by a third-party trading broker?',
@@ -241,25 +240,24 @@ export const SERVICE_LANDING_SPECS: Record<ServiceSlug, ServiceLandingSpec> = {
   'pre-payment-due-diligence': {
     slug: 'pre-payment-due-diligence',
     route: '/services/pre-payment-due-diligence',
-    seoTitle: 'Pre-Payment Due Diligence for Chinese Suppliers — Verify First | SinoDossier',
+    seoTitle: 'China Supplier Registry & PI Verification Dossier ($299) | SinoDossier',
     seoDescription:
-      'Independent buyer-funded Chinese supplier due diligence before wiring a 30% deposit ($299 · 48–72h). SAMR equity trace, Structure A/B/C check, 3-year court records & HK PI audit.',
-    eyebrow: 'Service · Pre-Deposit Factory Penetration',
-    h1: 'Pre-Payment Due Diligence Before You Pay a Chinese Supplier',
-    lead: 'Know exactly who controls the production line and bank account before wiring a 30% deposit. SinoDossier verifies Mainland SAMR/GSXT registration, traces trading subsidiaries to parent factories (Structure A/B/C), screens 3-year court enforcements and judicial plant auctions, and checks Hong Kong PI alignment in 48–72 hours.',
+      'Standardized $299 B2B PDF dossier before wiring a deposit to a Chinese supplier (48–72 business hours). SAMR equity trace, Structure A/B/C check, 3-year court records & HK PI alignment.',
+    eyebrow: 'Digital Report · 48–72 Business Hours',
+    h1: 'China Supplier Registry & PI Verification Dossier',
+    lead: 'Know exactly who controls the production line and bank account before wiring a 30% deposit. SinoDossier verifies Mainland SAMR/GSXT registration, traces trading subsidiaries to parent factories (Structure A/B/C), screens 3-year court enforcements and judicial plant auctions, and checks Hong Kong PI alignment in 48–72 business hours.',
     specBox: {
       whatYouGet:
-        '3-piece Evidence Pack: Executive PDF Dossier, timestamped official Chinese & HK portal captures (SHA-256), and EN/CN supplier verification scripts.',
-      turnaround: '48–72 hours after confirming traceability.',
-      fixedFee:
-        '$299 single supplier · $699 for 3-supplier shortlist pack (100% of any prior $99 Cert Audit credited within 7 days).',
+        '3-piece Standardized Digital Report Package: Executive PDF Dossier, timestamped official Chinese & HK portal captures (SHA-256), and EN/CN supplier verification templates.',
+      turnaround: '48–72 business hours from complete Order Intake (Mon–Sat 09:00–21:00 UTC+8).',
+      fixedFee: '$299 USD one-time (1 report).',
       guarantee:
-        'Verify-First ($0 upfront) · Zero factory commissions · Mutual NDA · 100% refund if 72h SLA or factual scope is missed.',
+        '100% full refund if untraceable, unstarted within 14 days, or 72 business-hour SLA is missed · Mutual NDA.',
     },
     primaryPlan: 'pilot-single',
-    primaryCtaLabel: 'Start Verify-First Pre-Payment Check',
+    primaryCtaLabel: 'Optional Free Pre-Order Check',
     creemCheckoutUrl: getCreemCheckoutUrl('pilot-single'),
-    creemCtaLabel: 'Order Full Dossier ($299 via Creem)',
+    creemCtaLabel: 'Buy $299 Verification Dossier',
     questionBlocks: [
       {
         h2: 'How does SinoDossier differ from automated $20 company reports or Alibaba Verified badges?',
@@ -317,15 +315,15 @@ export const SERVICE_LANDING_SPECS: Record<ServiceSlug, ServiceLandingSpec> = {
     faqs: [
       {
         q: 'One supplier name is really enough to start?',
-        a: 'Yes. Submit the supplier’s English or Chinese name, Alibaba/website URL, or Proforma Invoice. We run a free traceability pre-check and confirm we can lock onto the exact legal entity before invoicing.',
+        a: 'Yes. Purchase the $299 report via Creem and submit the supplier’s English or Chinese name, 18-digit USCC, or Proforma Invoice at /order-intake. If the target entity cannot be traced in official Chinese registries, we issue a 100% full refund.',
       },
       {
-        q: 'What if I am comparing 3 shortlisted Chinese factories before placing an order?',
-        a: 'Choose the $699 Multi-Factory Pack (saves $198 vs. ordering three $299 dossiers individually) to receive all three full dossiers plus a side-by-side risk comparison matrix.',
+        q: 'How is the report delivered and how do I track progress?',
+        a: 'Your completed PDF report, SHA-256 official portal captures archive, and bilingual EN/CN templates are emailed from support@sinodossier.com within 48–72 business hours of complete Order Intake. Quote your Creem Order ID or Case Reference ID anytime for status updates.',
       },
       {
         q: 'What happens if the report contains a factual mismatch with the official portal?',
-        a: 'Every cited fact includes its official source URL and timestamped screenshot. If any official portal fact on the audit date does not match our dossier, or we miss our 72-hour SLA, we re-verify free of charge or issue a 100% refund.',
+        a: 'Every cited fact includes its official source URL and timestamped screenshot. If any official portal fact on the UTC capture date does not match our dossier, or we miss our 72 business-hour SLA, we re-verify free of charge or issue a 100% full refund.',
       },
     ],
   },

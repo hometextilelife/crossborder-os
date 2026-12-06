@@ -583,7 +583,7 @@ docker compose pull && docker compose up -d`,
       },
     ],
     relatedBlueprintRoute: '/supplier-verification',
-    relatedBlueprintLabel: 'Order a $299 Parent-Plant Penetration Dossier (Verify-First)',
+    relatedBlueprintLabel: 'Order a $299 China Supplier Registry & PI Verification Dossier',
     faqs: [
       {
         q: 'Is working with a Structure B export subsidiary safe?',
@@ -621,7 +621,7 @@ docker compose pull && docker compose up -d`,
       },
       {
         heading: '2. Start With Public Overseas Registries — Then Penetrate Mainland China',
-        body: 'SinoDossier publishes 601 public Chinese exporter profiles (from our 4,685-entity / 8,623-filing cross-border index spanning US openFDA, EU EUDAMED, and Brazil ANVISA/ANATEL) as a free starting snapshot. However, public overseas filings are not manually audited and never disclose mainland capital, judicial asset auctions, tax arrears, or China NMPA Class II manufacturing permits.',
+        body: 'SinoDossier publishes 601 public Chinese exporter profiles (from our 4,874-entity / 8,609-filing cross-border index spanning US openFDA, EU EUDAMED, and Brazil ANVISA/ANATEL) as a free starting snapshot. However, public overseas filings are not manually audited and never disclose mainland capital, judicial asset auctions, tax arrears, or China NMPA Class II manufacturing permits.',
         bullets: [
           'Step 1 (Free): Look up the claimed factory name in our Public Exporter Directory (/suppliers) to see whether it holds active single- or multi-region overseas filings.',
           'Step 2 (Domestic SAMR & NMPA): Verify the Chinese legal entity’s manufacturing scope, paid-in capital, social-security headcount, and valid China NMPA medical/industrial permits.',
@@ -630,9 +630,9 @@ docker compose pull && docker compose up -d`,
       },
       {
         heading: '3. Inspect Our Real Redacted Medical / Beauty OEM High-Risk Sample',
-        body: 'We published a complete 2-page redacted sample (SD-MED-2026-SAMPLE-02) showing how a $86,000 LED/RF beauty device PO quoted by a 2-person Shenzhen entity was traced to an unaffiliated Dongguan FDA holder—saving the buyer from wiring $25,800 to a 7-month-old Hong Kong shell.',
+        body: 'We published a complete 3-page redacted sample (SD-MED-2026-SAMPLE-02) showing how a $86,000 LED/RF beauty device PO quoted by a 2-person Shenzhen entity was traced to an unaffiliated Dongguan FDA holder—saving the buyer from wiring $25,800 to a 7-month-old Hong Kong shell.',
         bullets: [
-          'Download the 2-page Regulated Medical/Beauty OEM Sample PDF directly from our Directory or Verification page.',
+          'Download the 3-page Regulated Medical/Beauty OEM Sample PDF directly from our Directory or Verification page.',
           'Pair your $299 verification dossier with 2 verified direct OEM alternatives in the same Pearl River Delta cluster.',
         ],
       },
@@ -686,7 +686,7 @@ docker compose pull && docker compose up -d`,
         heading: '3. Where SinoDossier Fits: Pre-Wire Procurement Decision Dossier',
         body: 'SinoDossier is engineered for overseas DTC brands, Amazon FBA sellers, and SMB importers making a concrete wire decision ($10k–$200k+):',
         bullets: [
-          'Verify-First Billing: Free 2–4 hr Chinese registry traceability check before you pay $299 (or $699 for a 3-supplier shortlist comparison pack).',
+          'Standardized Fixed-Scope Pricing: $99 China Certificate & CNAS Lab Verification Report (24 business hours) and $299 China Supplier Registry & PI Verification Dossier (48–72 business hours), with 100% full refund if untraceable.',
           'Structure B Equity Penetration: Traces controlling shareholders to distinguish factory-owned export subsidiaries from unlinked brokers.',
           'Pre-Wire PI & Beneficiary Alignment: Flags unrelated Hong Kong shell accounts and BEC bank-switch scams.',
           'Actionable Decision Pack: Explicit Go / Conditional / Walk Away verdict, timestamped Chinese screenshots, copy-paste EN/CN outreach scripts, and 2–3 verified backup factories—backed by our 72-Hour Delivery or 100% Refund Guarantee.',
@@ -698,7 +698,7 @@ docker compose pull && docker compose up -d`,
     faqs: [
       {
         q: 'Should I use ImportYeti and SinoDossier together?',
-        a: 'Yes—many buyers use ImportYeti or our 601-profile Public Exporter Directory (and 4,685-entity Cert Check) to shortlist 3 candidate factories, then order our $699 3-Supplier Shortlist Comparison Pack to verify mainland ownership, court status, and PI bank alignment before wiring.',
+        a: 'Yes—many buyers use ImportYeti or our 601-profile Public Exporter Directory (and 4,874-entity Cert Check) to shortlist candidate factories, then order our $299 China Supplier Registry & PI Verification Dossier for each priority candidate before wiring.',
       },
       {
         q: 'What if I need to compare 3 competing quotes from Alibaba before choosing one factory?',
@@ -760,7 +760,7 @@ docker compose pull && docker compose up -d`,
       },
       {
         q: 'How fast is the $99 Certificate & CNAS Lab Audit?',
-        a: 'We confirm traceability free first ($0 upfront), then deliver your timestamped Lab & Certificate Authenticity Report within 24 business hours.',
+        a: 'Order the $99 China Certificate & CNAS Lab Verification Report via Creem and submit your certificate PDF or serial number at /order-intake. Delivery takes 24 business hours, with a 100% full refund if untraceable.',
       },
     ],
   },

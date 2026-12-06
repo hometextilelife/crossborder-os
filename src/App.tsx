@@ -19,6 +19,7 @@ import {
   SUPPLIER_VERIFICATION_FAQS,
   type VerificationPlanId,
 } from './pages/SupplierVerificationPage';
+import { OrderIntakePage } from './pages/OrderIntakePage';
 import {
   ServiceLandingPage,
   SERVICE_LANDING_SPECS,
@@ -51,9 +52,9 @@ export interface RouteMeta {
 
 export const ROUTE_META: Record<string, RouteMeta> = {
   '/': {
-    title: 'Chinese Supplier Due Diligence — Verify First | SinoDossier',
+    title: 'China Supplier Verification Reports & CNAS Lab Checks | SinoDossier',
     description:
-      'Independent, buyer-paid Chinese factory verification. Trace trading shells to real factories with Structure A/B/C ownership checks. Zero factory commissions.',
+      'Standardized B2B China supplier due-diligence PDF reports: $99 Certificate & CNAS Lab Verification Report (24 business hours) and $299 Supplier Registry & PI Verification Dossier (48–72 business hours).',
     schemaType: 'WebSite',
   },
   '/blueprints/notion-ecom-radar-agent': {
@@ -268,11 +269,16 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     schemaType: 'SoftwareApplication',
   },
   '/supplier-verification': {
-    title: 'China Certificate Audit ($99) & Factory Verification Dossier ($299) | SinoDossier',
+    title: 'China Certificate Report ($99) & Supplier Registry Dossier ($299) | SinoDossier',
     description:
-      '100% buyer-funded China compliance radar: 24h CE/FDA/FCC/CNAS certificate authenticity audit ($99), full factory penetration + PI bank dossier ($299), 3-supplier pack ($699), and ongoing compliance monitoring ($49/mo).',
+      'Order standardized, fixed-scope B2B PDF reports: China Certificate & CNAS Lab Verification Report ($99 · 24 business hours) and China Supplier Registry & PI Verification Dossier ($299 · 48–72 business hours). 100% refund if untraceable.',
     schemaType: 'FAQPage',
     faqs: SUPPLIER_VERIFICATION_FAQS,
+  },
+  '/order-intake': {
+    title: 'Order Intake & Digital Report Fulfillment | SinoDossier',
+    description:
+      'Submit your Creem Order ID and target Chinese supplier, Proforma Invoice (PI), or certificate reference to start report generation. Track delivery SLA and refund guarantees.',
   },
   '/services/china-certificate-verification': {
     title: SERVICE_LANDING_SPECS['china-certificate-verification'].seoTitle,
@@ -294,9 +300,9 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   },
   '/suppliers': {
     title:
-      'Verified China Exporters & Factories (FDA / EUDAMED / ANVISA) | SinoDossier',
+      'Public China Exporter & Manufacturer Directory (FDA / EUDAMED / ANVISA) | SinoDossier',
     description:
-      'Browse 601+ China manufacturers with public FDA, EUDAMED, ANVISA & ANATEL records (4,874-entity index). Order an independent 3-piece due diligence dossier with Verify-First billing.',
+      'Browse 601 public China manufacturer snapshots from our 4,874-entity official FDA, EUDAMED, ANVISA & ANATEL index (B2B corporate registry records only, no personal contacts).',
     schemaType: 'WebSite',
   },
   '/pro-bundle': {
@@ -320,9 +326,9 @@ export const ROUTE_META: Record<string, RouteMeta> = {
       'SinoDossier buyer-funded independence charter, commercial due-diligence scope boundaries, confidentiality policy, and FTC 16 CFR Part 255 disclosure.',
   },
   '/refund': {
-    title: 'Refund Policy & 72-Hour Delivery Guarantee | SinoDossier',
+    title: 'Refund Policy & Digital Delivery SLA Guarantee | SinoDossier',
     description:
-      'Verify-First $0 upfront check, 72-hour delivery or 100% full refund guarantee, and pro-rata substitution terms for SinoDossier verification packs.',
+      '14-day refund for unstarted report orders, 100% full refund if untraceable in Chinese registries or if the 24h / 48–72h business-hour delivery SLA is missed.',
   },
   '/privacy': {
     title: 'Privacy Policy, Buyer Confidentiality & 30-Day Auto-Deletion | SinoDossier',
@@ -330,9 +336,9 @@ export const ROUTE_META: Record<string, RouteMeta> = {
       'Strict buyer non-disclosure, optional Mutual NDA, 30-day automatic document deletion, and local-first browser privacy at SinoDossier.',
   },
   '/terms': {
-    title: 'Terms of Service & Commercial Due-Diligence Scope | SinoDossier',
+    title: 'Terms of Service & B2B Digital Report Scope | SinoDossier',
     description:
-      'Commercial due-diligence scope boundaries, turnaround SLAs, Verify-First billing, and 48-hour supplier correction terms for SinoDossier.',
+      'Fixed-scope B2B digital PDF report terms, business-hour turnaround SLAs, strict B2B non-consumer boundaries, and 48-hour supplier correction terms for SinoDossier.',
   },
 };
 
@@ -385,7 +391,7 @@ export function getBaseRouteMeta(route: RoutePath): RouteMeta {
     if (cluster) {
       return {
         title: `Verified China ${cluster.name} Factories (${cluster.count}) | SinoDossier`,
-        description: `Browse ${cluster.count}+ China ${cluster.name} manufacturers with public FDA, EUDAMED & ANVISA records. Order an independent 3-piece due diligence dossier with Verify-First billing.`,
+        description: `Browse ${cluster.count}+ China ${cluster.name} manufacturers with public FDA, EUDAMED & ANVISA records. Order a standardized $299 China Supplier Registry & PI Verification Dossier.`,
       };
     }
   }
@@ -757,6 +763,7 @@ export function App({ initialPath }: AppProps = {}) {
               prefillPlan={prefillPlan}
             />
           )}
+          {currentRoute === '/order-intake' && <OrderIntakePage navigate={navigate} />}
           {serviceSlug && SERVICE_LANDING_SPECS[serviceSlug] && (
             <ServiceLandingPage
               slug={serviceSlug}

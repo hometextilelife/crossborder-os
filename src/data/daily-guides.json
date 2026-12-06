@@ -44,17 +44,16 @@
         ]
       },
       {
-        "heading": "4. When to Use the $99 24h Certificate Audit vs. $299 Full Factory Dossier",
-        "body": "SinoDossier operates strictly on a 100% buyer-funded, Verify-First ($0 upfront) model. We confirm primary-source traceability before charging any fee:",
+        "heading": "4. When to Order the $99 Certificate Report vs. $299 Registry Dossier",
+        "body": "SinoDossier publishes two standardized, fixed-scope one-time B2B PDF reports processed by Creem (Merchant of Record), backed by a 100% full refund guarantee if the target entity or certificate is untraceable in official Chinese registries:",
         "bullets": [
-          "$99 China Certificate & CNAS Lab Authenticity Audit (24 business hours): Best when you already hold a CE, FDA, FCC, UL, RoHS, or UN38.3 PDF and need timestamped authenticity verification + lab scope confirmation + SAMR applicant match before shipping (/services/china-certificate-verification).",
-          "$299 Pre-Payment China Factory & Hong Kong PI Penetration Dossier (48–72 hours): Best before wiring $10,000+ deposits—covers full SAMR equity tree, Hong Kong ICRIS director alignment, 3-year Chinese court & debtor checks, and certificate screening (/services/pre-payment-due-diligence).",
-          "$49/month Ongoing Supplier Compliance Monitoring: Automated monthly alerts for new CPSC recalls, judicial enforcement filings, and corporate status changes."
+          "$99 China Certificate & CNAS Lab Verification Report (24 business hours): Best when you already hold a CE, FDA, FCC, UL, RoHS, or UN38.3 PDF and need timestamped authenticity verification + lab scope confirmation + SAMR applicant match before shipping (/services/china-certificate-verification).",
+          "$299 China Supplier Registry & PI Verification Dossier (48–72 business hours): Best before wiring $10,000+ deposits—covers full SAMR equity tree, Hong Kong ICRIS director alignment, 3-year Chinese court & debtor checks, and certificate screening (/services/pre-payment-due-diligence)."
         ]
       }
     ],
     "relatedBlueprintRoute": "/services/china-certificate-verification",
-    "relatedBlueprintLabel": "Order $99 24h Certificate & CNAS Lab Audit (Verify-First $0 Upfront)",
+    "relatedBlueprintLabel": "Order $99 China Certificate & CNAS Lab Verification Report (24 Bus. Hrs)",
     "faqs": [
       {
         "q": "How can I check if a Chinese factory or product category has recent U.S. CPSC recalls?",
@@ -65,12 +64,12 @@
         "a": "No. Amazon compliance teams and customs brokers check the issuing lab’s ISO 17025 / CNAS accreditation scope, exact model match, and report serial authenticity directly against lab records. Edited or expired PDFs routinely trigger listing removals."
       },
       {
-        "q": "How fast does SinoDossier verify a Chinese certificate or test report?",
-        "a": "We confirm traceability free within 2–4 business hours ($0 upfront). Once traceable, the fixed-fee $99 Certificate & CNAS Lab Authenticity Audit is delivered within 24 business hours."
+        "q": "How fast does SinoDossier deliver a China Certificate & CNAS Lab Verification Report?",
+        "a": "Order via Creem and submit your certificate PDF or serial number at /order-intake. The fixed-scope $99 China Certificate & CNAS Lab Verification Report is delivered within 24 business hours of complete Order Intake, with a 100% full refund if untraceable."
       },
       {
         "q": "What if the supplier asks me to wire payment to a Hong Kong bank account instead of the mainland factory?",
-        "a": "Never assume a Hong Kong trading entity owns the mainland plant. Use our $299 Hong Kong Company & PI Verification service (/services/hong-kong-company-verification) to cross-check HK ICRIS directors against mainland SAMR shareholders before wiring funds."
+        "a": "Never assume a Hong Kong trading entity owns the mainland plant. Order our $299 China Supplier Registry & PI Verification Dossier (/services/hong-kong-company-verification) to cross-check HK ICRIS directors against mainland SAMR shareholders before wiring funds."
       }
     ]
   }

@@ -720,7 +720,7 @@ export const CertificateCheckPage: React.FC<CertificateCheckPageProps> = ({
 
               <div className="flex items-center justify-between text-[11px] text-muted-foreground pt-1 border-t border-border">
                 <span className="inline-flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5 text-primary" /> Verify-First ($0 upfront)
+                  <Clock className="w-3.5 h-3.5 text-primary" /> 100% Refund if Untraceable
                 </span>
                 <span className="inline-flex items-center gap-1">
                   <Scale className="w-3.5 h-3.5 text-trend-green" /> 100% Buyer-Funded

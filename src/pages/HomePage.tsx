@@ -29,7 +29,8 @@ import {
   CERT_REGISTRY_META,
   searchCertRegistry,
 } from '../data/certRegistry';
-import { CREEM_CONFIG, getCreemCheckoutUrl } from '../config/checkout';
+import { CREEM_CONFIG, DIGITAL_REPORT_CATALOG, getCreemCheckoutUrl } from '../config/checkout';
+import { SITE_SLA } from '../config/metrics';
 import { EvidenceShowcase } from '../components/EvidenceShowcase';
 import { VerificationMatrix } from '../components/VerificationMatrix';
 import { trackEvent } from '../utils/analytics';
@@ -118,7 +119,8 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
             <strong className="text-foreground font-semibold">COMPLIANCE DESK ACTIVE</strong>
             <span className="text-muted-foreground hidden sm:inline">·</span>
             <span className="hidden sm:inline">
-              24h Certificate Audits · 48–72h Full Factory Dossiers · Verify-First Billing
+              24 Business-Hour Cert Report ($99) · 48–72 Business-Hour Registry Dossier ($299) ·
+              100% Refund Guarantee if Untraceable
             </span>
           </span>
           <div className="flex items-center gap-3">
@@ -149,7 +151,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                 <span className="text-muted-foreground">·</span>
                 <span>Zero Factory Commissions</span>
                 <span className="text-muted-foreground">·</span>
-                <span>Verify-First Billing</span>
+                <span>Standardized B2B PDF Reports</span>
               </div>
 
               <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-foreground tracking-[-0.025em] leading-[1.1]">
@@ -158,10 +160,11 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
               </h1>
 
               <p className="mt-4 text-sm sm:text-base text-secondary-foreground leading-relaxed max-w-2xl">
-                Independent Chinese supplier due diligence and certificate verification. We trace
-                trading subsidiaries back to parent factories (Structure A/B/C), verify CNAS, CE,
-                FDA &amp; UL reports at the issuing lab ($99 / 24h), and deliver a timestamped
-                3-piece evidence dossier ($299 / 48–72h).
+                Fixed-scope, standardized B2B PDF verification reports for Chinese suppliers.
+                Verify CNAS, CE, FDA &amp; UL test reports in{' '}
+                <strong>{SITE_SLA.certReport} ($99)</strong>, or order a complete parent-plant
+                registry, 3-year court &amp; Hong Kong PI dossier in{' '}
+                <strong>{SITE_SLA.fullDossier} ($299)</strong>.
               </p>
 
               {/* INSTANT CROSS-REGISTRY LOOKUP HOOK */}
@@ -296,11 +299,16 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                           <p className="text-[11px] text-secondary-foreground mt-1 leading-relaxed">
                             Most CE, FCC, UL, RoHS, and UN38.3 certificates—and Chinese OEM
                             factories—only appear in China’s domestic CNAS/CNCA lab portals and
-                            SAMR/GSXT registries. Submit for a{' '}
+                            SAMR/GSXT registries. Order a fixed-fee{' '}
                             <strong className="text-foreground">
-                              free traceability check ($0 upfront)
+                              $99 Certificate Verification Report
                             </strong>{' '}
-                            before ordering a 24h $99 Cert Audit or $299 Full Dossier.
+                            or{' '}
+                            <strong className="text-foreground">
+                              $299 Supplier Registry Dossier
+                            </strong>{' '}
+                            (100% full refund if untraceable), or request an optional free pre-order
+                            traceability check.
                           </p>
                         </div>
                       </div>
@@ -317,7 +325,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                           className="h-8 px-3.5 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer btn-primary-peach"
                         >
                           <FileBadge2 className="w-3.5 h-3.5" />
-                          24h Cert &amp; CNAS Lab Audit ($99)
+                          Cert &amp; CNAS Report ($99)
                         </button>
                         <button
                           type="button"
@@ -331,7 +339,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                           className="h-8 px-3.5 rounded-md border border-border bg-card hover:border-ring text-foreground text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
                         >
                           <ShieldCheck className="w-3.5 h-3.5 text-trend-green" />
-                          Full Factory Dossier ($299)
+                          Registry &amp; PI Dossier ($299)
                         </button>
                       </div>
                     </div>
@@ -364,28 +372,48 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
 
               {/* Focused Primary Action Row */}
               <div className="mt-5 flex flex-wrap items-center gap-3">
-                <button
+                <a
+                  href={getCreemCheckoutUrl('cert-audit')}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={() =>
-                    handleVerifyWithName(trimmedQuery, 'hero-primary-cert-audit-99', 'cert-audit')
+                    trackEvent('verification_cta_click', {
+                      placement: 'hero-primary-cert-report-99',
+                      plan: 'cert-audit',
+                    })
                   }
                   className="h-10 px-5 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-sm font-medium inline-flex items-center gap-2 transition-opacity cursor-pointer btn-primary-peach"
                 >
                   <FileBadge2 className="w-4 h-4" />
-                  Start Verify-First Check
-                </button>
-                <button
+                  Buy $99 Cert Verification Report
+                </a>
+                <a
+                  href={getCreemCheckoutUrl('pilot-single')}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={() =>
-                    handleVerifyWithName(trimmedQuery, 'hero-secondary-full-299', 'pilot-single')
+                    trackEvent('verification_cta_click', {
+                      placement: 'hero-secondary-full-299',
+                      plan: 'pilot-single',
+                    })
                   }
                   className="h-10 px-5 rounded-md border border-border bg-card hover:bg-accent hover:border-ring text-foreground text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer"
                 >
                   <ShieldCheck className="w-4 h-4 text-trend-green" />
-                  Full Factory + PI Dossier ($299)
-                </button>
+                  Buy $299 Registry &amp; PI Dossier
+                </a>
               </div>
               <p className="mt-2.5 text-xs text-muted-foreground">
-                One supplier name, PI, or certificate number is enough to start. Pay only after we
-                confirm your supplier is checkable.
+                One-time digital PDF reports via Creem. After checkout, submit your supplier, PI, or
+                certificate ID at{' '}
+                <a
+                  href="/order-intake"
+                  onClick={handleLinkClick('/order-intake')}
+                  className="text-foreground underline hover:text-primary"
+                >
+                  Order Intake
+                </a>
+                . 100% full refund if untraceable.
               </p>
             </div>
 
@@ -396,21 +424,21 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
             >
               <div className="flex items-center justify-between border-b border-border pb-3">
                 <span className="text-[11px] font-mono uppercase tracking-wider font-semibold text-foreground">
-                  Audit Specification
+                  Digital Report Specification
                 </span>
                 <span className="text-[11px] font-mono text-trend-green font-medium">
-                  Fixed-Fee · B2B
+                  Fixed-Scope · B2B PDF
                 </span>
               </div>
 
               <dl className="mt-3 divide-y divide-border text-xs">
                 <div className="py-2.5 grid grid-cols-12 gap-2">
                   <dt className="col-span-4 font-mono text-[11px] uppercase tracking-wide text-muted-foreground">
-                    What you get
+                    Deliverables
                   </dt>
                   <dd className="col-span-8 text-foreground leading-relaxed">
-                    3-piece evidence dossier: PDF audit report, timestamped official portal captures
-                    (with SHA-256 hashes), and EN/CN verification scripts.
+                    Standardized digital report package: PDF report, timestamped official portal
+                    captures (SHA-256 hashed), and bilingual EN/CN verification templates.
                   </dd>
                 </div>
                 <div className="py-2.5 grid grid-cols-12 gap-2">
@@ -418,17 +446,19 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                     Turnaround
                   </dt>
                   <dd className="col-span-8 text-foreground leading-relaxed">
-                    <strong>24h</strong> Certificate &amp; CNAS Lab Audit ·{' '}
-                    <strong>48–72h</strong> Full Factory, Court &amp; HK PI Dossier.
+                    <strong>{SITE_SLA.certReport}</strong> ($99 Cert Report) ·{' '}
+                    <strong>{SITE_SLA.fullDossier}</strong> ($299 Registry Dossier), measured from
+                    complete Order Intake.
                   </dd>
                 </div>
                 <div className="py-2.5 grid grid-cols-12 gap-2">
                   <dt className="col-span-4 font-mono text-[11px] uppercase tracking-wide text-muted-foreground">
-                    Fixed Fee
+                    Fixed Price
                   </dt>
                   <dd className="col-span-8 text-foreground leading-relaxed">
-                    <strong>$99</strong> Cert Audit (100% credited toward <strong>$299</strong> Full
-                    Dossier within 7 days) · <strong>$49/mo</strong> Radar monitoring.
+                    <strong>$99</strong> {DIGITAL_REPORT_CATALOG['cert-audit'].name} ·{' '}
+                    <strong>$299</strong> {DIGITAL_REPORT_CATALOG['pilot-single'].name} (one-time
+                    USD, no subscription).
                   </dd>
                 </div>
                 <div className="py-2.5 grid grid-cols-12 gap-2">
@@ -436,8 +466,8 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                     Guarantee
                   </dt>
                   <dd className="col-span-8 text-foreground leading-relaxed">
-                    $0 upfront until traceability is confirmed · Mutual NDA · 30-day file purge ·
-                    Free re-check or full refund if factual scope or SLA is missed.
+                    100% full refund if untraceable, unstarted within 14 days, or SLA is missed ·
+                    Mutual NDA · 30-day automatic client file purge.
                   </dd>
                 </div>
               </dl>
@@ -470,9 +500,11 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
             <div className="dir-card p-3.5 flex items-start gap-2.5">
               <Clock className="w-4 h-4 text-primary shrink-0 mt-0.5" />
               <div>
-                <div className="text-xs font-semibold text-foreground">24h Cert · 48–72h Full</div>
+                <div className="text-xs font-semibold text-foreground">
+                  24h Cert · 48–72h Dossier
+                </div>
                 <div className="text-[11px] text-muted-foreground mt-0.5">
-                  Timestamped official government portal captures
+                  Business-hour SLA from Order Intake
                 </div>
               </div>
             </div>
@@ -490,9 +522,9 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
             <div className="dir-card p-3.5 flex items-start gap-2.5">
               <Lock className="w-4 h-4 text-trend-green shrink-0 mt-0.5" />
               <div>
-                <div className="text-xs font-semibold text-foreground">Verify-First Billing</div>
+                <div className="text-xs font-semibold text-foreground">100% Refund Guarantee</div>
                 <div className="text-[11px] text-muted-foreground mt-0.5">
-                  $0 upfront until entity traceability is confirmed
+                  Full refund if untraceable or business-hour SLA is missed
                 </div>
               </div>
             </div>
@@ -855,38 +887,38 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
               Standardized Chain of Custody
             </div>
             <h2 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight">
-              How Our Verification Desk Processes Your Case
+              How Order Fulfillment &amp; Report Delivery Work
             </h2>
             <p className="text-sm text-secondary-foreground mt-1">
-              Every engagement follows a strict 4-stage audit protocol with optional Mutual NDA and
-              automatic 30-day deletion of client-supplied files.
+              Every digital report follows a fixed-input, fixed-output 4-step workflow with
+              automated Creem tax invoicing, optional Mutual NDA, and automatic 30-day file purge.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
               {
                 step: '01',
-                sla: '2–4 Hours · $0 Upfront',
-                title: 'Traceability Gate',
-                desc: 'We confirm the Chinese entity or certificate is verifiable in primary official systems before issuing any invoice.',
+                sla: 'Creem Checkout · USD',
+                title: 'Select & Purchase Report',
+                desc: 'Purchase the $99 Certificate Report or $299 Registry Dossier via Creem (Merchant of Record) and receive your automated tax receipt.',
               },
               {
                 step: '02',
-                sla: 'Primary Portals Only',
-                title: 'Official Extraction',
-                desc: 'Standardized extraction pipeline pulls timestamped proof directly from CNAS, SAMR/GSXT, ZXGKW, HK ICRIS, FDA, and EU portals.',
+                sla: 'Order Intake Portal',
+                title: 'Submit Target Details',
+                desc: 'Submit your Creem Order ID and supplier name, 18-digit USCC, PI, or certificate number at /order-intake (or email support@sinodossier.com).',
               },
               {
                 step: '03',
-                sla: 'Fact vs. Inference QA',
-                title: 'Dual-Check Review',
-                desc: 'Every number, equity link, and standard scope is audited against raw captures—separating hard facts from risk inference.',
+                sla: 'Primary Portals Only',
+                title: 'Official Extraction & QA',
+                desc: 'Standardized extraction from CNAS, SAMR/GSXT, ZXGKW, HK ICRIS, FDA, and EU portals—strictly separating hard facts from risk inference.',
               },
               {
                 step: '04',
-                sla: '24h or 48–72h SLA',
-                title: 'Digital Pack Delivery',
-                desc: 'Download your standardized PDF report, timestamped captures archive, EN/CN template pack, and automated Creem tax invoice.',
+                sla: '24h / 48–72h Bus. Hrs',
+                title: 'PDF Package Delivered',
+                desc: 'Receive your PDF report, SHA-256 portal captures archive, and EN/CN templates by email—or 100% full refund if untraceable or SLA is missed.',
               },
             ].map((item) => (
               <div
@@ -904,38 +936,57 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
           </div>
         </section>
 
-        {/* SECTION 5: FIXED INSTITUTIONAL FEE SCHEDULE ($99 / $299 / $699 / $49/mo) */}
+        {/* SECTION 5: STANDARDIZED ONE-TIME DIGITAL REPORT PACKAGES ($99 / $299) */}
         <section>
           <div className="mb-6">
             <div className="text-xs font-mono uppercase tracking-wider text-primary mb-1">
-              Fixed Institutional Fee Schedule
+              Standardized Digital Report Pricing
             </div>
             <h2 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight">
-              Transparent Per-Case Fees — Zero Factory Commissions
+              Fixed-Scope One-Time PDF Reports — Zero Factory Commissions
             </h2>
             <p className="text-sm text-muted-foreground mt-1">
-              Every engagement delivers an explicit <strong>Go / Conditional / Walk Away</strong>{' '}
-              verdict. Verify-first billing: $0 upfront until official Chinese traceability is
-              confirmed.
+              Two fixed-input, fixed-output B2B digital PDF reports processed by Creem (Merchant of
+              Record). Every report delivers a clear <strong>Go / Conditional / Walk Away</strong>{' '}
+              verdict and a <strong>100% full refund guarantee</strong> if your target is
+              untraceable in official Chinese registries or delivery misses our business-hour SLA.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
-            {/* Tier 0: $99 24h Certificate & CNAS Lab Audit */}
-            <div className="dir-card p-5 border-ring flex flex-col justify-between">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {/* SKU 1: $99 China Certificate & CNAS Lab Verification Report */}
+            <div className="dir-card p-6 border-ring flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <span className="px-2 py-0.5 rounded-sm bg-secondary border border-border text-primary text-[11px] font-mono font-semibold">
-                    TIER 01 · CERT AUDIT
+                    {DIGITAL_REPORT_CATALOG['cert-audit'].code}
                   </span>
-                  <span className="text-xs font-mono text-muted-foreground">24h SLA</span>
+                  <span className="text-xs font-mono text-muted-foreground">
+                    {DIGITAL_REPORT_CATALOG['cert-audit'].slaLabel}
+                  </span>
                 </div>
-                <h3 className="text-base font-semibold text-foreground mb-1">
-                  Certificate &amp; CNAS Lab Audit
+                <h3 className="text-lg font-semibold text-foreground mb-1">
+                  {DIGITAL_REPORT_CATALOG['cert-audit'].name}
                 </h3>
                 <div className="flex items-baseline gap-2 mb-4">
                   <span className="text-3xl font-bold font-mono text-foreground">$99</span>
-                  <span className="text-xs text-muted-foreground">USD / report · fixed fee</span>
+                  <span className="text-xs text-muted-foreground">
+                    {DIGITAL_REPORT_CATALOG['cert-audit'].unitLabel}
+                  </span>
+                </div>
+                <div className="mb-4 p-3 rounded-md bg-background/70 border border-border text-xs space-y-1">
+                  <div>
+                    <strong className="text-foreground">Fixed Input:</strong>{' '}
+                    <span className="text-secondary-foreground">
+                      {DIGITAL_REPORT_CATALOG['cert-audit'].fixedInput}
+                    </span>
+                  </div>
+                  <div>
+                    <strong className="text-foreground">Fixed Output:</strong>{' '}
+                    <span className="text-secondary-foreground">
+                      {DIGITAL_REPORT_CATALOG['cert-audit'].fixedOutput}
+                    </span>
+                  </div>
                 </div>
                 <ul className="space-y-2 text-xs text-secondary-foreground mb-4">
                   <li className="flex items-start gap-2">
@@ -949,24 +1000,24 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
                     <span>
-                      <strong>Lab-Direct Anti-Photoshop:</strong> Chinese portal check + direct
-                      Mandarin lab confirmation
+                      <strong>Report Serial &amp; Tamper Screening:</strong> Official Chinese portal
+                      lookup + PDF metadata &amp; issuing-lab verification
                     </span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
                     <span>
-                      <strong>US/EU &amp; SAMR Match:</strong> Cross-check FDA/510(k)/FCC/NANDO
-                      &amp; confirm holder = PI entity
+                      <strong>US/EU &amp; SAMR Holder Match:</strong> Cross-check FDA/510(k)/FCC/NANDO
+                      &amp; confirm holder matches your Proforma Invoice entity
                     </span>
                   </li>
                 </ul>
                 <div className="mb-4 px-2.5 py-1.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-[11px] text-trend-green font-medium">
-                  ✓ Credit 100% ($99) toward $299 Full Dossier within 7 days
+                  ✓ 100% full refund if untraceable, unstarted within 14 days, or &gt;24 business hrs
                 </div>
               </div>
 
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <a
                   href={getCreemCheckoutUrl('cert-audit')}
                   target="_blank"
@@ -979,61 +1030,91 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                   }
                   className="w-full h-10 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-opacity btn-primary-peach"
                 >
-                  Buy $99 Cert Report Pack
+                  Buy $99 Verification Report
                   <ArrowRight className="w-4 h-4" />
                 </a>
-                <button
-                  type="button"
-                  onClick={() => handleVerifyWithName('', 'home-pricing-cert99-free', 'cert-audit')}
-                  className="w-full text-center text-[11px] text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-                >
-                  Or run free 2–4h traceability check first →
-                </button>
+                <div className="flex items-center justify-between text-[11px] text-muted-foreground pt-0.5">
+                  <a
+                    href="/order-intake"
+                    onClick={handleLinkClick('/order-intake')}
+                    className="hover:text-foreground underline"
+                  >
+                    Already purchased? Submit Order Intake →
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => handleVerifyWithName('', 'home-pricing-cert99-free', 'cert-audit')}
+                    className="hover:text-foreground transition-colors cursor-pointer"
+                  >
+                    Optional pre-order check
+                  </button>
+                </div>
               </div>
             </div>
 
-            {/* Tier 1: Full Registry Intelligence Pack ($299) */}
-            <div className="dir-card p-5 border-border flex flex-col justify-between">
+            {/* SKU 2: $299 China Supplier Registry & PI Verification Dossier */}
+            <div className="dir-card p-6 border-border flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <span className="px-2 py-0.5 rounded-sm bg-secondary border border-border text-foreground text-[11px] font-mono font-semibold">
-                    TIER 02 · FULL REPORT PACK
+                    {DIGITAL_REPORT_CATALOG['pilot-single'].code}
                   </span>
-                  <span className="text-xs font-mono text-muted-foreground">48–72h SLA</span>
+                  <span className="text-xs font-mono text-muted-foreground">
+                    {DIGITAL_REPORT_CATALOG['pilot-single'].slaLabel}
+                  </span>
                 </div>
-                <h3 className="text-base font-semibold text-foreground mb-1">
-                  Full Registry Intelligence Pack
+                <h3 className="text-lg font-semibold text-foreground mb-1">
+                  {DIGITAL_REPORT_CATALOG['pilot-single'].name}
                 </h3>
                 <div className="flex items-baseline gap-2 mb-4">
                   <span className="text-3xl font-bold font-mono text-foreground">$299</span>
-                  <span className="text-xs text-muted-foreground">USD / report credit · fixed fee</span>
+                  <span className="text-xs text-muted-foreground">
+                    {DIGITAL_REPORT_CATALOG['pilot-single'].unitLabel}
+                  </span>
                 </div>
-                <ul className="space-y-2 text-xs text-secondary-foreground mb-6">
+                <div className="mb-4 p-3 rounded-md bg-background/70 border border-border text-xs space-y-1">
+                  <div>
+                    <strong className="text-foreground">Fixed Input:</strong>{' '}
+                    <span className="text-secondary-foreground">
+                      {DIGITAL_REPORT_CATALOG['pilot-single'].fixedInput}
+                    </span>
+                  </div>
+                  <div>
+                    <strong className="text-foreground">Fixed Output:</strong>{' '}
+                    <span className="text-secondary-foreground">
+                      {DIGITAL_REPORT_CATALOG['pilot-single'].fixedOutput}
+                    </span>
+                  </div>
+                </div>
+                <ul className="space-y-2 text-xs text-secondary-foreground mb-4">
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
                     <span>
                       <strong>SAMR Equity Penetration:</strong> Paid-in capital, staff, mfg scope
-                      &amp; Structure A/B/C parent plant
+                      &amp; Structure A/B/C parent-plant linkage
                     </span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
                     <span>
                       <strong>Court, Plant Auctions, Tax &amp; HK PI:</strong> ZXGKW debtors,
-                      machinery/plant judicial auctions, tax arrears &amp; HK ICRIS trace
+                      machinery/plant judicial auctions, tax arrears &amp; HK ICRIS beneficiary match
                     </span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
                     <span>
-                      <strong>Cert Screen + Templates:</strong> Red-flag report, 2–3 cluster backup
-                      plant records &amp; EN/CN template bundle
+                      <strong>Cert Screen + Templates:</strong> Red-flag summary, 2–3 cluster backup
+                      plant records &amp; bilingual EN/CN verification templates
                     </span>
                   </li>
                 </ul>
+                <div className="mb-4 px-2.5 py-1.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-[11px] text-trend-green font-medium">
+                  ✓ 100% full refund if untraceable, unstarted within 14 days, or &gt;72 business hrs
+                </div>
               </div>
 
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <a
                   href={getCreemCheckoutUrl('pilot-single')}
                   target="_blank"
@@ -1046,145 +1127,35 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                   }
                   className="w-full h-10 rounded-md border border-ring bg-accent hover:bg-primary hover:text-primary-foreground text-foreground text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
                 >
-                  Buy $299 Full Report Pack
+                  Buy $299 Verification Dossier
                   <ArrowRight className="w-4 h-4" />
                 </a>
-                <button
-                  type="button"
-                  onClick={() =>
-                    handleVerifyWithName('', 'home-pricing-pilot299-free', 'pilot-single')
-                  }
-                  className="w-full text-center text-[11px] text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-                >
-                  Or run free 2–4h traceability check first →
-                </button>
+                <div className="flex items-center justify-between text-[11px] text-muted-foreground pt-0.5">
+                  <a
+                    href="/order-intake"
+                    onClick={handleLinkClick('/order-intake')}
+                    className="hover:text-foreground underline"
+                  >
+                    Already purchased? Submit Order Intake →
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleVerifyWithName('', 'home-pricing-pilot299-free', 'pilot-single')
+                    }
+                    className="hover:text-foreground transition-colors cursor-pointer"
+                  >
+                    Optional pre-order check
+                  </button>
+                </div>
               </div>
             </div>
+          </div>
 
-            {/* Tier 2: 3-Supplier Shortlist Report Bundle ($699) */}
-            <div className="dir-card p-5 border-border flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="px-2 py-0.5 rounded-sm bg-secondary border border-border text-trend-green text-[11px] font-mono font-semibold">
-                    TIER 03 · 3-REPORT BUNDLE
-                  </span>
-                  <span className="text-xs font-mono text-muted-foreground">72–96h SLA</span>
-                </div>
-                <h3 className="text-base font-semibold text-foreground mb-1">
-                  3-Supplier Shortlist Bundle
-                </h3>
-                <div className="flex items-baseline gap-2 mb-4">
-                  <span className="text-3xl font-bold font-mono text-foreground">$699</span>
-                  <span className="text-xs text-muted-foreground">USD / 3 credits ($233 each)</span>
-                </div>
-                <ul className="space-y-2 text-xs text-secondary-foreground mb-6">
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
-                    <span>3 complete Registry + Certificate + PI Digital Report Packs</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
-                    <span>Head-to-head Go / Conditional / Walk Away scoring matrix</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-trend-green shrink-0 mt-0.5" />
-                    <span>Free replacement credit if any candidate is untraceable in China</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="space-y-1.5">
-                <a
-                  href={getCreemCheckoutUrl('shortlist-3')}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() =>
-                    trackEvent('verification_cta_click', {
-                      placement: 'home-pricing-shortlist699-creem',
-                      plan: 'shortlist-3',
-                    })
-                  }
-                  className="w-full h-10 rounded-md border border-border bg-background hover:bg-accent hover:border-ring text-foreground text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
-                >
-                  Buy $699 3-Report Bundle
-                  <ArrowRight className="w-4 h-4" />
-                </a>
-                <button
-                  type="button"
-                  onClick={() =>
-                    handleVerifyWithName('', 'home-pricing-shortlist3-free', 'shortlist-3')
-                  }
-                  className="w-full text-center text-[11px] text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-                >
-                  Or run free 2–4h traceability check first →
-                </button>
-              </div>
-            </div>
-
-            {/* Tier 3: Ongoing Compliance Radar ($49/mo or $299/yr) */}
-            <div className="dir-card p-5 border-border flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="px-2 py-0.5 rounded-sm bg-secondary border border-border text-secondary-foreground text-[11px] font-mono font-semibold">
-                    TIER 04 · SAAS RADAR
-                  </span>
-                  <span className="text-xs font-mono text-muted-foreground">Ongoing</span>
-                </div>
-                <h3 className="text-base font-semibold text-foreground mb-1">
-                  Compliance &amp; Cert Radar
-                </h3>
-                <div className="flex items-baseline gap-1.5 mb-4">
-                  <span className="text-3xl font-bold font-mono text-foreground">$49</span>
-                  <span className="text-xs text-muted-foreground">USD/mo · or $299 USD/yr</span>
-                </div>
-                <ul className="space-y-2 text-xs text-secondary-foreground mb-4">
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
-                    <span>Scheduled alerts on cert expiry, lawsuits, judicial auctions &amp; tax status</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
-                    <span>Quarterly structured PDF &amp; CSV snapshots across 1–3 tracked entities</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
-                    <span>Cancel anytime · 14-day refund on unused annual plans</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="space-y-1.5">
-                <a
-                  href={getCreemCheckoutUrl('annual-watch')}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() =>
-                    trackEvent('verification_cta_click', {
-                      placement: 'home-pricing-radar49-creem',
-                      plan: 'annual-watch',
-                    })
-                  }
-                  className="w-full h-10 rounded-md border border-border bg-background hover:bg-accent hover:border-ring text-foreground text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
-                >
-                  Subscribe Radar ($49/mo)
-                  <ArrowRight className="w-4 h-4" />
-                </a>
-                <a
-                  href={CREEM_CONFIG.annualRadarCheckoutUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() =>
-                    trackEvent('verification_cta_click', {
-                      placement: 'home-pricing-radar299-creem',
-                      plan: 'annual-watch',
-                    })
-                  }
-                  className="block w-full text-center text-[11px] text-primary hover:underline"
-                >
-                  Or subscribe Annual ($299/yr — Save $289) →
-                </a>
-              </div>
-            </div>
+          {/* Pre-Checkout B2B Usage Boundary Notice */}
+          <div className="mt-4 rounded-lg border border-border bg-card/60 px-5 py-3.5 text-xs text-secondary-foreground leading-relaxed">
+            <strong className="text-foreground">B2B Compliance Use Only:</strong>{' '}
+            {CREEM_CONFIG.b2bBoundaryNotice}
           </div>
 
           {/* Primary-Source Verification Matrix (DIY/ChatGPT vs $99 vs $299) */}
@@ -1303,7 +1274,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                 >
                   Privacy Policy
                 </a>{' '}
-                apply. Subscriptions cancel at end of billing period via{' '}
+                apply. Manage receipts via{' '}
                 <a
                   href={CREEM_CONFIG.customerPortalUrl}
                   target="_blank"
@@ -1311,6 +1282,14 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                   className="text-primary underline hover:opacity-90"
                 >
                   Creem Customer Portal
+                </a>{' '}
+                or submit target details at{' '}
+                <a
+                  href="/order-intake"
+                  onClick={handleLinkClick('/order-intake')}
+                  className="text-foreground underline hover:text-primary"
+                >
+                  Order Intake
                 </a>
                 .
               </span>

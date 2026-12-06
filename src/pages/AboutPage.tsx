@@ -50,12 +50,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
       desc: 'We separate verifiable public registry records from analytical risk inferences, assign explicit confidence levels, and never label an entity a "fake factory" without primary documentary proof.',
     },
     {
-      title: '4. Verify-First Billing Discipline',
-      desc: 'Before issuing an invoice for a $99 Certificate Audit or $299 Full Factory Dossier, we first confirm the supplier or lab reference is traceable in official Chinese records. If untraceable, you are not billed.',
+      title: '4. Fixed-Scope Billing & 100% Refund Guarantee',
+      desc: 'Every $99 China Certificate & CNAS Lab Verification Report (24 business hours) and $299 China Supplier Registry & PI Verification Dossier (48–72 business hours) has fixed inputs, fixed deliverables, and a 100% full refund guarantee if the target is untraceable or delivery misses SLA.',
     },
     {
-      title: '5. Clear Commercial Scope Boundaries',
-      desc: 'SinoDossier provides commercial due-diligence research and ongoing public-record risk monitoring. Our reports do not replace on-site physical QC inspections, lab testing, or licensed legal counsel.',
+      title: '5. Clear B2B Commercial Scope Boundaries',
+      desc: 'SinoDossier publishes standardized B2B corporate registry PDF reports strictly for commercial supplier due diligence—never consumer background checks, people-search, lead lists, legal counsel, or physical on-site QC.',
     },
     {
       title: '6. Open Supplier Right-of-Correction',
@@ -146,11 +146,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
           <span className="text-primary">Built to Beat AI Guesswork.</span>
         </h1>
         <p className="text-base text-secondary-foreground leading-relaxed">
-          <strong>SinoDossier</strong> is an independent commercial due-diligence and supply chain
-          risk research service built for overseas DTC brands, Amazon FBA sellers, and SMB
-          importers wiring <strong>$10,000–$200,000+</strong> deposits to Chinese suppliers. We
-          bridge the Chinese language and registry gap using primary documentary evidence—without
-          taking factory commissions or trading-agent markups.
+          <strong>SinoDossier</strong> is an independent publisher of standardized B2B China
+          supplier and certificate verification PDF reports built for overseas DTC brands, Amazon
+          FBA sellers, and SMB importers wiring <strong>$10,000–$200,000+</strong> deposits to
+          Chinese suppliers. We bridge the Chinese language and registry gap using primary
+          documentary evidence—without taking factory commissions or trading-agent markups.
         </p>
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -159,7 +159,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
             className="h-9 px-4 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs font-medium inline-flex items-center gap-1.5 transition-opacity cursor-pointer btn-primary-peach"
           >
             <FileSearch className="w-3.5 h-3.5" />
-            Order Cert Audit ($99) or Full Dossier ($299)
+            Order Cert Report ($99) or Registry Dossier ($299)
           </button>
           <a
             href="/suppliers"
@@ -312,63 +312,69 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
           <div className="rounded-lg border border-border bg-background/70 p-4 space-y-2">
             <div className="font-mono text-[11px] text-primary uppercase">
-              01 · Contracting Entity &amp; NDA
+              01 · Operator Identity &amp; NDA
             </div>
-            {HAS_PUBLIC_OPERATOR_ENTITY ? (
-              <div className="space-y-1 text-secondary-foreground leading-relaxed">
-                <div className="text-foreground font-semibold">
-                  {OPERATOR_IDENTITY.legalEntityName}
-                </div>
-                <div>Jurisdiction / Desk: {OPERATOR_IDENTITY.jurisdictionCity}</div>
-                {OPERATOR_IDENTITY.registrationNumber && (
-                  <div className="font-mono text-[11px]">
-                    Reg #: {OPERATOR_IDENTITY.registrationNumber}
-                  </div>
-                )}
-                {OPERATOR_IDENTITY.founderName && (
-                  <div className="pt-1">
-                    Lead:{' '}
-                    {OPERATOR_IDENTITY.founderLinkedIn ? (
-                      <a
-                        href={OPERATOR_IDENTITY.founderLinkedIn}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-primary hover:underline inline-flex items-center gap-1"
-                      >
-                        {OPERATOR_IDENTITY.founderName}
-                        <ExternalLink className="w-3 h-3" />
-                      </a>
-                    ) : (
-                      <span className="text-foreground">{OPERATOR_IDENTITY.founderName}</span>
-                    )}
-                  </div>
-                )}
+            <div className="space-y-1 text-secondary-foreground leading-relaxed">
+              <div className="text-foreground font-semibold">
+                {OPERATOR_IDENTITY.legalEntityName}
               </div>
-            ) : (
-              <p className="text-secondary-foreground leading-relaxed">
-                Inspect our{' '}
+              <div>Operating Address: {OPERATOR_IDENTITY.registeredAddress}</div>
+              {OPERATOR_IDENTITY.registrationNumber && (
+                <div className="font-mono text-[11px]">
+                  Reg #: {OPERATOR_IDENTITY.registrationNumber}
+                </div>
+              )}
+              <div>Governing Law: {OPERATOR_IDENTITY.governingLaw}</div>
+              <div>
+                Support:{' '}
                 <a
-                  href={OPERATOR_IDENTITY.standardNdaPdfPath}
-                  download
-                  className="text-foreground underline hover:text-primary"
+                  href={`mailto:${SITE_CONFIG.contactEmail}`}
+                  className="text-foreground underline hover:text-primary font-mono"
                 >
-                  Standard Mutual NDA (PDF)
-                </a>{' '}
-                in advance. Full contracting entity details and countersigned NDA are issued in Step
-                2 <strong className="text-foreground">before</strong> you share any Proforma Invoice
-                or remit payment.
-              </p>
-            )}
+                  {SITE_CONFIG.contactEmail}
+                </a>
+              </div>
+              {HAS_PUBLIC_OPERATOR_ENTITY && OPERATOR_IDENTITY.founderName && (
+                <div className="pt-1">
+                  Lead:{' '}
+                  {OPERATOR_IDENTITY.founderLinkedIn ? (
+                    <a
+                      href={OPERATOR_IDENTITY.founderLinkedIn}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-primary hover:underline inline-flex items-center gap-1"
+                    >
+                      {OPERATOR_IDENTITY.founderName}
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  ) : (
+                    <span className="text-foreground">{OPERATOR_IDENTITY.founderName}</span>
+                  )}
+                </div>
+              )}
+            </div>
           </div>
 
           <div className="rounded-lg border border-border bg-background/70 p-4 space-y-2">
             <div className="font-mono text-[11px] text-trend-green uppercase">
-              02 · $0 Upfront Traceability Proof
+              02 · Clear Order Intake &amp; Refund Guarantee
             </div>
             <p className="text-secondary-foreground leading-relaxed">
-              Test us with zero financial risk: submit only a public supplier name or certificate
-              code in Step 1. We confirm official Chinese registry traceability in 2–4 business
-              hours first—you never pay blindly or upload sensitive PIs upfront.
+              Purchase either fixed-scope one-time PDF report via Creem (Merchant of Record), then
+              submit your target supplier or certificate at{' '}
+              <a
+                href="/order-intake"
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                    e.preventDefault();
+                    navigate('/order-intake');
+                  }
+                }}
+                className="text-foreground underline hover:text-primary"
+              >
+                /order-intake
+              </a>
+              . Untraceable entities or missed business-hour SLAs receive a 100% full refund.
             </p>
           </div>
 
@@ -411,12 +417,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
             <Scale className="w-3.5 h-3.5" /> Direct Desk &amp; Record Corrections
           </div>
           <h2 className="text-2xl font-semibold text-foreground tracking-tight">
-            Enterprise Due Diligence or Supplier Record Updates
+            Order Support or Supplier Public Record Updates
           </h2>
           <p className="text-sm text-secondary-foreground leading-relaxed">
-            Need multi-supplier screening before a seasonal PO cycle, ongoing quarterly monitoring
-            for an existing China supply base, or want to submit an official correction to a public
-            directory record? Reach our research desk directly.
+            Have a question about an existing PDF report order, need an optional pre-order
+            traceability check, or want to submit an official correction to a public directory
+            record? Reach our support desk directly at{' '}
+            <span className="font-mono text-foreground">{SITE_CONFIG.contactEmail}</span>.
           </p>
 
           <div className="dir-card p-4 space-y-2.5 text-xs">

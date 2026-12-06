@@ -51,7 +51,7 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
               </div>
               <div className="flex items-center gap-2">
                 <Clock className="w-3.5 h-3.5 text-trend-green shrink-0" />
-                <span>Desk Hours: Mon–Sat · 09:00–21:00 UTC+8 · 2–4h Traceability Check</span>
+                <span>Desk Hours: Mon–Sat · 09:00–21:00 UTC+8 · 24h / 48–72h Bus.-Hr SLA</span>
               </div>
               <div className="flex items-center gap-2">
                 <Lock className="w-3.5 h-3.5 text-info shrink-0" />
@@ -72,7 +72,16 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
                   onClick={handleLinkClick('/supplier-verification')}
                   className="text-primary hover:underline font-medium transition-colors cursor-pointer text-left"
                 >
-                  Certificate &amp; Factory Audits
+                  Digital Verification Reports
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/order-intake"
+                  onClick={handleLinkClick('/order-intake')}
+                  className="hover:text-foreground transition-colors cursor-pointer text-left"
+                >
+                  Order Intake &amp; Fulfillment
                 </a>
               </li>
               <li>
@@ -81,7 +90,7 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
                   onClick={handleLinkClick('/services/china-certificate-verification')}
                   className="hover:text-foreground transition-colors cursor-pointer text-left"
                 >
-                  24h Certificate Verification ($99)
+                  Certificate &amp; CNAS Report ($99)
                 </a>
               </li>
               <li>
@@ -99,7 +108,7 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
                   onClick={handleLinkClick('/services/pre-payment-due-diligence')}
                   className="hover:text-foreground transition-colors cursor-pointer text-left"
                 >
-                  Pre-Payment Due Diligence ($299)
+                  Supplier Registry Dossier ($299)
                 </a>
               </li>
               <li>
@@ -171,7 +180,7 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
                   download
                   className="hover:text-foreground transition-colors text-left"
                 >
-                  Redacted Sample (PDF)
+                  Redacted Sample (5p PDF)
                 </a>
               </li>
               <li>
@@ -180,7 +189,7 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
                   download
                   className="hover:text-foreground transition-colors text-left"
                 >
-                  Medical OEM Sample
+                  Medical OEM Sample (3p PDF)
                 </a>
               </li>
             </ul>
@@ -226,7 +235,7 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
                   rel="noopener noreferrer"
                   className="text-primary hover:underline font-medium transition-colors text-left"
                 >
-                  Manage Subscription
+                  Creem Customer Portal
                 </a>
               </li>
               <li>
@@ -267,9 +276,13 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
           </div>
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pt-1">
             <p>
-              © {new Date().getFullYear()} SinoDossier (Operated from Jiangsu, China). B2B
-              commercial compliance intelligence referencing public corporate registries — not legal
-              advice, consulting, or personal background checks.
+              © {new Date().getFullYear()} {OPERATOR_IDENTITY.legalEntityName} ·{' '}
+              {OPERATOR_IDENTITY.registeredAddress}
+              {OPERATOR_IDENTITY.registrationNumber
+                ? ` · Reg #: ${OPERATOR_IDENTITY.registrationNumber}`
+                : ''}
+              . B2B commercial compliance PDF reports referencing public corporate registries only —
+              not consumer background checks, people-search, lead lists, or legal counsel.
             </p>
             <p className="sm:text-right shrink-0">
               Supplier record corrections:{' '}

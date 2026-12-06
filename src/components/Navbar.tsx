@@ -53,6 +53,7 @@ export type RoutePath =
   | '/tools/uscc-decoder'
   | '/tools/cert-check'
   | '/supplier-verification'
+  | '/order-intake'
   | '/services/china-certificate-verification'
   | '/services/hong-kong-company-verification'
   | '/services/pre-payment-due-diligence'
@@ -234,7 +235,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="hidden md:inline-flex h-8 px-3.5 rounded-md bg-primary hover:opacity-90 text-primary-foreground text-xs font-semibold items-center gap-1.5 transition-opacity cursor-pointer whitespace-nowrap btn-primary-peach"
           >
             <ShieldCheck className="w-3.5 h-3.5" />
-            Order Audit
+            Order Report
           </a>
 
           {/* Mobile / Tablet menu button */}

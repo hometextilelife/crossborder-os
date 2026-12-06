@@ -348,10 +348,10 @@ export const SupplierDetailPage: React.FC<SupplierDetailPageProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-secondary border border-border text-primary text-xs font-mono font-semibold">
               <ShieldCheck className="w-3.5 h-3.5" />
-              100% Buyer-Funded · Verify-First Billing · $0 Upfront
+              100% Buyer-Funded · Standardized B2B PDF Reports
             </span>
             <span className="text-xs font-mono text-muted-foreground">
-              $99 Cert Audit (24h) · $299 Full Dossier (48–72h)
+              $99 Cert Report (24 bus. hrs) · $299 Registry Dossier (48–72 bus. hrs)
             </span>
           </div>
 
