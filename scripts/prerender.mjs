@@ -93,14 +93,37 @@ async function run() {
     // fallback to current UTC date
   }
 
-  // 自动生成包含全部预渲染 URL（含 lastmod）的 sitemap.xml（同步写入 dist/ 与 public/）
+  let dailyGuidesForSitemap = [];
+  try {
+    dailyGuidesForSitemap = JSON.parse(
+      fs.readFileSync(path.join(root, 'src', 'data', 'daily-guides.json'), 'utf8')
+    );
+  } catch {
+    dailyGuidesForSitemap = [];
+  }
+  const dailyDateByUrl = new Map(
+    dailyGuidesForSitemap.map((g) => [
+      `https://www.sinodossier.com/guides/${g.slug}`,
+      String(g.updatedAt || lastModDate),
+    ])
+  );
+  const latestDailyDate =
+    dailyGuidesForSitemap[0]?.updatedAt && String(dailyGuidesForSitemap[0].updatedAt) > lastModDate
+      ? String(dailyGuidesForSitemap[0].updatedAt)
+      : lastModDate;
+
+  // 自动生成包含全部预渲染 URL（按页面真实更新时间输出精确 lastmod，符合 Google Sitemap 规范）
   const sitemapXml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...sitemapEntries.map(
-      (e) =>
-        `  <url>\n    <loc>${escapeAttr(e.loc)}</loc>\n    <lastmod>${escapeAttr(lastModDate)}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${e.priority}</priority>\n  </url>`
-    ),
+    ...sitemapEntries.map((e) => {
+      const urlLastMod =
+        dailyDateByUrl.get(e.loc) ||
+        (e.loc === 'https://www.sinodossier.com' || e.loc === 'https://www.sinodossier.com/guides'
+          ? latestDailyDate
+          : lastModDate);
+      return `  <url>\n    <loc>${escapeAttr(e.loc)}</loc>\n    <lastmod>${escapeAttr(urlLastMod)}</lastmod>\n    <changefreq>${dailyDateByUrl.has(e.loc) || e.loc === 'https://www.sinodossier.com' || e.loc === 'https://www.sinodossier.com/guides' ? 'daily' : 'weekly'}</changefreq>\n    <priority>${e.priority}</priority>\n  </url>`;
+    }),
     '</urlset>',
     '',
   ].join('\n');

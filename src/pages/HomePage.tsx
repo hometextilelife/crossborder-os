@@ -24,7 +24,7 @@ import {
   ShieldCheck,
   X,
 } from 'lucide-react';
-import { GUIDES } from '../data/guides';
+import { DAILY_GUIDES, GUIDES } from '../data/guides';
 import {
   CERT_REGISTRY_META,
   searchCertRegistry,
@@ -46,25 +46,29 @@ const SAMPLE_SEARCH_CHIPS = ['K263868', '3006787036', 'CN-MF-000022768', 'Mindra
 export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }) => {
   const [lookupQuery, setLookupQuery] = useState('');
 
-  const allDueDiligenceGuides = GUIDES.filter((g) =>
+  const coreGuideSlugs = new Set([
+    'spot-fake-chinese-ce-fda-fcc-test-report',
+    'verify-chinese-supplier-before-wiring-deposit',
+    'alibaba-verified-supplier-limits-due-diligence',
+    'five-china-supplier-red-flags-before-deposit',
+    'verify-hong-kong-bank-account-china-proforma-invoice',
+    'china-trading-company-vs-factory-how-to-tell',
+    'verify-shenzhen-electronics-medical-oem-factory',
+    'china-checkup-importyeti-vs-sinodossier',
+  ]);
+  const dailySlugSet = new Set(DAILY_GUIDES.map((g) => g.slug));
+  const allDueDiligenceGuides = GUIDES.filter(
+    (g) => dailySlugSet.has(g.slug) || coreGuideSlugs.has(g.slug)
+  );
+  // 始终将最新每日数据简报置顶露出在首页（1 跳直达，大幅加速 Googlebot 自动发现与抓取）
+  const pinnedCoreGuides = allDueDiligenceGuides.filter((g) =>
     [
       'spot-fake-chinese-ce-fda-fcc-test-report',
-      'verify-chinese-supplier-before-wiring-deposit',
-      'alibaba-verified-supplier-limits-due-diligence',
-      'five-china-supplier-red-flags-before-deposit',
-      'verify-hong-kong-bank-account-china-proforma-invoice',
-      'china-trading-company-vs-factory-how-to-tell',
-      'verify-shenzhen-electronics-medical-oem-factory',
-      'china-checkup-importyeti-vs-sinodossier',
-    ].includes(g.slug)
-  );
-  const featuredGuides = allDueDiligenceGuides.filter((g) =>
-    [
-      'spot-fake-chinese-ce-fda-fcc-test-report',
       'verify-hong-kong-bank-account-china-proforma-invoice',
       'china-trading-company-vs-factory-how-to-tell',
     ].includes(g.slug)
   );
+  const featuredGuides = [...DAILY_GUIDES.slice(0, 2), ...pinnedCoreGuides].slice(0, 3);
 
   const trimmedQuery = lookupQuery.trim();
 
