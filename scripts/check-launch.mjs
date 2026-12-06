@@ -45,7 +45,7 @@ for (const file of expectedDownloads) {
 }
 console.log(`✅ 下载模板完整性校验: ${validFiles}/${expectedDownloads.length} 通过`);
 
-// 2. 校验 OG 封面图与 /go/* 短链配置
+// 2. 校验 OG 封面图、安全响应头（HSTS/CSP）与 Edge Middleware
 if (fs.existsSync(path.join(root, 'public', 'og-cover.png'))) {
   console.log('✅ 1200×630 社交分享封面图 public/og-cover.png 就绪');
 } else {
@@ -54,11 +54,34 @@ if (fs.existsSync(path.join(root, 'public', 'og-cover.png'))) {
 }
 
 const vercelCfg = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
-const redirectCount = Array.isArray(vercelCfg.redirects) ? vercelCfg.redirects.length : 0;
-if (redirectCount >= 21) {
-  console.log(`✅ /go/* 联盟短链跳转规则校验: ${redirectCount} 条已同步到 vercel.json & _redirects`);
+const globalHeaders =
+  Array.isArray(vercelCfg.headers) && vercelCfg.headers[0]?.headers
+    ? vercelCfg.headers[0].headers
+    : [];
+const cspHeader = globalHeaders.find((h) => h.key === 'Content-Security-Policy')?.value || '';
+const hasHsts = globalHeaders.some((h) => h.key === 'Strict-Transport-Security');
+if (hasHsts && cspHeader.includes("object-src 'none'") && cspHeader.includes('upgrade-insecure-requests')) {
+  console.log('✅ 安全响应头校验通过（HSTS + 强化 CSP 已同步到 vercel.json）');
 } else {
-  console.error('❌ /go/* 重定向规则不完整，请先运行 `npm run sync:links`');
+  console.error('❌ vercel.json 安全响应头不完整，请先运行 `npm run sync:links`');
+  hasErrors = true;
+}
+
+if (fs.existsSync(path.join(root, 'middleware.js'))) {
+  console.log('✅ Vercel 边缘静默拦截中间件 middleware.js 就绪');
+} else {
+  console.error('❌ 缺失根目录 middleware.js');
+  hasErrors = true;
+}
+
+const sitemapContent = fs.existsSync(path.join(root, 'public', 'sitemap.xml'))
+  ? fs.readFileSync(path.join(root, 'public', 'sitemap.xml'), 'utf8')
+  : '';
+const sitemapUrlCount = (sitemapContent.match(/<url>/g) || []).length;
+if (sitemapUrlCount >= 2000) {
+  console.log(`✅ Sitemap 规模校验通过: ${sitemapUrlCount} 条静态预渲染 URL`);
+} else {
+  console.error(`❌ public/sitemap.xml URL 数仅 ${sitemapUrlCount} 条，请先运行 npm run build`);
   hasErrors = true;
 }
 
