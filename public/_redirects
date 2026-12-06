@@ -10,5 +10,9 @@
 /ja  /  302
 /ja/*  /:splat  302
 
+# Canonical blog alias -> /guides (301 permanent)
+/blog  /guides  301
+/blog/*  /guides/:splat  301
+
 # SPA fallback for unmatched routes
 /*  /index.html  200

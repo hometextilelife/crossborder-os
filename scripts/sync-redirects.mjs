@@ -12,6 +12,8 @@ const localeRedirects = [
     { source: `/${lang}`, destination: '/', permanent: false },
     { source: `/${lang}/:path*`, destination: '/:path*', permanent: false },
   ]),
+  { source: '/blog', destination: '/guides', permanent: true },
+  { source: '/blog/:path*', destination: '/guides/:path*', permanent: true },
   { source: '/pro-bundle', destination: '/supplier-verification', permanent: false },
 ];
 
@@ -49,6 +51,10 @@ const cfLines = [
   '/fr/*  /:splat  302',
   '/ja  /  302',
   '/ja/*  /:splat  302',
+  '',
+  '# Canonical blog alias -> /guides (301 permanent)',
+  '/blog  /guides  301',
+  '/blog/*  /guides/:splat  301',
   '',
   '# SPA fallback for unmatched routes',
   '/*  /index.html  200',

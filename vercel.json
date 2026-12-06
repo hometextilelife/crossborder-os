@@ -73,6 +73,16 @@
       "permanent": false
     },
     {
+      "source": "/blog",
+      "destination": "/guides",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "/guides/:path*",
+      "permanent": true
+    },
+    {
       "source": "/pro-bundle",
       "destination": "/supplier-verification",
       "permanent": false

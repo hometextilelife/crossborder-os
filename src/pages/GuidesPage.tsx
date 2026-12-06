@@ -4,11 +4,13 @@ import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
+  Calendar,
   CheckCircle2,
   ChevronDown,
   Clock,
   ExternalLink,
   Info,
+  Rss,
   Sparkles,
 } from 'lucide-react';
 import { DAILY_GUIDES, GUIDES, type GuideArticle } from '../data/guides';
@@ -34,14 +36,42 @@ const DUE_DILIGENCE_GUIDE_SLUGS = new Set([
   'spot-fake-chinese-ce-fda-fcc-test-report',
 ]);
 
+type BlogCategory = 'all' | 'cpsc' | 'certs' | 'hk-pi' | 'factory';
+
+const BLOG_CATEGORIES: Array<{ id: BlogCategory; label: string }> = [
+  { id: 'all', label: 'All Briefings' },
+  { id: 'cpsc', label: 'CPSC Recalls' },
+  { id: 'certs', label: 'Cert Verification' },
+  { id: 'hk-pi', label: 'HK & PI Audit' },
+  { id: 'factory', label: 'Factory Vetting' },
+];
+
+function classifyGuide(g: GuideArticle): BlogCategory[] {
+  const text = `${g.slug} ${g.badge} ${g.headline}`.toLowerCase();
+  const cats: BlogCategory[] = [];
+  if (text.includes('cpsc') || text.includes('recall')) cats.push('cpsc');
+  if (text.includes('ce') || text.includes('fda') || text.includes('fcc') || text.includes('cert') || text.includes('test-report') || text.includes('registry')) cats.push('certs');
+  if (text.includes('hong-kong') || text.includes('hk') || text.includes('proforma') || text.includes('bank')) cats.push('hk-pi');
+  if (text.includes('factory') || text.includes('trading') || text.includes('alibaba') || text.includes('red-flag') || text.includes('deposit') || text.includes('checkup') || text.includes('shenzhen')) cats.push('factory');
+  return cats.length > 0 ? cats : ['factory'];
+}
+
 export const GuidesPage: React.FC<GuidesPageProps> = ({ slug, navigate }) => {
   const { t } = useI18n();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [activeCategory, setActiveCategory] = useState<BlogCategory>('all');
 
   const dailySlugSet = new Set(DAILY_GUIDES.map((g) => g.slug));
   const dueDiligenceGuides = GUIDES.filter(
     (g) => dailySlugSet.has(g.slug) || DUE_DILIGENCE_GUIDE_SLUGS.has(g.slug)
   );
+  const filteredGuides =
+    activeCategory === 'all'
+      ? dueDiligenceGuides
+      : dueDiligenceGuides.filter((g) => classifyGuide(g).includes(activeCategory));
+
+  const featuredLatest = activeCategory === 'all' ? filteredGuides[0] : undefined;
+  const gridGuides = featuredLatest ? filteredGuides.slice(1) : filteredGuides;
 
   const handleLinkClick = (path: RoutePath) => (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -53,27 +83,99 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({ slug, navigate }) => {
     ? GUIDES.find((g) => g.slug === slug)
     : undefined;
 
-  // --- Directory Index (/guides) ---
+  // --- Research Blog & Guides Index (/guides, /blog -> 301) ---
   if (!article) {
     return (
       <div className="max-w-[1088px] mx-auto px-4 sm:px-6 py-12">
-        <div className="mb-8 max-w-2xl">
-          <div className="inline-flex items-center gap-2 text-xs font-medium text-secondary-foreground bg-card border border-border px-2.5 py-1 rounded-sm mb-3">
-            <BookOpen className="w-3.5 h-3.5 text-primary" />
-            Pre-Wire Due-Diligence Playbooks
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 text-xs font-medium text-secondary-foreground bg-card border border-border px-2.5 py-1 rounded-sm mb-3">
+              <BookOpen className="w-3.5 h-3.5 text-primary" />
+              SinoDossier Research Blog &amp; Playbooks · {dueDiligenceGuides.length} Briefings
+            </div>
+            <h1 className="text-3xl sm:text-4xl font-semibold text-foreground tracking-tight mb-2">
+              China Supplier Due-Diligence Blog &amp; Guides
+            </h1>
+            <p className="text-secondary-foreground text-sm sm:text-base leading-relaxed">
+              Daily primary-source compliance briefings, U.S. CPSC recall analyses, and pre-wire
+              verification playbooks built from official government registries for DTC founders,
+              Amazon FBA sellers, and SMB importers.
+            </p>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-semibold text-foreground tracking-tight mb-2">
-            China Supplier Due-Diligence Guides
-          </h1>
-          <p className="text-secondary-foreground text-sm sm:text-base leading-relaxed">
-            Practical, primary-source playbooks written for DTC founders, Amazon FBA sellers, and
-            SMB importers vetting Chinese factories, shareholder linkages, and Proforma Invoice
-            beneficiaries before wiring deposits.
-          </p>
+          <a
+            href="/rss.xml"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="h-9 px-3.5 rounded-md border border-border bg-card hover:border-ring text-xs font-medium text-foreground inline-flex items-center gap-1.5 transition-colors self-start md:self-auto shrink-0"
+          >
+            <Rss className="w-3.5 h-3.5 text-primary" />
+            RSS Feed
+          </a>
         </div>
 
+        {/* Topic Filter Pills */}
+        <div className="flex flex-wrap items-center gap-2 mb-7 pb-4 border-b border-border">
+          {BLOG_CATEGORIES.map((cat) => {
+            const count =
+              cat.id === 'all'
+                ? dueDiligenceGuides.length
+                : dueDiligenceGuides.filter((g) => classifyGuide(g).includes(cat.id)).length;
+            const active = activeCategory === cat.id;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setActiveCategory(cat.id)}
+                className={`h-8 px-3 rounded-md text-xs font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
+                  active
+                    ? 'bg-primary text-primary-foreground'
+                    : 'bg-card border border-border text-secondary-foreground hover:text-foreground hover:border-ring'
+                }`}
+              >
+                <span>{cat.label}</span>
+                <span className={`text-[10px] ${active ? 'opacity-85' : 'text-muted-foreground'}`}>
+                  {count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Featured Latest Research Briefing */}
+        {featuredLatest && (
+          <a
+            href={featuredLatest.route}
+            onClick={handleLinkClick(featuredLatest.route)}
+            className="dir-card p-6 sm:p-7 mb-6 block text-left group cursor-pointer border-primary/30"
+          >
+            <div className="flex flex-wrap items-center gap-2.5 mb-3">
+              <span className="px-2.5 py-0.5 rounded-sm bg-primary/10 text-primary text-[11px] font-semibold">
+                Latest Briefing
+              </span>
+              <span className="px-2 py-0.5 rounded-sm bg-border/60 text-secondary-foreground text-[11px] font-medium">
+                {featuredLatest.badge}
+              </span>
+              <span className="text-[11px] text-muted-foreground inline-flex items-center gap-1">
+                <Calendar className="w-3 h-3" /> {featuredLatest.updatedAt}
+              </span>
+              <span className="text-[11px] text-muted-foreground inline-flex items-center gap-1">
+                <Clock className="w-3 h-3" /> {featuredLatest.readTime}
+              </span>
+            </div>
+            <h2 className="text-xl sm:text-2xl font-semibold text-foreground leading-snug group-hover:text-primary transition-colors mb-2.5">
+              {featuredLatest.headline}
+            </h2>
+            <p className="text-sm text-secondary-foreground leading-relaxed mb-4 max-w-3xl">
+              {featuredLatest.tldr || featuredLatest.subheadline}
+            </p>
+            <span className="text-xs font-semibold text-primary inline-flex items-center gap-1">
+              Read Full Briefing <ArrowRight className="w-3.5 h-3.5" />
+            </span>
+          </a>
+        )}
+
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {dueDiligenceGuides.map((g) => (
+          {gridGuides.map((g) => (
             <a
               key={g.slug}
               href={g.route}
@@ -96,9 +198,12 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({ slug, navigate }) => {
                   {g.subheadline}
                 </p>
               </div>
-              <span className="text-xs font-medium text-primary inline-flex items-center gap-1">
-                Read Full Guide <ArrowUpRight className="w-3.5 h-3.5" />
-              </span>
+              <div className="flex items-center justify-between gap-2 pt-2 border-t border-border/60">
+                <span className="text-[11px] text-muted-foreground">{g.updatedAt}</span>
+                <span className="text-xs font-medium text-primary inline-flex items-center gap-1">
+                  Read <ArrowUpRight className="w-3.5 h-3.5" />
+                </span>
+              </div>
             </a>
           ))}
         </div>

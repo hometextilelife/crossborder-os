@@ -190,7 +190,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   : 'text-muted-foreground hover:text-foreground'
               }`}
             >
-              Guides
+              Blog
             </a>
 
             <a
@@ -310,7 +310,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={handleLinkClick('/guides')}
               className="w-full text-left px-2.5 py-2 rounded-md text-xs text-secondary-foreground hover:text-foreground hover:bg-accent flex items-center gap-2 cursor-pointer"
             >
-              <BookOpen className="w-3.5 h-3.5 text-muted-foreground" /> Due-Diligence Guides (8)
+              <BookOpen className="w-3.5 h-3.5 text-muted-foreground" /> Research Blog &amp; Guides
             </a>
             <a
               href="/about"
