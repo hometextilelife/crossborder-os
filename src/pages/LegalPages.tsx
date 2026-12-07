@@ -609,7 +609,41 @@ export const TermsOfServicePage: React.FC<LegalPageProps> = ({ navigate }) => (
 
       <section className="pt-5 border-t border-border">
         <h2 className="text-base font-semibold text-foreground mb-2">
-          6. Limitation of Liability, Operator Identity &amp; Governing Law
+          6. User Breach, Suspension &amp; Termination
+        </h2>
+        <p>
+          If a user or purchasing organization violates these Terms or our acceptable-use
+          boundaries—including reselling or publicly redistributing SinoDossier digital reports,
+          repackaging platform data as a competing database or lead list, using any output for
+          consumer background checks, people-search, personal-data enrichment, or sales
+          prospecting, attempting unauthorized scraping/circumvention, or initiating fraudulent
+          chargebacks—SinoDossier reserves the right to take immediate enforcement action without
+          prior notice:
+        </p>
+        <ul className="list-disc pl-5 mt-2 space-y-1.5">
+          <li>
+            Immediately suspend or permanently terminate access to SinoDossier web tools, report
+            delivery portals, and future orders.
+          </li>
+          <li>
+            Revoke the internal-use license for delivered digital report packages and refuse
+            continued report generation or fulfillment.
+          </li>
+          <li>
+            Withhold discretionary refunds where material breach or misuse is confirmed (subject to
+            mandatory statutory rights and Waffo Pancake’s Merchant of Record dispute policies).
+          </li>
+          <li>
+            Cooperate with Waffo Pancake, payment networks, or regulatory authorities and pursue
+            applicable contractual, injunctive, or legal remedies under governing law for
+            unauthorized commercial redistribution or damages.
+          </li>
+        </ul>
+      </section>
+
+      <section className="pt-5 border-t border-border">
+        <h2 className="text-base font-semibold text-foreground mb-2">
+          7. Limitation of Liability, Operator Identity &amp; Governing Law
         </h2>
         <p>
           Because public registries, court dockets, and supplier ownership structures can change
@@ -635,7 +669,7 @@ export const TermsOfServicePage: React.FC<LegalPageProps> = ({ navigate }) => (
 
       <section className="pt-5 border-t border-border">
         <h2 className="text-base font-semibold text-foreground mb-2">
-          7. Changes to These Terms
+          8. Changes to These Terms
         </h2>
         <p>
           We may update these Terms of Service from time to time to reflect product updates,
