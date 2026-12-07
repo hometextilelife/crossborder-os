@@ -945,7 +945,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
               },
               {
                 step: '04',
-                sla: '24h / 48–72h Bus. Hrs',
+                sla: '24/7 Instant Automated Bus. Hrs',
                 title: 'PDF Package Delivered',
                 desc: 'Receive your PDF report, SHA-256 portal captures archive, and EN/CN templates by email—or 100% full refund if untraceable or SLA is missed.',
               },

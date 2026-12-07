@@ -225,7 +225,7 @@ export function renderLocalizedRoute(baseRoute: RoutePath, locale: Locale) {
       dateModified: SITE_METRICS.regulatoryLastReviewed,
       author: {
         '@type': 'Organization',
-        name: 'SinoDossier Due-Diligence Research Desk',
+        name: 'SinoDossier Compliance Data Platform',
         url: `${SITE_CONFIG.siteUrl}/about`,
       },
       publisher: { '@id': `${SITE_CONFIG.siteUrl}/#organization` },

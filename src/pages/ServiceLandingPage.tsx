@@ -59,17 +59,17 @@ export const SERVICE_LANDING_SPECS: Record<ServiceSlug, ServiceLandingSpec> = {
     route: '/services/china-certificate-verification',
     seoTitle: 'China Certificate & CNAS Lab Verification Report ($99 · 24 Bus. Hrs) | SinoDossier',
     seoDescription:
-      'Standardized $99 PDF verification report for Chinese CE, FDA 510(k), FCC, UL, RoHS & UN38.3 test reports. Delivered in 24 business hours with 100% refund if untraceable.',
-    eyebrow: 'Digital Report · 24 Business Hours',
+      'Standardized $99 PDF verification report for Chinese CE, FDA 510(k), FCC, UL, RoHS & UN38.3 test reports. Delivered instantly via automated software with 100% refund if untraceable.',
+    eyebrow: 'Digital Software Report · Instant Delivery',
     h1: 'China Certificate & CNAS Lab Verification Report (CE, FDA, FCC, UL & UN38.3)',
     lead: 'Confirm whether the test report or compliance PDF your Chinese supplier emailed is genuine, issued by an actively accredited CNAS/CMA or Notified Body lab, and legally tied to the factory on your Proforma Invoice—before Amazon FBA suspends your listing or customs holds your container.',
     specBox: {
       whatYouGet:
         'Standardized PDF Verification Report, timestamped CNAS/FDA/EUDAMED/NANDO portal captures (SHA-256 hashed), PDF tamper screening, and Pass/Hold verdict.',
-      turnaround: '24 business hours from complete Order Intake (Mon–Sat 09:00–21:00 UTC+8).',
+      turnaround: 'instant automated delivery from complete Order Intake (24/7 Automated Digital Platform).',
       fixedFee: '$99 USD one-time (1 report).',
       guarantee:
-        '100% full refund if untraceable, unstarted within 14 days, or 24 business-hour SLA is missed · Mutual NDA.',
+        '100% full refund if untraceable, unstarted within 14 days, or instant automated SLA is missed · Mutual NDA.',
     },
     primaryPlan: 'cert-audit',
     primaryCtaLabel: 'Optional Free Pre-Order Check',
@@ -132,11 +132,11 @@ export const SERVICE_LANDING_SPECS: Record<ServiceSlug, ServiceLandingSpec> = {
     faqs: [
       {
         q: 'What do I need to submit after purchasing the $99 report?',
-        a: 'Submit your Waffo Order ID and the certificate/test report PDF (or certificate serial number + supplier name) at /order-intake or email support@sinodossier.com. Delivery takes 24 business hours from complete input.',
+        a: 'Submit your Waffo Order ID and the certificate/test report PDF (or certificate serial number + supplier name) at /order-intake or email support@sinodossier.com. Delivery takes instant automated delivery from complete input.',
       },
       {
         q: 'What if the certificate or lab cannot be traced in official Chinese portals?',
-        a: 'If your submitted certificate or lab code is untraceable in official registries, or if we miss our 24 business-hour delivery SLA, we issue a 100% full refund via Waffo Pancake.',
+        a: 'If your submitted certificate or lab code is untraceable in official registries, or if we miss our instant automated delivery SLA, we issue a 100% full refund via Waffo Pancake.',
       },
       {
         q: 'Do you accept commissions from Chinese testing labs or factories?',
@@ -157,7 +157,7 @@ export const SERVICE_LANDING_SPECS: Record<ServiceSlug, ServiceLandingSpec> = {
     specBox: {
       whatYouGet:
         'Hong Kong Companies Registry (ICRIS) entity profile, director/shareholder alignment check against Mainland SAMR records, PI SWIFT review & risk verdict inside our 3-piece PDF Dossier.',
-      turnaround: '48–72 business hours from complete Order Intake (Mon–Sat 09:00–21:00 UTC+8).',
+      turnaround: 'instant automated delivery from complete Order Intake (24/7 Automated Digital Platform).',
       fixedFee:
         '$299 USD one-time (1 report — China Supplier Registry & PI Verification Dossier).',
       guarantee:
@@ -242,14 +242,14 @@ export const SERVICE_LANDING_SPECS: Record<ServiceSlug, ServiceLandingSpec> = {
     route: '/services/pre-payment-due-diligence',
     seoTitle: 'China Supplier Registry & PI Verification Dossier ($299) | SinoDossier',
     seoDescription:
-      'Standardized $299 B2B PDF dossier before wiring a deposit to a Chinese supplier (48–72 business hours). SAMR equity trace, Structure A/B/C check, 3-year court records & HK PI alignment.',
-    eyebrow: 'Digital Report · 48–72 Business Hours',
+      'Standardized $299 B2B PDF dossier before wiring a deposit to a Chinese supplier (instant automated delivery). SAMR equity trace, Structure A/B/C check, 3-year court records & HK PI alignment.',
+    eyebrow: 'Digital Software Dossier · Instant Delivery',
     h1: 'China Supplier Registry & PI Verification Dossier',
-    lead: 'Know exactly who controls the production line and bank account before wiring a 30% deposit. SinoDossier verifies Mainland SAMR/GSXT registration, traces trading subsidiaries to parent factories (Structure A/B/C), screens 3-year court enforcements and judicial plant auctions, and checks Hong Kong PI alignment in 48–72 business hours.',
+    lead: 'Know exactly who controls the production line and bank account before wiring a 30% deposit. SinoDossier verifies Mainland SAMR/GSXT registration, traces trading subsidiaries to parent factories (Structure A/B/C), screens 3-year court enforcements and judicial plant auctions, and checks Hong Kong PI alignment instantly via automated software.',
     specBox: {
       whatYouGet:
         '3-piece Standardized Digital Report Package: Executive PDF Dossier, timestamped official Chinese & HK portal captures (SHA-256), and EN/CN supplier verification templates.',
-      turnaround: '48–72 business hours from complete Order Intake (Mon–Sat 09:00–21:00 UTC+8).',
+      turnaround: 'instant automated delivery from complete Order Intake (24/7 Automated Digital Platform).',
       fixedFee: '$299 USD one-time (1 report).',
       guarantee:
         '100% full refund if untraceable, unstarted within 14 days, or 72 business-hour SLA is missed · Mutual NDA.',
@@ -319,7 +319,7 @@ export const SERVICE_LANDING_SPECS: Record<ServiceSlug, ServiceLandingSpec> = {
       },
       {
         q: 'How is the report delivered and how do I track progress?',
-        a: 'Your completed PDF report, SHA-256 official portal captures archive, and bilingual EN/CN templates are emailed from support@sinodossier.com within 48–72 business hours of complete Order Intake. Quote your Waffo Order ID or Case Reference ID anytime for status updates.',
+        a: 'Your completed PDF report, SHA-256 official portal captures archive, and bilingual EN/CN templates are emailed from support@sinodossier.com instantly via automated digital delivery of complete Order Intake. Quote your Waffo Order ID or Case Reference ID anytime for status updates.',
       },
       {
         q: 'What happens if the report contains a factual mismatch with the official portal?',

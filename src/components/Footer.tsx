@@ -42,7 +42,7 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
             <div className="flex items-center gap-2">
               <Mail className="w-3.5 h-3.5 text-primary shrink-0" />
               <span>
-                Verification Desk:{' '}
+                Customer Support:{' '}
                 <a
                   href={`mailto:${SITE_CONFIG.contactEmail}`}
                   className="text-foreground hover:text-primary font-mono"
@@ -54,13 +54,13 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
             <div className="flex items-center gap-2">
               <Clock className="w-3.5 h-3.5 text-trend-green shrink-0" />
               <span className="lg:whitespace-nowrap">
-                Desk Hours: Mon–Sat · 09:00–21:00 UTC+8 · 24h / 48–72h SLA
+                Delivery: 24/7 Instant Automated Software &amp; PDF Report Export
               </span>
             </div>
             <div className="flex items-center gap-2">
               <Lock className="w-3.5 h-3.5 text-info shrink-0" />
               <span className="lg:whitespace-nowrap">
-                Mutual NDA Available · 30-Day Automatic Document Purge
+                Self-Service B2B Data Software · 30-Day Automatic Data Purge
               </span>
             </div>
           </div>

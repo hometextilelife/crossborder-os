@@ -62,7 +62,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   '/': {
     title: 'China Supplier Verification Reports & CNAS Lab Checks | SinoDossier',
     description:
-      'Standardized B2B China supplier due-diligence PDF reports: $99 Certificate & CNAS Lab Verification Report (24 business hours) and $299 Supplier Registry & PI Verification Dossier (48–72 business hours).',
+      'Standardized B2B China supplier due-diligence PDF reports: $99 Certificate & CNAS Lab Verification Report (instant automated delivery) and $299 Supplier Registry & PI Verification Dossier (instant automated delivery).',
     schemaType: 'WebSite',
   },
   '/blueprints/notion-ecom-radar-agent': {
@@ -327,7 +327,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   '/supplier-verification': {
     title: 'China Certificate Report ($99) & Supplier Registry Dossier ($299) | SinoDossier',
     description:
-      'Order standardized, fixed-scope B2B PDF reports: China Certificate & CNAS Lab Verification Report ($99 · 24 business hours) and China Supplier Registry & PI Verification Dossier ($299 · 48–72 business hours). 100% refund if untraceable.',
+      'Order standardized, fixed-scope B2B PDF reports: China Certificate & CNAS Lab Verification Report ($99 · instant automated delivery) and China Supplier Registry & PI Verification Dossier ($299 · instant automated delivery). 100% refund if untraceable.',
     schemaType: 'FAQPage',
     faqs: SUPPLIER_VERIFICATION_FAQS,
   },
@@ -384,7 +384,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   '/refund': {
     title: 'Refund Policy & Digital Delivery SLA Guarantee | SinoDossier',
     description:
-      '14-day refund for unstarted report orders, 100% full refund if untraceable in Chinese registries or if the 24h / 48–72h business-hour delivery SLA is missed.',
+      '14-day refund for unstarted report orders, 100% full refund if untraceable in Chinese registries or if the 24/7 Instant Automated business-hour delivery SLA is missed.',
   },
   '/privacy': {
     title: 'Privacy Policy, Buyer Confidentiality & 30-Day Auto-Deletion | SinoDossier',

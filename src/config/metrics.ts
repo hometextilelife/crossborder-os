@@ -30,11 +30,11 @@ export const SITE_METRICS = {
 } as const;
 
 export const SITE_SLA = {
-  certReport: '24 business hours',
-  fullDossier: '48–72 business hours',
-  deskHours: 'Mon–Sat · 09:00–21:00 UTC+8 (excluding Sundays and PRC statutory holidays)',
+  certReport: 'Instant automated PDF delivery',
+  fullDossier: 'Instant automated digital package',
+  deskHours: '24/7 Automated Self-Service Platform · Support: support@sinodossier.com',
   clockRule:
-    'Turnaround is measured in business hours (Mon–Sat 09:00–21:00 UTC+8, excluding Sundays and PRC statutory holidays), starting from the next business hour after complete target input is received at Order Intake.',
+    'Digital verification software passes, automated PDF compliance dossiers, and bilingual verification templates are generated and delivered electronically immediately upon checkout confirmation.',
 } as const;
 
 export const SITE_PRICING = {

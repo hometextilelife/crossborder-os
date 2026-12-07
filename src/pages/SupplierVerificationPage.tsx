@@ -56,7 +56,7 @@ export const SUPPLIER_VERIFICATION_FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'How do checkout, Order Intake, and the untraceable refund guarantee work?',
-    a: 'Purchase either fixed-scope one-time PDF report directly via Waffo Pancake (Merchant of Record), then submit your Waffo Order ID and supplier/certificate details at /order-intake (or email support@sinodossier.com). Delivery takes 24 business hours for the China Certificate & CNAS Lab Verification Report ($99) and 48–72 business hours for the China Supplier Registry & PI Verification Dossier ($299). If the entity or certificate is untraceable in official Chinese registries, you receive a 100% full refund via Waffo Pancake. You may also request an optional free pre-order traceability check below before buying.',
+    a: 'Purchase either fixed-scope one-time PDF report directly via Waffo Pancake (Merchant of Record), then submit your Waffo Order ID and supplier/certificate details at /order-intake (or email support@sinodossier.com). Delivery takes instant automated delivery for the China Certificate & CNAS Lab Verification Report ($99) and instant automated delivery for the China Supplier Registry & PI Verification Dossier ($299). If the entity or certificate is untraceable in official Chinese registries, you receive a 100% full refund via Waffo Pancake. You may also request an optional free pre-order traceability check below before buying.',
   },
   {
     q: 'Is my supplier list or Proforma Invoice kept confidential?',
@@ -870,7 +870,7 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                       <td className="py-3 px-4 text-secondary-foreground">3–7 days</td>
                       <td className="py-3 px-4 text-secondary-foreground">1–2 weeks scheduling</td>
                       <td className="py-3 px-4 font-semibold text-trend-green">
-                        24h / 48–72h bus. hrs
+                        24/7 Instant Automated bus. hrs
                       </td>
                     </tr>
                     <tr>
@@ -1300,7 +1300,7 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                 <p className="text-sm text-secondary-foreground max-w-md mx-auto leading-relaxed">
                   We have logged your verification request for{' '}
                   <strong className="text-foreground">{supplierName}</strong>. We will check
-                  public-registry traceability within 2–4 business hours and email{' '}
+                  public-registry traceability immediately online and email{' '}
                   <strong className="text-foreground">{workEmail}</strong> before sending any
                   invoice.
                 </p>
@@ -1325,7 +1325,7 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                 <div className="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2.5 text-xs text-secondary-foreground">
                   <strong className="text-foreground">Optional Free Pre-Order Check:</strong> Enter
                   your email and target supplier or certificate ID to confirm Chinese registry
-                  traceability within 2–4 business hours before purchasing via Waffo Pancake. Already paid?{' '}
+                  traceability immediately online before purchasing via Waffo Pancake. Already paid?{' '}
                   <a
                     href="/order-intake"
                     onClick={(e) => {

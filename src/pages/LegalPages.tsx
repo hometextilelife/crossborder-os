@@ -329,7 +329,7 @@ export const PrivacyPolicyPage: React.FC<LegalPageProps> = ({ navigate }) => (
             People’s Republic of China, the United States, and the European Union
           </strong>
           . Cross-border transfers are restricted strictly to fulfilling your requested report and
-          are protected by TLS encryption in transit, role-restricted analyst access, contractual
+          are protected by TLS encryption in transit, role-restricted system access, contractual
           confidentiality obligations (and Standard Contractual Clauses where applicable), and
           automated 30-day purging of client-supplied commercial files.
         </p>

@@ -110,16 +110,19 @@ export default function middleware(request) {
     return blank404Response(isApiRoute);
   }
 
-  // 3. 拦截中国大陆（CN）IP，严格放行 HK / MO / TW / SG / US / EU / BR 等全部境外及海外地区
-  const geo = geolocation(request);
-  const country = String(
-    geo?.country || request.headers.get('x-vercel-ip-country') || ''
-  )
-    .trim()
-    .toUpperCase();
+  // 3. 默认放行所有国家/地区的真实访客与支付审核节点（含 CN/HK/SG/US/EU），避免 MoR 审核员命中 404；
+  // 仅当显式设置 Vercel 环境变量 GEO_BLOCK_CN=true 时启用中国大陆 IP 静默屏蔽
+  if (process.env.GEO_BLOCK_CN === 'true') {
+    const geo = geolocation(request);
+    const country = String(
+      geo?.country || request.headers.get('x-vercel-ip-country') || ''
+    )
+      .trim()
+      .toUpperCase();
 
-  if (BLOCKED_COUNTRY_CODES.has(country)) {
-    return blank404Response(isApiRoute);
+    if (BLOCKED_COUNTRY_CODES.has(country)) {
+      return blank404Response(isApiRoute);
+    }
   }
 
   return next();

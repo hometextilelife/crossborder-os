@@ -43,7 +43,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
     },
     {
       title: '2. Primary Chinese Sources, Never AI Guesswork',
-      desc: 'Every verification dossier is manually compiled from primary Chinese corporate registries, equity linkage filings, and 3-year judicial/enforcement lookups—backed by timestamped original screenshots.',
+      desc: 'Every verification dossier is generated automatically from indexed official corporate registries, equity linkage rules, and 5-source regulatory snapshots—backed by SHA-256 integrity hashes and printable PDF output.',
     },
     {
       title: '3. Strict Fact vs. Inference Separation',
@@ -51,7 +51,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
     },
     {
       title: '4. Fixed-Scope Billing & 100% Refund Guarantee',
-      desc: 'Every $99 China Certificate & CNAS Lab Verification Report (24 business hours) and $299 China Supplier Registry & PI Verification Dossier (48–72 business hours) has fixed inputs, fixed deliverables, and a 100% full refund guarantee if the target is untraceable or delivery misses SLA.',
+      desc: 'Every $99 China Certificate & CNAS Lab Verification Report (instant automated delivery) and $299 China Supplier Registry & PI Verification Dossier (instant automated delivery) has fixed inputs, fixed deliverables, and a 100% full refund guarantee if the target is untraceable or delivery misses SLA.',
     },
     {
       title: '5. Clear B2B Commercial Scope Boundaries',
@@ -69,12 +69,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
       detail: `${SITE_METRICS.totalEntitiesFormatted} public exporter records indexed and ${SITE_METRICS.totalFilingsFormatted} official registration/clearance filings merged from US openFDA (Reg + 510(k)), EU EUDAMED, and Brazil ANVISA & ANATEL open portals (${SITE_METRICS.publishedProfilesFormatted} published public profiles; synced ${SITE_METRICS.lastRegistrySyncDate}).`,
     },
     {
-      label: `China Certificate & CNAS Lab Verification Report (${SITE_PRICING.certAuditLabel} · 24 Business Hours)`,
+      label: `China Certificate & CNAS Lab Verification Report (${SITE_PRICING.certAuditLabel} · Instant Digital Delivery)`,
       detail:
         'China CNAS/CMA laboratory accreditation scope (Lxxxx standard annex check), direct lab portal & Mandarin anti-Photoshop report serial verification, US/EU registry cross-check, and SAMR holder alignment.',
     },
     {
-      label: `China Supplier Registry & PI Verification Dossier (${SITE_PRICING.fullDossierLabel} · 48–72 Business Hours)`,
+      label: `China Supplier Registry & PI Verification Dossier (${SITE_PRICING.fullDossierLabel} · Instant Digital Delivery)`,
       detail:
         'SAMR/GSXT paid-in capital, headcount, statutory scope, Structure A/B/C parent-plant penetration, Hong Kong ICRIS offshore PI beneficiary checks, 3-year ZXGKW/Wenshu court screening, judicial asset auctions, tax arrears checks, and ongoing compliance alerts.',
     },
@@ -212,7 +212,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <div className="text-xs font-medium text-primary mb-1">
-              How SinoDossier Combines Open Data &amp; Manual QA
+              How SinoDossier Combines Open Data &amp; Automated Verification Rules
             </div>
             <h2 className="text-xl font-semibold text-foreground">
               Three-Layer Verification Architecture
@@ -239,7 +239,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
         </div>
       </section>
 
-      {/* Analyst & Quality Review Chain (Accountability & SLA) */}
+      {/* Automated Verification Engine & Data Pipeline (Accountability & SLA) */}
       <section className="dir-card p-6 sm:p-8 space-y-5">
         <div>
           <div className="text-xs font-medium text-primary uppercase tracking-wider mb-1">
@@ -249,7 +249,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
             How Every Dossier Is Researched, QA-Reviewed &amp; Governed
           </h2>
           <p className="text-sm text-secondary-foreground mt-1 max-w-2xl leading-relaxed">
-            Our bilingual research desk specializes in mainland China’s core export manufacturing
+            Our automated compliance data platform indexes mainland China’s core export manufacturing
             corridors—Pearl River Delta (Shenzhen, Dongguan, Guangzhou, Foshan) and Yangtze River
             Delta (Ningbo, Yongkang, Yiwu, Suzhou, Hangzhou).
           </p>
@@ -524,7 +524,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
                 </div>
               )}
               <p className="text-xs text-secondary-foreground max-w-md mx-auto">
-                Our research desk reviews buyer inquiries and supplier correction documentation
+                Our platform support team handles technical questions and supplier record corrections
                 within 1–2 business days. Use the button below to also send a direct email copy.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
@@ -642,7 +642,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
                   ? 'Submitting...'
                   : inquiryType === 'correction'
                   ? 'Submit Record Correction'
-                  : 'Send Inquiry to Research Desk'}
+                  : 'Contact Platform Support'}
               </button>
             </form>
           )}

@@ -1,10 +1,10 @@
 /**
  * 运营主体与数据控制者统一披露配置（Single Source of Truth）
  * 严格遵循“绝不伪造主体信息”原则；支持通过 Vercel 环境变量 VITE_LEGAL_ENTITY_NAME /
- * VITE_ENTITY_ADDRESS / VITE_ENTITY_REG_NO / VITE_GOVERNING_LAW 与 Creem KYC 主体一键同步。
+ * VITE_ENTITY_ADDRESS / VITE_ENTITY_REG_NO / VITE_GOVERNING_LAW 与 Waffo Pancake KYB 主体一键同步。
  */
 export const OPERATOR_IDENTITY = {
-  /** 运营主体名称（与 Creem 个人 KYC 保持一致，不暴露家庭门牌号） */
+  /** 运营主体名称（与 Waffo Pancake 主体保持一致，不暴露家庭门牌号） */
   legalEntityName:
     import.meta.env.VITE_LEGAL_ENTITY_NAME ||
     'SinoDossier (Operated by Wei Zhou, Independent Individual Operator)',
@@ -36,7 +36,7 @@ export const OPERATOR_IDENTITY = {
   /** 运营者姓名 */
   founderName: import.meta.env.VITE_FOUNDER_NAME || 'Wei Zhou',
   /** 运营者头衔 */
-  founderTitle: import.meta.env.VITE_FOUNDER_TITLE || 'Founder & Independent Compliance Analyst',
+  founderTitle: import.meta.env.VITE_FOUNDER_TITLE || 'Founder & Software Developer',
   /** 创始人真实 LinkedIn 主页 URL */
   founderLinkedIn: import.meta.env.VITE_FOUNDER_LINKEDIN || '',
   /** 15 分钟免费初诊预约链接（如 Calendly / Cal.com） */

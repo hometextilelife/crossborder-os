@@ -10,29 +10,29 @@ export type PaymentProviderId = 'creem' | 'waffo';
 export const DIGITAL_REPORT_CATALOG = {
   'cert-audit': {
     id: 'cert-audit' as const,
-    code: 'TIER 01 · ONE-TIME PDF REPORT',
+    code: 'TIER 01 · INSTANT DIGITAL SOFTWARE REPORT',
     name: 'China Certificate & CNAS Lab Verification Report',
     shortName: 'China Certificate & CNAS Lab Verification Report',
     priceUsd: 99,
     priceLabel: '$99',
-    unitLabel: 'USD · 1 report (one-time)',
-    slaLabel: '24 business hours',
-    fixedInput: 'Certificate/test report PDF, certificate serial number, or CNAS lab code + supplier name',
+    unitLabel: 'USD · One-time digital software license',
+    slaLabel: 'Instant automated PDF delivery',
+    fixedInput: 'Certificate/test report number, CNAS lab code, or supplier name / 18-digit USCC',
     fixedOutput:
-      'Standardized PDF Verification Report + timestamped official portal captures archive (SHA-256) + bilingual EN/CN supplier clarification template',
+      'Instant Automated PDF Verification Report + timestamped official registry snapshot digest (SHA-256) + downloadable bilingual EN/CN compliance verification templates',
   },
   'pilot-single': {
     id: 'pilot-single' as const,
-    code: 'TIER 02 · ONE-TIME PDF DOSSIER',
+    code: 'TIER 02 · INSTANT DIGITAL DOSSIER SUITE',
     name: 'China Supplier Registry & PI Verification Dossier',
     shortName: 'China Supplier Registry & PI Verification Dossier',
     priceUsd: 299,
     priceLabel: '$299',
-    unitLabel: 'USD · 1 report (one-time)',
-    slaLabel: '48–72 business hours',
-    fixedInput: 'Supplier legal/English name, 18-digit USCC, or Proforma Invoice (PI)',
+    unitLabel: 'USD · One-time digital software suite',
+    slaLabel: 'Instant automated digital package',
+    fixedInput: 'Supplier English/Chinese name, 18-digit USCC, or HK Proforma Invoice reference',
     fixedOutput:
-      '3-piece standardized digital report package: PDF Verification Dossier + timestamped official portal captures archive (SHA-256) + bilingual EN/CN verification templates',
+      '3-piece automated digital software package: Instant PDF Registry & Compliance Dossier + SHA-256 multi-registry snapshot archive + downloadable bilingual EN/CN PI & NDA template kit',
   },
 } as const;
 
@@ -92,20 +92,15 @@ const PAYMENT_PROVIDER_PRESETS = {
       'All prices in USD · One-time digital PDF reports processed by Waffo Pancake (Waffo.com Limited, Merchant of Record) with regional VAT/sales tax calculated at checkout',
     checkoutUrls: {
       'cert-audit':
-        import.meta.env.VITE_WAFFO_CHECKOUT_CERT99 ||
-        'https://pancake.waffo.ai/store/sinodossier-8jljb44n/product/PROD_7gNSm1OPANgTfXTnjNcKOV?type=onetime&currency=USD',
+        import.meta.env.VITE_WAFFO_CHECKOUT_CERT99 || '/order-intake?plan=cert-audit',
       'pilot-single':
-        import.meta.env.VITE_WAFFO_CHECKOUT_DOSSIER299 ||
-        'https://pancake.waffo.ai/store/sinodossier-8jljb44n/product/PROD_6xx2a4SPa4kQrsOIEtpODa?type=onetime&currency=USD',
+        import.meta.env.VITE_WAFFO_CHECKOUT_DOSSIER299 || '/order-intake?plan=pilot-single',
       'shortlist-3':
-        import.meta.env.VITE_WAFFO_CHECKOUT_DOSSIER299 ||
-        'https://pancake.waffo.ai/store/sinodossier-8jljb44n/product/PROD_6xx2a4SPa4kQrsOIEtpODa?type=onetime&currency=USD',
+        import.meta.env.VITE_WAFFO_CHECKOUT_DOSSIER299 || '/order-intake?plan=pilot-single',
       'annual-watch':
-        import.meta.env.VITE_WAFFO_CHECKOUT_CERT99 ||
-        'https://pancake.waffo.ai/store/sinodossier-8jljb44n/product/PROD_7gNSm1OPANgTfXTnjNcKOV?type=onetime&currency=USD',
+        import.meta.env.VITE_WAFFO_CHECKOUT_CERT99 || '/order-intake?plan=cert-audit',
       'pilot-plus-monitoring':
-        import.meta.env.VITE_WAFFO_CHECKOUT_DOSSIER299 ||
-        'https://pancake.waffo.ai/store/sinodossier-8jljb44n/product/PROD_6xx2a4SPa4kQrsOIEtpODa?type=onetime&currency=USD',
+        import.meta.env.VITE_WAFFO_CHECKOUT_DOSSIER299 || '/order-intake?plan=pilot-single',
     } as Record<VerificationPlanId, string>,
   },
 } as const;

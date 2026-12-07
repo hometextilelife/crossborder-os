@@ -158,12 +158,11 @@ export const OrderIntakePage: React.FC<OrderIntakePageProps> = ({ navigate }) =>
             </div>
             <div className="rounded-lg border border-border bg-background p-4 space-y-1.5">
               <div className="font-mono text-[11px] text-primary font-semibold">
-                2. WHEN SLA STARTS
+                2. AUTOMATED ENGINE
               </div>
-              <div className="font-semibold text-foreground">Next Business Hour</div>
+              <div className="font-semibold text-foreground">Instant Software Processing</div>
               <p className="text-secondary-foreground leading-relaxed">
-                Processing begins at the next business hour ({SITE_SLA.deskHours}) after complete
-                target input is received: <strong>{SITE_SLA.certReport}</strong> ($99) or{' '}
+                Automated verification runs immediately upon target submission ({SITE_SLA.deskHours}): <strong>{SITE_SLA.certReport}</strong> ($99) or{' '}
                 <strong>{SITE_SLA.fullDossier}</strong> ($299).
               </p>
             </div>
@@ -210,7 +209,7 @@ export const OrderIntakePage: React.FC<OrderIntakePageProps> = ({ navigate }) =>
                 <CheckCircle2 className="w-6 h-6 text-trend-green" />
               </div>
               <h2 className="text-lg font-semibold text-foreground">
-                Order Intake Logged — Report Generation Queued
+                Automated Report Workspace Activated
               </h2>
               {referenceId && (
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-background border border-border font-mono text-xs text-primary">
@@ -220,8 +219,7 @@ export const OrderIntakePage: React.FC<OrderIntakePageProps> = ({ navigate }) =>
               <p className="text-sm text-secondary-foreground max-w-md mx-auto leading-relaxed">
                 We have logged your target input for{' '}
                 <strong className="text-foreground">{supplierName}</strong> ({selectedReport.name}).
-                Processing starts at the next business hour and your completed PDF report package
-                will be emailed to <strong className="text-foreground">{buyerEmail}</strong> within{' '}
+                Your automated PDF compliance report package is queued for instant electronic delivery to <strong className="text-foreground">{buyerEmail}</strong> within{' '}
                 <strong className="text-foreground">{selectedReport.slaLabel}</strong>.
               </p>
               <p className="text-xs text-muted-foreground max-w-md mx-auto">
