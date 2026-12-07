@@ -32,6 +32,11 @@ async function run() {
       description,
       fullUrl,
       ogImageUrl,
+      ogType,
+      robotsContent,
+      inSitemap,
+      priority,
+      changefreq,
       hreflangs,
       defaultHref,
       jsonLd,
@@ -46,12 +51,13 @@ async function run() {
 
     const headBlock = [
       `<meta name="description" content="${escapeAttr(description)}" />`,
+      `<meta name="robots" content="${escapeAttr(robotsContent)}" />`,
       `<link rel="canonical" href="${escapeAttr(fullUrl)}" />`,
       ...hreflangTags,
       `<meta property="og:site_name" content="SinoDossier" />`,
       `<meta property="og:title" content="${escapeAttr(title)}" />`,
       `<meta property="og:description" content="${escapeAttr(description)}" />`,
-      `<meta property="og:type" content="website" />`,
+      `<meta property="og:type" content="${escapeAttr(ogType || 'website')}" />`,
       `<meta property="og:url" content="${escapeAttr(fullUrl)}" />`,
       `<meta property="og:image" content="${escapeAttr(ogImageUrl)}" />`,
       `<meta property="og:image:width" content="1200" />`,
@@ -77,10 +83,13 @@ async function run() {
     fs.mkdirSync(path.dirname(outPath), { recursive: true });
     fs.writeFileSync(outPath, pageHtml, 'utf8');
 
-    sitemapEntries.push({
-      loc: fullUrl,
-      priority: target.baseRoute === '/' ? (locale === 'en' ? '1.0' : '0.9') : '0.85',
-    });
+    if (inSitemap) {
+      sitemapEntries.push({
+        loc: fullUrl,
+        priority: priority || '0.80',
+        changefreq: changefreq || 'weekly',
+      });
+    }
   }
 
   let lastModDate = new Date().toISOString().slice(0, 10);
@@ -112,17 +121,23 @@ async function run() {
       ? String(dailyGuidesForSitemap[0].updatedAt)
       : lastModDate;
 
-  // 自动生成包含全部预渲染 URL（按页面真实更新时间输出精确 lastmod，符合 Google Sitemap 规范）
+  // 仅将高价值核心索引池（indexable + inSitemap）写入 sitemap.xml，并按真实更新时间输出精确 lastmod
   const sitemapXml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ...sitemapEntries.map((e) => {
       const urlLastMod =
         dailyDateByUrl.get(e.loc) ||
-        (e.loc === 'https://www.sinodossier.com' || e.loc === 'https://www.sinodossier.com/guides'
+        (e.loc === 'https://www.sinodossier.com/' || e.loc === 'https://www.sinodossier.com/guides'
           ? latestDailyDate
           : lastModDate);
-      return `  <url>\n    <loc>${escapeAttr(e.loc)}</loc>\n    <lastmod>${escapeAttr(urlLastMod)}</lastmod>\n    <changefreq>${dailyDateByUrl.has(e.loc) || e.loc === 'https://www.sinodossier.com' || e.loc === 'https://www.sinodossier.com/guides' ? 'daily' : 'weekly'}</changefreq>\n    <priority>${e.priority}</priority>\n  </url>`;
+      const cf =
+        dailyDateByUrl.has(e.loc) ||
+        e.loc === 'https://www.sinodossier.com/' ||
+        e.loc === 'https://www.sinodossier.com/guides'
+          ? 'daily'
+          : e.changefreq || 'weekly';
+      return `  <url>\n    <loc>${escapeAttr(e.loc)}</loc>\n    <lastmod>${escapeAttr(urlLastMod)}</lastmod>\n    <changefreq>${cf}</changefreq>\n    <priority>${e.priority}</priority>\n  </url>`;
     }),
     '</urlset>',
     '',
@@ -265,11 +280,11 @@ async function run() {
   const llmsLines = [
     '# SinoDossier',
     '',
-    '> Independent, 100% buyer-funded publisher of standardized B2B China certificate and supplier registry verification PDF reports. Zero factory commissions. 100% full refund guarantee if untraceable or delivery SLA is missed.',
+    '> Independent, 100% buyer-funded automated B2B China certificate and supplier registry verification software delivering instant standardized PDF reports. Zero factory commissions. 100% full refund guarantee if untraceable.',
     '',
     '## Standardized Fixed-Scope Digital PDF Reports',
-    `- [China Certificate & CNAS Lab Verification Report ($99 USD · 24 business hours)](${siteUrl}/services/china-certificate-verification): Standardized PDF report verifying CE, FDA, 510(k), FCC, UL, RoHS, and UN38.3 documents against official overseas registries, China CNAS ISO 17025 lab scopes, and issuing lab serial records.`,
-    `- [China Supplier Registry & PI Verification Dossier ($299 USD · 48–72 business hours)](${siteUrl}/services/pre-payment-due-diligence): 3-piece standardized digital report package covering Chinese SAMR/GSXT equity tree, 3-year judicial & debtor screening, parent-plant confirmation, and Hong Kong ICRIS PI beneficiary alignment.`,
+    `- [China Certificate & CNAS Lab Verification Report ($99 USD · Instant Automated Delivery)](${siteUrl}/services/china-certificate-verification): Standardized PDF report verifying CE, FDA, 510(k), FCC, UL, RoHS, and UN38.3 documents against official overseas registries, China CNAS ISO 17025 lab scopes, and issuing lab serial records.`,
+    `- [China Supplier Registry & PI Verification Dossier ($299 USD · Instant Automated Delivery)](${siteUrl}/services/pre-payment-due-diligence): 3-piece standardized digital report package covering Chinese SAMR/GSXT equity tree, 3-year judicial & debtor screening, parent-plant confirmation, and Hong Kong ICRIS PI beneficiary alignment.`,
     `- [Hong Kong Company & Proforma Invoice Beneficiary Check ($299 Dossier)](${siteUrl}/services/hong-kong-company-verification): Cross-check Hong Kong ICRIS / BRN directors against mainland China SAMR shareholders before wiring deposits to an offshore HK bank account.`,
     `- [Digital Report Catalog & Sample PDFs](${siteUrl}/supplier-verification): Complete fixed-scope comparison matrix, B2B compliance boundaries, and redacted sample PDFs.`,
     `- [Post-Checkout Order Intake & Fulfillment Portal](${siteUrl}/order-intake): Submit your Waffo Order ID and target supplier, PI, or certificate details to start SLA delivery.`,
@@ -345,7 +360,7 @@ async function run() {
   // 清理临时 SSR 目录
   fs.rmSync(ssrDir, { recursive: true, force: true });
   console.log(
-    `✅ 纯英文尽调 SSG 静态预渲染完成：已生成 ${targets.length} 个独立页面（含 canonical、OG 图与 JSON-LD）并更新 sitemap.xml / llms.txt / rss.xml`
+    `✅ 纯英文尽调 SSG 静态预渲染完成：已生成 ${targets.length} 个独立页面（其中 ${sitemapEntries.length} 个核心高价值页纳入 sitemap.xml，长尾模板页设 noindex, follow 零 404），并更新 llms.txt / rss.xml`
   );
 }
 

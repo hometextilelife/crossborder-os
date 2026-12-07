@@ -122,10 +122,10 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
         <div className="max-w-[1120px] mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[11px] text-secondary-foreground">
           <span className="inline-flex items-center gap-2 font-mono tracking-tight">
             <span className="w-1.5 h-1.5 rounded-full bg-success shrink-0" />
-            <strong className="text-foreground font-semibold">COMPLIANCE DESK ACTIVE</strong>
+            <strong className="text-foreground font-semibold">VERIFICATION PLATFORM ACTIVE</strong>
             <span className="text-muted-foreground hidden sm:inline">·</span>
             <span className="hidden sm:inline">
-              24 Business-Hour Cert Report ($99) · 48–72 Business-Hour Registry Dossier ($299) ·
+              Instant Cert Report ($99) · Automated Registry Dossier ($299) ·
               100% Refund Guarantee if Untraceable
             </span>
           </span>

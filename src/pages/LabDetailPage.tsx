@@ -218,7 +218,7 @@ export const LabDetailPage: React.FC<LabDetailPageProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-secondary border border-border text-primary text-xs font-mono font-semibold">
               <FileBadge2 className="w-3.5 h-3.5" />
-              24 Business-Hour Turnaround · 100% Refund if Untraceable
+              Instant Automated PDF Delivery · 100% Refund if Untraceable
             </span>
             <span className="text-xs font-mono text-muted-foreground">
               $99 Cert &amp; Lab Report · $299 Full Factory + PI Dossier
@@ -226,11 +226,11 @@ export const LabDetailPage: React.FC<LabDetailPageProps> = ({
           </div>
 
           <h2 className="text-xl font-semibold text-foreground">
-            Have a {lab.shortName} PDF From a Chinese Supplier? Let Us Verify It Before You Ship.
+            Have a {lab.shortName} PDF From a Chinese Supplier? Verify It Before You Ship.
           </h2>
           <p className="text-sm text-secondary-foreground leading-relaxed">
-            Our bilingual compliance desk cross-checks your exact report serial directly with the
-            issuing laboratory, verifies live CNAS / ISO 17025 or EU NANDO scope for your exact
+            Our automated verification engine cross-checks your exact report serial against official
+            issuing-laboratory portals, verifies live CNAS / ISO 17025 or EU NANDO scope for your exact
             standard, and confirms the report applicant matches your supplier’s Chinese SAMR entity
             and Proforma Invoice.
           </p>

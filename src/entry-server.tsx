@@ -8,12 +8,12 @@ import { localizePath } from './i18n/I18nContext';
 import { type Locale } from './i18n/translations';
 import {
   getSupplierBySlug,
+  INDEXABLE_TOP_SUPPLIER_SET,
   INDUSTRIAL_CLUSTERS,
   TOP_PRERENDER_SUPPLIER_SLUGS,
 } from './data/suppliers';
 import {
   CPSC_RECALL_RECORDS,
-  getExtraPrerenderEntitySlugs,
   getTopPrerenderCertificateSlugs,
 } from './data/certRegistry';
 import { TESTING_LABS } from './data/cnasLabs';
@@ -104,9 +104,10 @@ export function getAllPrerenderTargets(): PrerenderTarget[] {
     targets.push({ baseRoute: route, locale: 'en', urlPath: route });
   }
 
-  // 6. 英文全量预渲染 601 家深度档案 + 900 家额外高价值跨国监管公开实体（共 1,501 页，且 4,874 家全量支持直达访问）
+  // 6. 英文全量预渲染 601 家目录内公开档案（确保零 404；其中 Top 50 头部制造商进索引池，其余 551 家设 noindex, follow 保留直达）
+  //    额外 4,272 家跨国监管实体继续通过 SPA 与免费工具直达访问，不再向新站 Sitemap/构建倾倒孤岛页
   const supplierSlugSet = new Set<string>();
-  for (const slug of [...TOP_PRERENDER_SUPPLIER_SLUGS, ...getExtraPrerenderEntitySlugs(900)]) {
+  for (const slug of TOP_PRERENDER_SUPPLIER_SLUGS) {
     if (supplierSlugSet.has(slug)) continue;
     supplierSlugSet.add(slug);
     const route = `/suppliers/${slug}` as RoutePath;
@@ -116,13 +117,121 @@ export function getAllPrerenderTargets(): PrerenderTarget[] {
   return targets;
 }
 
+export interface RouteIndexPolicy {
+  robotsContent: string;
+  inSitemap: boolean;
+  priority: string;
+  changefreq: 'daily' | 'weekly' | 'monthly';
+}
+
+export function getRouteIndexPolicy(baseRoute: RoutePath): RouteIndexPolicy {
+  if (baseRoute === '/') {
+    return {
+      robotsContent: 'index, follow, max-image-preview:large',
+      inSitemap: true,
+      priority: '1.0',
+      changefreq: 'daily',
+    };
+  }
+  if (
+    baseRoute === '/supplier-verification' ||
+    baseRoute.startsWith('/services/')
+  ) {
+    return {
+      robotsContent: 'index, follow, max-image-preview:large',
+      inSitemap: true,
+      priority: '0.95',
+      changefreq: 'weekly',
+    };
+  }
+  if (baseRoute.startsWith('/tools/')) {
+    return {
+      robotsContent: 'index, follow, max-image-preview:large',
+      inSitemap: true,
+      priority: '0.90',
+      changefreq: 'weekly',
+    };
+  }
+  if (baseRoute === '/guides' || baseRoute.startsWith('/guides/')) {
+    return {
+      robotsContent: 'index, follow, max-image-preview:large',
+      inSitemap: true,
+      priority: '0.90',
+      changefreq: 'daily',
+    };
+  }
+  if (
+    baseRoute === '/suppliers' ||
+    baseRoute === '/labs' ||
+    baseRoute === '/recalls' ||
+    baseRoute.startsWith('/clusters/') ||
+    baseRoute.startsWith('/labs/')
+  ) {
+    return {
+      robotsContent: 'index, follow, max-image-preview:large',
+      inSitemap: true,
+      priority: '0.85',
+      changefreq: 'weekly',
+    };
+  }
+  if (baseRoute === '/about') {
+    return {
+      robotsContent: 'index, follow, max-image-preview:large',
+      inSitemap: true,
+      priority: '0.70',
+      changefreq: 'monthly',
+    };
+  }
+  if (
+    baseRoute === '/terms' ||
+    baseRoute === '/privacy' ||
+    baseRoute === '/refund' ||
+    baseRoute === '/disclosure'
+  ) {
+    return {
+      robotsContent: 'index, follow',
+      inSitemap: true,
+      priority: '0.30',
+      changefreq: 'monthly',
+    };
+  }
+  if (baseRoute.startsWith('/suppliers/')) {
+    const slug = baseRoute.replace('/suppliers/', '').toLowerCase();
+    if (INDEXABLE_TOP_SUPPLIER_SET.has(slug)) {
+      return {
+        robotsContent: 'index, follow, max-image-preview:large',
+        inSitemap: true,
+        priority: '0.75',
+        changefreq: 'weekly',
+      };
+    }
+    return {
+      robotsContent: 'noindex, follow',
+      inSitemap: false,
+      priority: '0.40',
+      changefreq: 'monthly',
+    };
+  }
+  // /order-intake、长尾单条 /certificates/* 与 /recalls/* 保持 HTTP 200 直达与内链传递，
+  // 但在新站冷启动期明确 noindex, follow 且不进 Sitemap，防止模板页稀释整站索引质量分
+  return {
+    robotsContent: 'noindex, follow',
+    inSitemap: false,
+    priority: '0.40',
+    changefreq: 'monthly',
+  };
+}
+
 export function renderLocalizedRoute(baseRoute: RoutePath, locale: Locale) {
   const urlPath = localizePath(baseRoute, locale);
   const html = renderToString(<App initialPath={urlPath} />);
   const baseMeta = getBaseRouteMeta(baseRoute);
   const locMeta = getLocalizedMeta(baseRoute, locale);
-  const fullUrl = `${SITE_CONFIG.siteUrl}${urlPath === '/' ? '' : urlPath}`;
+  const indexPolicy = getRouteIndexPolicy(baseRoute);
+  const fullUrl =
+    urlPath === '/' ? `${SITE_CONFIG.siteUrl}/` : `${SITE_CONFIG.siteUrl}${urlPath}`;
   const ogImageUrl = `${SITE_CONFIG.siteUrl}${SITE_CONFIG.ogImagePath}`;
+  const ogType = baseRoute.startsWith('/guides/') ? 'article' : 'website';
 
   // 仅声明纯正英文 canonical，不向搜索引擎输出未翻译的小语种 hreflang
   const hreflangs = [{ lang: 'en', href: fullUrl }];
@@ -241,6 +350,16 @@ export function renderLocalizedRoute(baseRoute: RoutePath, locale: Locale) {
       url: fullUrl,
       publisher: { '@id': `${SITE_CONFIG.siteUrl}/#organization` },
     };
+  } else if (baseMeta.schemaType === 'CollectionPage') {
+    primaryNode = {
+      '@type': 'CollectionPage',
+      inLanguage: locale,
+      name: locMeta.title,
+      description: locMeta.description,
+      url: fullUrl,
+      dateModified: SITE_METRICS.lastRegistrySyncDate,
+      isPartOf: { '@id': `${SITE_CONFIG.siteUrl}/#organization` },
+    };
   } else if (baseMeta.schemaType === 'FAQPage' && baseMeta.faqs && baseMeta.faqs.length > 0) {
     primaryNode = {
       '@type': 'FAQPage',
@@ -322,6 +441,11 @@ export function renderLocalizedRoute(baseRoute: RoutePath, locale: Locale) {
     description: locMeta.description,
     fullUrl,
     ogImageUrl,
+    ogType,
+    robotsContent: indexPolicy.robotsContent,
+    inSitemap: indexPolicy.inSitemap,
+    priority: indexPolicy.priority,
+    changefreq: indexPolicy.changefreq,
     hreflangs,
     defaultHref,
     // Escape '<' to prevent premature </script> closure inside JSON-LD script tags

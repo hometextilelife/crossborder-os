@@ -36,7 +36,11 @@ import {
 import { SuppliersDirectoryPage } from './pages/SuppliersDirectoryPage';
 import { SupplierDetailPage } from './pages/SupplierDetailPage';
 import { ClusterDetailPage } from './pages/ClusterDetailPage';
-import { getClusterBySlug, getSupplierBySlug } from './data/suppliers';
+import {
+  getClusterBySlug,
+  getSupplierBySlug,
+  INDEXABLE_TOP_SUPPLIER_SET,
+} from './data/suppliers';
 import { ProBundlePage } from './pages/ProBundlePage';
 import { StackPage } from './pages/StackPage';
 import { AboutPage } from './pages/AboutPage';
@@ -46,6 +50,7 @@ import { COMPARISONS } from './data/comparisons';
 import { GUIDES, STATIC_GUIDES } from './data/guides';
 import { OPS_FINANCE_FAQS, RADAR_FAQS, UGC_MATRIX_FAQS } from './data/blueprints';
 import { SITE_CONFIG } from './config/site';
+import { SITE_METRICS } from './config/metrics';
 import { initAnalytics, trackEvent, trackPageView } from './utils/analytics';
 import { I18nProvider, localizePath, parseLocaleFromPath } from './i18n/I18nContext';
 import { TRANSLATIONS, type Locale } from './i18n/translations';
@@ -54,7 +59,7 @@ import { BLUEPRINT_I18N, COMPARISON_I18N } from './i18n/content-i18n';
 export interface RouteMeta {
   title: string;
   description: string;
-  schemaType?: 'WebSite' | 'FAQPage' | 'SoftwareApplication' | 'Organization';
+  schemaType?: 'WebSite' | 'CollectionPage' | 'FAQPage' | 'SoftwareApplication' | 'Organization';
   faqs?: { q: string; a: string }[];
 }
 
@@ -301,9 +306,8 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     schemaType: 'SoftwareApplication',
   },
   '/tools/cert-check': {
-    title: 'Free China CE / FDA / 510(k) / FCC Certificate Reality Check (4,874 Entities) | SinoDossier',
-    description:
-      'Cross-check Chinese supplier names, US FDA 510(k) K-numbers, FDA Establishment IDs, EU EUDAMED SRNs, 18-digit USCCs, and CNAS lab codes against 4,874 entities & 8,609 official filings before Amazon FBA shipment.',
+    title: `Free China CE / FDA / 510(k) / FCC Certificate Reality Check (${SITE_METRICS.totalEntities.toLocaleString()} Entities) | SinoDossier`,
+    description: `Cross-check Chinese supplier names, US FDA 510(k) K-numbers, FDA Establishment IDs, EU EUDAMED SRNs, 18-digit USCCs, and CNAS lab codes against ${SITE_METRICS.totalEntities.toLocaleString()} entities & ${SITE_METRICS.totalFilings.toLocaleString()} official filings before Amazon FBA shipment.`,
     schemaType: 'SoftwareApplication',
   },
   '/tools/importyeti-check': {
@@ -316,13 +320,13 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     title: 'China CNAS / ISO 17025 Testing Labs & EU Notified Body Verification Directory | SinoDossier',
     description:
       'Official verification portals, common PDF tampering traps, and Amazon compliance checks for 24 high-frequency China testing labs (SGS, TÜV, Intertek, UL, CTI, EMTEK, LCS, BCTC, AGC, NB 1282 & NB 2797).',
-    schemaType: 'WebSite',
+    schemaType: 'CollectionPage',
   },
   '/recalls': {
     title: 'China-Origin U.S. CPSC Product Recalls & Compliance Failure Radar (300 Recalls) | SinoDossier',
     description:
       'Search 300 recent official U.S. CPSC China-manufactured product recalls (batteries, chargers, toys, appliances) and see which CNAS, UL, CPC, and UN38.3 documents importers must verify before shipping.',
-    schemaType: 'WebSite',
+    schemaType: 'CollectionPage',
   },
   '/supplier-verification': {
     title: 'China Certificate Report ($99) & Supplier Registry Dossier ($299) | SinoDossier',
@@ -357,9 +361,8 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   '/suppliers': {
     title:
       'Public China Exporter & Manufacturer Directory (FDA / EUDAMED / ANVISA) | SinoDossier',
-    description:
-      'Browse 601 public China manufacturer snapshots from our 4,874-entity official FDA, EUDAMED, ANVISA & ANATEL index (B2B corporate registry records only, no personal contacts).',
-    schemaType: 'WebSite',
+    description: `Browse ${SITE_METRICS.publishedProfiles.toLocaleString()} public China manufacturer snapshots from our ${SITE_METRICS.totalEntities.toLocaleString()}-entity official FDA, EUDAMED, ANVISA & ANATEL index (B2B corporate registry records only, no personal contacts).`,
+    schemaType: 'CollectionPage',
   },
   '/pro-bundle': {
     title: 'SinoDossier Pro Bundle — 15+ Ecommerce AI Workflows & SKILL.md Pack ($39)',
@@ -424,7 +427,7 @@ export function getBaseRouteMeta(route: RoutePath): RouteMeta {
       const idSnippet = topIds.length > 0 ? ` [${topIds[0]}]` : '';
       return {
         title: `${supplier.canonical_name_en}: Factory Check & ${regPhrase} Record | SinoDossier`,
-        description: `Check ${supplier.canonical_name_en}'s verified ${regPhrase} filing${catSnippet}${idSnippet}. Confirm whether you're dealing with a real manufacturer or trading shell before wiring a deposit.`,
+        description: `Verify ${supplier.canonical_name_en} official ${regPhrase} compliance filing${catSnippet}${idSnippet}. Confirm manufacturer vs. trading shell status before wiring a deposit.`,
         schemaType: 'Organization',
       };
     }
@@ -745,13 +748,29 @@ export function App({ initialPath }: AppProps = {}) {
         '/guides/best-antidetect-browsers-tiktok-shop',
         '/guides/best-notion-clickup-templates-ecommerce',
       ].includes(activePath);
-    setMetaTag('name', 'robots', isLegacyNonCore ? 'noindex, nofollow' : 'index, follow');
+    const isNoindexFollow =
+      activePath === '/order-intake' ||
+      activePath.startsWith('/certificates/') ||
+      activePath.startsWith('/recalls/') ||
+      (activePath.startsWith('/suppliers/') &&
+        !INDEXABLE_TOP_SUPPLIER_SET.has(activePath.replace('/suppliers/', '').toLowerCase()));
+
+    setMetaTag(
+      'name',
+      'robots',
+      isLegacyNonCore
+        ? 'noindex, nofollow'
+        : isNoindexFollow
+          ? 'noindex, follow'
+          : 'index, follow, max-image-preview:large'
+    );
 
     setMetaTag('property', 'og:title', meta.title);
     setMetaTag('property', 'og:description', meta.description);
 
     const localizedUrlPath = localizePath(activePath, locale);
-    const fullUrl = `${SITE_CONFIG.siteUrl}${localizedUrlPath === '/' ? '' : localizedUrlPath}`;
+    const fullUrl =
+      localizedUrlPath === '/' ? `${SITE_CONFIG.siteUrl}/` : `${SITE_CONFIG.siteUrl}${localizedUrlPath}`;
     setMetaTag('property', 'og:site_name', SITE_CONFIG.name);
     setMetaTag('property', 'og:url', fullUrl);
     setMetaTag('name', 'twitter:title', meta.title);

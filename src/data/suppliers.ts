@@ -203,8 +203,18 @@ export function getSuppliersInCluster(clusterSlug: string): PublicSupplier[] {
   return PUBLIC_SUPPLIERS.filter((s) => s.industrial_cluster_slug === clusterSlug);
 }
 
-/** 全量预渲染所有已发布实体页，确保每个直达 URL 零 404 且完整输出静态 SEO HTML 与 JSON-LD */
+/** 全量预渲染所有已发布实体页，确保每个直达 URL 零 404 且完整输出静态 HTML */
 export const TOP_PRERENDER_SUPPLIER_SLUGS: string[] = PUBLIC_SUPPLIERS.map((s) => s.slug);
+
+/**
+ * 新站 SEO 索引分层：优先把精选 Top 50 跨国多监管备案头部制造商纳入 Google 索引池与 Sitemap，
+ * 避免一次性向搜索引擎倾倒数千个程序化模板页触发 Crawled - currently not indexed 稀释整站权重；
+ * 其余公开档案继续保持 HTTP 200 直达与站内检索可用（noindex, follow），待核心权重建立后分批放开。
+ */
+export const INDEXABLE_TOP_SUPPLIER_SLUGS: string[] = TOP_PRERENDER_SUPPLIER_SLUGS.slice(0, 50);
+export const INDEXABLE_TOP_SUPPLIER_SET: Set<string> = new Set(
+  INDEXABLE_TOP_SUPPLIER_SLUGS.map((s) => s.toLowerCase())
+);
 
 export const VERTICAL_LABELS: Record<string, string> = {
   medical_beauty: 'Medical & Beauty',
