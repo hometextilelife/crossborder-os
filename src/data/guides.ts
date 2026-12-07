@@ -760,7 +760,7 @@ docker compose pull && docker compose up -d`,
       },
       {
         q: 'How fast is the $99 Certificate & CNAS Lab Audit?',
-        a: 'Order the $99 China Certificate & CNAS Lab Verification Report via Creem and submit your certificate PDF or serial number at /order-intake. Delivery takes 24 business hours, with a 100% full refund if untraceable.',
+        a: 'Order the $99 China Certificate & CNAS Lab Verification Report via Waffo Pancake and submit your certificate PDF or serial number at /order-intake. Delivery takes 24 business hours, with a 100% full refund if untraceable.',
       },
     ],
   },

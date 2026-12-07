@@ -132,11 +132,11 @@ export const SERVICE_LANDING_SPECS: Record<ServiceSlug, ServiceLandingSpec> = {
     faqs: [
       {
         q: 'What do I need to submit after purchasing the $99 report?',
-        a: 'Submit your Creem Order ID and the certificate/test report PDF (or certificate serial number + supplier name) at /order-intake or email support@sinodossier.com. Delivery takes 24 business hours from complete input.',
+        a: 'Submit your Waffo Order ID and the certificate/test report PDF (or certificate serial number + supplier name) at /order-intake or email support@sinodossier.com. Delivery takes 24 business hours from complete input.',
       },
       {
         q: 'What if the certificate or lab cannot be traced in official Chinese portals?',
-        a: 'If your submitted certificate or lab code is untraceable in official registries, or if we miss our 24 business-hour delivery SLA, we issue a 100% full refund via Creem.',
+        a: 'If your submitted certificate or lab code is untraceable in official registries, or if we miss our 24 business-hour delivery SLA, we issue a 100% full refund via Waffo Pancake.',
       },
       {
         q: 'Do you accept commissions from Chinese testing labs or factories?',
@@ -315,11 +315,11 @@ export const SERVICE_LANDING_SPECS: Record<ServiceSlug, ServiceLandingSpec> = {
     faqs: [
       {
         q: 'One supplier name is really enough to start?',
-        a: 'Yes. Purchase the $299 report via Creem and submit the supplier’s English or Chinese name, 18-digit USCC, or Proforma Invoice at /order-intake. If the target entity cannot be traced in official Chinese registries, we issue a 100% full refund.',
+        a: 'Yes. Purchase the $299 report via Waffo Pancake and submit the supplier’s English or Chinese name, 18-digit USCC, or Proforma Invoice at /order-intake. If the target entity cannot be traced in official Chinese registries, we issue a 100% full refund.',
       },
       {
         q: 'How is the report delivered and how do I track progress?',
-        a: 'Your completed PDF report, SHA-256 official portal captures archive, and bilingual EN/CN templates are emailed from support@sinodossier.com within 48–72 business hours of complete Order Intake. Quote your Creem Order ID or Case Reference ID anytime for status updates.',
+        a: 'Your completed PDF report, SHA-256 official portal captures archive, and bilingual EN/CN templates are emailed from support@sinodossier.com within 48–72 business hours of complete Order Intake. Quote your Waffo Order ID or Case Reference ID anytime for status updates.',
       },
       {
         q: 'What happens if the report contains a factual mismatch with the official portal?',

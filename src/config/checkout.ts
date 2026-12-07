@@ -36,9 +36,9 @@ export const DIGITAL_REPORT_CATALOG = {
   },
 } as const;
 
-const rawProvider = String(import.meta.env.VITE_PAYMENT_PROVIDER || 'creem').toLowerCase();
+const rawProvider = String(import.meta.env.VITE_PAYMENT_PROVIDER || 'waffo').toLowerCase();
 export const ACTIVE_PAYMENT_PROVIDER: PaymentProviderId =
-  rawProvider === 'waffo' ? 'waffo' : 'creem';
+  rawProvider === 'creem' ? 'creem' : 'waffo';
 
 const PAYMENT_PROVIDER_PRESETS = {
   creem: {
@@ -83,8 +83,8 @@ const PAYMENT_PROVIDER_PRESETS = {
     merchantOfRecordDomain: 'waffo.ai',
     merchantOfRecordUrl: 'https://www.waffo.ai',
     buyerTermsLabel: 'Waffo Buyer Terms',
-    buyerTermsUrl: 'https://www.waffo.ai/en/buyer-terms',
-    privacyUrl: 'https://www.waffo.ai/en/privacy',
+    buyerTermsUrl: 'https://www.waffo.ai/buyer-terms',
+    privacyUrl: 'https://www.waffo.ai/privacy',
     storeUrl: 'https://pancake.waffo.ai/store/sinodossier-8jljb44n',
     customerPortalLabel: 'Waffo Customer Portal',
     customerPortalUrl: 'https://pancake.waffo.ai/store/sinodossier-8jljb44n',
@@ -120,8 +120,8 @@ export const CREEM_CONFIG = {
   b2bBoundaryNotice:
     'SinoDossier reports are for B2B supplier and compliance due diligence only. They are not consumer reports, people-search services, background checks, lead lists, or personal-data enrichment products. They may not be used for employment, housing, credit, insurance, tenant screening, or eligibility decisions about individuals. We do not provide personal contact details, phone numbers, email lists, or sales prospecting data.',
   annualRadarCheckoutUrl:
-    import.meta.env.VITE_CREEM_CHECKOUT_RADAR_YR299 ||
-    'https://www.creem.io/product/prod_332aP8YIQSJOiegbS8QDTM',
+    import.meta.env.VITE_WAFFO_CHECKOUT_DOSSIER299 ||
+    'https://pancake.waffo.ai/store/sinodossier-8jljb44n/product/PROD_6xx2a4SPa4kQrsOIEtpODa?type=onetime&currency=USD',
 } as const;
 
 export function getCreemCheckoutUrl(plan: VerificationPlanId): string {

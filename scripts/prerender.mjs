@@ -272,7 +272,7 @@ async function run() {
     `- [China Supplier Registry & PI Verification Dossier ($299 USD · 48–72 business hours)](${siteUrl}/services/pre-payment-due-diligence): 3-piece standardized digital report package covering Chinese SAMR/GSXT equity tree, 3-year judicial & debtor screening, parent-plant confirmation, and Hong Kong ICRIS PI beneficiary alignment.`,
     `- [Hong Kong Company & Proforma Invoice Beneficiary Check ($299 Dossier)](${siteUrl}/services/hong-kong-company-verification): Cross-check Hong Kong ICRIS / BRN directors against mainland China SAMR shareholders before wiring deposits to an offshore HK bank account.`,
     `- [Digital Report Catalog & Sample PDFs](${siteUrl}/supplier-verification): Complete fixed-scope comparison matrix, B2B compliance boundaries, and redacted sample PDFs.`,
-    `- [Post-Checkout Order Intake & Fulfillment Portal](${siteUrl}/order-intake): Submit your Creem Order ID and target supplier, PI, or certificate details to start SLA delivery.`,
+    `- [Post-Checkout Order Intake & Fulfillment Portal](${siteUrl}/order-intake): Submit your Waffo Order ID and target supplier, PI, or certificate details to start SLA delivery.`,
     `- [1-Page Scope & Fixed-Fee Brief (PDF)](${siteUrl}/downloads/SinoDossier-Scope-and-Fee-Sheet.pdf): Ready-to-forward procurement approval spec sheet.`,
     '',
     '## Free Public Verification Tools & Official Registry Data',

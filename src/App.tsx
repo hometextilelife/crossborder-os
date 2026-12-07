@@ -334,7 +334,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   '/order-intake': {
     title: 'Order Intake & Digital Report Fulfillment | SinoDossier',
     description:
-      'Submit your Creem Order ID and target Chinese supplier, Proforma Invoice (PI), or certificate reference to start report generation. Track delivery SLA and refund guarantees.',
+      'Submit your Waffo Pancake Order ID and target Chinese supplier, Proforma Invoice (PI), or certificate reference to start report generation. Track delivery SLA and refund guarantees.',
   },
   '/services/china-certificate-verification': {
     title: SERVICE_LANDING_SPECS['china-certificate-verification'].seoTitle,

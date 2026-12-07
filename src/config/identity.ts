@@ -14,7 +14,7 @@ export const OPERATOR_IDENTITY = {
     'Nantong, Jiangsu Province, People’s Republic of China',
   /** 个人隐私保护与合规备案地址说明 */
   addressDisclosureNote:
-    'Full service address is verified on file with our Merchant of Record (Creem) and available to contracting B2B clients upon verified compliance or NDA request.',
+    'Full service address is verified on file with our Merchant of Record (Waffo Pancake / Waffo.com Limited) and available to contracting B2B clients upon verified compliance or NDA request.',
   /** 国家/地区 */
   jurisdictionCountry:
     import.meta.env.VITE_ENTITY_COUNTRY || 'People’s Republic of China',

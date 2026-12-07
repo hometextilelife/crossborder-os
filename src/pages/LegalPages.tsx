@@ -51,7 +51,7 @@ export const RefundPolicyPage: React.FC<LegalPageProps> = ({ navigate }) => (
           1. 14-Day Full Refund for Unstarted Orders &amp; Untraceable Targets
         </h2>
         <p>
-          Any one-time digital report order purchased via Creem is eligible for a{' '}
+          Any one-time digital report order purchased via Waffo Pancake is eligible for a{' '}
           <strong className="text-foreground">100% full refund within 14 calendar days</strong> of
           purchase if report generation has not yet started. In addition, if you submit target
           supplier or certificate details at{' '}
@@ -64,7 +64,7 @@ export const RefundPolicyPage: React.FC<LegalPageProps> = ({ navigate }) => (
           </a>{' '}
           and no matching record is traceable in official Chinese registries, we notify you and
           issue a <strong className="text-foreground">100% full refund</strong> back to your
-          original payment method via Creem.
+          original payment method via Waffo Pancake.
         </p>
       </section>
 
@@ -107,7 +107,7 @@ export const RefundPolicyPage: React.FC<LegalPageProps> = ({ navigate }) => (
           3. How to Submit Order Details, Check Status, or Request a Refund
         </h2>
         <p>
-          After completing checkout via Creem, submit your Creem Order ID and target supplier,
+          After completing checkout via Waffo Pancake, submit your Waffo Order ID and target supplier,
           Proforma Invoice (PI), or certificate reference at{' '}
           <a
             href="/order-intake"
@@ -130,9 +130,9 @@ export const RefundPolicyPage: React.FC<LegalPageProps> = ({ navigate }) => (
           >
             {SITE_CONFIG.contactEmail}
           </a>{' '}
-          with your Creem Order ID or Case Reference ID (<code>SD-...</code>). Our support desk
+          with your Waffo Order ID or Case Reference ID (<code>SD-...</code>). Our support desk
           responds within <strong className="text-foreground">24–48 business hours</strong> (always
-          within 3 business days), and approved refunds are processed via Creem within 3–5 business
+          within 3 business days), and approved refunds are processed via Waffo Pancake within 3–5 business
           days.
         </p>
       </section>
@@ -145,14 +145,14 @@ export const RefundPolicyPage: React.FC<LegalPageProps> = ({ navigate }) => (
           All prices are listed in <strong className="text-foreground">USD</strong>; applicable
           regional VAT/sales tax is calculated at checkout. All checkout receipts, tax invoices, and
           refunds are issued directly by{' '}
-          <strong className="text-foreground">Creem (Merchant of Record)</strong>, and{' '}
+          <strong className="text-foreground">Waffo Pancake (Merchant of Record)</strong>, and{' '}
           <a
             href={CREEM_CONFIG.buyerTermsUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="text-foreground underline hover:text-primary"
           >
-            Creem’s Buyer Terms
+            Waffo’s Buyer Terms
           </a>{' '}
           and{' '}
           <a
@@ -171,10 +171,10 @@ export const RefundPolicyPage: React.FC<LegalPageProps> = ({ navigate }) => (
             rel="noopener noreferrer"
             className="text-primary font-medium underline hover:opacity-90"
           >
-            Creem Customer Portal
+            Waffo Customer Portal
           </a>
-          . SinoDossier does not issue separate duplicate invoices for Creem-processed transactions.
-          In accordance with Creem’s Merchant of Record policies, Creem also retains discretion to
+          . SinoDossier does not issue separate duplicate invoices for Waffo-processed transactions.
+          In accordance with Waffo Pancake’s Merchant of Record policies, Waffo Pancake also retains discretion to
           issue refunds within <strong className="text-foreground">60 days of purchase</strong> to
           resolve disputes or prevent chargebacks.
         </p>
@@ -183,7 +183,7 @@ export const RefundPolicyPage: React.FC<LegalPageProps> = ({ navigate }) => (
 
     <div className="dir-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-ring/70">
       <div className="text-sm text-foreground font-medium">
-        Completed checkout? Submit your Creem Order ID to start report generation.
+        Completed checkout? Submit your Waffo Order ID to start report generation.
       </div>
       <a
         href="/order-intake"
@@ -222,10 +222,10 @@ export const PrivacyPolicyPage: React.FC<LegalPageProps> = ({ navigate }) => (
           We collect only the minimum data required to operate SinoDossier and deliver standardized
           B2B digital compliance PDF reports: (a){' '}
           <strong className="text-foreground">voluntary order &amp; intake inputs</strong> (work
-          email, Creem Order ID, target Chinese supplier names, 18-digit USCC codes, certificate/lab
+          email, Waffo Order ID, target Chinese supplier names, 18-digit USCC codes, certificate/lab
           IDs, and optional commercial documents such as Proforma Invoices); (b){' '}
           <strong className="text-foreground">payment &amp; tax records</strong> processed by our
-          Merchant of Record, <strong className="text-foreground">Creem (creem.io)</strong> (order
+          Merchant of Record, <strong className="text-foreground">Waffo Pancake (waffo.ai)</strong> (order
           ID, report product purchased, billing country, tax invoice metadata—SinoDossier never sees
           or stores raw credit card numbers); and (c){' '}
           <strong className="text-foreground">basic technical logs</strong> (IP address for
@@ -305,7 +305,7 @@ export const PrivacyPolicyPage: React.FC<LegalPageProps> = ({ navigate }) => (
         <p>
           To operate this website, process global checkout securely, render typography, and deliver
           digital reports, SinoDossier uses the following third-party providers and sub-processors:{' '}
-          <strong className="text-foreground">Creem (creem.io)</strong> as our{' '}
+          <strong className="text-foreground">Waffo Pancake (waffo.ai)</strong> as our{' '}
           <strong className="text-foreground">Merchant of Record (MoR)</strong> for payment
           processing, global sales tax/VAT compliance, invoicing, and refund administration;{' '}
           <strong className="text-foreground">Vercel Inc.</strong> (web hosting, edge delivery,
@@ -471,7 +471,7 @@ export const TermsOfServicePage: React.FC<LegalPageProps> = ({ navigate }) => (
           All prices are listed in <strong className="text-foreground">USD</strong> as one-time
           purchases (1 report per order). Checkout, regional sales tax / VAT calculation, and
           automated tax-compliant receipts/invoices are issued exclusively by{' '}
-          <strong className="text-foreground">Creem (creem.io)</strong> acting as our Merchant of
+          <strong className="text-foreground">Waffo Pancake (waffo.ai)</strong> acting as our Merchant of
           Record (MoR);{' '}
           <a
             href={CREEM_CONFIG.buyerTermsUrl}
@@ -479,7 +479,7 @@ export const TermsOfServicePage: React.FC<LegalPageProps> = ({ navigate }) => (
             rel="noopener noreferrer"
             className="text-foreground underline hover:text-primary"
           >
-            Creem’s Buyer Terms
+            Waffo’s Buyer Terms
           </a>{' '}
           and{' '}
           <a
@@ -491,7 +491,7 @@ export const TermsOfServicePage: React.FC<LegalPageProps> = ({ navigate }) => (
             Privacy Policy
           </a>{' '}
           apply to the payment transaction, and SinoDossier does not issue separate duplicate
-          invoices for Creem-processed orders. Billing receipts and order history can be accessed
+          invoices for Waffo-processed orders. Billing receipts and order history can be accessed
           via the{' '}
           <a
             href={CREEM_CONFIG.customerPortalUrl}
@@ -499,7 +499,7 @@ export const TermsOfServicePage: React.FC<LegalPageProps> = ({ navigate }) => (
             rel="noopener noreferrer"
             className="text-primary underline hover:opacity-90"
           >
-            Creem Customer Portal
+            Waffo Customer Portal
           </a>
           .
         </p>
@@ -525,7 +525,7 @@ export const TermsOfServicePage: React.FC<LegalPageProps> = ({ navigate }) => (
           >
             Refund Policy &amp; Digital Delivery Guarantee
           </a>{' '}
-          (including 100% refund for untraceable entities and Creem’s 60-day dispute/chargeback
+          (including 100% refund for untraceable entities and Waffo Pancake’s buyer dispute/chargeback
           refund discretion).
         </p>
         <p className="mt-2">

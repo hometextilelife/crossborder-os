@@ -97,7 +97,7 @@ export const DisclosurePage: React.FC = () => {
           <p>
             All one-time digital compliance PDF reports ($99 China Certificate &amp; CNAS Lab
             Verification Report and $299 China Supplier Registry &amp; PI Verification Dossier) are
-            processed in USD by <strong className="text-foreground">Creem (creem.io)</strong>{' '}
+            processed in USD by <strong className="text-foreground">Waffo Pancake (waffo.ai)</strong>{' '}
             acting as Merchant of Record (MoR).{' '}
             <a
               href={CREEM_CONFIG.buyerTermsUrl}
@@ -105,7 +105,7 @@ export const DisclosurePage: React.FC = () => {
               rel="noopener noreferrer"
               className="text-foreground underline hover:text-primary"
             >
-              Creem’s Buyer Terms
+              Waffo’s Buyer Terms
             </a>{' '}
             and{' '}
             <a
@@ -123,7 +123,7 @@ export const DisclosurePage: React.FC = () => {
               rel="noopener noreferrer"
               className="text-primary underline hover:opacity-90"
             >
-              Creem Customer Portal
+              Waffo Customer Portal
             </a>
             .
           </p>

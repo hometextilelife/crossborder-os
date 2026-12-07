@@ -7,7 +7,7 @@
 - [China Supplier Registry & PI Verification Dossier ($299 USD · 48–72 business hours)](https://www.sinodossier.com/services/pre-payment-due-diligence): 3-piece standardized digital report package covering Chinese SAMR/GSXT equity tree, 3-year judicial & debtor screening, parent-plant confirmation, and Hong Kong ICRIS PI beneficiary alignment.
 - [Hong Kong Company & Proforma Invoice Beneficiary Check ($299 Dossier)](https://www.sinodossier.com/services/hong-kong-company-verification): Cross-check Hong Kong ICRIS / BRN directors against mainland China SAMR shareholders before wiring deposits to an offshore HK bank account.
 - [Digital Report Catalog & Sample PDFs](https://www.sinodossier.com/supplier-verification): Complete fixed-scope comparison matrix, B2B compliance boundaries, and redacted sample PDFs.
-- [Post-Checkout Order Intake & Fulfillment Portal](https://www.sinodossier.com/order-intake): Submit your Creem Order ID and target supplier, PI, or certificate details to start SLA delivery.
+- [Post-Checkout Order Intake & Fulfillment Portal](https://www.sinodossier.com/order-intake): Submit your Waffo Order ID and target supplier, PI, or certificate details to start SLA delivery.
 - [1-Page Scope & Fixed-Fee Brief (PDF)](https://www.sinodossier.com/downloads/SinoDossier-Scope-and-Fee-Sheet.pdf): Ready-to-forward procurement approval spec sheet.
 
 ## Free Public Verification Tools & Official Registry Data
@@ -20,6 +20,7 @@
 - [Public China Exporter & Manufacturer Directory (601 Profiles)](https://www.sinodossier.com/suppliers): Official overseas registry snapshots sourced strictly from US openFDA, EU EUDAMED, and Brazil ANVISA/ANATEL.
 
 ## Due-Diligence Playbooks & Research Briefings
+- [Chinese Supplier Asking Wire to a Hong Kong Account (2026-12-07): How to Prove Mainland Factory Linkage](https://www.sinodossier.com/guides/hong-kong-pi-beneficiary-verification-checklist-2026-12-07): Why 6+ recent CPSC enforcement records involve Hong Kong intermediary entities—and the exact HK ICRIS + Mainland SAMR cross-check buyers run before sending a deposit.
 - [China-Origin CPSC Battery & Thermal Recall Analysis (2026-12-06): What Importers Must Verify Before Shipping](https://www.sinodossier.com/guides/cpsc-china-battery-fire-recall-compliance-brief-2026-12-06): Analyzing 114 real U.S. CPSC battery, fire, and overheating recall notices out of 300 recent China-origin records—and how to authenticate UN38.3, UL, and CNAS lab reports before clearing FBA or DTC inventory.
 - [How to Verify a Chinese Supplier Before Wiring a Deposit](https://www.sinodossier.com/guides/verify-chinese-supplier-before-wiring-deposit): Primary-source checklist covering SAMR/GSXT, 18-digit USCC, litigation screening, and Proforma Invoice beneficiary verification.
 - [How to Spot a Fake Chinese CE, FDA, FCC, or RoHS Test Report PDF](https://www.sinodossier.com/guides/spot-fake-chinese-ce-fda-fcc-test-report): Step-by-step CNAS ISO 17025 lab verification, FDA 510(k)/Establishment lookup, and report serial number validation.

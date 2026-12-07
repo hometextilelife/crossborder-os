@@ -413,7 +413,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
                 </a>
               </div>
               <p className="mt-2.5 text-xs text-muted-foreground">
-                One-time digital PDF reports via Creem. After checkout, submit your supplier, PI, or
+                One-time digital PDF reports via Waffo Pancake. After checkout, submit your supplier, PI, or
                 certificate ID at{' '}
                 <a
                   href="/order-intake"
@@ -920,22 +920,22 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
             </h2>
             <p className="text-sm text-secondary-foreground mt-1">
               Every digital report follows a fixed-input, fixed-output 4-step workflow with
-              automated Creem tax invoicing, optional Mutual NDA, and automatic 30-day file purge.
+              automated Waffo Pancake tax invoicing, optional Mutual NDA, and automatic 30-day file purge.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
               {
                 step: '01',
-                sla: 'Creem Checkout · USD',
+                sla: 'Waffo Pancake Checkout · USD',
                 title: 'Select & Purchase Report',
-                desc: 'Purchase the $99 Certificate Report or $299 Registry Dossier via Creem (Merchant of Record) and receive your automated tax receipt.',
+                desc: 'Purchase the $99 Certificate Report or $299 Registry Dossier via Waffo Pancake (Merchant of Record) and receive your automated tax receipt.',
               },
               {
                 step: '02',
                 sla: 'Order Intake Portal',
                 title: 'Submit Target Details',
-                desc: 'Submit your Creem Order ID and supplier name, 18-digit USCC, PI, or certificate number at /order-intake (or email support@sinodossier.com).',
+                desc: 'Submit your Waffo Order ID and supplier name, 18-digit USCC, PI, or certificate number at /order-intake (or email support@sinodossier.com).',
               },
               {
                 step: '03',
@@ -975,7 +975,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate, onVerifySupplier }
               Fixed-Scope One-Time PDF Reports — Zero Factory Commissions
             </h2>
             <p className="text-sm text-muted-foreground mt-1">
-              Two fixed-input, fixed-output B2B digital PDF reports processed by Creem (Merchant of
+              Two fixed-input, fixed-output B2B digital PDF reports processed by Waffo Pancake (Merchant of
               Record). Every report delivers a clear <strong>Go / Conditional / Walk Away</strong>{' '}
               verdict and a <strong>100% full refund guarantee</strong> if your target is
               untraceable in official Chinese registries or delivery misses our business-hour SLA.

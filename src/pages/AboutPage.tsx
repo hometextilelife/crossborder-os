@@ -364,7 +364,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ navigate }) => {
               02 · Clear Order Intake &amp; Refund Guarantee
             </div>
             <p className="text-secondary-foreground leading-relaxed">
-              Purchase either fixed-scope one-time PDF report via Creem (Merchant of Record), then
+              Purchase either fixed-scope one-time PDF report via Waffo Pancake (Merchant of Record), then
               submit your target supplier or certificate at{' '}
               <a
                 href="/order-intake"

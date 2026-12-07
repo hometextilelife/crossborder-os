@@ -56,7 +56,7 @@ export const SUPPLIER_VERIFICATION_FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'How do checkout, Order Intake, and the untraceable refund guarantee work?',
-    a: 'Purchase either fixed-scope one-time PDF report directly via Creem (Merchant of Record), then submit your Creem Order ID and supplier/certificate details at /order-intake (or email support@sinodossier.com). Delivery takes 24 business hours for the China Certificate & CNAS Lab Verification Report ($99) and 48–72 business hours for the China Supplier Registry & PI Verification Dossier ($299). If the entity or certificate is untraceable in official Chinese registries, you receive a 100% full refund via Creem. You may also request an optional free pre-order traceability check below before buying.',
+    a: 'Purchase either fixed-scope one-time PDF report directly via Waffo Pancake (Merchant of Record), then submit your Waffo Order ID and supplier/certificate details at /order-intake (or email support@sinodossier.com). Delivery takes 24 business hours for the China Certificate & CNAS Lab Verification Report ($99) and 48–72 business hours for the China Supplier Registry & PI Verification Dossier ($299). If the entity or certificate is untraceable in official Chinese registries, you receive a 100% full refund via Waffo Pancake. You may also request an optional free pre-order traceability check below before buying.',
   },
   {
     q: 'Is my supplier list or Proforma Invoice kept confidential?',
@@ -929,7 +929,7 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
               Two Fixed-Scope One-Time PDF Reports — Clear Inputs, Deliverables &amp; SLA
             </h2>
             <p className="text-sm text-muted-foreground mt-1">
-              Purchase directly via Creem (Merchant of Record), then submit your supplier name, PI,
+              Purchase directly via Waffo Pancake (Merchant of Record), then submit your supplier name, PI,
               or certificate ID at{' '}
               <a
                 href="/order-intake"
@@ -1199,7 +1199,7 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
               Not Sure If Your Supplier Is Traceable? Check First, or Submit a Paid Order
             </h2>
             <p className="text-sm text-secondary-foreground leading-relaxed">
-              Already completed checkout via Creem? Submit your Creem Order ID directly on our{' '}
+              Already completed checkout via Waffo Pancake? Submit your Waffo Order ID directly on our{' '}
               <a
                 href="/order-intake"
                 onClick={(e) => {
@@ -1223,7 +1223,7 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                 </span>
                 <span>
                   <strong className="text-foreground">Purchase or Pre-Check:</strong> Order either
-                  standardized PDF report directly via Creem (100% refundable if untraceable), or
+                  standardized PDF report directly via Waffo Pancake (100% refundable if untraceable), or
                   submit the supplier name/certificate here for an optional 2–4 business-hour
                   pre-check.
                 </span>
@@ -1325,7 +1325,7 @@ export const SupplierVerificationPage: React.FC<SupplierVerificationPageProps> =
                 <div className="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2.5 text-xs text-secondary-foreground">
                   <strong className="text-foreground">Optional Free Pre-Order Check:</strong> Enter
                   your email and target supplier or certificate ID to confirm Chinese registry
-                  traceability within 2–4 business hours before purchasing via Creem. Already paid?{' '}
+                  traceability within 2–4 business hours before purchasing via Waffo Pancake. Already paid?{' '}
                   <a
                     href="/order-intake"
                     onClick={(e) => {

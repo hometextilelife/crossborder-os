@@ -105,7 +105,7 @@ export const OrderIntakePage: React.FC<OrderIntakePageProps> = ({ navigate }) =>
       setSubmitError(
         err instanceof Error
           ? err.message
-          : 'Could not reach our intake desk. Please email your Creem receipt and target details directly.'
+          : 'Could not reach our intake desk. Please email your Waffo receipt and target details directly.'
       );
     } finally {
       setSubmitting(false);
@@ -113,9 +113,9 @@ export const OrderIntakePage: React.FC<OrderIntakePageProps> = ({ navigate }) =>
   };
 
   const mailtoDirect = `mailto:${SITE_CONFIG.contactEmail}?subject=${encodeURIComponent(
-    `[SinoDossier Order Intake] ${creemOrderId || 'Creem Order'} — ${supplierName || selectedReport.name}`
+    `[SinoDossier Order Intake] ${creemOrderId || 'Waffo Order'} — ${supplierName || selectedReport.name}`
   )}&body=${encodeURIComponent(
-    `Product Purchased: ${selectedReport.name} (${selectedReport.priceLabel} USD)\nCreem Order / Receipt ID: ${creemOrderId}\nOrder Email: ${buyerEmail}\nTarget Supplier Name / 18-Digit USCC: ${supplierName}\nCertificate # / Lab Code / HK PI Entity: ${targetReference}\nAlibaba / Website URL: ${supplierUrl}\nNotes (attach PI or certificate PDF to this email): ${notes}`
+    `Product Purchased: ${selectedReport.name} (${selectedReport.priceLabel} USD)\nWaffo Order / Receipt ID: ${creemOrderId}\nOrder Email: ${buyerEmail}\nTarget Supplier Name / 18-Digit USCC: ${supplierName}\nCertificate # / Lab Code / HK PI Entity: ${targetReference}\nAlibaba / Website URL: ${supplierUrl}\nNotes (attach PI or certificate PDF to this email): ${notes}`
   )}`;
 
   const handleLinkClick = (path: RoutePath) => (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -136,11 +136,11 @@ export const OrderIntakePage: React.FC<OrderIntakePageProps> = ({ navigate }) =>
             Order Intake &amp; Digital Report Fulfillment
           </h1>
           <p className="mt-3 text-sm sm:text-base text-secondary-foreground max-w-3xl leading-relaxed">
-            Completed checkout via Creem? Submit your Creem Order ID and target supplier, Proforma
+            Completed checkout via Waffo Pancake? Submit your Waffo Order ID and target supplier, Proforma
             Invoice (PI), or certificate reference below to start report generation immediately. If
             your target entity or certificate is untraceable in official Chinese registries, you
             receive an automatic <strong className="text-foreground">100% full refund</strong> via
-            Creem.
+            Waffo Pancake.
           </p>
 
           {/* 4-Step Clear Post-Purchase Fulfillment Overview */}
@@ -151,7 +151,7 @@ export const OrderIntakePage: React.FC<OrderIntakePageProps> = ({ navigate }) =>
               </div>
               <div className="font-semibold text-foreground">Form Below or Email</div>
               <p className="text-secondary-foreground leading-relaxed">
-                Enter your Creem Order ID, supplier name/USCC, PI, or certificate number below—or
+                Enter your Waffo Order ID, supplier name/USCC, PI, or certificate number below—or
                 reply to your receipt email and attach PDFs to{' '}
                 <span className="font-mono text-foreground">{SITE_CONFIG.contactEmail}</span>.
               </p>
@@ -185,7 +185,7 @@ export const OrderIntakePage: React.FC<OrderIntakePageProps> = ({ navigate }) =>
               <div className="font-semibold text-foreground">Tracked by Reference ID</div>
               <p className="text-secondary-foreground leading-relaxed">
                 Email <span className="font-mono text-foreground">{SITE_CONFIG.contactEmail}</span>{' '}
-                with your Creem Order ID or Reference ID (<code>SD-...</code>) for status checks or
+                with your Waffo Order ID or Reference ID (<code>SD-...</code>) for status checks or
                 a 100% refund under our{' '}
                 <a
                   href="/refund"
@@ -253,7 +253,7 @@ export const OrderIntakePage: React.FC<OrderIntakePageProps> = ({ navigate }) =>
                   Submit Purchased Order Details
                 </h2>
                 <p className="text-xs text-muted-foreground mt-1">
-                  Enter the email used at Creem checkout and the supplier/certificate to verify.
+                  Enter the email used at Waffo checkout and the supplier/certificate to verify.
                 </p>
               </div>
 
@@ -287,14 +287,14 @@ export const OrderIntakePage: React.FC<OrderIntakePageProps> = ({ navigate }) =>
 
                 <div>
                   <label className="block text-xs font-medium text-foreground mb-1.5">
-                    Creem Order / Receipt ID *
+                    Waffo Order / Receipt ID *
                   </label>
                   <input
                     type="text"
                     required
                     value={creemOrderId}
                     onChange={(e) => setCreemOrderId(e.target.value)}
-                    placeholder="e.g., ord_... or Creem receipt #"
+                    placeholder="e.g., ord_... or Waffo receipt #"
                     className="w-full h-9 px-3 rounded-md border border-border bg-background text-xs sm:text-sm text-foreground"
                   />
                 </div>
@@ -495,8 +495,8 @@ export const OrderIntakePage: React.FC<OrderIntakePageProps> = ({ navigate }) =>
               Haven’t Completed Checkout Yet?
             </div>
             <p className="text-secondary-foreground leading-relaxed">
-              Purchase either standardized one-time digital PDF report directly via Creem (Merchant
-              of Record), then return here with your Creem Order ID:
+              Purchase either standardized one-time digital PDF report directly via Waffo Pancake (Merchant
+              of Record), then return here with your Waffo Order ID:
             </p>
             <div className="space-y-2">
               <a
@@ -545,7 +545,7 @@ export const OrderIntakePage: React.FC<OrderIntakePageProps> = ({ navigate }) =>
             <p className="text-secondary-foreground leading-relaxed">
               <strong className="text-foreground">100% Full Refund Guarantee:</strong> Unused orders
               within 14 days, untraceable entities, or deliveries exceeding the guaranteed business
-              hour SLA are refunded 100% to your original payment method via Creem.
+              hour SLA are refunded 100% to your original payment method via Waffo Pancake.
             </p>
           </div>
 
