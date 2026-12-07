@@ -1,5 +1,58 @@
 [
   {
+    "slug": "hong-kong-pi-beneficiary-verification-checklist-2026-12-07",
+    "route": "/guides/hong-kong-pi-beneficiary-verification-checklist-2026-12-07",
+    "kind": "how-to",
+    "badge": "HK PI Audit · 2026-12-07",
+    "seoTitle": "Chinese Supplier Asking Wire to a Hong Kong Company (2026-12-07): 5-Point Verification Checklist",
+    "headline": "Chinese Supplier Asking Wire to a Hong Kong Account (2026-12-07): How to Prove Mainland Factory Linkage",
+    "subheadline": "Why 6+ recent CPSC enforcement records involve Hong Kong intermediary entities—and the exact HK ICRIS + Mainland SAMR cross-check buyers run before sending a deposit.",
+    "readTime": "6 min read",
+    "updatedAt": "2026-12-07",
+    "tldr": "It is common for genuine Chinese factories to collect USD/EUR via Hong Kong subsidiaries, but wire fraud and shell trading markups use the exact same excuse. Before sending a deposit to any Hong Kong bank account on a China Proforma Invoice, verify the HK company's active CR/BRN status in Hong Kong ICRIS, confirm common natural-person shareholders/directors against the mainland factory's SAMR/GSXT filing, and screen both entities for court enforcement records.",
+    "featuredToolIds": [],
+    "sections": [
+      {
+        "heading": "1. Why Legitimate Factories and Shell Scammers Both Use Hong Kong Bank Accounts",
+        "body": "Because mainland China enforces foreign-exchange controls, many mid-sized Guangdong and Zhejiang OEM plants maintain a Hong Kong Limited entity to settle USD or EUR wires quickly. However, overseas buyers cannot distinguish a legitimate export subsidiary from an unrelated broker or compromised bank account by looking at a PDF Proforma Invoice alone.",
+        "bullets": [
+          "Common Legitimate Structure: Mainland factory founder or majority shareholder also sits as director/shareholder on the Hong Kong Limited entity.",
+          "High-Risk Broker Structure: An unrelated HK trading shell collects your deposit, adds 15–30% margin, and outsources to whichever cheapest sub-factory accepts the order.",
+          "Business Email Compromise (BEC): Hacked sales email threads swap out the legitimate mainland beneficiary for a newly registered Hong Kong shell right before deposit day."
+        ]
+      },
+      {
+        "heading": "2. Primary-Source Cross-Check: Hong Kong ICRIS vs. Mainland SAMR/GSXT",
+        "body": "A reliable pre-wire check connects two separate government registries that English-only search engines cannot join automatically:",
+        "bullets": [
+          "Hong Kong Companies Registry (ICRIS) & Business Registration: Confirm exact incorporation date, active status, Business Registration Number (BRN), and current directors/shareholders.",
+          "Mainland China SAMR / GSXT (18-Digit USCC): Decode the factory’s 18-digit Unified Social Credit Code free at /tools/uscc-decoder and pull its official legal representative, shareholders, and paid-in capital.",
+          "Beneficiary Alignment Matrix: Verify whether the mainland factory’s legal representative or majority equity holder appears on the Hong Kong entity—or demand a stamped Tri-Party Authorization Letter signed by both legal representatives."
+        ]
+      },
+      {
+        "heading": "3. Fixed-Fee $299 Hong Kong & Mainland Factory Penetration Dossier",
+        "body": "Instead of guessing before wiring $15,000–$150,000+, SinoDossier’s fixed-fee $299 Hong Kong Company & PI Verification Dossier (/services/hong-kong-company-verification) delivers timestamped primary-source screenshots and a clear Go / Caution / Do-Not-Wire verdict within 48–72 business hours—backed by Verify-First $0 upfront traceability screening."
+      }
+    ],
+    "relatedBlueprintRoute": "/services/hong-kong-company-verification",
+    "relatedBlueprintLabel": "Order $299 Hong Kong Company & PI Verification (48–72h)",
+    "faqs": [
+      {
+        "q": "Is it always a scam when a Chinese supplier asks for payment to a Hong Kong bank account?",
+        "a": "No—many legitimate Chinese OEM factories use Hong Kong subsidiaries for USD/EUR settlement. The risk is wiring money without proving via HK ICRIS and Mainland SAMR records that the Hong Kong beneficiary is legally controlled by the factory."
+      },
+      {
+        "q": "Can I verify a Hong Kong company’s real directors myself for free?",
+        "a": "Basic company name and incorporation date are searchable on Hong Kong ICRIS, but pulling full director/shareholder filings and cross-matching Chinese-language SAMR equity records requires paid registry extracts and Chinese legal-entity verification."
+      },
+      {
+        "q": "What does SinoDossier’s $299 Hong Kong & PI verification include?",
+        "a": "It includes HK ICRIS status & director/shareholder check, mainland China SAMR equity tree, 3-year Chinese court & debtor screening, beneficiary alignment check, and an English executive risk summary delivered within 48–72 business hours."
+      }
+    ]
+  },
+  {
     "slug": "cpsc-china-battery-fire-recall-compliance-brief-2026-12-06",
     "route": "/guides/cpsc-china-battery-fire-recall-compliance-brief-2026-12-06",
     "kind": "how-to",
