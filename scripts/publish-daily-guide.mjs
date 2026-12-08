@@ -152,33 +152,33 @@ function buildAutoDataBrief(dateStr, existingSlugs) {
             ],
           },
           {
-            heading: '4. When to Use the $99 24h Certificate Audit vs. $299 Full Factory Dossier',
-            body: 'SinoDossier operates strictly on a 100% buyer-funded, Verify-First ($0 upfront) model. We confirm primary-source traceability before charging any fee:',
+            heading: '4. When to Use the $99 Certificate Report vs. $299 Full Registry Dossier',
+            body: 'SinoDossier operates strictly as an independent, 100% buyer-funded automated B2B verification software platform delivering standardized PDF reports:',
             bullets: [
-              '$99 China Certificate & CNAS Lab Authenticity Audit (24 business hours): Best when you already hold a CE, FDA, FCC, UL, RoHS, or UN38.3 PDF and need timestamped authenticity verification + lab scope confirmation + SAMR applicant match before shipping (/services/china-certificate-verification).',
-              '$299 Pre-Payment China Factory & Hong Kong PI Penetration Dossier (48–72 hours): Best before wiring $10,000+ deposits—covers full SAMR equity tree, Hong Kong ICRIS director alignment, 3-year Chinese court & debtor checks, and certificate screening (/services/pre-payment-due-diligence).',
-              '$49/month Ongoing Supplier Compliance Monitoring: Automated monthly alerts for new CPSC recalls, judicial enforcement filings, and corporate status changes.',
+              '$99 China Certificate & CNAS Lab Verification Report (Instant Automated PDF): Best when you already hold a CE, FDA, FCC, UL, RoHS, or UN38.3 PDF and need automated cross-registry authenticity verification + lab scope confirmation + SAMR applicant match before shipping (/services/china-certificate-verification).',
+              '$299 China Supplier Registry & Hong Kong PI Verification Dossier (Instant Automated PDF Package): Best before wiring $10,000+ deposits—covers full SAMR equity tree, Hong Kong ICRIS director alignment, 3-year Chinese court & debtor checks, and certificate screening (/services/pre-payment-due-diligence).',
+              '100% Full Refund Guarantee: If a submitted record cannot be traced in official registries, SinoDossier issues a 100% refund.',
             ],
           },
         ],
         relatedBlueprintRoute: '/services/china-certificate-verification',
-        relatedBlueprintLabel: 'Order $99 24h Certificate & CNAS Lab Audit (Verify-First $0 Upfront)',
+        relatedBlueprintLabel: 'Order $99 Instant Certificate & CNAS Lab Verification Report',
         faqs: [
           {
             q: 'How can I check if a Chinese factory or product category has recent U.S. CPSC recalls?',
-            a: `Use SinoDossier's free Certificate & Recall Reality Check at /tools/cert-check, which indexes ${cpscRecords.length} recent China-origin recalls directly from the official U.S. CPSC REST API alongside 4,874 overseas-registered Chinese entities.`,
+            a: `Use SinoDossier's free Certificate & Recall Reality Check at /tools/cert-check, which indexes ${cpscRecords.length} recent China-origin recalls directly from the official U.S. CPSC REST API alongside 4,873 overseas-registered Chinese entities.`,
           },
           {
             q: 'Does a valid-looking UN38.3 or UL test report PDF guarantee Amazon compliance?',
             a: 'No. Amazon compliance teams and customs brokers check the issuing lab’s ISO 17025 / CNAS accreditation scope, exact model match, and report serial authenticity directly against lab records. Edited or expired PDFs routinely trigger listing removals.',
           },
           {
-            q: 'How fast does SinoDossier verify a Chinese certificate or test report?',
-            a: 'We confirm traceability free within 2–4 business hours ($0 upfront). Once traceable, the fixed-fee $99 Certificate & CNAS Lab Authenticity Audit is delivered within 24 business hours.',
+            q: 'How fast does SinoDossier generate a Chinese certificate verification PDF report?',
+            a: 'Reports are generated through our automated verification pipeline as standardized downloadable PDF documents immediately after order intake, backed by a 100% refund guarantee if untraceable.',
           },
           {
             q: 'What if the supplier asks me to wire payment to a Hong Kong bank account instead of the mainland factory?',
-            a: 'Never assume a Hong Kong trading entity owns the mainland plant. Use our $299 Hong Kong Company & PI Verification service (/services/hong-kong-company-verification) to cross-check HK ICRIS directors against mainland SAMR shareholders before wiring funds.',
+            a: 'Never assume a Hong Kong trading entity owns the mainland plant. Use our $299 Hong Kong Company & PI Verification Dossier (/services/hong-kong-company-verification) to cross-check HK ICRIS directors against mainland SAMR shareholders before wiring funds.',
           },
         ],
       };
@@ -218,12 +218,12 @@ function buildAutoDataBrief(dateStr, existingSlugs) {
             ],
           },
           {
-            heading: '3. Fixed-Fee $299 Hong Kong & Mainland Factory Penetration Dossier',
-            body: 'Instead of guessing before wiring $15,000–$150,000+, SinoDossier’s fixed-fee $299 Hong Kong Company & PI Verification Dossier (/services/hong-kong-company-verification) delivers timestamped primary-source screenshots and a clear Go / Caution / Do-Not-Wire verdict within 48–72 business hours—backed by Verify-First $0 upfront traceability screening.',
+            heading: '3. Fixed-Fee $299 Hong Kong & Mainland Factory Registry Dossier',
+            body: 'Instead of guessing before wiring $15,000–$150,000+, SinoDossier’s fixed-fee $299 Hong Kong Company & PI Verification Dossier (/services/hong-kong-company-verification) generates a standardized digital PDF package with timestamped registry records and a clear Go / Caution / Do-Not-Wire risk matrix—backed by a 100% refund guarantee if untraceable.',
           },
         ],
         relatedBlueprintRoute: '/services/hong-kong-company-verification',
-        relatedBlueprintLabel: 'Order $299 Hong Kong Company & PI Verification (48–72h)',
+        relatedBlueprintLabel: 'Order $299 Hong Kong Company & PI Verification Dossier (Instant PDF)',
         faqs: [
           {
             q: 'Is it always a scam when a Chinese supplier asks for payment to a Hong Kong bank account?',
@@ -234,8 +234,8 @@ function buildAutoDataBrief(dateStr, existingSlugs) {
             a: 'Basic company name and incorporation date are searchable on Hong Kong ICRIS, but pulling full director/shareholder filings and cross-matching Chinese-language SAMR equity records requires paid registry extracts and Chinese legal-entity verification.',
           },
           {
-            q: 'What does SinoDossier’s $299 Hong Kong & PI verification include?',
-            a: 'It includes HK ICRIS status & director/shareholder check, mainland China SAMR equity tree, 3-year Chinese court & debtor screening, beneficiary alignment check, and an English executive risk summary delivered within 48–72 business hours.',
+            q: 'What does SinoDossier’s $299 Hong Kong & PI verification dossier include?',
+            a: 'It includes HK ICRIS status & director/shareholder check, mainland China SAMR equity tree, 3-year Chinese court & debtor screening, beneficiary alignment check, and an English executive risk summary delivered as a standardized downloadable PDF package.',
           },
         ],
       };
@@ -253,7 +253,7 @@ function buildAutoDataBrief(dateStr, existingSlugs) {
         subheadline: `Live breakdown of ${fdaCount} FDA-listed, ${eudamedCount} EU EUDAMED-listed, ${anatelCount} ANATEL-listed, and ${anvisaCount} ANVISA-listed Chinese manufacturers—and what overseas registries still cannot tell you before wiring a deposit.`,
         readTime: '6 min read',
         updatedAt: dateStr,
-        tldr: `Across SinoDossier's zero-error index of 601 public Chinese manufacturer profiles (4,874 entities, 8,609 filings strictly from US openFDA, EU EUDAMED, Brazil ANVISA, and Brazil ANATEL), ${eudamedCount} hold EU EUDAMED SRNs, ${fdaCount} hold U.S. FDA filings, ${anatelCount} hold Brazil ANATEL wireless/electronics approvals, and ${anvisaCount} hold ANVISA health filings. Overseas registries confirm export history, but never reveal Chinese domestic court freezes, tax defaults, or shell trading links—which require SAMR/GSXT pre-payment due diligence.`,
+        tldr: `Across SinoDossier's zero-error index of 601 public Chinese manufacturer profiles (4,873 entities, 8,609 filings strictly from US openFDA, EU EUDAMED, Brazil ANVISA, and Brazil ANATEL), ${eudamedCount} hold EU EUDAMED SRNs, ${fdaCount} hold U.S. FDA filings, ${anatelCount} hold Brazil ANATEL wireless/electronics approvals, and ${anvisaCount} hold ANVISA health filings. Overseas registries confirm export history, but never reveal Chinese domestic court freezes, tax defaults, or shell trading links—which require SAMR/GSXT pre-payment due diligence.`,
         featuredToolIds: [],
         sections: [
           {
@@ -276,12 +276,12 @@ function buildAutoDataBrief(dateStr, existingSlugs) {
             ],
           },
           {
-            heading: '3. Combining Free Overseas Screening With Fixed-Fee Mainland Due Diligence',
-            body: 'Start by searching your factory free in SinoDossier’s Public Exporter Directory (/suppliers) and Certificate Reality Check (/tools/cert-check). Once you are ready to place a purchase order, upgrade to our $99 24-hour Certificate Audit or $299 48–72 hour Full Factory Penetration & Legal Dossier (/services/pre-payment-due-diligence) with Verify-First $0 upfront screening.',
+            heading: '3. Combining Free Overseas Screening With Standardized Mainland Registry Reports',
+            body: 'Start by searching your factory free in SinoDossier’s Public Exporter Directory (/suppliers) and Certificate Reality Check (/tools/cert-check). Before placing a purchase order, generate our $99 Certificate & CNAS Lab Verification Report or $299 Full Supplier Registry & Legal Dossier (/services/pre-payment-due-diligence) as standardized instant-download PDF packages backed by a 100% refund guarantee if untraceable.',
           },
         ],
         relatedBlueprintRoute: '/services/pre-payment-due-diligence',
-        relatedBlueprintLabel: 'Order $299 Pre-Payment China Factory Dossier (48–72h)',
+        relatedBlueprintLabel: 'Order $299 Pre-Payment China Factory Registry Dossier (Instant PDF)',
         faqs: [
           {
             q: 'Where does SinoDossier get its 601 public Chinese exporter profiles?',
@@ -292,8 +292,8 @@ function buildAutoDataBrief(dateStr, existingSlugs) {
             a: 'Yes. Overseas databases confirm historical product registration, not current mainland Chinese solvency, litigation freezes, or whether the bank account on your Proforma Invoice legally belongs to that factory.',
           },
           {
-            q: 'How much does a full Chinese domestic registry & litigation dossier cost?',
-            a: 'SinoDossier charges a flat $299 per supplier (48–72 business hours) with Verify-First $0 upfront traceability screening and a 72-hour delivery or 100% refund guarantee.',
+            q: 'How much does a full Chinese domestic registry & litigation PDF dossier cost?',
+            a: 'SinoDossier charges a flat $299 per supplier dossier for our standardized 3-piece automated PDF package, backed by a 100% full refund guarantee if the target entity is untraceable.',
           },
         ],
       };

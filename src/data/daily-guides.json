@@ -1,5 +1,59 @@
 [
   {
+    "slug": "china-overseas-registry-benchmark-fda-eudamed-anatel-2026-12-08",
+    "route": "/guides/china-overseas-registry-benchmark-fda-eudamed-anatel-2026-12-08",
+    "kind": "how-to",
+    "badge": "Registry Benchmark · 2026-12-08",
+    "seoTitle": "China Export Manufacturer Registry Benchmark (2026-12-08): US openFDA, EU EUDAMED & Brazil ANVISA/ANATEL Data",
+    "headline": "Verifying Regulated China OEM Factories (2026-12-08): Inside 601 Public Profiles Across US openFDA, EU EUDAMED & Brazil ANATEL",
+    "subheadline": "Live breakdown of 0 FDA-listed, 0 EU EUDAMED-listed, 0 ANATEL-listed, and 0 ANVISA-listed Chinese manufacturers—and what overseas registries still cannot tell you before wiring a deposit.",
+    "readTime": "6 min read",
+    "updatedAt": "2026-12-08",
+    "tldr": "Across SinoDossier's zero-error index of 601 public Chinese manufacturer profiles (4,873 entities, 8,609 filings strictly from US openFDA, EU EUDAMED, Brazil ANVISA, and Brazil ANATEL), 0 hold EU EUDAMED SRNs, 0 hold U.S. FDA filings, 0 hold Brazil ANATEL wireless/electronics approvals, and 0 hold ANVISA health filings. Overseas registries confirm export history, but never reveal Chinese domestic court freezes, tax defaults, or shell trading links—which require SAMR/GSXT pre-payment due diligence.",
+    "featuredToolIds": [],
+    "sections": [
+      {
+        "heading": "1. Live Overseas Government Registry Coverage Breakdown",
+        "body": "Unlike scraped B2B directories that mix paid ads with unverified trading companies, SinoDossier indexes official overseas regulatory records with strict exact-entity matching (zero fuzzy cross-company merges):",
+        "bullets": [
+          "US openFDA (Establishment Registrations & 510(k) Clearances): 0 featured Chinese manufacturer profiles with verified FDA numbers.",
+          "European Commission EUDAMED: 0 Chinese medical/beauty-tech manufacturers carrying official EU Actor SRN identifiers.",
+          "Brazil ANATEL (Telecom, IoT & Solar Inverters): 0 Chinese electronics manufacturers with verified homologation records.",
+          "Brazil ANVISA (Health & Medical Devices): 0 Chinese manufacturers registered for regulated LATAM distribution."
+        ]
+      },
+      {
+        "heading": "2. What Overseas Registries Prove vs. What They Cannot See",
+        "body": "Seeing a Chinese supplier in openFDA or EUDAMED is a strong positive signal—but procurement teams routinely overlook three mainland blind spots:",
+        "bullets": [
+          "Active Litigation & Dishonest Debtor Status: A factory can still appear active on openFDA while facing frozen mainland bank accounts or unpaid worker lawsuits in China Judgments Online.",
+          "Trading Shell Impersonation: Brokers routinely cite an OEM factory’s real FDA 510(k) K-number or EUDAMED SRN while issuing Proforma Invoices under an unrelated trading company.",
+          "Scope & Renewal Gaps: An active establishment registration does not equal cleared product approval for the specific SKU you are buying."
+        ]
+      },
+      {
+        "heading": "3. Combining Free Overseas Screening With Standardized Mainland Registry Reports",
+        "body": "Start by searching your factory free in SinoDossier’s Public Exporter Directory (/suppliers) and Certificate Reality Check (/tools/cert-check). Before placing a purchase order, generate our $99 Certificate & CNAS Lab Verification Report or $299 Full Supplier Registry & Legal Dossier (/services/pre-payment-due-diligence) as standardized instant-download PDF packages backed by a 100% refund guarantee if untraceable."
+      }
+    ],
+    "relatedBlueprintRoute": "/services/pre-payment-due-diligence",
+    "relatedBlueprintLabel": "Order $299 Pre-Payment China Factory Registry Dossier (Instant PDF)",
+    "faqs": [
+      {
+        "q": "Where does SinoDossier get its 601 public Chinese exporter profiles?",
+        "a": "100% of public directory records come strictly from official government databases: US openFDA (Establishment Registration & 510(k)), European Commission EUDAMED, Brazil ANVISA, and Brazil ANATEL—validated with automated zero-error data integrity audits."
+      },
+      {
+        "q": "If my Chinese supplier is listed in US openFDA or EU EUDAMED, do I still need pre-payment due diligence?",
+        "a": "Yes. Overseas databases confirm historical product registration, not current mainland Chinese solvency, litigation freezes, or whether the bank account on your Proforma Invoice legally belongs to that factory."
+      },
+      {
+        "q": "How much does a full Chinese domestic registry & litigation PDF dossier cost?",
+        "a": "SinoDossier charges a flat $299 per supplier dossier for our standardized 3-piece automated PDF package, backed by a 100% full refund guarantee if the target entity is untraceable."
+      }
+    ]
+  },
+  {
     "slug": "hong-kong-pi-beneficiary-verification-checklist-2026-12-07",
     "route": "/guides/hong-kong-pi-beneficiary-verification-checklist-2026-12-07",
     "kind": "how-to",
