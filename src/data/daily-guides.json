@@ -1,5 +1,80 @@
 [
   {
+    "slug": "cpsc-china-battery-fire-recall-compliance-brief-2026-12-09",
+    "route": "/guides/cpsc-china-battery-fire-recall-compliance-brief-2026-12-09",
+    "kind": "how-to",
+    "badge": "CPSC Recall Brief · 2026-12-09",
+    "seoTitle": "China-Origin CPSC Battery & Thermal Recalls (2026-12-09): Pre-Shipment Compliance Audit Checklist",
+    "headline": "China-Origin CPSC Battery & Thermal Recall Analysis (2026-12-09): What Importers Must Verify Before Shipping",
+    "subheadline": "Analyzing 114 real U.S. CPSC battery, fire, and overheating recall notices out of 300 recent China-origin records—and how to authenticate UN38.3, UL, and CNAS lab reports before clearing FBA or DTC inventory.",
+    "readTime": "6 min read",
+    "updatedAt": "2026-12-09",
+    "tldr": "Out of 300 recent China-origin U.S. CPSC recall records indexed by SinoDossier (from 835 total 2024+ filings), 114 involve lithium-ion overheating, button-cell ingestion, or electrical fire hazards. Before wiring final balances or shipping to Amazon FBA, verify the factory's CNAS ISO 17025 lab code, confirm the test report serial number directly with the issuing lab, and match the certificate applicant against mainland SAMR ownership—or order a fixed-fee $99 24-hour Certificate Authenticity Audit.",
+    "featuredToolIds": [],
+    "sections": [
+      {
+        "heading": "1. Real U.S. CPSC China-Origin Recall Data Snapshot",
+        "body": "Public U.S. Consumer Product Safety Commission (CPSC) enforcement filings show that consumer electronics, rechargeable accessories, and coin-battery toys remain the fastest path to an immediate Amazon listing suspension and mandatory product recall. Across SinoDossier's live index of 300 recent China-origin CPSC recall records, 114 specifically cite battery ingestion, lithium thermal runaway, or electrical fire hazards, while 104 involve mandatory toy, magnet, or tip-over safety violations.",
+        "bullets": [
+          "Recall #27085 (2026-11-12): Kakgold 4WD Stunt Vehicle Toys — The recalled remote-controlled cars violate the mandatory standard for toys because they contain button cell and lithium-ion batteries in the... Official CPSC notice: https://www.cpsc.gov/Recalls/2027/Kakgold-Recalls-4WD-Remote-Controlled-Car-Toys-Due-to-Risk-of-Serious-Injury-or-Death-from-Battery-Ingestion-Violate-Mandatory-Standard-for-Toys",
+          "Recall #27082 (2026-11-12): Sharper Image Tabletop Fire Pits and Sharper Image Tabletop Infinity Fire Pits — Ignited flammable liquid can escape from the recalled fire pits or trigger flame jetting from the fuel containers, posing a risk of serious... Official CPSC notice: https://www.cpsc.gov/Recalls/2027/Allstar-Recalls-Sharper-Image-Tabletop-and-Infinity-Fire-Pits-Due-to-Risk-of-Serious-Injury-from-Burn-and-Fire-Hazards",
+          "Recall #27072 (2026-11-05): SuperFast Sterilizer Dryers — The recalled sterilizer dryers can overheat when plugged in and operating, posing a risk of injury from a burn hazard if the surface is... Official CPSC notice: https://www.cpsc.gov/Recalls/2027/Baby-Brezza-Enterprises-Recalls-SuperFast-Sterilizer-Dryers-Due-to-Overheating-and-Burn-Hazards",
+          "Recall #27069 (2026-11-05): Gourmia Stainless Steel Digital 9 Slice Digital Air Fryer Ovens — The oven’s doors can unexpectedly close when bumped, posing a burn hazard to consumers retrieving hot... Official CPSC notice: https://www.cpsc.gov/Recalls/2027/Gourmia-Recalls-9-Slice-Digital-Air-Fryer-Ovens-Due-to-Burn-Hazard",
+          "Recall #27065 (2026-11-05): Bose S1 Pro System Battery Pack and S1 Pro+ System Battery Packs for use with Bose S1 Pro and Bose S1 Pro+ Spe — The recalled lithium-ion battery packs can overheat and ignite, posing a risk of injury from fire and overheating... Official CPSC notice: https://www.cpsc.gov/Recalls/2027/Bose-Recalls-Lithium-Ion-Battery-Packs-for-S1-Pro-and-S1-Pro-Bluetooth-Speaker-Systems-Due-to-Risk-of-Injury-from-Fire-and-Overheating-Hazards-0"
+        ]
+      },
+      {
+        "heading": "2. Why Supplier-Supplied PDF Certificates Fail Under U.S. Customs & Amazon Scrutiny",
+        "body": "Many overseas importers receive clean-looking CE, FCC, UL, or UN38.3 PDFs from Alibaba or 1688 trading intermediaries only to discover after goods land that the document fails compliance review. Four failure patterns show up repeatedly in real pre-shipment audits:",
+        "bullets": [
+          "Recycled or Photoshopped Report Serial Numbers: A valid test report issued for an older SKU or a completely different Shenzhen factory is edited with the buyer’s model name.",
+          "Unaccredited Testing Labs: The PDF displays a generic lab stamp without an active CNAS Lxxxx accreditation covering the cited UL, IEC 62133, or ASTM F963 standard.",
+          "Applicant vs. Beneficiary Mismatch: The certificate applicant is a mainland OEM plant, while your Proforma Invoice instructs payment to an unrelated Hong Kong trading company with zero shared equity.",
+          "Mandatory Rule Gaps (Reese’s Law / Button Cells): Products containing coin or button batteries shipped without compliant child-resistant compartments trigger automatic CPSC violation notices."
+        ]
+      },
+      {
+        "heading": "3. Four-Step Pre-Shipment Verification Protocol Before Wiring Final Payment",
+        "body": "Before releasing a 30% deposit or 70% balance payment on electrical, battery-powered, or children’s SKUs, run this four-step primary-source check:",
+        "bullets": [
+          "Step 1 — Screen Public Recall & Overseas Registries Free: Run the supplier name, product type, FDA/FCC/EUDAMED ID, or 18-digit USCC through SinoDossier’s free Certificate & CPSC Recall Reality Check (/tools/cert-check).",
+          "Step 2 — Verify Lab Accreditation on Official CNAS: Look up the issuing lab’s CNAS Lxxxx code on las.cnas.org.cn to confirm active status and exact test standard coverage.",
+          "Step 3 — Authenticate the Serial Number With the Lab: Query the issuing lab’s official Chinese verification portal to confirm that report number, applicant entity, model number, and issue date match verbatim.",
+          "Step 4 — Tie Certificate Holder to SAMR Legal Entity & PI Account: Verify via Chinese SAMR/GSXT and Hong Kong ICRIS whether the party collecting your wire legally owns or manufactures under that certificate."
+        ]
+      },
+      {
+        "heading": "4. When to Use the $99 Certificate Report vs. $299 Full Registry Dossier",
+        "body": "SinoDossier operates strictly as an independent, 100% buyer-funded automated B2B verification software platform delivering standardized PDF reports:",
+        "bullets": [
+          "$99 China Certificate & CNAS Lab Verification Report (Instant Automated PDF): Best when you already hold a CE, FDA, FCC, UL, RoHS, or UN38.3 PDF and need automated cross-registry authenticity verification + lab scope confirmation + SAMR applicant match before shipping (/services/china-certificate-verification).",
+          "$299 China Supplier Registry & Hong Kong PI Verification Dossier (Instant Automated PDF Package): Best before wiring $10,000+ deposits—covers full SAMR equity tree, Hong Kong ICRIS director alignment, 3-year Chinese court & debtor checks, and certificate screening (/services/pre-payment-due-diligence).",
+          "100% Full Refund Guarantee: If a submitted record cannot be traced in official registries, SinoDossier issues a 100% refund."
+        ]
+      }
+    ],
+    "relatedBlueprintRoute": "/services/china-certificate-verification",
+    "relatedBlueprintLabel": "Order $99 Instant Certificate & CNAS Lab Verification Report",
+    "faqs": [
+      {
+        "q": "How can I check if a Chinese factory or product category has recent U.S. CPSC recalls?",
+        "a": "Use SinoDossier's free Certificate & Recall Reality Check at /tools/cert-check, which indexes 300 recent China-origin recalls directly from the official U.S. CPSC REST API alongside 4,873 overseas-registered Chinese entities."
+      },
+      {
+        "q": "Does a valid-looking UN38.3 or UL test report PDF guarantee Amazon compliance?",
+        "a": "No. Amazon compliance teams and customs brokers check the issuing lab’s ISO 17025 / CNAS accreditation scope, exact model match, and report serial authenticity directly against lab records. Edited or expired PDFs routinely trigger listing removals."
+      },
+      {
+        "q": "How fast does SinoDossier generate a Chinese certificate verification PDF report?",
+        "a": "Reports are generated through our automated verification pipeline as standardized downloadable PDF documents immediately after order intake, backed by a 100% refund guarantee if untraceable."
+      },
+      {
+        "q": "What if the supplier asks me to wire payment to a Hong Kong bank account instead of the mainland factory?",
+        "a": "Never assume a Hong Kong trading entity owns the mainland plant. Use our $299 Hong Kong Company & PI Verification Dossier (/services/hong-kong-company-verification) to cross-check HK ICRIS directors against mainland SAMR shareholders before wiring funds."
+      }
+    ]
+  },
+  {
     "slug": "china-overseas-registry-benchmark-fda-eudamed-anatel-2026-12-08",
     "route": "/guides/china-overseas-registry-benchmark-fda-eudamed-anatel-2026-12-08",
     "kind": "how-to",
