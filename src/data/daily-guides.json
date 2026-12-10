@@ -1,5 +1,65 @@
 [
   {
+    "slug": "china-oem-industrial-clusters-fda-eudamed-benchmark-2026-12-10",
+    "route": "/guides/china-oem-industrial-clusters-fda-eudamed-benchmark-2026-12-10",
+    "kind": "how-to",
+    "badge": "Cluster Benchmark · 2026-12-10",
+    "seoTitle": "China OEM Factory Clusters Ranked by Official US FDA & EU EUDAMED Filings (2026-12-10 Data)",
+    "headline": "China’s Top Regulated OEM Clusters (2026-12-10): Where 601 US FDA, EU EUDAMED & Brazil ANATEL Exporters Actually Manufacture",
+    "subheadline": "Data breakdown across 601 verified public Chinese manufacturer profiles (4,873 entities, 8,609 filings): why Shenzhen (119), Hangzhou (62), and Southern Jiangsu (61) lead—and why 35 trading-indicative entities still appear inside overseas registries.",
+    "readTime": "6 min read",
+    "updatedAt": "2026-12-10",
+    "tldr": "Across SinoDossier's 601 public Chinese manufacturer profiles (drawn from 4,873 entities and 8,609 official US openFDA, EU EUDAMED, Brazil ANVISA, and ANATEL filings), 66.1% (397 entities) concentrate in four coastal hubs: Guangdong (191), Zhejiang (104), Jiangsu (61), and Shanghai (41), led by Shenzhen (119), Hangzhou (62), and Southern Jiangsu (61). While 330 exporters hold multi-market approvals across two or more jurisdictions, 35 profiles carry trading-indicative corporate naming—proving importers still must verify 18-digit USCC city codes and SAMR business scopes before wiring a deposit.",
+    "featuredToolIds": [],
+    "sections": [
+      {
+        "heading": "1. Geographic Reality Check: Where Regulated Chinese OEMs Are Actually Registered",
+        "body": "When overseas importers evaluate a new Alibaba or Made-in-China quotation, geographic alignment is one of the fastest ways to spot an undisclosed broker. Across our 601 published public profiles (indexed strictly from official government registries with zero scraped directory noise), regulated exporters cluster heavily in seven specialized hubs:",
+        "bullets": [
+          "Shenzhen Medical Devices, Beauty Tech & Smart Electronics Cluster: 119 verified profiles — the highest concentration of FDA 510(k), EUDAMED, and ANATEL wireless/electronics filings in China (/clusters/shenzhen-medical-electronics-cluster).",
+          "Hangzhou Diagnostics, Security & Eastern Zhejiang Cluster: 62 verified profiles — strong in IVD diagnostics, optical/imaging hardware, and regulated instruments.",
+          "Southern Jiangsu (Suzhou / Wuxi / Changzhou) Precision Medical & Rehab Cluster: 61 verified profiles — high concentration of surgical consumables, orthopedic hardware, and precision components.",
+          "Shanghai MedTech & Industrial Export Cluster (41), Dongguan Smart Hardware & Mold Cluster (32), Guangzhou Beauty & Medical Consumables Cluster (29), and Ningbo Small Appliances & Export Hub (25).",
+          "Provincial concentration: Guangdong (191), Zhejiang (104), Jiangsu (61), and Shanghai (41) together account for 397 of 601 published profiles (66.1%), and 330 entities (54.9%) maintain active regulatory records across two or more overseas markets."
+        ]
+      },
+      {
+        "heading": "2. Why Even Official Overseas Registries Include Trading Companies",
+        "body": "A common procurement mistake is assuming that any Chinese entity listed in US openFDA, EU EUDAMED, or Brazil ANATEL must own a physical factory floor. Analyzing the legal naming structures across our 601 public profiles exposes an important structural nuance:",
+        "bullets": [
+          "137 entities carry explicitly manufacturing-indicative legal names (e.g., Medical Instrument Co., Ltd., Manufacturing, Biotech Industrial).",
+          "429 entities carry mixed technology or group titles (e.g., Technology Co., Ltd., Electronics Co., Ltd.) that can belong either to an OEM plant or an asset-light R&D/sales subsidiary.",
+          "35 entities carry overtly trading-indicative naming (Import & Export, Trading, International Co.)—legitimate export arms in some cases, but requiring mainland SAMR equity checks to confirm whether they actually own the underlying factory."
+        ]
+      },
+      {
+        "heading": "3. Three-Step Cluster & Entity Pre-Wire Verification Workflow",
+        "body": "Before wiring a 30% deposit to any supplier claiming to be a tier-one Guangdong, Zhejiang, or Jiangsu factory, verify geographic and legal-entity alignment in three steps:",
+        "bullets": [
+          "Step 1 — Decode the 18-Digit Chinese USCC Free: Paste the supplier’s Unified Social Credit Code into SinoDossier’s free USCC Decoder (/tools/uscc-decoder). Digits 3–8 reveal the exact administrative city/district where the license is registered—flagging mismatches immediately if a claimed 'Shenzhen factory' is registered in an unrelated inland trading zone.",
+          "Step 2 — Cross-Check Overseas Regulatory Filings & CPSC Recalls Free: Search the English company name, FDA Establishment ID, 510(k) K-number, or EUDAMED SRN inside our free Certificate Reality Check (/tools/cert-check) covering 4,873 entities and 300 recent U.S. CPSC China-origin recalls.",
+          "Step 3 — Run Standardized Mainland Registry & Certificate Verification Before Wiring: Generate our standardized $99 China Certificate & CNAS Lab Verification Report (/services/china-certificate-verification) or $299 China Supplier Registry & PI Verification Dossier (/services/pre-payment-due-diligence) to confirm Chinese SAMR manufacturing scope, 3-year court/debtor filings, and Hong Kong ICRIS PI beneficiary linkage—delivered as instant standardized PDF packages backed by a 100% refund guarantee if untraceable."
+        ]
+      }
+    ],
+    "relatedBlueprintRoute": "/tools/uscc-decoder",
+    "relatedBlueprintLabel": "Run Free 18-Digit China USCC City & Entity Decoder",
+    "faqs": [
+      {
+        "q": "Which Chinese cities have the most US FDA and EU EUDAMED registered OEM factories?",
+        "a": "Across SinoDossier's 601 published public profiles from official US openFDA, EU EUDAMED, and Brazil ANVISA/ANATEL records, Shenzhen leads with 119 profiles, followed by Hangzhou/Eastern Zhejiang (62), Southern Jiangsu—Suzhou/Wuxi/Changzhou (61), Shanghai (41), Dongguan (32), Guangzhou (29), and Ningbo (25)."
+      },
+      {
+        "q": "How can I verify whether a supplier is actually registered in the industrial cluster they claim?",
+        "a": "Request their Chinese business license and decode digits 3–8 of their 18-digit Unified Social Credit Code (USCC) using SinoDossier's free USCC Decoder (/tools/uscc-decoder). The administrative division code directly identifies the registered city and district."
+      },
+      {
+        "q": "If a supplier appears in openFDA or EUDAMED, does that prove they are a real factory rather than a trading company?",
+        "a": "No. In our 601-profile benchmark, 35 entities carry trading-indicative names and 429 carry mixed technology/group titles. Importers still need to check the supplier's mainland Chinese SAMR business scope (manufacturing vs. wholesale/trading) and Proforma Invoice beneficiary alignment before wiring funds."
+      }
+    ]
+  },
+  {
     "slug": "cpsc-china-battery-fire-recall-compliance-brief-2026-12-09",
     "route": "/guides/cpsc-china-battery-fire-recall-compliance-brief-2026-12-09",
     "kind": "how-to",
