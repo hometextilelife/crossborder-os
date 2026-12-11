@@ -104,7 +104,7 @@
   "rewrites": [
     {
       "source": "/((?!api/).*)",
-      "destination": "/index.html"
+      "destination": "/_spa.html"
     }
   ]
 }

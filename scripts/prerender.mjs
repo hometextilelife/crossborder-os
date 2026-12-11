@@ -23,6 +23,16 @@ async function run() {
   const targets = getAllPrerenderTargets();
   const sitemapEntries = [];
 
+  // 保留一份干净的 SPA 回退壳（dist/_spa.html），供 Vercel cleanUrls:true 下未预渲染的动态实体/证书路由使用，
+  // 避免 rewrite 到 /index.html 触发 308/404，同时默认输出 noindex, follow 防止长尾动态页稀释核心索引权重
+  const spaFallbackHtml = template
+    .replace(
+      /<!--ssr-head-->[\s\S]*?<!--\/ssr-head-->/,
+      '<meta name="robots" content="noindex, follow" />'
+    )
+    .replace('<!--ssr-outlet-->', '');
+  fs.writeFileSync(path.join(distDir, '_spa.html'), spaFallbackHtml, 'utf8');
+
   for (const target of targets) {
     const {
       html,
