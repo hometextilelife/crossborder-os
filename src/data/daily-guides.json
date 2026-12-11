@@ -1,5 +1,65 @@
 [
   {
+    "slug": "us-cpsc-vs-eu-safety-gate-china-recall-benchmark-2026-12-11",
+    "route": "/guides/us-cpsc-vs-eu-safety-gate-china-recall-benchmark-2026-12-11",
+    "kind": "how-to",
+    "badge": "US & EU Recall Benchmark · 2026-12-11",
+    "seoTitle": "US CPSC (300) vs. EU Safety Gate (150) China-Origin Recalls (2026-12-11): Toys, Chemical & Electrical Traps",
+    "headline": "US CPSC vs. EU Safety Gate China-Origin Recalls (2026-12-11): Why Toys, REACH Chemicals & Electrical SKUs Dominate 450 Recent Enforcement Notices",
+    "subheadline": "Side-by-side analysis of 300 U.S. CPSC recalls and 150 recent EU Safety Gate (RAPEX) alerts: 128 U.S. child/toy recalls, 50 EU toy alerts, and 51 EU chemical failures—and which CNAS ISO 17025 lab checks stop customs holds before shipping.",
+    "readTime": "7 min read",
+    "updatedAt": "2026-12-11",
+    "tldr": "Cross-analyzing SinoDossier's live index of 300 recent U.S. CPSC China-origin recalls alongside 150 recent European Commission Safety Gate (RAPEX) alerts (from 15,582 China-origin records) reveals a clear dual-market risk pattern: in the U.S., children/toy/baby products lead at 128 recalls (42.7%), followed by fire/burn/battery hazards (115) and choking/button-battery ingestion (85); in the EU, Toys account for 50 of 150 alerts (33.3%), Electrical appliances for 26 (17.3%), and Jewellery for 20 (13.3%), with Chemical non-compliance (phthalates, lead, cadmium, REACH/RoHS) driving 51 alerts (34.0%). Importers must verify exact ASTM F963 / EN 71 / REACH / LVD lab report serials and CNAS ISO 17025 accreditation scopes before releasing final balance payments.",
+    "featuredToolIds": [],
+    "sections": [
+      {
+        "heading": "1. U.S. CPSC China-Origin Recalls (300 Notices): Children’s Products & Batteries Lead Enforcement",
+        "body": "Across our 300 most recent China-origin consumer product recalls ingested directly from the official U.S. CPSC REST API (/recalls), five failure clusters account for the vast majority of mandatory stop-sales and Amazon ASIN removals:",
+        "bullets": [
+          "Children, Toy & Baby Products: 128 of 300 recalls (42.7%) — triggered primarily by missing or invalid Children's Product Certificates (CPC), ASTM F963 small-part failures, infant sleep product rules, and lead/phthalate violations.",
+          "Fire, Burn & Lithium Battery Thermal Hazards: 115 of 300 recalls (38.3%) — concentrated in power banks, lithium-ion packs, space heaters, e-mobility chargers, and battery-powered lighting.",
+          "Furniture Tip-Over, Collapse & Fall Hazards: 89 of 300 recalls (29.7%) — dressers failing STURDY Act stability thresholds, bunk beds, strollers, and folding mobility equipment.",
+          "Choking, Small-Part & Button/Coin Battery Ingestion: 85 of 300 recalls (28.3%) — increasingly enforced under Reese's Law (16 CFR Part 1263) for non-compliant battery compartments.",
+          "Electric Shock & Power Supply Defects: 26 of 300 recalls (8.7%) — uninsulated adapters, non-UL cords, and faulty thermal cutoffs."
+        ]
+      },
+      {
+        "heading": "2. EU Safety Gate / RAPEX Alerts (150 Recent China-Origin Notices): Chemical & Toy Dominance",
+        "body": "Comparing the U.S. pattern against our 150 most recent China-origin European Commission Safety Gate (RAPEX) alerts highlights why passing a basic visual inspection never guarantees EU customs clearance:",
+        "bullets": [
+          "Top Flagged Product Categories: Toys lead sharply with 50 of 150 alerts (33.3%), followed by Electrical appliances and equipment (26 alerts · 17.3%), Jewellery (20 alerts · 13.3%), Cosmetics (11 alerts · 7.3%), and Protective equipment (9 alerts · 6.0%).",
+          "Top Flagged Risk Types: Chemical non-compliance is #1 with 51 of 150 alerts (34.0% — excess phthalates DEHP/DBP in soft plastics, cadmium/lead/nickel in jewellery, banned cosmetic allergens), followed by Choking (25 alerts · 16.7%), Environment / RoHS heavy-metal solder violations (18 alerts · 12.0%), and Electric shock (11 alerts · 7.3%).",
+          "Why Importers Get Caught Off-Guard: Many Chinese suppliers hand over a 1-page voluntary 'CE Certificate of Compliance' or an outdated test report covering only one component or a previous SKU revision—leaving importers exposed to border destruction and EU GPSR marketplace bans."
+        ]
+      },
+      {
+        "heading": "3. Pre-Shipment Lab & Certificate Verification Protocol for Dual-Market Importers",
+        "body": "Before wiring your 70% pre-shipment balance on toys, jewellery, cosmetics, or electrical SKUs headed to the U.S. or EU, run this three-step primary-source check:",
+        "bullets": [
+          "Step 1 — Screen Category Recall Triggers Free: Search your product category, keyword, or supplier name inside SinoDossier’s China-Origin CPSC & EU Safety Gate Recall Radar (/recalls) and free Certificate Reality Check (/tools/cert-check).",
+          "Step 2 — Verify the Testing Laboratory & Standard Scope Free: Use our 24-Lab China CNAS / ISO 17025 & EU Notified Body Verification Directory (/labs) to confirm that the issuing lab (SGS, TÜV, Intertek, CTI, EMTEK, LCS, BCTC, AGC, etc.) holds active accreditation for your exact standard (ASTM F963, EN 71-1/2/3, REACH Annex XVII, RoHS 2.0, EN 62368-1, or UL 2054/4200A) and query the report serial directly on the lab's official portal.",
+          "Step 3 — Generate a Standardized Verification Report Before Wiring: For high-risk SKUs or new factories, order SinoDossier’s fixed-fee $99 China Certificate & CNAS Lab Verification Report (/services/china-certificate-verification) or $299 China Supplier Registry & PI Verification Dossier (/services/pre-payment-due-diligence)—delivered as instant standardized digital PDF packages backed by a 100% refund guarantee if untraceable."
+        ]
+      }
+    ],
+    "relatedBlueprintRoute": "/recalls",
+    "relatedBlueprintLabel": "Search 300 U.S. CPSC & 150 EU Safety Gate China-Origin Recalls Free",
+    "faqs": [
+      {
+        "q": "What are the most frequently recalled China-origin product categories in the U.S. and EU?",
+        "a": "Across SinoDossier's live index of 300 recent U.S. CPSC recalls and 150 recent EU Safety Gate alerts, children's products and toys rank #1 in both markets (128 of 300 U.S. CPSC recalls; 50 of 150 EU Safety Gate alerts), followed by lithium-battery/electrical products (115 U.S. fire/battery hazards; 26 EU electrical alerts) and chemical-heavy jewellery/cosmetics in the EU (51 chemical alerts)."
+      },
+      {
+        "q": "Does a factory's 1-page CE certificate protect me from EU Safety Gate or Amazon compliance removals?",
+        "a": "No. A 1-page voluntary Certificate of Compliance (CoC) is not a substitute for an authentic ISO/IEC 17025 accredited lab test report matching your exact SKU, bill of materials, and mandatory directives (EN 71, REACH, RoHS, LVD/EMC, or EU GPSR traceability)."
+      },
+      {
+        "q": "How can I verify whether a Chinese supplier's CPC, EN 71, or UL test report PDF is genuine?",
+        "a": "Check the issuing lab's CNAS L-number accreditation scope for the exact standard, authenticate the report serial number directly on the lab's official verification portal (/labs), and confirm that the report applicant matches the legal Chinese manufacturer on your contract and Proforma Invoice."
+      }
+    ]
+  },
+  {
     "slug": "china-oem-industrial-clusters-fda-eudamed-benchmark-2026-12-10",
     "route": "/guides/china-oem-industrial-clusters-fda-eudamed-benchmark-2026-12-10",
     "kind": "how-to",
