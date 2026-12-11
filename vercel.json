@@ -103,8 +103,8 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api/).*)",
-      "destination": "/_spa.html"
+      "source": "/((?!api/|assets/|downloads/|images/|\\.well-known/).*)",
+      "destination": "/_spa"
     }
   ]
 }

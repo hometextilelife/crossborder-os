@@ -90,7 +90,7 @@ const vercelConfig = {
     },
   ],
   redirects: [...localeRedirects],
-  rewrites: [{ source: '/((?!api/).*)', destination: '/_spa.html' }],
+  rewrites: [{ source: '/((?!api/|assets/|downloads/|images/|\\.well-known/).*)', destination: '/_spa' }],
 };
 fs.writeFileSync(
   path.join(root, 'vercel.json'),
