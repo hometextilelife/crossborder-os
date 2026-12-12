@@ -6,7 +6,14 @@
     <atom:link href="https://www.sinodossier.com/rss.xml" rel="self" type="application/rss+xml" />
     <description>Primary-source China certificate verification, CPSC recall analysis, Hong Kong PI beneficiary checks, and pre-payment factory due-diligence playbooks.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 11 Dec 2026 09:39:16 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 05:26:30 GMT</lastBuildDate>
+    <item>
+      <title>Verifying Chinese CE, UL, FCC &amp; UN38.3 Lab Reports (2026-12-12): Official Serial-Lookup Protocol Across 24 High-Frequency China Labs &amp; EU Notified Bodies</title>
+      <link>https://www.sinodossier.com/guides/verify-china-testing-lab-reports-sgs-tuv-cti-cnas-directory-2026-12-12</link>
+      <guid isPermaLink="true">https://www.sinodossier.com/guides/verify-china-testing-lab-reports-sgs-tuv-cti-cnas-directory-2026-12-12</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Most rejected CE, FCC, UL, CPC, and UN38.3 PDFs from Chinese suppliers are not blank fabrications—they are real historical reports with edited model numbers, swapped applicant names, expired dates, or voluntary 1-page CoCs issued outside a lab&apos;s CNAS ISO/IEC 17025 accreditation annex. SinoDossier indexes official serial-verification portals and tampering red flags across 24 high-frequency China testing labs and EU Notified Bodies—spanning global TIC bodies (SGS-CSTC, TÜV Rheinland, TÜV SÜD, Intertek, Bureau Veritas, UL Solutions, DEKRA, Eurofins), major Chinese national labs (CTI, CVC/Vkan, CCIC, CQC, Pony, GRGTest, DGM), Shenzhen export labs (EMTEK, LCS, BCTC, AGC, STS, Anbotek, NCT), and EU Notified Bodies (ECM NB 1282, BSI NB 2797).</description>
+    </item>
     <item>
       <title>US CPSC vs. EU Safety Gate China-Origin Recalls (2026-12-11): Why Toys, REACH Chemicals &amp; Electrical SKUs Dominate 450 Recent Enforcement Notices</title>
       <link>https://www.sinodossier.com/guides/us-cpsc-vs-eu-safety-gate-china-recall-benchmark-2026-12-11</link>

@@ -1,5 +1,64 @@
 [
   {
+    "slug": "verify-china-testing-lab-reports-sgs-tuv-cti-cnas-directory-2026-12-12",
+    "route": "/guides/verify-china-testing-lab-reports-sgs-tuv-cti-cnas-directory-2026-12-12",
+    "kind": "how-to",
+    "badge": "CNAS Lab Audit · 2026-12-12",
+    "seoTitle": "How to Verify Chinese SGS, TÜV, Intertek, CTI & Shenzhen Lab Reports (24-Lab Official Portal Guide · 2026-12-12)",
+    "headline": "Verifying Chinese CE, UL, FCC & UN38.3 Lab Reports (2026-12-12): Official Serial-Lookup Protocol Across 24 High-Frequency China Labs & EU Notified Bodies",
+    "subheadline": "Why Amazon and EU customs reject supplier PDFs even when they carry an SGS, TÜV, Intertek, CTI, EMTEK, LCS, or BCTC logo—and how to authenticate report serials, CNAS ISO 17025 scopes, and EU NB 1282 / NB 2797 limits before shipping.",
+    "readTime": "7 min read",
+    "updatedAt": "2026-12-12",
+    "tldr": "Most rejected CE, FCC, UL, CPC, and UN38.3 PDFs from Chinese suppliers are not blank fabrications—they are real historical reports with edited model numbers, swapped applicant names, expired dates, or voluntary 1-page CoCs issued outside a lab's CNAS ISO/IEC 17025 accreditation annex. SinoDossier indexes official serial-verification portals and tampering red flags across 24 high-frequency China testing labs and EU Notified Bodies—spanning global TIC bodies (SGS-CSTC, TÜV Rheinland, TÜV SÜD, Intertek, Bureau Veritas, UL Solutions, DEKRA, Eurofins), major Chinese national labs (CTI, CVC/Vkan, CCIC, CQC, Pony, GRGTest, DGM), Shenzhen export labs (EMTEK, LCS, BCTC, AGC, STS, Anbotek, NCT), and EU Notified Bodies (ECM NB 1282, BSI NB 2797).",
+    "featuredToolIds": [],
+    "sections": [
+      {
+        "heading": "1. The Three Tiers of Labs Appearing on Chinese Supplier Compliance PDFs",
+        "body": "When a Chinese factory emails you a compliance folder for Amazon FBA, EU GPSR, or U.S. CPSC review, the issuing body almost always falls into one of three tiers inside our 24-Lab China CNAS / ISO 17025 Directory (/labs):",
+        "bullets": [
+          "Tier 1 — Global TIC & NRTL Bodies in China (8 Labs): SGS-CSTC China, TÜV Rheinland, TÜV SÜD China, Intertek China, Bureau Veritas, UL Solutions China, DEKRA China, and Eurofins China. High marketplace acceptance, but heavily targeted by Photoshopped serial reuse.",
+          "Tier 2 — Chinese National & Listed Testing Institutions (7 Labs): CTI (Centre Testing), CVC / Vkan, CCIC, CQC, Pony Testing, GRGTest, and DGM China (for lithium-battery UN38.3 / air-sea transport appraisals). Widely accepted when standard-level CNAS L-number scope matches the exact test standard.",
+          "Tier 3 — High-Volume Shenzhen / Pearl River Delta Export Labs & EU Notified Bodies (9 Entries): EMTEK, Shenzhen LCS, Shenzhen BCTC, AGC Shenzhen, STS, Anbotek, NCT, plus frequently cited EU Notified Bodies ECM (NB 1282) and BSI (NB 2797). Legitimate for specific EMC/RED/RoHS standards when verified directly, but notorious for forged lookalike QR domains and misused voluntary CoCs."
+        ]
+      },
+      {
+        "heading": "2. Four PDF Tampering Traps That Trigger Instant Amazon & Customs Rejections",
+        "body": "Importers routinely lose $2,000–$15,000 in re-testing and stranded FBA inventory because visual inspection never catches modern PDF edits:",
+        "bullets": [
+          "Lookalike QR Verification Domains: Altered PDFs embed QR codes pointing to unofficial lookalike URLs instead of the lab's real Chinese/English verification domain.",
+          "Model / SKU & Applicant Swap: A trading company takes a real lab report issued to an unrelated factory for Model A and edits the PDF text layer to insert your SKU and their trading-company title.",
+          "Accreditation Scope Mismatch: The laboratory holds an active CNAS L-number, but its official ISO/IEC 17025 annex does not actually cover the specific standard required (e.g., UL 4200A button-cell safety, ASTM F963, or EN 71-3 chemical migration).",
+          "Misusing Voluntary CoCs (Especially EU NB 1282): Presenting a voluntary 1-page Certificate of Compliance for machinery or consumer electronics as if it were a mandatory EU Notified Body EC Type-Examination Certificate."
+        ]
+      },
+      {
+        "heading": "3. Three-Step Lab & Report Verification Workflow Before Paying Balance",
+        "body": "Run this primary-source check before releasing your 70% balance payment or shipping to Amazon FBA / EU 3PLs:",
+        "bullets": [
+          "Step 1 — Use Official Lab Verification Portals Free: Look up your exact issuing lab inside SinoDossier’s 24-Lab Verification Directory (/labs), open the lab's official portal (never the QR link printed inside a suspicious PDF), and verify the report number, issue date, model, and applicant verbatim.",
+          "Step 2 — Cross-Check Entity & Recall Exposure Free: Run the supplier name, FDA/EUDAMED/ANATEL ID, or product category through SinoDossier’s free Certificate & Recall Reality Check (/tools/cert-check) covering 4,873 entities, 8,609 official filings, and 300 recent U.S. CPSC China-origin recalls.",
+          "Step 3 — Generate a Standardized Verification Report Before Wiring: Order SinoDossier’s fixed-fee $99 China Certificate & CNAS Lab Verification Report (/services/china-certificate-verification) or $299 China Supplier Registry & PI Verification Dossier (/services/pre-payment-due-diligence)—delivered as instant standardized digital PDF packages backed by a 100% refund guarantee if untraceable."
+        ]
+      }
+    ],
+    "relatedBlueprintRoute": "/services/china-certificate-verification",
+    "relatedBlueprintLabel": "Verify Your Supplier's Lab Report PDF ($99 Instant Report) or Browse 24 Labs Free",
+    "faqs": [
+      {
+        "q": "How do I verify whether an SGS, TÜV, Intertek, or CTI test report from a Chinese factory is real?",
+        "a": "Never rely on the QR code printed inside the PDF alone. Go directly to the laboratory's official verification portal (listed in SinoDossier's 24-lab directory at /labs), enter the exact report serial number, and confirm that the applicant entity, model number, test standard, and issue date match verbatim."
+      },
+      {
+        "q": "Are test reports from Shenzhen labs like EMTEK, LCS, BCTC, AGC, or Anbotek accepted by Amazon?",
+        "a": "Acceptance depends on whether the specific lab holds active ISO/IEC 17025 / CNAS (or CPSC-accepted / FCC-recognized) accreditation for the exact standard required for your SKU, and whether the serial number and model match your listing."
+      },
+      {
+        "q": "Why do EU customs and marketplaces flag ECM (NB 1282) CE certificates?",
+        "a": "Many factories present voluntary 1-page ECM Certificates of Compliance for directives outside NB 1282's notified scope, or without underlying accredited lab test reports and a legal manufacturer-signed EU Declaration of Conformity."
+      }
+    ]
+  },
+  {
     "slug": "us-cpsc-vs-eu-safety-gate-china-recall-benchmark-2026-12-11",
     "route": "/guides/us-cpsc-vs-eu-safety-gate-china-recall-benchmark-2026-12-11",
     "kind": "how-to",
