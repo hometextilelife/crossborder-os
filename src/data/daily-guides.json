@@ -1,5 +1,63 @@
 [
   {
+    "slug": "brazil-anatel-anvisa-china-exporter-verification-benchmark-2026-12-13",
+    "route": "/guides/brazil-anatel-anvisa-china-exporter-verification-benchmark-2026-12-13",
+    "kind": "how-to",
+    "badge": "LATAM Registry Benchmark · 2026-12-13",
+    "seoTitle": "Brazil ANATEL (3,727) & ANVISA (1,200) China Factory Verification Benchmark (2026-12-13 Data)",
+    "headline": "Verifying Chinese OEM Factories for Brazil & LATAM (2026-12-13): Inside 2,291 Official ANATEL & ANVISA Filings Across Shenzhen, Dongguan & Suzhou",
+    "subheadline": "Live registry breakdown of 1,766 ANATEL-certified electronics/IoT exporters and 522 ANVISA-listed medical/health manufacturers—including 217 cross-market plants holding US FDA or EU EUDAMED approvals.",
+    "readTime": "6 min read",
+    "updatedAt": "2026-12-13",
+    "tldr": "Across SinoDossier's 4,873-entity, 8,609-filing official government registry index, Brazil accounts for 2,291 verified Chinese exporter entities—comprising 1,766 ANATEL telecom/IoT/wireless manufacturers (3,727 homologation filings) and 522 ANVISA medical/health manufacturers (1,200 filings). Exactly 217 of these Brazil-registered Chinese plants also hold active US openFDA or EU EUDAMED records, led geographically by Shenzhen (620), Dongguan (191), Guangzhou (104), Southern Jiangsu (82), Hangzhou/Eastern Zhejiang (74), and Shanghai (68). Importers shipping regulated electronics or medical devices to Brazil must still cross-check Chinese SAMR factory ownership and Proforma Invoice beneficiaries before engaging a Brazilian Registration Holder (BRH) or OCD certification lab.",
+    "featuredToolIds": [],
+    "sections": [
+      {
+        "heading": "1. Brazil Official Registry Coverage Across Chinese Manufacturing Hubs",
+        "body": "Brazil enforces two of the strictest import-homologation regimes in the Americas: ANATEL for Bluetooth/Wi-Fi/telecom/solar hardware and ANVISA (RDC 665/2022 CBPF/GMP) for medical, dental, and beauty devices. Analyzing our 2,291 Brazil-listed Chinese entities reveals clear supply-chain clustering:",
+        "bullets": [
+          "ANATEL Wireless, Telecom & IoT Coverage: 1,766 Chinese corporate entities holding 3,727 official ANATEL homologation records—heavily concentrated in Shenzhen (620 entities), Dongguan (191), and Guangzhou (104).",
+          "ANVISA Medical & Health Coverage: 522 Chinese manufacturers holding 1,200 official ANVISA registrations—anchored in Southern Jiangsu / Suzhou-Wuxi-Changzhou (82), Hangzhou / Eastern Zhejiang (74), Shanghai (68), and Shenzhen.",
+          "Cross-Market Quality Signal: 217 of the 2,291 Brazil-registered Chinese entities also carry verified US openFDA (Establishment or 510(k)) or EU EUDAMED SRN records—making multi-jurisdiction registry overlap a powerful free filter for identifying export-mature OEMs."
+        ]
+      },
+      {
+        "heading": "2. Three Pre-Wire Pitfalls Brazilian & LATAM Importers Overlook",
+        "body": "Even when a supplier sends an authentic-looking ANATEL homologation PDF or claims prior ANVISA CBPF clearance, three costly failures recur before shipment:",
+        "bullets": [
+          "Confusing Importer-Owned Homologation With Factory Ownership: An ANATEL certificate held by another Brazilian distributor cannot legally be reused without authorization—and does not prove the quoting Chinese trading arm owns the actual OEM plant.",
+          "BRH & Physical Plant Mismatch for ANVISA: Signing a Brazilian Registration Holder (BRH) agreement before verifying the Chinese factory's mainland SAMR legal scope, active operating status, and clean 3-year court enforcement record can stall ANVISA registration for 6–12 months.",
+          "Offshore Hong Kong PI Account Diversion: Many Guangdong electronics exporters invoice USD deposits through Hong Kong Limited entities; without verifying shared directors/shareholders across HK ICRIS and mainland SAMR, buyers risk wiring deposits to unrelated intermediaries."
+        ]
+      },
+      {
+        "heading": "3. Three-Step Verification Workflow Before Wiring Your Deposit",
+        "body": "Combine free cross-registry screening with standardized primary-source verification before committing to OCD lab fees or a 30% production deposit:",
+        "bullets": [
+          "Step 1 — Screen Overseas Filings & 18-Digit USCC Free: Search the supplier name or filing ID across 4,873 entities and 8,609 US/EU/Brazil records in SinoDossier’s free Certificate Reality Check (/tools/cert-check), and decode the supplier's 18-digit Chinese business license at /tools/uscc-decoder.",
+          "Step 2 — Verify Underlying CNAS / ISO 17025 Lab Test Reports: Confirm that any accompanying IEC/EMC/safety test report comes from an accredited laboratory listed in our 24-Lab Verification Directory (/labs) and matches your exact model number.",
+          "Step 3 — Generate a Standardized Verification PDF Before Wiring: Order SinoDossier’s fixed-fee $99 China Certificate & CNAS Lab Verification Report (/services/china-certificate-verification) or $299 China Supplier Registry & PI Verification Dossier (/services/pre-payment-due-diligence)—delivered as instant standardized digital PDF packages backed by a 100% refund guarantee if untraceable."
+        ]
+      }
+    ],
+    "relatedBlueprintRoute": "/services/pre-payment-due-diligence",
+    "relatedBlueprintLabel": "Verify Your China Factory & PI Beneficiary ($299 Instant Dossier)",
+    "faqs": [
+      {
+        "q": "How many Chinese exporters are indexed in SinoDossier's Brazil ANATEL and ANVISA database?",
+        "a": "SinoDossier indexes 2,291 Brazil-registered Chinese entities drawn strictly from official government sources: 1,766 ANATEL entities (3,727 filings) and 522 ANVISA entities (1,200 filings), including 217 manufacturers that also hold US openFDA or EU EUDAMED records."
+      },
+      {
+        "q": "Can I use another buyer's existing ANATEL certificate to import from the same Chinese factory?",
+        "a": "No. ANATEL homologations are tied to the specific Brazilian applicant/certificate holder and exact product model. Seeing prior ANATEL records confirms factory export experience, but you still need compliant homologation under your own importer/OCD structure."
+      },
+      {
+        "q": "What should I verify in China before paying ANVISA BRH or factory deposit fees?",
+        "a": "Verify the factory's 18-digit Chinese USCC and SAMR manufacturing scope, check 3-year Chinese court and dishonest-debtor filings, confirm whether any Hong Kong Proforma Invoice beneficiary is legally linked to the plant, and authenticate underlying ISO 17025 test reports."
+      }
+    ]
+  },
+  {
     "slug": "verify-china-testing-lab-reports-sgs-tuv-cti-cnas-directory-2026-12-12",
     "route": "/guides/verify-china-testing-lab-reports-sgs-tuv-cti-cnas-directory-2026-12-12",
     "kind": "how-to",

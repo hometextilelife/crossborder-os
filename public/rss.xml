@@ -6,7 +6,14 @@
     <atom:link href="https://www.sinodossier.com/rss.xml" rel="self" type="application/rss+xml" />
     <description>Primary-source China certificate verification, CPSC recall analysis, Hong Kong PI beneficiary checks, and pre-payment factory due-diligence playbooks.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 12 Dec 2026 05:26:30 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 03:47:31 GMT</lastBuildDate>
+    <item>
+      <title>Verifying Chinese OEM Factories for Brazil &amp; LATAM (2026-12-13): Inside 2,291 Official ANATEL &amp; ANVISA Filings Across Shenzhen, Dongguan &amp; Suzhou</title>
+      <link>https://www.sinodossier.com/guides/brazil-anatel-anvisa-china-exporter-verification-benchmark-2026-12-13</link>
+      <guid isPermaLink="true">https://www.sinodossier.com/guides/brazil-anatel-anvisa-china-exporter-verification-benchmark-2026-12-13</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Across SinoDossier&apos;s 4,873-entity, 8,609-filing official government registry index, Brazil accounts for 2,291 verified Chinese exporter entities—comprising 1,766 ANATEL telecom/IoT/wireless manufacturers (3,727 homologation filings) and 522 ANVISA medical/health manufacturers (1,200 filings). Exactly 217 of these Brazil-registered Chinese plants also hold active US openFDA or EU EUDAMED records, led geographically by Shenzhen (620), Dongguan (191), Guangzhou (104), Southern Jiangsu (82), Hangzhou/Eastern Zhejiang (74), and Shanghai (68). Importers shipping regulated electronics or medical devices to Brazil must still cross-check Chinese SAMR factory ownership and Proforma Invoice beneficiaries before engaging a Brazilian Registration Holder (BRH) or OCD certification lab.</description>
+    </item>
     <item>
       <title>Verifying Chinese CE, UL, FCC &amp; UN38.3 Lab Reports (2026-12-12): Official Serial-Lookup Protocol Across 24 High-Frequency China Labs &amp; EU Notified Bodies</title>
       <link>https://www.sinodossier.com/guides/verify-china-testing-lab-reports-sgs-tuv-cti-cnas-directory-2026-12-12</link>
