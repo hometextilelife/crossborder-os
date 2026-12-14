@@ -6,7 +6,14 @@
     <atom:link href="https://www.sinodossier.com/rss.xml" rel="self" type="application/rss+xml" />
     <description>Primary-source China certificate verification, CPSC recall analysis, Hong Kong PI beneficiary checks, and pre-payment factory due-diligence playbooks.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 13 Dec 2026 03:47:31 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 01:54:54 GMT</lastBuildDate>
+    <item>
+      <title>Verifying China Medical &amp; Beauty-Tech OEMs (2026-12-14): Only 116 Indexed Factories Hold Both US FDA 510(k) &amp; EU EUDAMED SRN</title>
+      <link>https://www.sinodossier.com/guides/verify-china-fda-510k-eu-eudamed-medical-beauty-oem-benchmark-2026-12-14</link>
+      <guid isPermaLink="true">https://www.sinodossier.com/guides/verify-china-fda-510k-eu-eudamed-medical-beauty-oem-benchmark-2026-12-14</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Analyzing SinoDossier&apos;s 4,873-entity, 8,609-filing official government registry index exposes how rare genuine dual-market medical and home-beauty OEMs are in China: 623 Chinese entities hold 1,200 US FDA 510(k) clearances, 741 hold US FDA Establishment registrations (745 filings), and 1,715 hold EU EUDAMED Actor SRNs (1,737 filings)—yet only 195 entities appear in both US openFDA and EU EUDAMED, and just 116 hold both an active FDA 510(k) K-number and an EU EUDAMED SRN. Geographically, Shenzhen leads FDA 510(k) (158) while Hangzhou/Eastern Zhejiang leads EUDAMED (208). Importers sourcing LED masks, IPL devices, monitors, or diagnostics must verify the exact K-number applicant, EUDAMED SRN, and mainland Chinese SAMR entity before wiring deposits.</description>
+    </item>
     <item>
       <title>Verifying Chinese OEM Factories for Brazil &amp; LATAM (2026-12-13): Inside 2,291 Official ANATEL &amp; ANVISA Filings Across Shenzhen, Dongguan &amp; Suzhou</title>
       <link>https://www.sinodossier.com/guides/brazil-anatel-anvisa-china-exporter-verification-benchmark-2026-12-13</link>

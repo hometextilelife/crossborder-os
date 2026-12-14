@@ -1,5 +1,65 @@
 [
   {
+    "slug": "verify-china-fda-510k-eu-eudamed-medical-beauty-oem-benchmark-2026-12-14",
+    "route": "/guides/verify-china-fda-510k-eu-eudamed-medical-beauty-oem-benchmark-2026-12-14",
+    "kind": "how-to",
+    "badge": "US FDA & EU EUDAMED · 2026-12-14",
+    "seoTitle": "China FDA 510(k) (623) vs. EU EUDAMED (1,715) OEM Benchmark (2026-12-14): Spotting Fake Medical & Beauty Claims",
+    "headline": "Verifying China Medical & Beauty-Tech OEMs (2026-12-14): Only 116 Indexed Factories Hold Both US FDA 510(k) & EU EUDAMED SRN",
+    "subheadline": "Cross-registry breakdown of 623 US FDA 510(k) holders (1,200 clearances), 741 FDA Establishment entities, and 1,715 EU EUDAMED manufacturers—and 4 ways brokers fake 'FDA Approved' and CE MDR certificates.",
+    "readTime": "7 min read",
+    "updatedAt": "2026-12-14",
+    "tldr": "Analyzing SinoDossier's 4,873-entity, 8,609-filing official government registry index exposes how rare genuine dual-market medical and home-beauty OEMs are in China: 623 Chinese entities hold 1,200 US FDA 510(k) clearances, 741 hold US FDA Establishment registrations (745 filings), and 1,715 hold EU EUDAMED Actor SRNs (1,737 filings)—yet only 195 entities appear in both US openFDA and EU EUDAMED, and just 116 hold both an active FDA 510(k) K-number and an EU EUDAMED SRN. Geographically, Shenzhen leads FDA 510(k) (158) while Hangzhou/Eastern Zhejiang leads EUDAMED (208). Importers sourcing LED masks, IPL devices, monitors, or diagnostics must verify the exact K-number applicant, EUDAMED SRN, and mainland Chinese SAMR entity before wiring deposits.",
+    "featuredToolIds": [],
+    "sections": [
+      {
+        "heading": "1. Live US openFDA vs. EU EUDAMED Coverage Across Chinese OEM Hubs",
+        "body": "Suppliers of LED beauty masks, IPL hair-removal devices, pulse oximeters, blood-pressure monitors, and home diagnostics routinely claim full 'US FDA + EU CE MDR' compliance on Alibaba. Official primary-source counts tell a much tighter story:",
+        "bullets": [
+          "US FDA 510(k) Clearances: 623 Chinese corporate entities holding 1,200 cleared 510(k) filings — led by Shenzhen (158), Southern Jiangsu / Suzhou-Wuxi-Changzhou (52), Hangzhou / Eastern Zhejiang (39), Beijing (31), Guangzhou (30), and Shanghai (28).",
+          "US FDA Establishment Registrations: 741 Chinese entities holding 745 facility registrations — note that simple establishment registration is NOT product clearance or 'FDA approval'.",
+          "EU EUDAMED Actor SRNs: 1,715 Chinese entities holding 1,737 official Single Registration Numbers — led by Hangzhou / Eastern Zhejiang (208), Shenzhen (157), Southern Jiangsu (155), Shanghai (119), Beijing (78), and Guangzhou (71).",
+          "The Dual-Market Intersection: Only 195 indexed Chinese manufacturers appear in both US openFDA and EU EUDAMED—and only 116 hold both a US FDA 510(k) K-number and an EU EUDAMED SRN."
+        ]
+      },
+      {
+        "heading": "2. Four Common Medical & Beauty-Tech Certificate Deceptions to Catch Early",
+        "body": "Before paying tooling or deposit invoices on regulated wellness, beauty-tech, or Class I/II medical SKUs, screen for these four recurring traps:",
+        "bullets": [
+          "Confusing 'FDA Registered' Certificates With 510(k) Clearance: Third-party US agents print decorative 'Certificate of FDA Registration' PDFs that mean zero product clearance; Amazon and U.S. Customs verify actual 510(k) K-numbers and device listings on openFDA.",
+          "Borrowed K-Numbers From Unrelated OEMs: Trading companies copy a real K-number belonging to a major Shenzhen or Suzhou factory, even though the trading company has zero legal equity link or private-label authorization from the 510(k) holder.",
+          "Unlisted or Revoked EU Authorized Representative (EC REP): A genuine EU MDR / EUDAMED manufacturer profile carries an official CN-MF-xxxxxxxxx Actor SRN linked to a verifiable EU Authorized Representative—not a 1-page voluntary CE CoC.",
+          "Missing Mainland NMPA Scope or Active Court Freezes: Overseas filings reflect historical submissions, never whether the Chinese plant currently faces frozen mainland bank accounts or lacks Chinese medical-device manufacturing scope in SAMR."
+        ]
+      },
+      {
+        "heading": "3. Three-Step Primary-Source Check Before Wiring Your Deposit",
+        "body": "Run this fast verification sequence before releasing a 30% deposit or shipping regulated inventory into US/EU fulfillment centers:",
+        "bullets": [
+          "Step 1 — Cross-Check Exact K-Numbers & EUDAMED SRNs Free: Paste the supplier name, FDA 510(k) K-number, FDA Establishment ID, or EUDAMED CN-MF SRN into SinoDossier’s free Certificate Reality Check (/tools/cert-check) covering 4,873 entities and 8,609 official filings.",
+          "Step 2 — Verify Chinese USCC City & Lab Test Reports Free: Decode the supplier's 18-digit business license at /tools/uscc-decoder and authenticate any IEC 60601 / EMC / biocompatibility lab PDFs directly through our 24-Lab CNAS Verification Directory (/labs).",
+          "Step 3 — Order Standardized Registry & Certificate Verification Before Wiring: Generate SinoDossier’s fixed-fee $99 China Certificate & CNAS Lab Verification Report (/services/china-certificate-verification) or $299 China Supplier Registry & PI Verification Dossier (/services/pre-payment-due-diligence)—delivered as instant standardized digital PDF packages backed by a 100% refund guarantee if untraceable."
+        ]
+      }
+    ],
+    "relatedBlueprintRoute": "/services/china-certificate-verification",
+    "relatedBlueprintLabel": "Verify FDA 510(k), EUDAMED & CNAS Lab PDFs ($99 Instant Report)",
+    "faqs": [
+      {
+        "q": "Does an FDA Establishment Registration PDF mean a Chinese beauty or medical device is FDA cleared?",
+        "a": "No. FDA Establishment Registration only confirms a facility registered its existence with the FDA and paid an annual fee. Class II devices (such as many LED/IPL devices, oximeters, and blood-pressure monitors) require an actual 510(k) K-number clearance verifiable on openFDA."
+      },
+      {
+        "q": "How many indexed Chinese factories hold both US FDA 510(k) and EU EUDAMED registrations?",
+        "a": "Across SinoDossier's 4,873-entity official registry index, 623 entities hold US FDA 510(k) clearances and 1,715 hold EU EUDAMED SRNs, while only 116 indexed Chinese manufacturers hold both an FDA 510(k) clearance and an EU EUDAMED SRN."
+      },
+      {
+        "q": "How can I check if a Chinese supplier actually owns the FDA 510(k) K-number they emailed me?",
+        "a": "Look up the exact K-number in SinoDossier's free Certificate Reality Check (/tools/cert-check) or official openFDA to see the legal 510(k) applicant entity, then verify whether that applicant matches the Chinese SAMR legal entity and bank beneficiary on your Proforma Invoice."
+      }
+    ]
+  },
+  {
     "slug": "brazil-anatel-anvisa-china-exporter-verification-benchmark-2026-12-13",
     "route": "/guides/brazil-anatel-anvisa-china-exporter-verification-benchmark-2026-12-13",
     "kind": "how-to",
