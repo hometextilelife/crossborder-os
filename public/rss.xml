@@ -6,7 +6,14 @@
     <atom:link href="https://www.sinodossier.com/rss.xml" rel="self" type="application/rss+xml" />
     <description>Primary-source China certificate verification, CPSC recall analysis, Hong Kong PI beneficiary checks, and pre-payment factory due-diligence playbooks.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 14 Dec 2026 01:54:54 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 03:31:49 GMT</lastBuildDate>
+    <item>
+      <title>Using ImportYeti to Find Chinese Factories (2026-12-15): 4 Critical Bill-of-Lading Blind Spots Before You Wire a Deposit</title>
+      <link>https://www.sinodossier.com/guides/importyeti-bill-of-lading-china-factory-blind-spots-2026-12-15</link>
+      <guid isPermaLink="true">https://www.sinodossier.com/guides/importyeti-bill-of-lading-china-factory-blind-spots-2026-12-15</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>ImportYeti and U.S. ocean bill-of-lading (BOL) databases are excellent for discovering which overseas entities ship containers for your competitors, but raw shipping manifests suffer from four structural blind spots: (1) ocean shipper fields frequently name a Chinese freight forwarder, NVOCC, or export-license trading company rather than the underlying OEM factory; (2) BOL data covers only U.S. sea freight and misses air shipments, EU/LATAM export records, and private-label sub-contracting; (3) manifests never display recent U.S. CPSC product recalls or EU Safety Gate alerts; and (4) BOL records cannot reveal active mainland Chinese court freezes or whether a Hong Kong Proforma Invoice beneficiary owns the factory. Screen any ImportYeti shipper name free at /tools/importyeti-check before sending a deposit.</description>
+    </item>
     <item>
       <title>Verifying China Medical &amp; Beauty-Tech OEMs (2026-12-14): Only 116 Indexed Factories Hold Both US FDA 510(k) &amp; EU EUDAMED SRN</title>
       <link>https://www.sinodossier.com/guides/verify-china-fda-510k-eu-eudamed-medical-beauty-oem-benchmark-2026-12-14</link>

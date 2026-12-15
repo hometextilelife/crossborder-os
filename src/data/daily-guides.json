@@ -1,5 +1,59 @@
 [
   {
+    "slug": "importyeti-bill-of-lading-china-factory-blind-spots-2026-12-15",
+    "route": "/guides/importyeti-bill-of-lading-china-factory-blind-spots-2026-12-15",
+    "kind": "how-to",
+    "badge": "ImportYeti & BOL Audit · 2026-12-15",
+    "seoTitle": "ImportYeti & US Bill of Lading China Factory Blind Spots (2026-12-15): Catching Forwarders & HK Shells",
+    "headline": "Using ImportYeti to Find Chinese Factories (2026-12-15): 4 Critical Bill-of-Lading Blind Spots Before You Wire a Deposit",
+    "subheadline": "Why U.S. ocean bills of lading frequently list freight forwarders, export agents, or Hong Kong trading shells—and how to cross-screen shipper names against 4,873 official overseas filings and 300 U.S. CPSC recalls.",
+    "readTime": "6 min read",
+    "updatedAt": "2026-12-15",
+    "tldr": "ImportYeti and U.S. ocean bill-of-lading (BOL) databases are excellent for discovering which overseas entities ship containers for your competitors, but raw shipping manifests suffer from four structural blind spots: (1) ocean shipper fields frequently name a Chinese freight forwarder, NVOCC, or export-license trading company rather than the underlying OEM factory; (2) BOL data covers only U.S. sea freight and misses air shipments, EU/LATAM export records, and private-label sub-contracting; (3) manifests never display recent U.S. CPSC product recalls or EU Safety Gate alerts; and (4) BOL records cannot reveal active mainland Chinese court freezes or whether a Hong Kong Proforma Invoice beneficiary owns the factory. Screen any ImportYeti shipper name free at /tools/importyeti-check before sending a deposit.",
+    "featuredToolIds": [],
+    "sections": [
+      {
+        "heading": "1. What U.S. Bill-of-Lading Tools Prove — and Four Things They Miss",
+        "body": "Reverse-engineering a competitor's supply chain on ImportYeti beats browsing random Alibaba badges, yet procurement teams repeatedly wire deposits to the wrong entity after misreading ocean manifest fields:",
+        "bullets": [
+          "Blind Spot 1 — Freight Forwarders & Export Agents Listed as 'Shipper': Many mid-sized Chinese factories lack direct export-license logistics teams, so the U.S. ocean manifest lists a Shenzhen/Ningbo freight forwarder, NVOCC, or third-party export agent instead of the factory itself.",
+          "Blind Spot 2 — Hong Kong Offshore Trading Shells: Legitimate factories and pure brokers alike route U.S. bills of lading and Proforma Invoices through Hong Kong Limited entities. Seeing a Hong Kong company on a manifest never tells you which mainland plant actually manufactures the goods.",
+          "Blind Spot 3 — Zero Compliance or Recall Visibility: Bill-of-lading records show historical container volume, never whether that supplier's product category just triggered U.S. CPSC recalls (300 China-origin recalls indexed at /recalls) or holds authentic US FDA 510(k) / EU EUDAMED / Brazil ANATEL approvals.",
+          "Blind Spot 4 — Zero Mainland Solvency or Litigation Screening: A factory with 50 historical U.S. shipments in 2024–2025 can still face frozen mainland bank accounts, dishonest-debtor court orders, or revoked production permits today."
+        ]
+      },
+      {
+        "heading": "2. How to Verify an ImportYeti Shipper Name in Three Minutes Free",
+        "body": "Before emailing an RFQ or paying a sample/tooling invoice to any supplier discovered through ImportYeti, run these three primary-source cross-checks:",
+        "bullets": [
+          "Step 1 — Screen for Forwarders, HK Shells & Overseas Filings Free: Paste the exact English shipper name into SinoDossier’s free ImportYeti & Alibaba Blind-Spot Screener (/tools/importyeti-check). It flags freight-forwarder/trading keywords, detects Hong Kong offshore naming patterns, and cross-matches 4,873 official US openFDA, EU EUDAMED, and Brazil ANVISA/ANATEL entities plus 300 U.S. CPSC China-origin recalls.",
+          "Step 2 — Decode Their 18-Digit Chinese Business License (USCC): Ask the supplier for their Chinese business license and validate digits 3–8 and checksum free at /tools/uscc-decoder to confirm their registered industrial cluster matches their claimed factory city.",
+          "Step 3 — Authenticate Any Lab Test Reports Directly: If the factory sends CE, FCC, UL, CPC, or UN38.3 PDFs, look up the issuing lab's official serial-verification portal inside our 24-Lab CNAS Directory (/labs) rather than trusting embedded QR codes."
+        ]
+      },
+      {
+        "heading": "3. Closing the Mainland Verification Gap Before Wiring Your 30% Deposit",
+        "body": "Once free screening confirms your ImportYeti shortlist is worth pursuing, eliminate remaining mainland legal and bank-beneficiary risks before releasing production funds: order SinoDossier’s fixed-fee $99 China Certificate & CNAS Lab Verification Report (/services/china-certificate-verification) or $299 China Supplier Registry & PI Verification Dossier (/services/pre-payment-due-diligence)—covering Chinese SAMR manufacturing scope, 3-year court/debtor screening, and Hong Kong ICRIS beneficiary alignment, delivered as instant standardized digital PDF packages backed by a 100% refund guarantee if untraceable."
+      }
+    ],
+    "relatedBlueprintRoute": "/tools/importyeti-check",
+    "relatedBlueprintLabel": "Run Free ImportYeti & Alibaba Shipper Blind-Spot Screener",
+    "faqs": [
+      {
+        "q": "Does ImportYeti always show the real Chinese factory on a bill of lading?",
+        "a": "No. U.S. ocean bills of lading frequently list a freight forwarder, NVOCC, export-license trading agent, or Hong Kong trading subsidiary in the shipper field instead of the physical mainland factory."
+      },
+      {
+        "q": "How can I quickly check whether an ImportYeti shipper is a freight forwarder or a regulated manufacturer?",
+        "a": "Paste the exact shipper name into SinoDossier's free ImportYeti Blind-Spot Screener (/tools/importyeti-check) to flag logistics/trading patterns and cross-check 4,873 official US openFDA, EU EUDAMED, and Brazil ANVISA/ANATEL filings plus 300 U.S. CPSC recalls."
+      },
+      {
+        "q": "What should I verify after finding a promising factory on ImportYeti before wiring a deposit?",
+        "a": "Confirm the factory's 18-digit Chinese USCC and SAMR manufacturing scope, screen for 3-year Chinese court enforcement and dishonest-debtor filings, verify Hong Kong ICRIS linkage if paying an offshore account, and authenticate any compliance test reports directly with the issuing lab."
+      }
+    ]
+  },
+  {
     "slug": "verify-china-fda-510k-eu-eudamed-medical-beauty-oem-benchmark-2026-12-14",
     "route": "/guides/verify-china-fda-510k-eu-eudamed-medical-beauty-oem-benchmark-2026-12-14",
     "kind": "how-to",
