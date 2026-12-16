@@ -1,5 +1,63 @@
 [
   {
+    "slug": "decode-china-business-license-18-digit-uscc-spot-trading-shell-2026-12-16",
+    "route": "/guides/decode-china-business-license-18-digit-uscc-spot-trading-shell-2026-12-16",
+    "kind": "how-to",
+    "badge": "USCC & SAMR Guide · 2026-12-16",
+    "seoTitle": "How to Decode a China Business License 18-Digit USCC (GB 32100-2015) & Spot Trading Shells (2026-12-16)",
+    "headline": "Decoding a Chinese Supplier’s 18-Digit USCC Business License (2026-12-16): Catching Sole Proprietors, City Mismatches & Trading Shells Before Wiring",
+    "subheadline": "How GB 32100-2015 digits 1–2 (91 vs. 92), city codes (4403/3301/3205), and SAMR business scopes expose disguised brokers—backed by our 601-profile medical (418) & electronics (183) naming benchmark.",
+    "readTime": "6 min read",
+    "updatedAt": "2026-12-16",
+    "tldr": "Every registered business in Mainland China carries a single 18-character Unified Social Credit Code (USCC) standardized under GB 32100-2015. Before wiring a deposit, decoding those 18 characters catches three common deceptions in seconds: (1) prefix '92' exposes a tiny sole proprietorship (个体工商户) posing as an export factory (corporate limited companies begin with '91'); (2) digits 3–8 reveal the exact registered administrative city (e.g., 4403 Shenzhen, 4419 Dongguan, 3301 Hangzhou, 3205 Suzhou, 3302 Ningbo), immediately exposing address mismatches; and (3) digit 18 is a modulo-31 checksum that catches altered or fabricated license images. Across SinoDossier's 601 published profiles (418 medical/beauty-tech and 183 electronics/IoT), 429 carry mixed 'Technology' titles and 35 carry trading-indicative titles—making USCC + SAMR business-scope verification essential.",
+    "featuredToolIds": [],
+    "sections": [
+      {
+        "heading": "1. Anatomy of the 18-Digit Chinese USCC (GB 32100-2015)",
+        "body": "When a supplier sends a scanned Chinese business license (营业执照), ignore the translated English PDF cover sheet and inspect the 18-character alphanumeric code printed at the top:",
+        "bullets": [
+          "Digits 1–2 (Authority & Entity Type): '91' indicates a registered corporate enterprise (Limited Liability Company or Joint-Stock Company—standard for legitimate OEM factories). '92' indicates an individual sole proprietorship (个体工商户) with unlimited personal liability and almost never an export-compliant industrial plant.",
+          "Digits 3–8 (Administrative Division / City Code): Directly identifies the exact province, prefecture, and district where the entity is legally registered—such as 4403xx (Shenzhen), 4419xx (Dongguan), 4401xx (Guangzhou), 3301xx (Hangzhou), 3302xx (Ningbo), 3205xx (Suzhou), and 3101xx (Shanghai).",
+          "Digits 9–17 (Organization Subject Code) & Digit 18 (Modulo-31 Check Character): The final character is mathematically derived from digits 1–17 under GB 32100-2015; edited or typo-filled fake licenses fail checksum validation immediately."
+        ]
+      },
+      {
+        "heading": "2. Why English Storefront Names Hide Trading Structures (601-Profile Benchmark)",
+        "body": "Across SinoDossier’s 601 published public manufacturer profiles drawn from official US openFDA, EU EUDAMED, and Brazil ANVISA/ANATEL records (418 medical/beauty-tech entities and 183 electronics/IoT entities), English naming alone rarely proves whether an entity owns factory lines:",
+        "bullets": [
+          "Medical & Beauty-Tech Vertical (418 Profiles): 110 carry explicitly manufacturing-indicative names, 284 carry mixed 'Technology / Biotech / Group' titles, and 24 carry overt trading/import-export names.",
+          "Electronics & IoT Vertical (183 Profiles): Only 27 carry overtly manufacturing-indicative names, 145 carry mixed 'Technology / Electronics' titles, and 11 carry trading-indicative titles.",
+          "What Actually Settles Factory vs. Broker Status: Reading the Chinese SAMR business scope (经营范围) for explicit manufacturing permissions (生产 / 制造 / 加工) alongside registered capital, employee social-insurance headcount, and matching Proforma Invoice bank ownership."
+        ]
+      },
+      {
+        "heading": "3. Three-Step License & Pre-Wire Check You Can Run Today",
+        "body": "Combine instant free decoding with standardized mainland registry verification before releasing a 30% production deposit:",
+        "bullets": [
+          "Step 1 — Decode Any 18-Digit USCC Locally Free: Paste the supplier’s code into SinoDossier’s free USCC Business License Decoder (/tools/uscc-decoder) to verify GB 32100-2015 checksum integrity, 91 vs. 92 entity type, registered city cluster, and Hong Kong PI risk flags.",
+          "Step 2 — Cross-Check Overseas Regulatory Filings & Recalls Free: Search the entity name or certificate ID across 4,873 official entities, 8,609 filings, and 300 U.S. CPSC China-origin recalls at /tools/cert-check.",
+          "Step 3 — Generate Standardized Verification Reports Before Wiring: Order SinoDossier’s fixed-fee $99 China Certificate & CNAS Lab Verification Report (/services/china-certificate-verification) or $299 China Supplier Registry & PI Verification Dossier (/services/pre-payment-due-diligence)—covering Chinese SAMR equity/business scope, 3-year court/debtor screening, and Hong Kong ICRIS beneficiary alignment, delivered as instant standardized digital PDF packages backed by a 100% refund guarantee if untraceable."
+        ]
+      }
+    ],
+    "relatedBlueprintRoute": "/tools/uscc-decoder",
+    "relatedBlueprintLabel": "Run Free 18-Digit China USCC Business License Decoder",
+    "faqs": [
+      {
+        "q": "What is the difference between a Chinese USCC starting with 91 vs. 92?",
+        "a": "Under GB 32100-2015, '91' denotes an incorporated enterprise (such as a Limited Liability Company), whereas '92' denotes a small individual sole proprietorship (个体工商户). Legitimate export OEM factories almost always hold a '91' corporate USCC."
+      },
+      {
+        "q": "Can I tell which Chinese city a supplier is actually registered in from their USCC?",
+        "a": "Yes. Digits 3–8 of the 18-character USCC represent the official national administrative division code (for example, 4403 for Shenzhen, 4419 for Dongguan, 3301 for Hangzhou, and 3205 for Suzhou). You can decode it instantly at /tools/uscc-decoder."
+      },
+      {
+        "q": "Does a valid 91 USCC alone prove the supplier is a real factory rather than a trading company?",
+        "a": "No. Both factories and trading companies hold '91' corporate USCCs. You must also inspect the Chinese SAMR business scope (manufacturing vs. wholesale/trading), court enforcement history, and bank beneficiary alignment before wiring funds."
+      }
+    ]
+  },
+  {
     "slug": "importyeti-bill-of-lading-china-factory-blind-spots-2026-12-15",
     "route": "/guides/importyeti-bill-of-lading-china-factory-blind-spots-2026-12-15",
     "kind": "how-to",

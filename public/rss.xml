@@ -6,7 +6,14 @@
     <atom:link href="https://www.sinodossier.com/rss.xml" rel="self" type="application/rss+xml" />
     <description>Primary-source China certificate verification, CPSC recall analysis, Hong Kong PI beneficiary checks, and pre-payment factory due-diligence playbooks.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 15 Dec 2026 03:31:49 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 01:47:47 GMT</lastBuildDate>
+    <item>
+      <title>Decoding a Chinese Supplier’s 18-Digit USCC Business License (2026-12-16): Catching Sole Proprietors, City Mismatches &amp; Trading Shells Before Wiring</title>
+      <link>https://www.sinodossier.com/guides/decode-china-business-license-18-digit-uscc-spot-trading-shell-2026-12-16</link>
+      <guid isPermaLink="true">https://www.sinodossier.com/guides/decode-china-business-license-18-digit-uscc-spot-trading-shell-2026-12-16</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Every registered business in Mainland China carries a single 18-character Unified Social Credit Code (USCC) standardized under GB 32100-2015. Before wiring a deposit, decoding those 18 characters catches three common deceptions in seconds: (1) prefix &apos;92&apos; exposes a tiny sole proprietorship (个体工商户) posing as an export factory (corporate limited companies begin with &apos;91&apos;); (2) digits 3–8 reveal the exact registered administrative city (e.g., 4403 Shenzhen, 4419 Dongguan, 3301 Hangzhou, 3205 Suzhou, 3302 Ningbo), immediately exposing address mismatches; and (3) digit 18 is a modulo-31 checksum that catches altered or fabricated license images. Across SinoDossier&apos;s 601 published profiles (418 medical/beauty-tech and 183 electronics/IoT), 429 carry mixed &apos;Technology&apos; titles and 35 carry trading-indicative titles—making USCC + SAMR business-scope verification essential.</description>
+    </item>
     <item>
       <title>Using ImportYeti to Find Chinese Factories (2026-12-15): 4 Critical Bill-of-Lading Blind Spots Before You Wire a Deposit</title>
       <link>https://www.sinodossier.com/guides/importyeti-bill-of-lading-china-factory-blind-spots-2026-12-15</link>
