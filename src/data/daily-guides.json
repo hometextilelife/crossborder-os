@@ -1,5 +1,64 @@
 [
   {
+    "slug": "eu-safety-gate-rapex-china-enforcement-by-country-directive-2026-12-17",
+    "route": "/guides/eu-safety-gate-rapex-china-enforcement-by-country-directive-2026-12-17",
+    "kind": "how-to",
+    "badge": "EU Safety Gate · 2026-12-17",
+    "seoTitle": "EU Safety Gate (RAPEX) China Alerts by Country & Directive (2026-12-17): Sweden, France, REACH & RoHS 2 Data",
+    "headline": "EU Safety Gate China-Origin Enforcement (2026-12-17): Why Sweden, France & Belgium Lead 150 Recent Alerts Across EN 71, REACH & RoHS 2",
+    "subheadline": "Country-by-country and directive-level breakdown of 150 recent European Commission Safety Gate alerts (from 15,582 China-origin records)—and which CNAS ISO 17025 lab checks prevent pan-EU takedowns.",
+    "readTime": "6 min read",
+    "updatedAt": "2026-12-17",
+    "tldr": "Analyzing SinoDossier's live index of 150 recent China-origin European Commission Safety Gate (RAPEX) alerts (drawn from 15,582 China-origin records) shows that market surveillance enforcement is heavily concentrated in specific EU member states—led by Sweden (28 alerts), France (23), Belgium (16), Czechia (11), Poland (10), Luxembourg (9), Germany (7), and Austria (7)—yet a single national alert triggers pan-EU customs blocks and Amazon EU listing removals. By regulation, Toy Safety Directive / EN 71 leads with 42 violations, followed by REACH (30), RoHS 2 (21), Low Voltage Directive LVD (15), Cosmetic Products Regulation (11), EU GPSR (11), and PPE Regulation (9). Importers must verify exact directive-level ISO 17025 lab test reports rather than relying on 1-page voluntary CE certificates.",
+    "featuredToolIds": [],
+    "sections": [
+      {
+        "heading": "1. Which EU Member States Flag the Most China-Origin Non-Compliant Imports?",
+        "body": "Many European importers mistakenly assume that entering the EU through a quieter port avoids compliance scrutiny. Under the EU Safety Gate (RAPEX) rapid alert system, a single market-surveillance lab sample tested in one member state propagates across all 27 EU customs authorities and major marketplaces. Across our 150 most recent China-origin alerts (/recalls):",
+        "bullets": [
+          "Top 3 Notifying Authorities: Sweden (28 alerts), France (23 alerts), and Belgium (16 alerts) together issued 67 of the 150 recent alerts (44.7%)—driven by aggressive chemical lab testing of plastics, jewellery, solder joints, and imported toys.",
+          "Central & Western EU Follow-Up: Czechia (11), Poland (10), Luxembourg (9), Germany (7), and Austria (7) account for another 44 alerts, frequently targeting online marketplace parcels and non-compliant electrical appliances.",
+          "Pan-EU Ripple Effect: Once published on Safety Gate, Amazon EU, Zalando, Bol, and local customs systems match the product photos, EAN/barcodes, and importer/brand details across the entire single market."
+        ]
+      },
+      {
+        "heading": "2. Directive-Level Failure Breakdown: EN 71, REACH, RoHS 2 & LVD",
+        "body": "Looking at the exact European legal instruments cited in those 150 recent China-origin alerts reveals which lab tests factories routinely skip or fake:",
+        "bullets": [
+          "Toy Safety Directive / EN 71 (42 alerts): Detachable small parts (choking), accessible button batteries, and excess phthalates or boron in slimes and soft toys.",
+          "REACH Regulation (30 alerts): Excess DEHP/DBP phthalates in PVC cables, bags, and soft plastics, plus illegal levels of cadmium, lead, and nickel in fashion jewellery.",
+          "RoHS 2 Directive (21 alerts): Lead and cadmium concentrations far above legal limits inside printed circuit board solder joints of cheap LED lights, cables, and small electronics.",
+          "Low Voltage Directive / LVD (15 alerts), Cosmetic Products Regulation (11 alerts), General Product Safety Regulation / GPSR (11 alerts), and PPE Regulation (9 alerts)."
+        ]
+      },
+      {
+        "heading": "3. Pre-Shipment Compliance Verification Workflow for EU Importers",
+        "body": "Before paying your 70% balance on EU-bound consumer goods, toys, jewellery, or electronics, replace supplier assurances with primary-source document verification:",
+        "bullets": [
+          "Step 1 — Check Live Category Alerts Free: Search your SKU category inside SinoDossier’s China-Origin CPSC & EU Safety Gate Recall Radar (/recalls) to see which chemical or safety clauses EU labs are actively failing right now.",
+          "Step 2 — Verify Lab Accreditation & Report Serial Free: Look up the issuing testing lab in our 24-Lab China CNAS / ISO 17025 & EU Notified Body Directory (/labs) to confirm that the lab's accreditation annex covers EN 71, REACH Annex XVII, IEC 62321 (RoHS 2), or EN 62368-1 (LVD), and verify the serial directly on the lab's official portal.",
+          "Step 3 — Generate Standardized Verification Reports Before Wiring: Order SinoDossier’s fixed-fee $99 China Certificate & CNAS Lab Verification Report (/services/china-certificate-verification) or $299 China Supplier Registry & PI Verification Dossier (/services/pre-payment-due-diligence)—delivered as instant standardized digital PDF packages backed by a 100% refund guarantee if untraceable."
+        ]
+      }
+    ],
+    "relatedBlueprintRoute": "/services/china-certificate-verification",
+    "relatedBlueprintLabel": "Verify EU REACH, RoHS 2, EN 71 & CNAS Lab PDFs ($99 Instant Report)",
+    "faqs": [
+      {
+        "q": "Which EU countries submit the most Safety Gate (RAPEX) alerts on China-origin products?",
+        "a": "In SinoDossier's index of 150 recent China-origin EU Safety Gate alerts, Sweden leads with 28 notifications, followed by France (23), Belgium (16), Czechia (11), Poland (10), Luxembourg (9), Germany (7), and Austria (7)."
+      },
+      {
+        "q": "Which EU compliance directives cause the most rejections for Chinese consumer imports?",
+        "a": "Across our 150 recent China-origin alerts, Toy Safety Directive / EN 71 ranks #1 (42 violations), followed by REACH chemical limits (30), RoHS 2 heavy-metal solder limits (21), Low Voltage Directive LVD (15), Cosmetic Products Regulation (11), EU GPSR (11), and PPE Regulation (9)."
+      },
+      {
+        "q": "How do I prevent a supplier's RoHS or REACH test report from failing EU customs or Amazon?",
+        "a": "Verify that the report is an authentic ISO/IEC 17025 accredited lab test report (not a 1-page voluntary CE CoC), authenticate the serial number directly on the lab's official portal (/labs), and ensure the tested SKU and bill of materials match your actual production batch."
+      }
+    ]
+  },
+  {
     "slug": "decode-china-business-license-18-digit-uscc-spot-trading-shell-2026-12-16",
     "route": "/guides/decode-china-business-license-18-digit-uscc-spot-trading-shell-2026-12-16",
     "kind": "how-to",
